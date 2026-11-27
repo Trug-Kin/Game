@@ -1,0 +1,12 @@
+# Preserve Unity serialized bytes initially. LFS deferred: rights/quota review.
+* -text
+*.md text eol=lf
+*.cs text eol=lf
+*.json text eol=lf
+*.asmdef text eol=lf
+*.fbx binary
+*.blend binary
+*.png binary
+*.jpg binary
+*.wav binary
+*.mp3 binary
