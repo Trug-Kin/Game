@@ -1,0 +1,102 @@
+{
+  "assemblies": [
+    {
+      "file": "Assets\\PreviewLocal\\Prototype37Controls\\Tests\\Editor\\ConRoi.PreviewLocal.Prototype37Controls.Tests.asmdef",
+      "data": {
+        "name": "ConRoi.PreviewLocal.Prototype37Controls.Tests",
+        "references": [],
+        "includePlatforms": [
+          "Editor"
+        ],
+        "optionalUnityReferences": [
+          "TestAssemblies"
+        ]
+      }
+    },
+    {
+      "file": "Assets\\PreviewLocal\\Prototype37\\Tests\\Editor\\ConRoi.PreviewLocal.Prototype37.RamTests.asmdef",
+      "data": {
+        "name": "ConRoi.PreviewLocal.Prototype37.RamTests",
+        "references": [],
+        "includePlatforms": [
+          "Editor"
+        ],
+        "optionalUnityReferences": [
+          "TestAssemblies"
+        ]
+      }
+    },
+    {
+      "file": "Assets\\PreviewLocal\\MechTest\\Runtime\\ConRoi.PreviewLocal.MechTest.asmdef",
+      "data": {
+        "name": "ConRoi.PreviewLocal.MechTest",
+        "rootNamespace": "ConRoi.PreviewLocal.MechTest"
+      }
+    },
+    {
+      "file": "Assets\\PreviewLocal\\MechTest\\Tests\\EditMode\\ConRoi.PreviewLocal.MechTest.Tests.asmdef",
+      "data": {
+        "name": "ConRoi.PreviewLocal.MechTest.Tests",
+        "references": [
+          "ConRoi.PreviewLocal.MechTest"
+        ],
+        "includePlatforms": [
+          "Editor"
+        ],
+        "optionalUnityReferences": [
+          "TestAssemblies"
+        ]
+      }
+    },
+    {
+      "file": "Assets\\PreviewLocal\\FunctionalMechanism\\Runtime\\ConRoi.PreviewLocal.FunctionalMechanism.asmdef",
+      "data": {
+        "name": "ConRoi.PreviewLocal.FunctionalMechanism",
+        "references": [
+          "ConRoi.PreviewLocal.MechTest"
+        ],
+        "includePlatforms": [],
+        "excludePlatforms": []
+      }
+    },
+    {
+      "file": "Assets\\PreviewLocal\\FunctionalMechanism\\Tests\\Editor\\ConRoi.PreviewLocal.FunctionalMechanism.Tests.asmdef",
+      "data": {
+        "name": "ConRoi.PreviewLocal.FunctionalMechanism.Tests",
+        "references": [
+          "ConRoi.PreviewLocal.FunctionalMechanism",
+          "ConRoi.PreviewLocal.MechTest"
+        ],
+        "includePlatforms": [
+          "Editor"
+        ],
+        "optionalUnityReferences": [
+          "TestAssemblies"
+        ]
+      }
+    }
+  ],
+  "scene": "Assets/_Game/Scenes/Investigation.unity",
+  "rootFolders": [
+    "Art",
+    "CanopyAccessTest_20261014",
+    "ConRoi",
+    "ConRoiGame",
+    "DaLatMovementTest_20261013",
+    "HDRPDefaultResources",
+    "PreviewLocal",
+    "Scenes",
+    "Scripts",
+    "Settings",
+    "Tests",
+    "WRouteC3Test_v30_20261016",
+    "_Game"
+  ],
+  "note": "Read-only inventory; directory names not proof of runtime availability",
+  "inventoryUpdatedUtc": "2026-11-29T11:16:34.279372+00:00",
+  "migrationState": "Scene and T4/T5 migrated; assembly names retained for compatibility; not full runtime architecture conversion",
+  "minigames": [
+    "Assets/_Game/Scripts/Minigames/Runtime/PuppetComparison.cs",
+    "Assets/_Game/Scripts/Minigames/Runtime/PhysicalEvidenceComparison.cs"
+  ]
+}

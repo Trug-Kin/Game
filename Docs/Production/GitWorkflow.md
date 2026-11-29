@@ -1,6 +1,6 @@
 # Git một branch
 
-Căn cứ: GDD v3.7; cập nhật sản xuất 27/11/2026. Thiết kế không đồng nghĩa đã triển khai.
+Căn cứ: GDD v3.7; cập nhật sản xuất 29/11/2026. Thiết kế không đồng nghĩa đã triển khai.
 
 Repo duy nhất https://github.com/Trug-Kin/Game; branch mặc định main đã xác minh repo trống, không branch phụ/PR. Không force push/reset/clean/restore/viết lại history, không đổi remote/git của nguồn linked worktree.
 
@@ -13,3 +13,5 @@ Repo duy nhất https://github.com/Trug-Kin/Game; branch mặc định main đã
 7. Ghi SHA/evidence/giới hạn vào Issue, bàn giao output cho dependency.
 
 Convention feat(gameplay/ui/audio/narrative/environment/art), fix(interaction), refactor(core), docs(design/production), test(investigation). Không commit Library/Temp/Logs/Obj/UserSettings/Profiles/cache/backup/LocalPreviewEvidence/secret. Không tự license. Quyền dùng asset trong build không đồng nghĩa quyền phát hành source. LFS đã cài nhưng quota/quyền chưa xác minh; không push file vượt giới hạn hoặc thiếu dependency. Spoiler chờ quyết định công khai.
+
+29/11: remote kiểm vẫn Public/trống, chưa baseline game. LFS 3.5.1 có sẵn; 17 file ≥50MiB tổng 1.311.873.224 byte, 4 file >100MiB. Billing 404 nên quota chưa biết. Danh sách chính xác nội bộ ở LocalPreviewEvidence/ProductionMigration_20261127/lfs-file-requirements.csv. Không tự track/upload hoặc bỏ dependency khi chưa đủ quyền. Một commit tài liệu local không đồng nghĩa game đã push.
