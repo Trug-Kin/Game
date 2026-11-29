@@ -10,7 +10,8 @@ Căn cứ: GDD v3.7; cập nhật sản xuất 29/11/2026. Thiết kế không �
 | Prototype37Mechanism.cs | _Game/Scripts/Minigames/MechanismSimulation.cs | API/kernel khóa, facade/contracts trước rename | BLOCKED |
 | Prototype37PlayAdapter.cs | Chuyển từng view | Reflection type/test/bridge; cần typedboundary | BLOCKED |
 | FullCaseHost/Target và sessionpartials | _Game/Scripts/Core/Interaction/Investigation | Shared private state/Editor dependencies | BLOCKED |
-| Canvas_PREVIEW_1920x1080/T4_Panel/T5_Panel | InvestigationCanvas/PuppetComparison/PhysicalEvidenceComparison | NativeInspector/UnityEvent/testpaths/override | NOT RUN |
+| Canvas_PREVIEW_1920x1080 | UI/GameCanvas | Đổi Name Inspector, mọi ref/Transform giữ | PASS |
+| T4_Panel/T5_Panel | Giữ tên hiện có | Hai panel uGUI đang hoạt động; chưa đổi tên panel | NOT RUN |
 | Art/Environment,Model,Blender | _Game/Art hoặc ThirdParty theo nguồn | License/GUIDclosure/Resources/caller/LFS | BLOCKED |
 | Testassembly Editor | Assets/Tests/EditMode/PlayMode | asmdef/ref/GUID, fixture tách gameplay | NOT RUN |
 
