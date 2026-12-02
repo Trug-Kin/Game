@@ -56,3 +56,7 @@ Không có official endorsement. Subsequent redistributors phải giữ nghĩa v
 - `Assets/Scenes/JourneyPresentation_v48_r92.unity`: References excluded local legacy/source asset Assets/Art/Environment/JourneyV48/IntegrationR30/Pipeline.asset
 
 Giữ ownership #12anvodangiu;#9MeDoon33 xử lý foley/audio polish;Trug-Kin tích hợp. Nâng chất lượng không phải gate phát hành baseline. File meta/guid cần thiết được giữ;không ghi public quyền không có.
+
+## Sửa dependency render phát hiện từ clone sạch
+
+Pipeline SceneryR22 là dependency đang dùng của GraphicsSettings và Quality PC, không phải legacy. Bổ sung Pipeline.asset/Renderer.asset cùng .meta nguyên byte/GUID; không đổi ProjectSettings hay cấu hình render. WorldMist.shader được viết mới từ hợp đồng tham số của RendererFeature: reconstruct depth, mật độ theo corridor, màu ngày/đêm, debug depth. Shader cũ bảo toàn local evidence, không phát hành. Không coi ba shader legacy khác hoặc năm WAV đã được clearance.
