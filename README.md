@@ -4,10 +4,19 @@ First-person detective/puzzle adventure tại Đà Lạt,Unity **6000.6.2f1**,UR
 
 ## Clone và mở project
 
-1. Dùng Git và Git LFS hiện có:`git clone --branch main https://github.com/Trug-Kin/Game.git`.
-2. Trong checkout:`git lfs pull`;không skipLFS hoặc copy Library/asset từ máy khác để chữa thiếu dependency.
-3. Mở folder checkout bằng UnityHub/Unity6000.6.2f1;đợi UPMresolve packages và asset import. Không đổi Unity/package/pipeline.
-4. Trong Project Window mở **Assets/_Game/Scenes/Investigation.unity**,GUID`9f6a9df69d947fc41b9511f7e89be802`,rồi Play. Đây là scene phát triển chính.
+Clone vào thư mục mới bằng Git và Git LFS đã cài:
+
+```powershell
+git -c filter.lfs.process= -c filter.lfs.smudge= -c filter.lfs.required=false clone --single-branch --branch main https://github.com/Trug-Kin/Game.git ConRoi
+cd ConRoi
+git lfs install --local
+git lfs pull
+git lfs fsck
+```
+
+Quy trình này đã kiểm thực tế, tránh lỗi Git từ chối active post-checkout hook ở máy kiểm. Bộ lọc chỉ tắt trong lệnh clone; bước install/pull tải đủ17payload trước mở Unity. Không tắt clone protection; không bỏ qua lỗi LFS/quota hoặc copyasset/Library để chữa clone.
+
+Mở checkout bằng UnityHub/Unity **6000.6.2f1**,đợi UPMresolve/import/compile rồi mở **Assets/_Game/Scenes/Investigation.unity**,GUID`9f6a9df69d947fc41b9511f7e89be802`,rồi Play. Đây là scene phát triển chính;không đổi package/URP. Trên GPU4GB,mở một Editor mỗi lần;máy kiểm từng hết tài nguyên D3D11 khi mở đồng thời project chính và clone.
 
 Source-art Model.blend và snapshotr92/audio/shader legacy chưa rõ quyền không thuộc phạm vi baseline,không phải prerequisite để mở Investigation. Chúng vẫn được bảo toàn local/source;không cần cài Blender để import baseline hiện hành. ConRoi_Chinh là scene khác,giữ lại làm integration history,không phải entry thay thế cho scene chính.
 
@@ -17,7 +26,7 @@ T4/T5/interaction/controller/camera/phone/pause có kiểm chức năng theo Han
 
 ## Nhóm và quy trình
 
-- Trug-Kin:Technical/Gameplay/Integration;NEXTUP#105/#2/#13;chỉ N1 tích hợp scene chính.
+- Trug-Kin:Technical/Gameplay/Integration;NEXTUP#2/#13;chỉ N1 tích hợp scene chính.
 - MeDoon33:UIUX/Narrative/Audio;NEXTUP#4/#9/#7;#7chờ draft#4.
 - anvodangiu:Environment/3D;NEXTUP#12/#10/#33;#33phối hợp#13.
 

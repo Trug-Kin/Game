@@ -1,10 +1,10 @@
 # Dependency và điểm tích hợp
 
-Cập nhật 02/12/2026. Phân loại sản phẩm tách riêng PASS kỹ thuật. Canon hiện hành: GDD v3.7; nội dung mở rộng dưới đây chưa thay canon.
+Cập nhật 03/12/2026. Phân loại sản phẩm tách riêng PASS kỹ thuật. Canon hiện hành: GDD v3.7; nội dung mở rộng dưới đây chưa thay canon.
 
 | Chặng | Điều kiện trước | Công việc song song | Điểm tích hợp / người nhận |
 |---|---|---|---|
-| M0 baseline | #105: quyền history Public, license #12, LFS/dependency; #34 kiểm; #74 runtime là Known Issue, không hard gate M0 | N2 #4/#9, N3 #10/#12; N1 #2 | N1 commit/push+clone; không sửa scene chung khi chưa lock |
+| M0 baseline | #105 đã có gamepush/LFS/cloneEditorPASS;assetngoàiscopegiữlocal; #34/#74 runtime là Known Issue, không hard gate M0 | N2 #4/#9, N3 #10/#12; N1 #2 | N1 commit/push+clone; không sửa scene chung khi chưa lock |
 | Contract | #2 sơ đồ runtime → #13 component → #18 data; #33 asset chốt với #13 | N2 #7 flow; N3 #17 art bible/#33 bản nháp | N1 nhận prefab/model/cue và gán Inspector |
 | Xưởng | #75 T4/T5; #79 nguồn T9; #84 catalog | N2 #27/#29/#32; N3 #55–64 | #85 tích hợp loop; không dùng mock/fixture mở gate |
 | Nghiệm thu xưởng | Flow và vật chứng đủ nguồn | #96 người mới; #49–53 UX; #95 đo perf | Cả ba; chủ duyệt chuỗi D/nội dung |

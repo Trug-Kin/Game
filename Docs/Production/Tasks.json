@@ -2419,7 +2419,7 @@
     "id": "B01",
     "title": "[B01] Baseline phát triển: quyền phát hành, dependency và clone acceptance",
     "owner": "Trug-Kin",
-    "status": "BLOCKED",
+    "status": "DONE",
     "issue": 105,
     "dependencies": [
       12,
@@ -2432,7 +2432,7 @@
       "Commit phần hợp lệ rồi push main nếu đủ điều kiện; clone độc lập mở Unity, compile và chơi scene chính"
     ],
     "paths": "Assets/PreviewLocal runtime; Assets/Scripts/InvestigationV36R107; Docs/Technical; scene tích hợp chỉ N1; Assets/_Game/Scripts; Assets/_Game/Scenes/Investigation.unity (chỉ N1 tích hợp)",
-    "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại."
+    "acceptance": "Clone độc lập mở Unity6000.6.2f1,compile,Investigation và nativeT4T5/phone,pause;T9/B4/RAM/UI30/15/4/16 đạt. Editorbaseline,khôngPlayer/nộidungPASS. XemHandoff."
   },
   {
     "id": "X01",

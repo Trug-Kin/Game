@@ -1,45 +1,49 @@
-## Kiểm thực tế trước game commit
+# Bàn giao baseline Unity — 03/12/2026
 
-Đã đổi scene list bằng Unity GUI+SaveProject:chỉ Investigation.unity GUID9f6a9df69d947fc41b9511f7e89be802 bật,index0;ConRoi_Chinh file vẫn giữ. Build Windows mới **Succeeded54s**,log xác nhậnscene/packed assets Investigation,không Shadererror/errorCS. Không BuildAndRun;Player NOT RUN/WDAC lịch sử. Chỉ scene list đổi ngữ nghĩa;Graphics line ending tựghi được bảo toàn/khôi phục đúngbackup.
+**Game đã được push lên main, clone độc lập mở Unity 6000.6.2f1, compile và kiểm gameplay Editor đạt.** Game commit `4b3ab61d8258e29b831c69824b5df7fa49036c17`; bản sửa dependency/test portable đã kiểm `e61d47b5a447b858acff0ca7f1a66f0f0941e921`. Đây là baseline phát triển, chưa production-ready.
 
-Hồi quy mới sau7shader:T9/B4/RAM30/15/4,UI16,nativeT4T5/bridgeR03R12,T5.shoe/T5.fabric,phone,pause/Esc đạt. NonceUI mg_e50e524b405a4d76a861422c4cb530c6;APIoutputef34ad63f38d4349af3b9083a3655881. Không nhận runtime/endingmanualauthoring toàn diệnPASS. Game push/clone sẽ ghi riêng sau thực hiện.
+## Clone và scene
 
-# Bàn giao baseline phát triển #105
+Thực hiện [README](../../README.md) bằng Git + Git LFS; mở `Assets/_Game/Scenes/Investigation.unity`, GUID `9f6a9df69d947fc41b9511f7e89be802`. Investigation là scene index0 duy nhất được bật. ConRoi_Chinh là asset khác, vẫn giữ để đối chiếu, không phải điểm vào phát triển.
 
-## Lượt ship hiện hành
+Clone kiểm độc lập: `D:\ConRoi_CloneVerification_LfsSetup_ed0df4de3bc9`. Không copy Library, package cache hay asset từ project chính. 17 LFS payload tải thực tế, đúng SHA/byte. Clone đầu bị Git chặn active post-checkout hook; bảo toàn thư mục. Clone thứ hai dùng bộ lọc LFS tắt riêng lệnh clone, sau đó `git lfs install --local` và `git lfs pull`; không tắt clone protection. Không cần Blender cho baseline.
 
-Đã ghi nhận nguồn Model.blend đúng xác nhận chủ,Codex hỗ trợ tạo map đầu tiên từ ảnh Đà Lạt;dừng truy từng mesh/object. Sourceart/snapshotr92 và5WAV/4shader legacy không cần baseline giữ nguyên local,không đưa vào commit;không xóa. Assets được chọn theo dependency,Investigation/ConRoi_Chinh không bị loại.7shader baseline có code chức năng mới/source hợp lệ,giữGUID/property/reference;ảnh/compile/regression lưu riêng.
+## Kết quả thực tế
 
-Source/Geography có input OSM/DEM/licence và toàn database geometry/layout public candidate;attribution/disclaimer đã hoàn thiện. Offer chỉ công bố thành công khi game thực sự push. Không gọi việc chuẩn bị files là đã push.
+- Clone import/compile: không có lỗi C#; Investigation mở được. Pipeline SceneryR22 bị bỏ sót trong commit đầu đã được bổ sung nguyên GUID/settings và pull từ GitHub; material màu hồng đã hết. WorldMist viết mới từ hợp đồng tham số; không đổi package/URP/ProjectSettings.
+- Lượt clone mới: T9/B4/RAM **30/15/4**, UI **16**; native T4/T5, sai/thiếu/đúng/lặp/mở lại, R03R12, T5.shoe/T5.fabric, điện thoại, camera/controller, modal và Esc/pause đạt theo receipt. UI-check có T9.return, cách ly T10/bridge/layer30 theo assertion hiện hành. Không dùng fixture làm gameplay.
+- Cuối lượt: Edit Mode, scene sạch, missing script0/broken reference0 trong scene kiểm. Không gọi toàn bộ scene legacy đã được nghiệm thu.
+- Windows build Investigation **Succeeded54s** ở lượt trước sửa closure clone; không gọi đó là lượt build mới sau mọi sửa. Player **NOT RUN**, WDAC lịch sử giữ nguyên, không bypass. Editor PASS không thay Player PASS.
+- Máy kiểm RTX2050 VRAM4GB: mở đồng thời hai Editor từng làm clone hết tài nguyên D3D11/crash. Đã đóng Editor chính sạch và mở một Editor clone, không đổi chất lượng hoặc xóa cache. Burst JIT bị code-integrity cảnh báo nhưng gameplay Editor đã kiểm vẫn chạy; không bypass.
 
-LFS17files1.311.873.224byte,free allowance được chủ duyệt,Budget0/Usageblocked bắt buộc;không chi phí/tăngbudget/payment. Provider từ chối quota thì dừng,bảo toàn/báo lỗi. Không suy No usage found=exact10GiB còn lại.
+## Quyền phân phối và LFS
 
-## Scene và setup
+Model.blend được ghi đúng xác nhận chủ: map đầu tiên Codex hỗ trợ từ ảnh tham khảo Đà Lạt. Dừng audit từng object. Source art không cần cho Investigation giữ local, không xóa. Năm WAV và ba shader legacy chưa rõ nguồn cùng snapshot/dependents không cần baseline giữ ngoài phát hành. 188 shader đã đối chiếu không audit lại; tám shader cần baseline đã có implementation/source hợp lệ, gồm WorldMist mới. Xem [manifest](AssetLicenseManifest.md).
 
-Entry phát triển duy nhất:**Assets/_Game/Scenes/Investigation.unity**,GUID9f6a9df69d947fc41b9511f7e89be802. ConRoi_ChinhGUIDbd96b9f38ad090e4982987c9661f455f là scene khác được giữ;không nhậnbuildcũ64s làbuildscenehiện hành. Chỉ scene list/BuildProfile được duyệt thay quaGUI,khôngpipeline/package/physics/input/version.
+Source/Geography đã public input OSM/DEM, license, attribution/disclaimer và database geometry/layout máy đọc được theo ODbL4.6(a); Copernicus GLO30-F có license/notice riêng. Không áp ODbL cho toàn game.
 
-CloneGitmain→gitlfspull→Unity6000.6.2f1UPM/import→mởInvestigation→Play. Không cầnModel.blend/Blender cho phạm vi baseline;không copyLibrary hoặc asset từprojectchính để chữa clone.
+LFS upload thực tế **17/17, 1.311.873.224 byte**. Budget$0/Usageblocked theo bằng chứng chủ, giữ nguyên; không mua quota/payment/tăngbudget. Hai clone kiểm đã tải khoảng2,44GiB; thêm hai thành viên khoảng2,44GiB, tổng dự kiến4,89GiB. Không suy quota còn chính xác10GiB hoặc tự nhận số Spent mới.
 
-## Quy trình và NEXT UP
+## Phát triển nhóm
 
-112Issue đang hoạt động được bổ sung QUY TRÌNH PHÁT TRIỂN BẮT BUỘC và nhóm hiện trạng từtask đã nghiệm thu,giữassignment/labels/milestone/comment;không đóng từcode.5IssueTemplate vàCONTRIBUTING/UnityProjectGuide/DefinitionOfDone/IntegrationGuide đã cập nhật. BlenderPython/procedural/AI được phép;UnityfixedHierarchy/components/reference/UI phải dựngtay.
+112 Issue hiện có đã được cập nhật quy trình bắt buộc và phân loại A–G theo hiện trạng nghiệm thu; năm template Gameplay/UIUX/Environment/AudioNarrative/BugTechnicalDebt và CONTRIBUTING/UnityProjectGuide/DefinitionOfDone/IntegrationGuide đã có quy định. Không tạo Issue trùng. #105 chỉ đóng sau receipt clone, không đóng nhiệm vụ còn dở từ sự tồn tại của code.
 
-| Người | NEXT UP | Dependency / bàn giao |
+| Thành viên | NEXT UP | Ownership |
 |---|---|---|
-| Trug-Kin | #105/#2/#13 | Baselineclone,contract/runtime/Editor,main scene integration |
-| MeDoon33 | #4/#9/#7 | StyleGuide/audio direction/flow;#7chờdraft#4 |
-| anvodangiu | #12/#10/#33 | Grouplicense/reference/artcontract;#33phối hợp#13 |
+| Trug-Kin | #2/#13 | Logic/runtime/contract, chỉ Người1 tích hợp Investigation |
+| MeDoon33 | #4/#9/#7 | UI thủ công/narrative/audio; #7 chờ draft#4 |
+| anvodangiu | #12/#10/#33 | Environment/3D/material; #33 phối hợp#13 |
 
-Main duy nhất,tree sạch mới pull --ff-only,khóaownershipscene/prefab,kiểmUnity/diff/meta rồicommit/push/ghiSHA. Không force/reset/clean bỏ dữ liệu.
+Main duy nhất; ownership/lock scene-prefab; working tree sạch mới pull --ff-only; kiểm Unity/diff/meta, stage đúng file, commit/push main/ghi SHA. Không branch phụ/force/reset/clean. Unity cố định Hierarchy/component/reference/UI dựng trực tiếp trong Editor; script chỉ logic/chức năng. Blender Python/procedural/GeometryNodes/AI được phép.
 
-## Giới hạn tiếp tục sau baseline
+## Việc tiếp tục sau bàn giao
 
-Manual authoring chưa toàn diện:FullCaseSandboxPanel/IMGUI/viewer/PreviewLocalPlay.Boot/composition/UNITY_EDITOR còn #2/#13/#74. Naming/namespace92file còn #16. Các T6–T8,nguồnT9/catalog/điều tra/nội dung/UI/audio/art/performance tiếp tụcIssue;proposal giữPROPOSED. Không cần làm xong trước baselineEditor.
+#2/#13/#74: runtime/Editor separation, IMGUI/FullCaseSandboxPanel/viewer/PreviewLocalPlay.Boot/composition/manual authoring. #16: naming/namespace migration theo dependency. #9: foley/ambience/mixer và chất lượng audio. #12/#10/#33: art/map gần đời thật, shader polish. T6–T8/catalog/điều tra/hội thoại/UI/performance theo Issue hiện có, proposal chưa duyệt giữ PROPOSED.
 
-Inspector errors lịch sử cònOPEN,khôngClear/filter;build resetcounter khôngfixlỗi. PlayerWDAC khôngbypass. ChuỗiD/ending chưa nghiệm thu;reviewed/fallChainReviewed giữfalse,T9támcase,T10chỉghichú,IO-OPEN-01OPEN,SaveLoadprofileđĩakhóa.
+Chuỗi D và ending **chưa nghiệm thu nội dung**; reviewed/fallChainReviewed không bật, T9 đúng tám tình huống, T10 chỉ ghi chú; không tự cấp observation, không mở gate23/108. IO-OPEN-01 OPEN; SaveLoad profile đĩa khóa. Không đổi GDD3.7/schema/rubric/ID.
 
 ## Bằng chứng và hoàn tác
 
-Evidence lượt ship:LocalPreviewEvidence/Baseline105_Ship_ed0df4de3bc9;backup/hash/diff nguồnshader,BuildSettings,docs,rules,source offer scope. Candidate shader đầu lỗiHLSLreservedidentifier đã giữlog/candidate,sau đó sửa trongcode mới. MộtGUIStopchưaápdụng đượcghiFAIL;đãquan sáttrạngtháirồidùngEscnhảcursor/Stop bằnglượtinputmới,khôngreplaydiagnostic.
+LocalPreviewEvidence/Baseline105_Ship_ed0df4de3bc9 giữ push/tree/LFS receipts, CloneTests với nonce/log/screenshot mới, backup/hash/diff và lỗi thử trước đó; không public bằng chứng riêng. Các receipt chính: game-push.json, clone-download-verified.json, pipeline-fix-push.json, test-portability-push.json, CloneTests/clone105_api_c-api.json, clone105nat-core-native-result-v2.json, clone105ph-core-phone-result.json, ui16-new.json, world-final.json. Source125/1097/23/73 và GDD được đối chiếu riêng cuối lượt.
 
-Khôi phục từngfile từbackupđãsoSHA,giữbảnsauởriêng,đóngasset/scene trướckhôi phục rồiimport/compile/test. Khôngreset/clean/restore hoặcforce. Source125/1097/23/73 phải đối chiếu cuối;sourceproject khôngsửa. Commit/push/clone outcome được bổ sung bằng biên nhận thực tế cuối,không nhậnPASS từ kế hoạch.
+Hoàn tác từng file từ backup đã đối chiếu SHA, giữ bản sau thay đổi riêng và kiểm import/compile/reference; không reset/clean/restore/force hoặc xóa nguồn/cache/backup. Source project không sửa.
