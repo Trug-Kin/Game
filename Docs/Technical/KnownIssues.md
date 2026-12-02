@@ -1,3 +1,7 @@
+## Kiểm public bổ sung — dữ liệu đường dẫn máy cá nhân
+
+`Assets/Scripts/Editor/ConRoiR29Inventory.cs:10` có đường dẫn người dùng cục bộ được xác minh bằng đọc source. Chưa chỉnh code trong lượt baseline; cần Trug-Kin xử lý dữ liệu máy cá nhân và kiểm lại trước public. Không đăng giá trị đường dẫn vào Issue. Đây là gate privacy riêng với asset license và spoiler history; Issue#105. Không gọi regex secret của48tài liệu là kiểm secret/privacy toàn game.
+
 # Known Issues và technical debt
 
 Cập nhật 02/12/2026. Phân loại sản phẩm tách riêng PASS kỹ thuật. Canon hiện hành: GDD v3.7; nội dung mở rộng dưới đây chưa thay canon.

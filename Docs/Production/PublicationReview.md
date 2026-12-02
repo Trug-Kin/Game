@@ -1,3 +1,7 @@
+## Kiểm public bổ sung — dữ liệu đường dẫn máy cá nhân
+
+`Assets/Scripts/Editor/ConRoiR29Inventory.cs:10` có đường dẫn người dùng cục bộ được xác minh bằng đọc source. Chưa chỉnh code trong lượt baseline; cần Trug-Kin xử lý dữ liệu máy cá nhân và kiểm lại trước public. Không đăng giá trị đường dẫn vào Issue. Đây là gate privacy riêng với asset license và spoiler history; Issue#105. Không gọi regex secret của48tài liệu là kiểm secret/privacy toàn game.
+
 ## Quyền công khai — checkpoint 03/12/2026
 
 Repo Public, default main, push/admin có quyền; không có remote main theo kiểm trước commit. Bốn local commit đã chứa nội dung vụ án/ending trong Docs/GameDesign/Gameplay.md; push main công khai cả lịch sử. Chưa có quyết định chủ công khai nội dung hoặc tự chuyển Private. Không push dù đã redact HEAD. Manifest mới:5.473payload chưa rõ nguồn,457source,6.141metadata,9ledgerCC0;17file lớn1.311.873.224bytes/bốn>100MiB. Không coi unverified là infringement. LFS3.5.1 có sẵn; quota INCONCLUSIVE. Không tự mua/đổi visibility/cắt dependency. Local docs commit hợp lệ được làm, game baseline chưa phát hành.
