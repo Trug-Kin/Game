@@ -18,8 +18,10 @@ namespace ConRoi.Development.Testing
         static void Run()
         {
             if (Application.isPlaying || EditorApplication.isCompiling) return;
-            if (Path.GetFullPath(Application.dataPath) != @"D:\ConRoi_Game\Assets")
-                throw new InvalidOperationException("Production project only");
+            // Identify the published project by its stable entry GUID, not a developer drive.
+            if (AssetDatabase.GUIDToAssetPath("9f6a9df69d947fc41b9511f7e89be802") !=
+                "Assets/_Game/Scenes/Investigation.unity")
+                throw new InvalidOperationException("CON ROI development baseline scene is missing");
             output="LocalPreviewEvidence/ProductionBaseline/"+Guid.NewGuid().ToString("N");
             Directory.CreateDirectory(output);
             var type=typeof(InvestigationValidationChecks);
