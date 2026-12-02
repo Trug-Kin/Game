@@ -2076,7 +2076,7 @@
     "output": "Component/validator/source→UI→observation flow, Inspector binding và test cho Catalog v3.7 mapping dẫn xuất",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "PARTIAL",
+    "status": "BLOCKED",
     "issue": 84,
     "scope": [
       "Rà catalog và source mapping dẫn xuất",
