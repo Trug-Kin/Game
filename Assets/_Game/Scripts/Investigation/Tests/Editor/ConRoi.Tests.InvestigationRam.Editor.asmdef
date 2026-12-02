@@ -1,0 +1,10 @@
+{
+  "name": "ConRoi.Tests.InvestigationRam.Editor",
+  "references": [],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

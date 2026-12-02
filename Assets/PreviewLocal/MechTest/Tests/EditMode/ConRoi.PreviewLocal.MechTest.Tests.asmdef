@@ -1,0 +1,12 @@
+{
+  "name": "ConRoi.PreviewLocal.MechTest.Tests",
+  "references": [
+    "ConRoi.PreviewLocal.MechTest"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

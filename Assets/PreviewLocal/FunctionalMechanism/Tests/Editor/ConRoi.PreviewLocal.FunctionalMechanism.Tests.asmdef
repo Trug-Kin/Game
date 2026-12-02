@@ -1,0 +1,13 @@
+{
+  "name": "ConRoi.PreviewLocal.FunctionalMechanism.Tests",
+  "references": [
+    "ConRoi.PreviewLocal.FunctionalMechanism",
+    "ConRoi.PreviewLocal.MechTest"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

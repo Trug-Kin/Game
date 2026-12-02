@@ -1,20 +1,95 @@
-# Checkpoint #105 — 03/12/2026
+## Kiểm thực tế trước game commit
 
-Cập nhật 03/12/2026 — lượt giải quyết #105. **Chủ đã duyệt repository Public và công khai cốt truyện/đáp án cùng lịch sử commit. Blocker spoiler đã gỡ.** Quyền asset/chi phí LFS, dependency đầy đủ và clone sạch là điều kiện riêng.
+Đã đổi scene list bằng Unity GUI+SaveProject:chỉ Investigation.unity GUID9f6a9df69d947fc41b9511f7e89be802 bật,index0;ConRoi_Chinh file vẫn giữ. Build Windows mới **Succeeded54s**,log xác nhậnscene/packed assets Investigation,không Shadererror/errorCS. Không BuildAndRun;Player NOT RUN/WDAC lịch sử. Chỉ scene list đổi ngữ nghĩa;Graphics line ending tựghi được bảo toàn/khôi phục đúngbackup.
 
-Main từ xa đã được tạo bằng push hợp lệ tại `4b10d3c3f7178a20af6866c90f4360cecae95917`; đó chỉ là tài liệu/workflow. Commit cập nhật này cũng không chứa Assets/Packages/ProjectSettings. **Baseline Unity chưa phát hành; #105 vẫn OPEN.**
+Hồi quy mới sau7shader:T9/B4/RAM30/15/4,UI16,nativeT4T5/bridgeR03R12,T5.shoe/T5.fabric,phone,pause/Esc đạt. NonceUI mg_e50e524b405a4d76a861422c4cb530c6;APIoutputef34ad63f38d4349af3b9083a3655881. Không nhận runtime/endingmanualauthoring toàn diệnPASS. Game push/clone sẽ ghi riêng sau thực hiện.
 
-API T9/B4/RAM mới30/15/4 PASS, output `708cfa4d30f94489a0e0d03c3e3a2016`. Native T4/T5 mới PASS nguồn thật, thiếu/sai/đúng/lặp/mở lại và hai chu kỳ disable/enable; phone nguồn E/modal/close PASS. UI16 mới16/16 PASS, nonce `mg_08807f6727514060a97d6e506a5688f7`, có T9.return và cách ly T10. Esc/pause/resume kiểm bằng input thật PASS. Scene sau kiểm Edit Mode/dirty=false/missing0/broken0 trong scene chính. Native/full Player khác với API; build mới NOT RUN, Player BLOCKED theo WDAC lịch sử, không bypass.
+# Trạng thái lượt ship baseline
 
-Sau các domain reload, Console hiện 92errors/164warnings/81logs. 92error entries gồm {"MissingReferenceException: The variable m_Targets of Editor doesn't exist anymore.": 12, 'SerializedObjectNotCreatableException: Object at index 0 is null': 69, "MissingReferenceException: The variable m_Targets of GameObjectInspector doesn't exist anymore.": 11}. Stack đều thuộc GameObjectInspector/Editor.CreateSerializedObject khi Inspector reload; không có `error CS` trong toàn log đã đọc. Không mặc định mọi lỗi vô hại; giữ Known Issue Editor và bằng chứng trước/sau. UI16 có88errors trước/sau không tăng; reload sau đó tăng4. Không Clear/filter.
-
-1. Quyền nguồn:9file Quaternius CC0 đã có ledger/hash;5.473payload còn UNKNOWN theo quyền source/derivation. Hồ sơ R104 nói map/nhà/cơ cấu/vật chứng tự dựng và có exporter/recipe hỗ trợ, nhưng chưa nối đủ chain tới toàn bộ49FBX/mesh/texture/audio và Model.blend. Cần chủ xác nhận nhóm nào tự tạo, nhóm nào nguồn ngoài/license; không coi UNKNOWN là infringement.
-2. LFS:git-lfs3.5.1, đã khai báo chính xác17path trong .gitattributes và install --local trong .git độc lập. Preflight metadata HTTP200,17upload actions,0object errors,0asset upload. Billing404 là INCONCLUSIVE; cần xác nhận allocation/bandwidth và zero-spend limit, không mua/bật phí.
-3. D còn khoảng3GB trong khi Assets2.855.180.129bytes; LFS riêng1.311.873.224bytes rồi còn checkout/Library độc lập. Chưa đủ safe headroom. Chủ giải phóng thêm dung lượng (đề nghị10–15GiB trống), không tự xóa Library/cache. Cũng cần hoàn thành setup/import/dependency verification khi clone được.
-
-Bảng hệ thống phía dưới giữ phạm vi trước; mọi ghi chú Public chưa duyệt/remote main chưa có đã được thay bởi checkpoint này.
+Quyết định mới:nguồnModel đã được chủ xác nhận,dừngaudit sâu;5WAV/4shaderlegacy/sourceart không bắtbuộc giữngoài commit theo dependency;7shader cầnbaseline đã viết/tái dùngsource rõ;sourceoffer actualfiles đã chuẩn bị.112Issue và5template đã có quy trình Unity thủ công/Blender linh hoạt. Kết quả commit/push/clone thực tế xem Handoff và biên nhận cuối. Naming/manualauthoring/art/audio chưa hoàn thiện không chặn baseline nếu clone/compile/setup đạt. Các checkpointdưới là lịch sử,không hỏi lạiPublic/Billing/Modeltừngmesh.
 
 ---
+
+# Trạng thái mới nhất #105
+
+## Kiểm chứng mới #105 — Final Delivery, 03/12/2026
+
+**Game push BLOCKED bởi clearance asset/source offer; #105 OPEN. Không có game commit mới hoặc clone sạch.** Public/spoiler đã duyệt; dung lượng D đã đạt. Local main `e398a60988b73d0cdaebd4b05343b5ffa2b2a220`; remote main `400afaa95b08252921b7e7fc3ba3d538920892ab` chỉ có tài liệu/cấu hình Git. Không tạo thêm branch, Issue hoặc docs-only commit.
+
+**LFS được phép thực hiện sau clearance asset**, theo chủ kiểm trực tiếp Billing:Budget$0.00,Spent$0.00,Usage blocked bật,Included usage alerts On,Metered usage12/2026 No usage found. Giữ budget0/stop-usage; không thêm payment/mua quota/phát sinh phí. Không suy quota còn chính xác10GiB; đây là bằng chứng chủ cung cấp, không phải API usage độc lập. Khi asset đủ quyền được upload trong allowance; nếu provider từ chối quota, dừng và giữ dữ liệu, báo lỗi chính xác. Không hỏi lại LFS/Public/dung lượng.17file1.311.873.224byte;3clone3.935.619.672byte. Chưa upload payload.
+
+### Scene chính — phân biệt bắt buộc
+
+| Vai trò | Asset hiện có | GUID |
+|---|---|---|
+| Điểm vào **phát triển Editor** và kiểm T4/T5/UI hiện hành | `Assets/_Game/Scenes/Investigation.unity` | `9f6a9df69d947fc41b9511f7e89be802` |
+| Scene tích hợp cũ đang bật trong Build Settings; scene đã build Windows | `Assets/ConRoi/Modules/TichHop/Scenes/ConRoi_Chinh.unity` | `bd96b9f38ad090e4982987c9661f455f` |
+| Snapshot presentation lịch sử, tắt trong Build Settings | `Assets/Scenes/JourneyPresentation_v48_r92.unity` | `585eaf593a41f7b4b98b88c49e3495bf` |
+
+Không phải cùng asset hoặc chỉ đổi tên. Investigation có GameplaySessionHost/GameplayConfiguration cùng component T4/T5 hiện hành;ConRoi_Chinh có InvestigationSession/ReturnGateMechanism và cấu trúc tích hợp cũ. Build log xác nhận ConRoi_Chinh được mở/build và có trong packed assets. **Build Succeeded64s trước chỉ áp dụng cấu hình ConRoi_Chinh**, không chứng nhận Investigation runtime. Không thay ProjectSettings/Build Profile trong lượt này. Người phát triển mở Investigation rõ ràng qua Project Window; không dùng nút build cấu hình cũ để tuyên bố gameplay hiện hành được đóng gói.
+
+Main static closure đã đối chiếu package:15GUID của Investigation và9GUID của ConRoi_Chinh đều resolve trong package cache hiện có, không phải missing script. Snapshot r92 còn7GUID chưa resolve sau package lookup và dùng trực tiếp Model.blend/5WAV; không công bố toàn scene lịch sử đạt. Source→runtime/Resources/code paths và clean clone/import vẫn cần xác minh đầy đủ, không gọi static GUID là closure toàn project PASS.
+
+### Bằng chứng asset mới
+
+- Model.blend đọc bằng Blender5.2.0LTS/background/auto-exec tắt, không lưu:2.281objects/2.074meshes,10script nhúng đầy đủ cho bed/character/chợ/dốc/hồ/lịch/phone/puppet/trường. AST không có load/import asset/network/file external; không linked library, không image texture node, không packed texture;2image chỉ viewer, font Bfont builtin. Script chứa recipe primitive/material và tên object hiện có. Đây là bằng chứng procedural mạnh, **chưa đủ để tự xác nhận tác giả toàn file/phần chỉnh tay**. Chờ chủ xác nhận nhóm tạo hay input ngoài; không còn hỏi mù chỉ theo đuôi blend.
+- Năm WAV đã kiểm RIFF/SHA/PCM/caller. V39_Step0,130s,V39_Wire0,320s (22050Hz);PaperRustle0,65s,ParcelCloth0,8s,Watering1,6s (48000Hz),mono16bit. Không metadata tác giả/license, chưa recipe khớp. Chỉ r92 là scene consumer trong3scene được đối chiếu; không trực tiếp trong Investigation/ConRoi_Chinh. Script loaders lịch sử có;không suy unused toàn project hoặc tự xóa. Nguồn hỏi chủ theo nhóm; phương án #9 bên dưới, chưa thay.
+- **188/199shader CLEARED theo source mapping**:187khớp nguyên template/compiler route+biến thể ambient/cavity đã ghi trong script;1LakeReflection khớp biến đổi ConRoiLakeMarketV34 và gainR39. Unity URP/Core17.6.0 dùng includes/UsePass, license Unity Companion trong package hiện có; không copy Library/PackageCache. Còn11shader chưa chứng minh creator/source, trong đó7được main dùng; cần khai báo nguồn hoặc duyệt viết lại độc lập. Không tự thay material/shader.
+- Địa lý:hash input OSM/DEM khớp registry;đã nối6processor nguồn,Blender v32/v33 hiện có,3FBX hash khớp,186material batches/4.011source objects trong record v33 và các scene consumer. Scope3FBX có bằng chứng cụ thể;mapping toàn bộ mesh chỉnh tay đời sau/source offer đầy đủ vẫn thiếu. Không blanket-clear mọi JourneyV48.
+
+Evidence riêng: `LocalPreviewEvidence/Baseline105_FinalDelivery_d832004b4548` — Model-blend-readonly/Model-embedded-source/Model-source-static-map,shader-provenance-reviewed,shader-package-license,scene-identity-and-dependencies,scene-package-reference-classification,audio-current-and-alternatives,geographic-chain-and-source-offer,license-verification,copernicus-license-normalized,source-git-history-search. Git nguồn chỉ đọc để tìm generator; không sửa .git/safe.directory. Lịch sử chỉ tìm lần import dependencies, không nhận đó là tác quyền.
+
+Xem Handoff cho NEXT UP/kiểm cuối. Các checkpoint dưới đây là lịch sử;LFS authorization và scene identity được thay bằng kết quả phía trên.
+
+---
+
+# Trạng thái project — baseline #105
+
+## Kết quả mới — 03/12/2026, sau Windows build
+
+Repository **Public**, spoiler/cốt truyện/đáp án/history đã được chủ duyệt. Không hỏi lại. **#105 OPEN; chưa commit/push baseline Unity, chưa clone xác minh.** Remote `400afaa95b08252921b7e7fc3ba3d538920892ab` chỉ có Docs/README/CONTRIBUTING và cấu hình Git/LFS; local main `e398a60988b73d0cdaebd4b05343b5ffa2b2a220`. Không stage/upload payload hoặc tạo commit tài liệu mới trong lượt này.
+
+- D đã đủ: đo trước build **62.512.599.040 byte** trống; sau build **61.104.603.136 byte**. C sau build 3.719.303.168 byte, không chọn để clone. Candidate checkout2.859.833.285byte; Git zlib estimate331.059.849; local LFS1.311.873.224; Library đo3.381.483.834. Ngân sách commit6.637.000.946; clone/import12.878.318.065; tổng cả hai với reserve dùng chung15.220.351.715byte. Không xóa/di chuyển dữ liệu. Clone D:/ConRoi_CloneVerification chỉ sau khi rights/LFS/push đủ điều kiện và đường dẫn chưa tồn tại.
+- **Windows build PASS** qua Unity GUI: scene cấu hình hiện hành `Assets/ConRoi/Modules/TichHop/Scenes/ConRoi_Chinh.unity`, Windows Intel64; kết quả Succeeded64s. Output `Builds/Baseline_LastGates_7024a7926727`,1.305.088.075byte. Không thay scene list/target/package, không Build And Run. Player NOT RUN; WDAC lịch sử vẫn BLOCKED. Không chứng nhận Investigation runtime bằng build scene khác.
+- Build tự đổi line ending GraphicsSettings, không đổi nội dung chuẩn hóa; đã giữ bản hậu build, khôi phục backup byte chính xác, kiểm lại **74/74 file**. Hash nguồn125/1097/23/73 (cùng oldProfiles72/settings30) không lệch;30Packages/ProjectSettings trở lại hash gốc. GDD3.7 giữ nguyên. Failed assertion và lần GUI foreground guard đều giữ bằng chứng, không replay diagnostic.
+- Hồi quy mới: T9/B4/RAM **30/15/4 PASS**, output `99e88d5cafc844d39ae44cc3a13e55a9`; native T4/T5 `lg105nat-core-native-result-v2.json` PASS; phone `lg105ph-core-phone-result.json` PASS. UI **16/16 PASS**, nonce `mg_9405ce2196a84f07b334932fc3b6c853`; T9.return và T10 cách ly. Esc/pause/resume input thật PASS. Chưa chứng nhận mọi scene/override ngoài phạm vi suite.
+- Sau build: Investigation **Edit/dirty=false/missing0/broken0**, nonce world `mg_e69f49410bc84e70b4e1501deab339c6`. Console trước build96errors/165warnings/90logs;92entry checkpoint cũ có3message,2stack families GameObjectInspector stale target/Editor.CreateSerializedObject. Chọn scene header không ngăn4error mới, không nhận workaround PASS. Build tự làm mới Console còn0errors/31warnings/4logs; **không dùng số0 để nói lỗi cũ đã sửa**. Không bấm Clear/filter hoặc xóa cache. Full log/build log được giữ; không errorCS, build thành công.
+- 10Settings GUID:2config EditorBuildSettings tùy chọn/lịch sử (App UI vắng, project-wide Input Actions cũ);8resource VFX Graph vắng, không .vfx baseline. 400reference/5asset:HDRP profile17/global settings365 dormant trong URP;DefaultVolumeProfile4orphan serialized (live19/null0);hai Renderer cũ7+7APV obsolete. Không tự xóa/gán lại. Main scene closure đã kiểm trong phạm vi; **clean-import/toàn project closure chưa PASS**, clone còn chờ gate phát hành.
+- Manual authoring toàn diện chưa PASS: FullCaseSandboxPanel.DrawPreviewUI/Visual, viewer camera/light/material, PreviewLocalPlay.Boot, composition và view UNITY_EDITOR còn nợ #2/#13/#74. Naming92file namespace và PreviewLocal/LocalPreview/InvestigationV36R107/Mau_*_TEST_ONLY còn #16; không migration hàng loạt để chặn baseline.
+
+### Quyền nguồn và điều kiện còn thiếu
+
+Đã tìm lại recipe trong Docs/Archives/ToolsBeforeRestructure, Tools/TaiTao/Legacy và nguồn liên quan D:/DaLatMap. **35payload đủ bằng chứng** gồm9CC0 cũ +13PNG noise/Pillow seed2522 +13WAV synthesis (8Tone,3LakeR37,2JourneyV40). 199shader có tên ConRoi và recipe liên quan nhưng chưa map chính xác từng template: giữ pending, không tự clear chỉ từ namespace. Bản review đính chính phép đếm tự động225, giữ nguyên scan gốc. Trong5473payload cũ,26mới CLEARED;5447chưa đủ clearance từng payload, không đồng nghĩa5447nguồn độc lập hoặc vi phạm.
+
+Nguồn địa lý đã xác định và hash khớp: OSM7.079.729byte/ODbL1.0 và Copernicus GLO-30 40.056.051byte/license Copernicus. Ba FBX LakeGateMarketV32/LakeGateMarketV33/JourneyV48 ExportPolicyR20 khớp nguồn lưu; derivatives cần mapping và hoàn tất attribution/source offer ODbL. Chuyển từ UNKNOWN source sang RESTRICTED theo điều kiện công bố; không gọi tất cả map CC0. Manifest hiện có ghi notice chính xác; chưa tự công bố dataset/derivative package hoặc cấp license toàn repo theo ODbL.
+
+Chủ chỉ cần bổ sung ba nhóm thông tin đã hỏi:
+1. Model.blend do nhóm dựng hoàn toàn hay có model/texture nhập? Nếu nhập, nguồn/license. Chưa tìm creator, có r92 và4Editor callers, không xóa.
+2. Nguồn/generator/license của5WAV: ConRoiGame/Audio/V39_Step.wav,V39_Wire.wav;Art/Environment/JourneyV41/PaperRustle.wav,ParcelCloth.wav,Watering.wav.13WAV khác đã truy được recipe, không hỏi lại.
+3. Billing LFS account: storage/bandwidth còn trong tháng và budget có stop usage để không phát sinh phí. GitHub Free policy hiện hành10GiB/10GiB đã kiểm từ docs chính thức; không chứng minh tài khoản còn nguyên quota. Billing API404 INCONCLUSIVE.17file LFS1.311.873.224byte (~1,22GiB) storage;2member clone2.623.746.448byte;clone kiểm1.311.873.224byte;3download tổng3.935.619.672byte (~3,67GiB). Mỗi full changed version tăng1.311.873.224byte storage. Metadata preflight200/17actions không phải upload hoặc xác nhận miễn phí. **Chưa upload payload.**
+
+Sau khi input đủ, tiếp tục hoàn tất mapping/điều kiện license (không bắt chủ xác nhận5473file), stage Assets/meta/Packages/ProjectSettings hợp lệ, kiểm pointers17/secret/dependency, commit và push main, rồi clone/import/test độc lập. Không đóng #105 trước clone thực tế.
+
+Evidence: `LocalPreviewEvidence/Baseline105_LastGates_20261203`: capacity-measured, payload-proofs + payload-proof-review, dependency-classification, lfs-budget/lfs-history-verification, post-build-verification, graphics-line-ending-restoration, build-editor-log, lg105postrestoreconsole/world, github-before-final. Backup/hash/diff trong handoff-before + documentation-update-manifest. Khôi phục từng file từ backup sau so SHA, giữ bản mới riêng; không reset/clean/restore/force. Source history giữ nguyên.
+
+## Bắt đầu cho ba thành viên
+
+| Người | NEXT UP | Bàn giao / dependency |
+|---|---|---|
+| Trug-Kin — Technical/Gameplay/Integration | #105 → #2 / #13 | Baseline clone thực tế; ranh giới runtime/Editor; component contract. Chỉ N1 tích hợp scene chính. |
+| MeDoon33 — UI/UX/Narrative/Audio | #4 / #9 → #7 | Style Guide, Audio Direction; wireframe/flow #7 chờ draft #4. |
+| anvodangiu — Environment/3D | #12 / #10 → #33 | License ledger theo nguồn, art reference, asset contract #33 phối hợp #13. |
+
+Tài liệu/thiết kế độc lập bắt đầu ngay. **Chưa bắt đầu chỉnh gameplay chung từ clone Unity** vì remote chưa có game. Main duy nhất; ownership/lock scene-prefab, working tree sạch mới pull --ff-only; kiểm Unity/diff/meta rồi commit/push và ghi SHA Issue. Không nhiều người sửa cùng scene/prefab; không branch phụ/force/reset bỏ công việc.
+
+Chuỗi D và ending **chưa nghiệm thu nội dung**. T9 tám tình huống, T10 chỉ ghi chú, flags reviewed/fallChainReviewed false, không gate23/108/fixture/tự cấp evidence; IO-OPEN-01 OPEN, SaveLoad profile đĩa khóa. Kết quả kỹ thuật không thay nghiệm thu nội dung.
+
+
+---
+
+## Lịch sử checkpoint — không phải trạng thái hiện hành
+
+Các số liệu, blocker Public/dung lượng và build NOT RUN dưới đây chỉ phản ánh thời điểm cũ; được thay bởi phần hiện hành phía trên.
 
 ## Commit và GitHub thực tế — 03/12/2026
 

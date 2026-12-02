@@ -7,8 +7,8 @@ Căn cứ: GDD v3.7; cập nhật sản xuất 29/11/2026. Thiết kế không �
 | Assets/PreviewLocal/CON_ROI_PREVIEW_LOCAL.unity | Assets/_Game/Scenes/Investigation.unity | GUID/meta nguyên; 4 caller path cập nhật, không đổi ProjectSettings | PASS |
 | Investigation37/Runtime/PreviewT4RepairMatch37.cs | _Game/Scripts/Minigames/Runtime/PuppetComparison.cs | Class/file và ConRoi.Minigames; MovedFrom; MonoScriptGUID giữ | PASS |
 | Investigation37/Runtime/PreviewT5PhysicalMatch37.cs | _Game/Scripts/Minigames/Runtime/PhysicalEvidenceComparison.cs | Hai state/ID giữ; kiểm native mới; Editor boundary còn debt | PASS trong scope rename |
-| Prototype37Mechanism.cs | _Game/Scripts/Minigames/MechanismSimulation.cs | API/kernel khóa, facade/contracts trước rename | BLOCKED |
-| Prototype37PlayAdapter.cs | Chuyển từng view | Reflection type/test/bridge; cần typedboundary | BLOCKED |
+| MechanismSimulation.cs | _Game/Scripts/Minigames/MechanismSimulation.cs | API/kernel khóa, facade/contracts trước rename | BLOCKED |
+| InvestigationPresentationAdapter.cs | Chuyển từng view | Reflection type/test/bridge; cần typedboundary | BLOCKED |
 | FullCaseHost/Target và sessionpartials | _Game/Scripts/Core/Interaction/Investigation | Shared private state/Editor dependencies | BLOCKED |
 | Canvas_PREVIEW_1920x1080 | UI/GameCanvas | Đổi Name Inspector, mọi ref/Transform giữ | PASS |
 | T4_Panel/T5_Panel | Giữ tên hiện có | Hai panel uGUI đang hoạt động; chưa đổi tên panel | NOT RUN |

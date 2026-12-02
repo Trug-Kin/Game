@@ -1,0 +1,102 @@
+{
+  "version": 37,
+  "warning": "TEST ONLY; không kiểm chứng vật lý ngoài đời",
+  "scenarios": [
+    {
+      "id": "T9-01",
+      "label": "D chùng, có lực dựa",
+      "pull": false,
+      "lean": true,
+      "hook": false,
+      "wedge": false,
+      "startOpen": false,
+      "release": false,
+      "personAtP": false,
+      "expected": "C cài; L không mở"
+    },
+    {
+      "id": "T9-02",
+      "label": "D căng, có lực dựa",
+      "pull": true,
+      "lean": true,
+      "hook": false,
+      "wedge": false,
+      "startOpen": false,
+      "release": false,
+      "personAtP": false,
+      "expected": "C nhả; L mở; hình nộm trượt qua mép có kiểm soát"
+    },
+    {
+      "id": "T9-03",
+      "label": "D căng, không có lực dựa",
+      "pull": true,
+      "lean": false,
+      "hook": false,
+      "wedge": false,
+      "startOpen": true,
+      "release": false,
+      "personAtP": false,
+      "expected": "L hồi đóng; C chưa cài tới khi D chùng"
+    },
+    {
+      "id": "T9-04",
+      "label": "Thả D khi L mở, không có lực giữ",
+      "pull": true,
+      "lean": false,
+      "hook": false,
+      "wedge": false,
+      "startOpen": true,
+      "release": true,
+      "personAtP": false,
+      "expected": "Hồi hữu hạn; C cài"
+    },
+    {
+      "id": "T9-05",
+      "label": "Thả D khi L mở, Tư còn dựa",
+      "pull": true,
+      "lean": true,
+      "hook": false,
+      "wedge": false,
+      "startOpen": true,
+      "release": true,
+      "personAtP": false,
+      "expected": "L bị lực của Tư giữ; không hồi xuyên người"
+    },
+    {
+      "id": "T9-06",
+      "label": "Dùng M",
+      "pull": false,
+      "lean": true,
+      "hook": true,
+      "wedge": false,
+      "startOpen": false,
+      "release": false,
+      "personAtP": false,
+      "expected": "D căng không cần người; M xáo bụi và D có dấu móc trên bản sao"
+    },
+    {
+      "id": "T9-07",
+      "label": "Có vật chèn",
+      "pull": false,
+      "lean": false,
+      "hook": false,
+      "wedge": true,
+      "startOpen": true,
+      "release": false,
+      "personAtP": false,
+      "expected": "L mở bền do vật chèn; hiện trường không có vật chèn"
+    },
+    {
+      "id": "T9-08",
+      "label": "Người ở P với tới ĐK",
+      "pull": true,
+      "lean": true,
+      "hook": false,
+      "wedge": false,
+      "startOpen": false,
+      "release": false,
+      "personAtP": true,
+      "expected": "Không thể với tới ĐK từ P; chỉ M thay người giữ D"
+    }
+  ]
+}

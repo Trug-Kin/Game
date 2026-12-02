@@ -1,0 +1,79 @@
+{
+  "version": 37,
+  "protocol": "Initial D slack/M off; issue manual request for one fixed step with M off; then activate configured M and observe to existing horizon. No acceptance timing threshold.",
+  "parameters": "Read-only MECH_TEST_ONLY.asset; no changes",
+  "cases": [
+    {
+      "id": "DCTRL_TU_AT_P_M0_W0",
+      "actor": "TU_AT_P",
+      "useM": false,
+      "wedge": false,
+      "startOpen": false,
+      "setup": "closed_latched",
+      "fieldEvidenceFit": "INCONCLUSIVE"
+    },
+    {
+      "id": "DCTRL_TU_AT_P_M0_W1",
+      "actor": "TU_AT_P",
+      "useM": false,
+      "wedge": true,
+      "startOpen": true,
+      "setup": "TEST_ONLY_fixture_preopens_L_before_wedge",
+      "fieldEvidenceFit": "INCONCLUSIVE"
+    },
+    {
+      "id": "DCTRL_TU_AT_P_M1_W0",
+      "actor": "TU_AT_P",
+      "useM": true,
+      "wedge": false,
+      "startOpen": false,
+      "setup": "closed_latched",
+      "fieldEvidenceFit": "INCONCLUSIVE"
+    },
+    {
+      "id": "DCTRL_TU_AT_P_M1_W1",
+      "actor": "TU_AT_P",
+      "useM": true,
+      "wedge": true,
+      "startOpen": true,
+      "setup": "TEST_ONLY_fixture_preopens_L_before_wedge",
+      "fieldEvidenceFit": "INCONCLUSIVE"
+    },
+    {
+      "id": "DCTRL_OTHER_AT_DK_M0_W0",
+      "actor": "OTHER_AT_DK",
+      "useM": false,
+      "wedge": false,
+      "startOpen": false,
+      "setup": "closed_latched",
+      "fieldEvidenceFit": "INCONCLUSIVE"
+    },
+    {
+      "id": "DCTRL_OTHER_AT_DK_M0_W1",
+      "actor": "OTHER_AT_DK",
+      "useM": false,
+      "wedge": true,
+      "startOpen": true,
+      "setup": "TEST_ONLY_fixture_preopens_L_before_wedge",
+      "fieldEvidenceFit": "INCONCLUSIVE"
+    },
+    {
+      "id": "DCTRL_OTHER_AT_DK_M1_W0",
+      "actor": "OTHER_AT_DK",
+      "useM": true,
+      "wedge": false,
+      "startOpen": false,
+      "setup": "closed_latched",
+      "fieldEvidenceFit": "INCONCLUSIVE"
+    },
+    {
+      "id": "DCTRL_OTHER_AT_DK_M1_W1",
+      "actor": "OTHER_AT_DK",
+      "useM": true,
+      "wedge": true,
+      "startOpen": true,
+      "setup": "TEST_ONLY_fixture_preopens_L_before_wedge",
+      "fieldEvidenceFit": "INCONCLUSIVE"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13efc440d03fd20469aa9ed485e76e9d, type: 3}
+  m_Name: MECH_TEST_ONLY
+  m_EditorClassIdentifier: ConRoi.PreviewLocal.MechTest::ConRoi.PreviewLocal.MechTest.MechTestConfig
+  warning: TEST ONLY. Deterministic constrained model; not real-world physics or forensic proof.
+  parameters:
+    stepSeconds: 0.02
+    galleryHeight: 3
+    walkwayWidth: 1.2
+    leafWidth: 1.5
+    leafHeight: 1.1
+    p: {x: 0, y: 3, z: 0.5}
+    dk: {x: 6, y: 0, z: 0.5}
+    operatorPath:
+    - {x: 6, y: 3, z: 4.5}
+    - {x: 0, y: 3, z: 4.5}
+    - {x: 0, y: 3, z: 0.5}
+    repositionVia: {x: 0, y: 3, z: 1}
+    fallTarget: {x: 0, y: 3, z: -1}
+    returnTorque: 8
+    mobility: 2
+    ordinaryLeanTorque: 2
+    openingPushTorque: 24
+    releaseAngle: 60
+    maximumAngle: 90
+    latchToleranceDegrees: 0.2
+    latchDelaySeconds: 0.04
+    actorRadius: 0.18
+    actorHeight: 1.7
+    contactAngularStep: 0.2
+    contactSkin: 0.0001
+    gravity: 9.81
+    runDurationSeconds: 30
+    returnTorques:
+    - 4
+    - 8
+    - 12
+    mobilities:
+    - 2
+    - 5
+    moveSpeeds:
+    - 0.6
+    - 1.2
+    - 1.8
+    reactionSeconds:
+    - 0
+    - 0.5
+    holdingTorques:
+    - 0
+    - 8
+    - 16
+    repeats: 3

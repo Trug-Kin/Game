@@ -1,0 +1,8 @@
+{
+  "name": "ConRoi.PreviewLocal.FunctionalMechanism",
+  "references": [
+    "ConRoi.PreviewLocal.MechTest"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": []
+}

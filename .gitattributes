@@ -1,4 +1,4 @@
-# Preserve Unity serialized bytes initially. LFS deferred: rights/quota review.
+# Preserve Unity serialized bytes; eligible large baseline assets use Git LFS with owner zero-spend budget.
 * -text
 *.md text eol=lf
 *.cs text eol=lf

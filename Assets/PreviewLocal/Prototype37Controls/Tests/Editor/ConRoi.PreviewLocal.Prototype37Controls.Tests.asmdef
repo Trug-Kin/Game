@@ -1,0 +1,10 @@
+{
+  "name": "ConRoi.PreviewLocal.Prototype37Controls.Tests",
+  "references": [],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

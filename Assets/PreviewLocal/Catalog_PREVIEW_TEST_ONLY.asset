@@ -1,0 +1,738 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47132e1004044574893eae3ca94b94ea, type: 3}
+  m_Name: Catalog_PREVIEW_TEST_ONLY
+  m_EditorClassIdentifier: Assembly-CSharp::ConRoi.PreviewLocal.PreviewLocalData
+  Warning: "PREVIEW LOCAL / TEST ONLY \u2014 feature, rubric v\xE0 media ch\u01B0a \u0111\u01B0\u1EE3c ch\u1EE9ng nh\u1EADn C3"
+  Catalog:
+    id: test.only.approved-producers
+    revision: 2
+    startLocation: office
+    testOnly: 1
+    locations:
+    - id: office
+      label: "TEST ONLY \u2022 V\u0103n ph\xF2ng"
+      requires: []
+    - id: workshop
+      label: "TEST ONLY \u2022 X\u01B0\u1EDFng"
+      requires: []
+    - id: lake
+      label: "TEST ONLY \u2022 H\u1ED3/c\u1EA7u"
+      requires:
+      - kind: 1
+        id: slide
+        index: 0
+    - id: market
+      label: "TEST ONLY \u2022 Ch\u1EE3"
+      requires:
+      - kind: 1
+        id: slide
+        index: 0
+    - id: school
+      label: "TEST ONLY \u2022 Tr\u01B0\u1EDDng/l\u1EDBp 203"
+      requires:
+      - kind: 1
+        id: slide
+        index: 0
+    - id: slope
+      label: "TEST ONLY \u2022 D\u1ED1c/nh\xE0 T\xF9ng"
+      requires:
+      - kind: 1
+        id: slide
+        index: 0
+    - id: theatre
+      label: "TEST ONLY \u2022 Nh\xE0 h\xE1t"
+      requires: []
+    - id: homestay
+      label: "TEST ONLY \u2022 Homestay"
+      requires: []
+    - id: garden
+      label: "TEST ONLY \u2022 V\u01B0\u1EDDn Lan"
+      requires: []
+    - id: station
+      label: "TEST ONLY \u2022 Ga"
+      requires:
+      - kind: 5
+        id: 
+        index: -1
+    evidence:
+    - id: slide
+      location: workshop
+      label: "TEST ONLY \u2022 slide"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "PREVIEW LOCAL / source prototype \u2014 Hai d\u1EA3i b\u1EE5i k\xE9o d\xE0i tr\xEAn s\xE0n. \u1EDE ch\u1ED7 giao, c\xE1c kh\u1ED1i v\xE2n \u0111\u1EBF gi\xE0y n\u1EB1m tr\xEAn d\u1EA3i b\u1EE5i; c\xF3 kho\u1EA3ng khuy\u1EBFt \u1EDF ph\u1EA7n g\xF3t. H\xE3y xem h\xECnh v\xE0 ghi \u0111\u1EB7c \u0111i\u1EC3m nh\xECn th\u1EA5y."
+      observations:
+      - "Hai d\u1EA3i b\u1EE5i k\xE9o d\xE0i t\u1EDBi m\xE9p c\xE1nh."
+      - "C\xE1c kh\u1ED1i v\xE2n \u0111\u1EBF gi\xE0y n\u1EB1m tr\xEAn m\u1ED9t \u0111o\u1EA1n d\u1EA3i b\u1EE5i; ph\u1EA7n giao kh\xF4ng b\u1ECB b\u1EE5i ph\u1EE7 l\u1EA1i."
+      requires: []
+      portable: 0
+      placementSlots: []
+      kind: Unclassified
+    - id: shoeprint
+      location: workshop
+      label: "TEST ONLY \u2022 shoeprint"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "PREVIEW LOCAL / source prototype \u2014 M\u1ED9t ph\u1EA7n g\xF3t c\xF3 kho\u1EA3ng khuy\u1EBFt l\u1EC7ch b\xEAn v\xE0 c\u1EE5m v\xE2n m\xF2n. Kh\xF4ng th\u1EC3 nh\u1EADn di\u1EC7n tuy\u1EC7t \u0111\u1ED1i ch\u1EC9 b\u1EB1ng lo\u1EA1i gi\xE0y."
+      observations:
+      - "C\xE1c kh\u1ED1i v\xE2n \u0111en n\u1EB1m tr\xEAn hai d\u1EA3i b\u1EE5i k\xE9o d\xE0i, ph\u1EA7n giao kh\xF4ng b\u1ECB b\u1EE5i ph\u1EE7 l\u1EA1i."
+      - "G\xF3t khuy\u1EBFt l\u1EC7ch b\xEAn, m\u1ED9t h\xE0ng v\xE2n b\u1ECB m\xF2n; c\u1EA7n m\u1EABu gi\xE0y th\u1EADt."
+      requires: []
+      portable: 0
+      placementSlots: []
+      kind: Unclassified
+    - id: r03
+      location: workshop
+      label: "TEST ONLY \u2022 r03"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "PREVIEW LOCAL / source prototype \u2014 Nh\xE3n R-03: r\u1ED1i t\u1EADp nh\u1ECF. D\xE2y qu\u1EA5n quanh lan can c\xF3 \u0111\u1EA7u t\u1EF1 do, kh\xF4ng n\u1ED1i v\u1EDBi d\xE2y treo R-12."
+      observations:
+      - "R-03 l\xE0 r\u1ED1i t\u1EADp c\u1EE7a x\u01B0\u1EDFng, kh\xF4ng ph\u1EA3i r\u1ED1i \u0111ang s\u1EEDa."
+      - "D\xE2y qu\u1EA5n l\xE0 \u0111\u1EA1o c\u1EE5 kh\xE1c v\u1EDBi d\xE2y treo R-12; ch\u01B0a t\u1EF1 x\xE1c \u0111\u1ECBnh ai \u0111\u1EB7t."
+      requires: []
+      portable: 1
+      placementSlots:
+      - workshop.table
+      kind: Unclassified
+    - id: r12
+      location: workshop
+      label: "TEST ONLY \u2022 r12"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "PREVIEW LOCAL / source prototype \u2014 Th\u1EBB bu\u1ED5i s\u1EEDa: R-12, thay d\xE2y tay ph\u1EA3i. D\u1EE5ng c\u1EE5 v\xE0 gi\xE1 quay v\u1EABn \u1EDF v\u1ECB tr\xED l\xE0m vi\u1EC7c."
+      observations:
+      - "Th\u1EBB bu\u1ED5i s\u1EEDa, d\xE2y treo v\xE0 r\u1ED1i l\u1EDBn c\xF9ng mang m\xE3 R-12."
+      - "R-12 kh\xE1c r\u1ED1i t\u1EADp c\u1EA1nh n\u1EA1n nh\xE2n; c\u1EA7n so v\u1EDBi clip v\xE0 R-03."
+      requires: []
+      portable: 1
+      placementSlots:
+      - workshop.table
+      kind: Unclassified
+    - id: mechanism
+      location: workshop
+      label: "TEST ONLY \u2022 mechanism"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: M\u1EE5c prototype gi\u1EEF ID; h\xECnh/ngu\u1ED3n ch\xEDnh th\u1EE9c d\xF9ng b\xE1o c\xE1o g\xF3i g\u1ED1c."
+      observations:
+      - 'TEST ONLY: mechanism:0'
+      - 'TEST ONLY: mechanism:1'
+      - 'TEST ONLY: mechanism:2'
+      requires: []
+      portable: 0
+      placementSlots: []
+      kind: Unclassified
+    - id: hook
+      location: workshop
+      label: "TEST ONLY \u2022 hook"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: M\u1EE5c prototype gi\u1EEF ID; h\xECnh/ngu\u1ED3n ch\xEDnh th\u1EE9c d\xF9ng b\xE1o c\xE1o g\xF3i g\u1ED1c."
+      observations:
+      - 'TEST ONLY: hook:0'
+      requires: []
+      portable: 0
+      placementSlots: []
+      kind: Unclassified
+    - id: fabric
+      location: workshop
+      label: "TEST ONLY \u2022 fabric"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "PREVIEW LOCAL / source prototype \u2014 M\u1EA3nh v\u1EA3i xanh c\xF3 m\xE9p may r\xE1ch b\u1EA5t \u0111\u1ED1i x\u1EE9ng, \u0111o\u1EA1n ch\u1EC9 v\xE0 \u0111\u01B0\u1EDDng d\u1EC7t. D\u1EA7u ch\u1EC9 l\xE0 d\u1EA5u ti\u1EBFp x\xFAc, kh\xF4ng x\xE1c \u0111\u1ECBnh th\u1EDDi \u0111i\u1EC3m."
+      observations:
+      - "M\xE9p r\xE1ch c\xF3 ba ch\u1ED7 g\xE3y l\u1EDBn v\xE0 \u0111o\u1EA1n ch\u1EC9 l\u1EC7ch; c\u1EA7n \u0111\u1ED1i chi\u1EBFu ch\u1ED7 thi\u1EBFu tr\xEAn \xE1o th\u1EADt."
+      - "C\xE1c s\u1EE3i ch\u1EC9 c\xF2n b\xE1m \u1EDF m\xE9p r\xE1ch; gi\u1EEFa m\u1EA3nh c\xF3 c\xE1c \u0111\u01B0\u1EDDng d\u1EC7t song song."
+      requires: []
+      portable: 1
+      placementSlots:
+      - workshop.table
+      kind: Unclassified
+    - id: phone
+      location: workshop
+      label: "TEST ONLY \u2022 phone"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: M\u1EE5c prototype gi\u1EEF ID; h\xECnh/ngu\u1ED3n ch\xEDnh th\u1EE9c d\xF9ng b\xE1o c\xE1o g\xF3i g\u1ED1c."
+      observations:
+      - 'TEST ONLY: phone:0'
+      - 'TEST ONLY: phone:1'
+      requires: []
+      portable: 1
+      placementSlots:
+      - workshop.table
+      kind: Unclassified
+    - id: clip
+      location: workshop
+      label: "TEST ONLY \u2022 clip"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "PREVIEW LOCAL / source prototype \u2014 B\u1EA3n d\u1EF1ng th\u1EED 12 gi\xE2y li\xEAn t\u1EE5c: ch\u1ED1t c\xE0i/c\xE1nh \u0111\xF3ng; hai tay gi\u1EEF \u0111\u1ED3 s\u1EEDa; ch\u1ED1t nh\u1EA3 r\u1ED3i c\xE1nh m\u1EDF d\u01B0\u1EDBi s\u1EE9c d\u1EF1a. Kh\xF4ng th\u1EA5y \u0111i\u1EC3m \u0111i\u1EC1u khi\u1EC3n ho\u1EB7c ng\u01B0\u1EDDi k\xE9o. H\xE3y xem h\xECnh tr\u01B0\u1EDBc khi ghi."
+      observations:
+      - "C\xE1nh \u0111\xF3ng v\xE0 ch\u1ED1t c\xE0i ngay tr\u01B0\u1EDBc bi\u1EBFn c\u1ED1 trong \u0111o\u1EA1n quay."
+      - "Ch\u1ED1t nh\u1EA3 trong khi hai tay ng\u01B0\u1EDDi s\u1EEDa v\u1EABn gi\u1EEF d\u1EE5ng c\u1EE5/d\xE2y; sau \u0111\xF3 m\u1EA5t ch\u1ED7 t\u1EF1a."
+      - "G\xF3c quay kh\xF4ng th\u1EA5y ng\u01B0\u1EDDi \u1EDF \u0110K, kh\xF4ng nh\u1EADn di\u1EC7n ng\u01B0\u1EDDi k\xE9o ho\u1EB7c \xFD \u0111\u1ECBnh."
+      requires: []
+      portable: 1
+      placementSlots:
+      - workshop.table
+      kind: Unclassified
+    - id: khai
+      location: workshop
+      label: "TEST ONLY \u2022 khai"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: M\u1EE5c prototype gi\u1EEF ID; h\xECnh/ngu\u1ED3n ch\xEDnh th\u1EE9c d\xF9ng b\xE1o c\xE1o g\xF3i g\u1ED1c."
+      observations:
+      - 'TEST ONLY: khai:0'
+      requires: []
+      portable: 0
+      placementSlots: []
+      kind: Unclassified
+    - id: samples
+      location: homestay
+      label: "TEST ONLY \u2022 samples"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: M\u1EE5c prototype gi\u1EEF ID; h\xECnh/ngu\u1ED3n ch\xEDnh th\u1EE9c d\xF9ng b\xE1o c\xE1o g\xF3i g\u1ED1c."
+      observations:
+      - 'TEST ONLY: samples:0'
+      requires:
+      - kind: 4
+        id: test.samples
+        index: -1
+      portable: 1
+      placementSlots:
+      - homestay.table
+      kind: Unclassified
+    - id: coat
+      location: homestay
+      label: "TEST ONLY \u2022 coat"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "PREVIEW LOCAL / source prototype \u2014 Xem c\u1ED5 tay c\xF3 ph\u1EA7n thi\u1EBFu; \u0111\u1ED1i chi\u1EBFu m\xE9p r\xE1ch, \u0111\u01B0\u1EDDng ch\u1EC9 v\xE0 d\u1EC7t v\u1EDBi m\u1EA3nh v\u1EA3i. M\xE0u gi\u1ED1ng nhau kh\xF4ng \u0111\u1EE7."
+      observations:
+      - "Ph\u1EA7n thi\u1EBFu \u1EDF c\u1ED5 tay c\xF3 \u0111\u01B0\u1EDDng g\xE3y v\xE0 \u0111o\u1EA1n may \u0111\u1EC3 so v\u1EDBi m\u1EA3nh m\xE9p v\u1EA3i."
+      - "M\xE9p thi\u1EBFu b\u1EA5t \u0111\u1ED1i x\u1EE9ng; c\xE1c m\u0169i ch\u1EC9 d\u1EEBng l\u1EA1i \u1EDF c\u1EA1nh r\xE1ch."
+      requires:
+      - kind: 4
+        id: test.samples
+        index: -1
+      portable: 1
+      placementSlots:
+      - homestay.table
+      kind: Unclassified
+    - id: shoe
+      location: homestay
+      label: "TEST ONLY \u2022 shoe"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "PREVIEW LOCAL / source prototype \u2014 M\u1EABu \u0111\u1EBF gi\xE0y c\xF3 v\xF9ng m\xF2n v\xE0 khuy\u1EBFt g\xF3t. D\u1EA5u hi\u1EC7n tr\u01B0\u1EDDng ch\u1EC9 gi\u1EEF m\u1ED9t ph\u1EA7n n\xEAn m\u1EE9c nh\u1EADn di\u1EC7n c\xF3 gi\u1EDBi h\u1EA1n."
+      observations:
+      - "G\xF3t c\xF3 m\u1ED9t g\xF3c khuy\u1EBFt; m\u1ED9t kh\u1ED1i v\xE2n gi\u1EEFa nh\u1ECF h\u01A1n c\xE1c kh\u1ED1i b\xEAn c\u1EA1nh."
+      - "Hai d\xE3y v\xE2n l\u1EC7ch nhau; ph\u1EA7n thi\u1EBFu \u1EDF g\xF3t n\u1EB1m l\u1EC7ch m\u1ED9t b\xEAn."
+      requires:
+      - kind: 4
+        id: test.samples
+        index: -1
+      portable: 1
+      placementSlots:
+      - homestay.table
+      kind: Unclassified
+    - id: shoecontrol
+      location: workshop
+      label: "TEST ONLY \u2022 shoecontrol"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "PREVIEW LOCAL / source prototype \u2014 M\u1EABu c\xF9ng m\xE0u v\xE0 ki\u1EC3u \u0111\u1EBF. H\xE3y xem g\xF3c g\xF3t v\xE0 t\u1EEBng h\xE0ng v\xE2n; t\xEAn m\u1EABu kh\xF4ng x\xE1c \u0111\u1ECBnh ng\u01B0\u1EDDi mang."
+      observations:
+      - "G\xF3c g\xF3t khuy\u1EBFt ng\u1EAFn h\u01A1n; kh\u1ED1i v\xE2n gi\u1EEFa c\xF2n nguy\xEAn."
+      requires: []
+      portable: 1
+      placementSlots:
+      - workshop.table
+      kind: Unclassified
+    - id: ha
+      location: market
+      label: "TEST ONLY \u2022 ha"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: M\u1EE5c prototype gi\u1EEF ID; h\xECnh/ngu\u1ED3n ch\xEDnh th\u1EE9c d\xF9ng b\xE1o c\xE1o g\xF3i g\u1ED1c."
+      observations:
+      - 'TEST ONLY: ha:0'
+      - 'TEST ONLY: ha:1'
+      requires: []
+      portable: 0
+      placementSlots: []
+      kind: Unclassified
+    - id: letter
+      location: market
+      label: "TEST ONLY \u2022 letter"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "PREVIEW LOCAL / source prototype \u2014 Chu\u1ED7i t\u01B0 th\u1EBF v\xE0 d\u1EA5u ch\u1EA5m \u0111\u1EB7c gi\u1EEFa d\xF2ng. M\u1ED7i t\u01B0 th\u1EBF \u1EE9ng m\u1ED9t ch\u1EEF; d\u1EA5u ch\u1EA5m ch\u1EC9 ng\u1EAFt t\u1EEB. M\u1EDF b\u1EA3ng g\xE1n \u0111\u1EC3 th\u1EED \u0111\u1ECDc; b\u1EA3n ch\xE9p ch\u01B0a ch\u1EE9a l\u1EDDi gi\u1EA3i."
+      observations:
+      - "M\u1EDF \u0111\u1EA7u c\xF9ng b\u1EA3y k\xFD hi\u1EC7u v\u1EDBi kh\u1EA9u l\u1EC7nh t\u1EADp Henri \u0111\xE3 gi\u1EDBi thi\u1EC7u."
+      - "C\xE1c k\xFD hi\u1EC7u l\u1EB7p l\u1EA1i gi\u1EEF c\xF9ng h\xECnh/t\u01B0 th\u1EBF \u1EDF d\u1EA3i gi\u1EA5y, b\u1EA3ng tra v\xE0 r\u1ED1i."
+      requires: []
+      portable: 1
+      placementSlots:
+      - market.table
+      kind: Unclassified
+    - id: receipt
+      location: market
+      label: "TEST ONLY \u2022 receipt"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "PREVIEW LOCAL / source prototype \u2014 Ng\xE0y 17/8 \u2022 Ba g\xF3i h\xE0ng \u2022 giao t\u1EA1i \u0111i\u1EC3m nh\u1EADn Kho S\xE1u. N\u1ED9i dung trong g\xF3i kh\xF4ng ghi tr\xEAn phi\u1EBFu. Ng\xE0y l\xE0 n\u1ED9i dung h\u01B0 c\u1EA5u c\u1EE7a prototype, ch\u01B0a n\u1ED1i b\u1EA3n th\u1ECFa thu\u1EADn \u1EDF khu ch\u01B0a d\u1EF1ng."
+      observations:
+      - "Phi\u1EBFu ghi ba g\xF3i, ng\xE0y v\xE0 \u0111i\u1EC3m nh\u1EADn; kh\xF4ng ghi r\u1ED1i b\xEAn trong."
+      requires: []
+      portable: 1
+      placementSlots:
+      - market.table
+      kind: Unclassified
+    - id: henri
+      location: theatre
+      label: "TEST ONLY \u2022 henri"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "PREVIEW LOCAL / source prototype \u2014 M\u1ED7i t\u01B0 th\u1EBF l\xE0 m\u1ED9t ch\u1EEF. B\u1EA3ng n\xE0y cho tra t\u1EADp k\xFD t\u1EF1 c\u1EE7a th\u01B0 H\xE0; m\u1EDF \u0111\u1EA7u STAND BY ngh\u0129a l\xE0 ch\u1EDD l\u1EC7nh. Tra b\u1EA3ng kh\xF4ng l\xE0m m\u1EA5t \u0111i\u1EC3m."
+      observations:
+      - "STAND BY l\xE0 kh\u1EA9u l\u1EC7nh m\u1EDF \u0111\u1EA7u; d\u1EA5u ch\u1EA5m \u0111\u1EB7c d\xF9ng ng\u1EAFt t\u1EEB."
+      requires: []
+      portable: 1
+      placementSlots:
+      - theatre.table
+      kind: Unclassified
+    - id: draft
+      location: market
+      label: "TEST ONLY \u2022 draft"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: M\u1EE5c prototype gi\u1EEF ID; h\xECnh/ngu\u1ED3n ch\xEDnh th\u1EE9c d\xF9ng b\xE1o c\xE1o g\xF3i g\u1ED1c."
+      observations:
+      - 'TEST ONLY: draft:0'
+      requires: []
+      portable: 1
+      placementSlots:
+      - market.table
+      kind: Unclassified
+    - id: decoded
+      location: market
+      label: "TEST ONLY \u2022 decoded"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: M\u1EE5c prototype gi\u1EEF ID; h\xECnh/ngu\u1ED3n ch\xEDnh th\u1EE9c d\xF9ng b\xE1o c\xE1o g\xF3i g\u1ED1c."
+      observations:
+      - 'TEST ONLY: decoded:0'
+      requires: []
+      portable: 1
+      placementSlots:
+      - market.table
+      kind: Unclassified
+    - id: letter.bao
+      location: lake
+      label: "TEST ONLY \u2022 letter.bao"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: Th\u01B0 B\u1EA3o: d\u1EEF li\u1EC7u t\u01B0 th\u1EBF d\xF9ng \u0111\xFAng b\u1EA3n r\xF5 GDD5.2."
+      observations:
+      - "TEST ONLY: ghi nh\u1EADn m\u1EABu letter.bao"
+      requires: []
+      portable: 1
+      placementSlots:
+      - lake.table
+      kind: Unclassified
+    - id: letter.mai
+      location: school
+      label: "TEST ONLY \u2022 letter.mai"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: Th\u01B0 Mai: GDD5.2."
+      observations:
+      - "TEST ONLY: ghi nh\u1EADn m\u1EABu letter.mai"
+      requires: []
+      portable: 1
+      placementSlots:
+      - school.table
+      kind: Unclassified
+    - id: letter.tung
+      location: slope
+      label: "TEST ONLY \u2022 letter.tung"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: Th\u01B0 T\xF9ng: GDD5.2."
+      observations:
+      - "TEST ONLY: ghi nh\u1EADn m\u1EABu letter.tung"
+      requires: []
+      portable: 1
+      placementSlots:
+      - slope.table
+      kind: Unclassified
+    - id: letter.lan
+      location: garden
+      label: "TEST ONLY \u2022 letter.lan"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: Th\u01B0 Lan: GDD5.2, kh\xF4ng timer th\u1EADt."
+      observations:
+      - "TEST ONLY: ghi nh\u1EADn m\u1EABu letter.lan"
+      requires: []
+      portable: 1
+      placementSlots:
+      - garden.table
+      kind: Unclassified
+    - id: lead.theatre
+      location: school
+      label: "TEST ONLY \u2022 lead.theatre"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: \u0110\u1EA7u m\u1ED1i th\u1EED \u0111i nh\xE0 h\xE1t; gate c\u1EA7n n\u1ED9i dung duy\u1EC7t."
+      observations:
+      - "TEST ONLY: ghi nh\u1EADn m\u1EABu lead.theatre"
+      requires: []
+      portable: 1
+      placementSlots:
+      - school.table
+      kind: Unclassified
+    - id: lead.homestay
+      location: slope
+      label: "TEST ONLY \u2022 lead.homestay"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: \u0110\u1EA7u m\u1ED1i th\u1EED \u0111i homestay; gate c\u1EA7n n\u1ED9i dung duy\u1EC7t."
+      observations:
+      - "TEST ONLY: ghi nh\u1EADn m\u1EABu lead.homestay"
+      requires: []
+      portable: 1
+      placementSlots:
+      - slope.table
+      kind: Unclassified
+    - id: M1
+      location: theatre
+      label: "TEST ONLY \u2022 M1"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: GDD3.7: s\u1ED5 Henri/b\u1ED9 r\u1ED1i/Kho S\xE1u; kh\xF4ng t\u1EF1 n\xF3i \u0111\xE3 b\xE1n."
+      observations:
+      - "TEST ONLY: ghi nh\u1EADn m\u1EABu M1"
+      requires: []
+      portable: 1
+      placementSlots:
+      - theatre.table
+      kind: Unclassified
+    - id: M2
+      location: market
+      label: "TEST ONLY \u2022 M2"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: GDD3.7: phi\u1EBFu ba g\xF3i; ng\xE0y kh\u1EDBp c\u1EA7n n\u1ED9i dung/asset, kh\xF4ng t\u1EF1 n\xF3i h\xE0ng trong th\xF9ng."
+      observations:
+      - "TEST ONLY: ghi nh\u1EADn m\u1EABu M2"
+      requires: []
+      portable: 1
+      placementSlots:
+      - market.table
+      kind: Unclassified
+    - id: M3
+      location: school
+      label: "TEST ONLY \u2022 M3"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: GDD3.7: bi\xEAn b\u1EA3n quy l\u1ED7i/\u0111u\u1ED5i; kh\xF4ng t\u1EF1 ch\u1EE9ng minh oan."
+      observations:
+      - "TEST ONLY: ghi nh\u1EADn m\u1EABu M3"
+      requires: []
+      portable: 1
+      placementSlots:
+      - school.table
+      kind: Unclassified
+    - id: M4
+      location: garden
+      label: "TEST ONLY \u2022 M4"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: GDD3.7: l\u1EDDi Lan tr\u01B0\u1EDBc ch\u1ED1t; ch\u01B0a c\xF3 tho\u1EA1i ch\xEDnh th\u1EE9c."
+      observations:
+      - "TEST ONLY: ghi nh\u1EADn m\u1EABu M4"
+      requires: []
+      portable: 1
+      placementSlots:
+      - garden.table
+      kind: Unclassified
+    - id: M5
+      location: school
+      label: "TEST ONLY \u2022 M5"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: GDD3.7: nh\xE1p/b\u1EA3n d\u1ECBch th\u1ECFa thu\u1EADn; ch\u01B0a x\xE1c nh\u1EADn thanh to\xE1n."
+      observations:
+      - "TEST ONLY: ghi nh\u1EADn m\u1EABu M5"
+      requires: []
+      portable: 1
+      placementSlots:
+      - school.table
+      kind: Unclassified
+    - id: M6
+      location: homestay
+      label: "TEST ONLY \u2022 M6"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: GDD3.7: s\u1ED5 ph\xE1c/\xFD b\xF9 m\u01B0\u1EDDi hai n\u0103m; kh\xF4ng ch\u1EE9ng minh g\xE2y ng\xE3."
+      observations:
+      - "TEST ONLY: ghi nh\u1EADn m\u1EABu M6"
+      requires: []
+      portable: 1
+      placementSlots:
+      - homestay.table
+      kind: Unclassified
+    - id: paper.khai
+      location: homestay
+      label: "TEST ONLY \u2022 paper.khai"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: M\u1EABu nh\xE1p/gi\u1EA5y \u0111\u1EC3 ki\u1EC3m b\xE0i gh\xE9p; kh\xF4ng \u0111\u1ED5i draft H\xE0 th\xE0nh nh\xE1p Kh\u1EA3i."
+      observations:
+      - "TEST ONLY: ghi nh\u1EADn m\u1EABu paper.khai"
+      requires: []
+      portable: 1
+      placementSlots:
+      - homestay.table
+      kind: Unclassified
+    - id: log.homestay
+      location: homestay
+      label: "TEST ONLY \u2022 log.homestay"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: GDD3.6: m\u1ED1c giao/nh\u1EADn ch\xECa, kh\xF4ng ch\u1EE9ng minh m\u1ECDi ph\xFAt."
+      observations:
+      - "TEST ONLY: ghi nh\u1EADn m\u1EABu log.homestay"
+      requires: []
+      portable: 1
+      placementSlots:
+      - homestay.table
+      kind: Unclassified
+    - id: test.antique.labels
+      location: school
+      label: "TEST ONLY \u2022 test.antique.labels"
+      source: "TEST ONLY: ngu\u1ED3n m\u1EABu theo GDD, ch\u01B0a l\xE0 b\u1EA3n ghi/tho\u1EA1i s\u1EA3n ph\u1EA9m"
+      text: "TEST ONLY: B\u1EA3ng \u0111\u1ECBnh danh r\u1ED1i c\u1ED5 TEST ONLY; kh\xF4ng l\xE0 m\xE3/t\xEAn r\u1ED1i ch\xEDnh th\u1EE9c."
+      observations:
+      - "TEST ONLY: ghi nh\u1EADn m\u1EABu test.antique.labels"
+      requires: []
+      portable: 1
+      placementSlots:
+      - school.table
+      kind: Unclassified
+    comparisons:
+    - id: paper
+      label: "TEST ONLY \u2022 paper"
+      evidenceIds:
+      - letter
+      - paper.khai
+      requires:
+      - kind: 1
+        id: letter
+        index: 0
+      - kind: 1
+        id: paper.khai
+        index: 0
+      options:
+      - test.feature.match
+      - test.feature.near
+      expectedOption: test.feature.match
+    - id: cargo
+      label: "TEST ONLY \u2022 cargo"
+      evidenceIds:
+      - M2
+      - M5
+      - test.antique.labels
+      requires:
+      - kind: 1
+        id: M2
+        index: 0
+      - kind: 1
+        id: M5
+        index: 0
+      - kind: 1
+        id: test.antique.labels
+        index: 0
+      options:
+      - test.feature.match
+      - test.feature.near
+      expectedOption: test.feature.match
+    - id: staging
+      label: "TEST ONLY \u2022 staging"
+      evidenceIds:
+      - r03
+      - r12
+      - clip
+      requires:
+      - kind: 1
+        id: r03
+        index: 0
+      - kind: 1
+        id: r12
+        index: 0
+      - kind: 1
+        id: clip
+        index: 0
+      options:
+      - test.feature.match
+      - test.feature.near
+      expectedOption: test.feature.match
+    - id: shoe
+      label: "TEST ONLY \u2022 shoe"
+      evidenceIds:
+      - shoeprint
+      - shoe
+      requires:
+      - kind: 1
+        id: shoeprint
+        index: 0
+      - kind: 1
+        id: shoe
+        index: 0
+      options:
+      - test.feature.match
+      - test.feature.near
+      expectedOption: test.feature.match
+    - id: fabric
+      label: "TEST ONLY \u2022 fabric"
+      evidenceIds:
+      - fabric
+      - coat
+      requires:
+      - kind: 1
+        id: fabric
+        index: 0
+      - kind: 1
+        id: coat
+        index: 0
+      options:
+      - test.feature.match
+      - test.feature.near
+      expectedOption: test.feature.match
+    - id: counter
+      label: "TEST ONLY \u2022 counter"
+      evidenceIds:
+      - mechanism
+      - hook
+      - clip
+      requires:
+      - kind: 1
+        id: mechanism
+        index: 0
+      - kind: 1
+        id: hook
+        index: 0
+      - kind: 1
+        id: clip
+        index: 1
+      - kind: 6
+        id: release
+        index: -1
+      - kind: 6
+        id: help
+        index: -1
+      - kind: 6
+        id: hook/clear-holds
+        index: -1
+      options:
+      - test.feature.match
+      - test.feature.near
+      expectedOption: test.feature.match
+    permissions:
+    - id: test.samples
+      label: "TEST ONLY \u2022 Ph\u01B0\u01A1ng/quy\u1EC1n truy c\u1EADp m\u1EABu"
+      location: office
+      requires:
+      - kind: 0
+        id: khai
+        index: -1
+    conclusions:
+    - id: sender
+      label: "TEST ONLY \u2022 sender"
+      correctClaim: test.gdd-claim
+      claims:
+      - test.gdd-claim
+      - test.alternative-claim
+      alternatives:
+      - requires:
+        - kind: 2
+          id: paper
+          index: -1
+        - kind: 1
+          id: paper.khai
+          index: 0
+        - kind: 3
+          id: letter.bao
+          index: -1
+      - requires:
+        - kind: 2
+          id: paper
+          index: -1
+        - kind: 1
+          id: paper.khai
+          index: 0
+        - kind: 3
+          id: letter
+          index: -1
+      reviewed: 0
+    - id: presence
+      label: "TEST ONLY \u2022 presence"
+      correctClaim: test.gdd-claim
+      claims:
+      - test.gdd-claim
+      - test.alternative-claim
+      alternatives:
+      - requires:
+        - kind: 1
+          id: slide
+          index: 0
+        - kind: 2
+          id: shoe
+          index: -1
+        - kind: 2
+          id: staging
+          index: -1
+      reviewed: 0
+    - id: fall
+      label: "TEST ONLY \u2022 fall"
+      correctClaim: test.gdd-claim
+      claims:
+      - test.gdd-claim
+      - test.alternative-claim
+      alternatives:
+      - requires:
+        - kind: 1
+          id: mechanism
+          index: 0
+        - kind: 1
+          id: hook
+          index: 0
+        - kind: 1
+          id: clip
+          index: 0
+        - kind: 1
+          id: clip
+          index: 1
+        - kind: 2
+          id: fabric
+          index: -1
+        - kind: 2
+          id: shoe
+          index: -1
+        - kind: 2
+          id: staging
+          index: -1
+        - kind: 2
+          id: counter
+          index: -1
+      reviewed: 0
+    - id: motive
+      label: "TEST ONLY \u2022 motive"
+      correctClaim: test.gdd-claim
+      claims:
+      - test.gdd-claim
+      - test.alternative-claim
+      alternatives:
+      - requires:
+        - kind: 1
+          id: M1
+          index: 0
+        - kind: 1
+          id: M3
+          index: 0
+        - kind: 1
+          id: M5
+          index: 0
+        - kind: 1
+          id: M6
+          index: 0
+      reviewed: 0
+    replyChannelRequirements:
+    - kind: 1
+      id: ha
+      index: 1
+    fallChainReviewed: 0
+  RuntimeSource: c68d1769671251d89d3a5c855e67e5c97abb9de8
+  MapSource: ConRoi_Chinh / r107 immutable source
