@@ -1,3 +1,14 @@
+## Main-only workflow hiện hành
+
+Main duy nhất; tree sạch mới pull --ff-only; xác nhận ownership/lock trước sửa, stage đúng file và meta, kiểm diff/secret/license, commit, kiểm remote rồi push khi đủ quyền. Có remote mới thì bảo toàn thay đổi và phối hợp Trug-Kin; không reset/clean/restore/force/branch phụ. Chỉ Trug-Kin tích hợp Investigation; MeDoon33 giữ UI/audio/narrative, anvodangiu giữ môi trường/model/material/animation.
+
+M0 chỉ phát hành baseline phát triển khi có Unity compile/play, dependency/meta/rights rõ, KnownIssues trung thực và remote/clone kiểm. Không đòi full game release. Bốn commit lịch sử hiện chứa spoiler; sửa file hiện tại không xóa lịch sử. Không tự visibility/rewrite để vượt chặn.
+
+
+---
+
+# Lịch sử trước checkpoint (không dùng thay trạng thái hiện hành)
+
 # Git một branch
 
 Căn cứ: GDD v3.7; cập nhật sản xuất 29/11/2026. Thiết kế không đồng nghĩa đã triển khai.
