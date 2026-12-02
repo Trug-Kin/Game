@@ -1,3 +1,13 @@
+# Trạng thái clone #105 — 03/12/2026
+
+Cập nhật 03/12/2026 — lượt giải quyết #105. **Chủ đã duyệt repository Public và công khai cốt truyện/đáp án cùng lịch sử commit. Blocker spoiler đã gỡ.** Quyền asset/chi phí LFS, dependency đầy đủ và clone sạch là điều kiện riêng.
+
+Main từ xa đã được tạo bằng push hợp lệ tại `4b10d3c3f7178a20af6866c90f4360cecae95917`; đó chỉ là tài liệu/workflow. Commit cập nhật này cũng không chứa Assets/Packages/ProjectSettings. **Baseline Unity chưa phát hành; #105 vẫn OPEN.**
+
+Chỉ khi main có Assets/Packages/ProjectSettings và clean clone được xác minh mới nhận gameplay. Mở Unity6000.6.2f1, scene Assets/_Game/Scenes/Investigation.unity. Các scene legacy khác chưa nhận chứng nhận gameplay mới. Không copy Library/file từ máy chủ để chữa clone; giải quyết bằng setup/dependency đúng. Model.blend trong scene r92 có dependency Blender/import cần xác minh trước công bố hỗ trợ scene đó. Package registry/builtin theo lock, không file/git dependency ngoài repo.
+
+---
+
 ## Bắt đầu giai đoạn nhóm — 03/12/2026
 
 Đọc CurrentStatus/Handoff và Issue#1. Unity6000.6.2f1 URP, Investigation là scene kiểm; game chưa có remote clone baseline. Không tự đổi BuildSettings/Packages/URP. Chỉ N1 main scene, N2 UI/audio/narrative, N3 environment/3D. Cấu trúc cố định phải dựng trực tiếp trong Unity Editor: Hierarchy, parent/Transform, component, prefab, UI, camera/collider/light/audio và reference/UnityEvent. Script chỉ thực thi chức năng. Không builder script, YAML, Reflection hoặc SerializedObject gán cấu trúc. Runtime object động phải ghi lý do, vòng đời và owner; không dùng để dựng cả gameplay.

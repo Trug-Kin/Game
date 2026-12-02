@@ -1,62 +1,48 @@
-## Commit và GitHub thực tế — 03/12/2026
+# Bàn giao #105 — baseline phát triển nhóm
 
-Đã commit local48file tài liệu/workflow theo hai nhóm: `045281e5e127f0c7a9e45b4b3b1fad8979d0fd0d` (production/technical/ownership) và `a702403a1e0a848fd1871ae053ec0d6506dfff22` (design/art/proposals). Commit biên nhận sau đó xem `git log -1`; đây không phải game baseline. Remote main vẫn chưa tồn tại, push chưa thực hiện vì quyền public lịch sử vụ án chưa chốt; asset/LFS/dependency còn gate riêng cho game. Không có Assets/Packages/ProjectSettings trong hai commit. Một số thay đổi/tài liệu có từ trước còn ngoài index; receipt ghi git status, không tự stage toàn project.
+Cập nhật 03/12/2026 — lượt giải quyết #105. **Chủ đã duyệt repository Public và công khai cốt truyện/đáp án cùng lịch sử commit. Blocker spoiler đã gỡ.** Quyền asset/chi phí LFS, dependency đầy đủ và clone sạch là điều kiện riêng.
 
-GitHub:104cũ cập nhật,8mới#105–112;112open,0closed/duplicate xác nhận. Seven milestonesM0–M6;28labels (tái dùng topic, đổi priority-high/medium thànhp1/p2). Blocked label#73/#84/#105; trạng thái sản phẩm61PARTIAL/41NOT STARTED/7PROPOSED/1DEFERRED/2BLOCKED. Assignment34Trug-Kin/41MeDoon33/37anvodangiu. Đã GET kiểm body/state/owner/labels/milestone đủ112. #84 catalog chặn nguồn thật; #73 SaveLoad DEFERRED, không kéo M0 theo IO; #74 runtime/Player là Known Issue, không đòi hoàn thiện trước baseline Editor.
+Main từ xa đã được tạo bằng push hợp lệ tại `4b10d3c3f7178a20af6866c90f4360cecae95917`; đó chỉ là tài liệu/workflow. Commit cập nhật này cũng không chứa Assets/Packages/ProjectSettings. **Baseline Unity chưa phát hành; #105 vẫn OPEN.**
 
-Tài liệu định hướng có bốn layer và brief20mục cho10zone; chưa phải map thành phẩm. Nghiên cứu web bên ngoài NOT VERIFIED: DNS fetch thất bại, connector search MCP401; không giả nguồn hoặc copy asset/code/puzzle. Chủ cần quyết định Public/Private/public-spoiler, xác minh nguồn/license/LFS, Player hợp lệ, review người mới/hình/âm thanh/chuỗi D/ending và duyệt proposal. Tài liệu/reference/audio draft có thể bắt đầu ngay; gameplay clone chưa sẵn sàng.
+## Đã xử lý thực tế
 
-## Biên nhận kiểm cuối — 03/12/2026
+- Push main hợp lệ, đã đối chiếu remote SHA; không đổi visibility/branch/rewrite/force.
+- Sửa local `Assets/Scripts/Editor/ConRoiR29Inventory.cs`: output dùng Path.GetTempPath thay hardcode user. Là công cụ kiểm kê Editor có caller ConRoiR29Finalize; không chạy builder/finalizer hoặc đổi scene để kiểm tool lịch sử. Compile và gameplay hiện hành đạt, export tool cũ NOT RUN.
+- Thêm audit chỉ đọc `BaselinePublicationAudit.cs`, phase baseline-audit trong InvestigationDiagnostics; lấy toàn Console/dependency, không tạo GO/component/UI hoặc gán reference.
+- Rà112Issue hiện có: không tìm mẫu credential/user-path trong body/comment hiện tại; không chứng nhận mọi revision lịch sử. Issue vốn đã Public trước quyết định mới; không nói chưa từng công khai. Toàn lịch sử commit chuẩn bị push không tìm mẫu credential/user-path; spoiler đã được chủ cho phép.
+- LFS17path đã cấu hình/preflight; chưa upload các payload còn thiếu quyền.
 
-- API mới T9/B4/RAM30/15/4 PASS: `94ad95407acd4ddfa2c59679d611b1f8`.
-- Native T4/T5 PASS: `teamnat-core-native-result-v2.json`; phone nguồn E/lock/close PASS: `teamph-core-phone-result.json`; không phải full phone app acceptance.
-- UI16 mới PASS16/16, nonce `mg_93d904893f0b475987b96c18d6e033e4`; Console80errors/201warnings/72logs trước/sau không tăng trong suite. Không gọi Console sạch; lỗi Inspector tích lũy còn OPEN.
-- Lần Ctrl+P đầu không thoát Play, assertion FAIL được giữ; sau kiểm trạng thái dùng Esc và Stop qua GUI, không phát lại diagnostic. Mở lại Investigation bằng GUI rồi snapshot mới xác minh **Edit Mode/dirty=false/missing0/broken0 trong scene kiểm**. Prefab override/all-scene runtime ngoài phạm vi NOT RUN.
-- Scene SHA256 `2603bf36f1752f2c4e56ef54119b4dd68554e364435103eaf86477a51a1beb94`. Source groups125/1097/23/73, oldProfiles72/settings30 giữ nguyên;30Packages/ProjectSettings không đổi; GDD giữ SHA gốc. Source guide không sửa mới, giữ checkpoint report-only đã có.
-- Build mới NOT RUN (không thay code trong lượt baseline; D còn khoảng2,85GiB); Player BLOCKED theo WDAC lịch sử, không launch/bypass. Player release/runtime migration không là hard gate để commit tài liệu hoặc phát hành baseline Editor nếu compile/scene/rights/dependency đạt.
-- Game và docs push hiện BLOCKED: Public history chứa nội dung vụ án chưa được chủ duyệt; game thêm rights/LFS/dependency. Không tự visibility/mua quota/branch/rewrite. Local commit tài liệu hợp lệ được phép, SHA cuối theo Git receipt; không giả gọi game đã có remote.
-- Backup/hash/diff của45tài liệu và bản amend: `TeamBaseline_20261202/documentation-manifest.json`, `final-amend-manifest.json`; Issue trước/sau và112directGET giữ riêng. Hoàn tác bằng backup đã kiểm SHA từng file, giữ bản mới riêng trước; không reset/clean/restore.
+## Kiểm mới
 
+API T9/B4/RAM mới30/15/4 PASS, output `708cfa4d30f94489a0e0d03c3e3a2016`. Native T4/T5 mới PASS nguồn thật, thiếu/sai/đúng/lặp/mở lại và hai chu kỳ disable/enable; phone nguồn E/modal/close PASS. UI16 mới16/16 PASS, nonce `mg_08807f6727514060a97d6e506a5688f7`, có T9.return và cách ly T10. Esc/pause/resume kiểm bằng input thật PASS. Scene sau kiểm Edit Mode/dirty=false/missing0/broken0 trong scene chính. Native/full Player khác với API; build mới NOT RUN, Player BLOCKED theo WDAC lịch sử, không bypass.
 
-# Bàn giao nhóm
+Sau các domain reload, Console hiện 92errors/164warnings/81logs. 92error entries gồm {"MissingReferenceException: The variable m_Targets of Editor doesn't exist anymore.": 12, 'SerializedObjectNotCreatableException: Object at index 0 is null': 69, "MissingReferenceException: The variable m_Targets of GameObjectInspector doesn't exist anymore.": 11}. Stack đều thuộc GameObjectInspector/Editor.CreateSerializedObject khi Inspector reload; không có `error CS` trong toàn log đã đọc. Không mặc định mọi lỗi vô hại; giữ Known Issue Editor và bằng chứng trước/sau. UI16 có88errors trước/sau không tăng; reload sau đó tăng4. Không Clear/filter.
 
-Cập nhật 02/12/2026. Phân loại sản phẩm tách riêng PASS kỹ thuật. Canon hiện hành: GDD v3.7; nội dung mở rộng dưới đây chưa thay canon.
+AssetDatabase: Investigation có4.736dependencies; static check scene closure không có GUID không giải quyết/file thiếu, duplicate GUID0; Assets thiếu meta0. Đây chưa là clone/import proof. Kiểm mở rộng ProjectSettings thấy10GUID không resolve:2m_configObjects cũ trong EditorBuildSettings và8resource VFXManager; chưa thay Settings/package. Static toàn Assets có400reference không resolve ở5asset:2HDRP default resources (dormant),2Renderer.asset chứa APV debug resources obsolete và DefaultVolumeProfile có4custom/test script GUID cũ. Profile live có19component hợp lệ/null0 do VolumeProfile.OnEnable lọc null trong RAM; serialized orphan vẫn còn. Không gọi toàn project sạch/broken-reference0. Giữ nguyên profile/pipeline, không dùng YAML/script để xóa dấu vết; cần phân loại/cleanup thủ công theo phạm vi được phép và xác minh clean import.
 
-## Trạng thái bắt đầu
+Assets/Art/Models/Model.blend được JourneyPresentation_v48_r92 tham chiếu và có bốn caller Editor lịch sử; không được kết luận unused hoặc xóa chỉ vì Investigation không dùng trực tiếp. Import .blend có dependency công cụ Blender cần xác minh/setup trên máy clone. Registry/builtin package lock có54entries, không file:/git: package ngoài repo; package resolution sạch chưa chạy.
 
-Project chính thức `D:\ConRoi_Game`, repo https://github.com/Trug-Kin/Game, duy nhất main. Unity6000.6.2f1/URP/PC/first-person/single-player. Scene kiểm `Assets/_Game/Scenes/Investigation.unity`; scene BuildSettings khác, chưa đổi ProjectSettings. Nguồn `C:\ConRoi_PREVIEW_LOCAL_20261111` giữ nguyên; mirror tài liệu `D:\ConRoi\Docs`.
-**Game baseline chưa push; chưa thể bắt đầu gameplay từ clone GitHub.** N2/N3 bắt đầu style/reference/audio/license và bản nháp độc lập ngay. Các commit local và remote chính xác ghi trong biên nhận kết thúc; không dùng HEAD cũ làm SHA cuối.
+## Blocker còn lại / chủ cần cung cấp
 
-## Phần kế thừa đã thực hiện
+1. Quyền nguồn:9file Quaternius CC0 đã có ledger/hash;5.473payload còn UNKNOWN theo quyền source/derivation. Hồ sơ R104 nói map/nhà/cơ cấu/vật chứng tự dựng và có exporter/recipe hỗ trợ, nhưng chưa nối đủ chain tới toàn bộ49FBX/mesh/texture/audio và Model.blend. Cần chủ xác nhận nhóm nào tự tạo, nhóm nào nguồn ngoài/license; không coi UNKNOWN là infringement.
+2. LFS:git-lfs3.5.1, đã khai báo chính xác17path trong .gitattributes và install --local trong .git độc lập. Preflight metadata HTTP200,17upload actions,0object errors,0asset upload. Billing404 là INCONCLUSIVE; cần xác nhận allocation/bandwidth và zero-spend limit, không mua/bật phí.
+3. D còn khoảng3GB trong khi Assets2.855.180.129bytes; LFS riêng1.311.873.224bytes rồi còn checkout/Library độc lập. Chưa đủ safe headroom. Chủ giải phóng thêm dung lượng (đề nghị10–15GiB trống), không tự xóa Library/cache. Cũng cần hoàn thành setup/import/dependency verification khi clone được.
 
-T4/T5 persistent events; explicit binding2; camera Player/Eye/Journey6 scene. T9/T10/claims có uGUI author tay, callback/reference Inspector; loại bỏ các renderer tương ứng trong adapter sau parity. Claims mới24 GO/14refs+binding/10events; shared raycast/bounds đã sửa bằng Inspector. Không có prefab mới cho các panel scene-specific. Báo cáo chi tiết ManualGameplayConversion_20261202 và ManualAuthoringAudit.
-API30/15/4 mới đạt; T4/T5 natural mới đạt; UI16 checkpoint claims đạt (không gọi là test mới baseline). Phone/scene cuối theo receipt cuối. Scope còn thiếu: phần lớn legacy gameplay IMGUI, viewer camera/light, composition Editor, namespace92, Player, source catalog/chuỗi D/ending. Không hoàn thành toàn diện manual authoring.
+## Nhóm bắt đầu
 
-## Bắt đầu công việc
+| Người | NEXT UP | Đầu ra / dependency |
+|---|---|---|
+| Trug-Kin | #105, #2, #13 | Rights/LFS/capacity và clone; runtime/Editor boundary; component contract. Draft #2/#13 làm song song khi #105 chờ input. |
+| MeDoon33 | #4, #9, #7 | UI Style Guide, Audio Direction; #7flow chờ draft #4. |
+| anvodangiu | #12, #10, #33 | License/source ledger, reference/art direction; #33 chốt với #13. |
 
-1. Đọc CurrentStatus, Issue của mình, TaskDependencies, UnityProjectGuide, manual authoring và KnownIssues.
-2. Kiểm quyền phân phối/clone trước nhận asset; chưa tự copy asset chưa rõ quyền sang repo khác.
-3. Xác nhận owner/lock, input/output và nơi bàn giao; N2/N3 không sửa Investigation.
-4. Backup/hash; thay từng lát; kiểm thực tế, commit đúng file và cập nhật SHA khi được phép.
+Tài liệu/thiết kế làm ngay từ repo; chưa bắt đầu gameplay chung từ clone Unity. Chỉ N1 tích hợp Investigation, N2 UI/audio/narrative, N3 environment/3D/animation asset. Main duy nhất, tree sạch mới pull --ff-only, lock trước sửa, stage đúng file/meta, kiểm/test/diff rồi commit; push chỉ phần đủ quyền/dependency, không force/reset/clean/restore.
 
-| Thứ tự | Người | Issue | Đầu ra và lý do ưu tiên | Bắt đầu / dependency / người nhận |
-|---|---|---|---|---|
-| 1 | Trug-Kin | [#105](https://github.com/Trug-Kin/Game/issues/105) [B01] Baseline phát triển: quyền phát hành, dependency và clone acceptance | Quyền phát hành + dependency/clone | Chốt từng blocker; chưa push nếu chưa đủ |
-| 2 | Trug-Kin | [#2](https://github.com/Trug-Kin/Game/issues/2) [F01] Kiến trúc chính thức | Ranh giới runtime/Editor | Bản sơ đồ hiện có; không viết framework lớn |
-| 3 | Trug-Kin | [#13](https://github.com/Trug-Kin/Game/issues/13) [F02] Component interaction contract | Component contract | Sau bản #2; MeDoon33/anvodangiu đang chờ |
-| 4 | MeDoon33 | [#4](https://github.com/Trug-Kin/Game/issues/4) [U01] UI Style Guide | UI Style Guide | Typography/state/màn điều tra mẫu |
-| 5 | MeDoon33 | [#9](https://github.com/Trug-Kin/Game/issues/9) [S01] Audio Direction | Audio Direction | Cue/mixer/license; làm song song #4 |
-| 6 | MeDoon33 | [#7](https://github.com/Trug-Kin/Game/issues/7) [U04] Wireframe toàn vòng chơi | Wireframe/flow | Sau draft #4; Trug-Kin nhận contract |
-| 7 | anvodangiu | [#12](https://github.com/Trug-Kin/Game/issues/12) [A03] Asset inventory và redistribution rights | Asset rights | Nguồn/license/quyền public; baseline đang chờ |
-| 8 | anvodangiu | [#10](https://github.com/Trug-Kin/Game/issues/10) [A01] Visual Direction | Photorealistic direction | Reference hợp pháp, tỷ lệ và vật liệu |
-| 9 | anvodangiu | [#33](https://github.com/Trug-Kin/Game/issues/33) [A04] Asset contract | Asset contract | Draft song song; chốt với #13 |
+## Manual authoring / nội dung giữ nguyên
 
-## Việc cần chủ dự án
+T4/T5/T9/T10/claims đã đạt các lát thủ công theo audit trước; không dựng thêm cấu trúc trong lượt này. FullCaseSandboxPanel.DrawPreviewUI/Visual, PreviewLocalPlay.Boot và UNITY_EDITOR còn; namespace92/naming debt chưa chuyển hàng loạt. Đây là baseline Editor đang chuẩn bị, không runtime/Player/release-ready. Source125/1097/23/73 và30Packages/ProjectSettings/GDD hash không đổi; scene SHA2603bf36f1752f2c4e56ef54119b4dd68554e364435103eaf86477a51a1beb94. Chuỗi D/ending chưa nghiệm thu, flags false, T10 không chấm, IO-OPEN-01 OPEN, SaveLoad đĩa khóa.
 
-Quyết định Public/Private tự thực hiện hoặc duyệt công khai lịch sử tài liệu đã có nội dung vụ án; việc che file hiện tại không xóa spoiler trong bốn commit. Cung cấp nguồn/receipt/quyền chia sẻ và public của từng nhóm asset; xác nhận17 file lớn và quota LFS, không mua tự động. Giải phóng dung lượng theo quyết định của chủ (không xóa cache hàng loạt); cấp phương án Player hợp lệ theo WDAC, tự Alt-Tab. Duyệt hình/âm thanh, người mới chơi, chuỗi D/rubric/ending; chọn proposal và phạm vi mới. IO-OPEN-01 OPEN, SaveLoad đĩa chưa duyệt.
+## Backup / giới hạn bằng chứng / hoàn tác
 
-## Git và hoàn tác
-
-Main duy nhất; tree sạch mới pull --ff-only; xác nhận ownership/lock trước sửa, stage đúng file và meta, kiểm diff/secret/license, commit, kiểm remote rồi push khi đủ quyền. Có remote mới thì bảo toàn thay đổi và phối hợp Trug-Kin; không reset/clean/restore/force/branch phụ. Chỉ Trug-Kin tích hợp Investigation; MeDoon33 giữ UI/audio/narrative, anvodangiu giữ môi trường/model/material/animation.
-
-Backup/hash/diff trong evidence TeamBaseline_20261202/documentation-manifest.json (không public). Phục hồi đúng file từ backup đã kiểm hash, giữ bản mới riêng trước khi chép; đối với scene thoát Play/đóng scene trước rồi mở lại kiểm. Không dùng reset/clean/restore. Không hoàn tác GitHub bằng đóng/xóa hàng loạt: dùng snapshot issues-before và đối chiếu từng thay đổi, giữ lịch sử.
+Evidence `LocalPreviewEvidence/Baseline105_20261203`: source-change/source-v2 manifests, documentation backup, lfs-current, console-classification, engine-audit-a/b và receipts. Một audit vượt client deadline60s nhưng original nonce hoàn tất; đã kiểm ack/bytes/SHA, không replay. Một helper hash ghi đè prior final receipt ở TeamBaseline_20261202; ghi evidence-path-incident.json, original source hash baselines không đổi, không coi receipt mới là bằng chứng lịch sử cũ. Raw inbox/native snapshots vẫn giữ.
+Phục hồi đúng file từ backup sau xác minh SHA, giữ bản mới riêng; scene/asset đóng trước khôi phục, mở lại/compile/test. Không reset/clean/restore. Không hoàn tác remote bằng force; phối hợp N1 dùng commit bổ sung. Không chỉnh project nguồn/.git dùng chung.

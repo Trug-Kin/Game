@@ -1,26 +1,36 @@
-## Kiểm public bổ sung — dữ liệu đường dẫn máy cá nhân
+# Known Issues hiện hành — 03/12/2026
 
-`Assets/Scripts/Editor/ConRoiR29Inventory.cs:10` có đường dẫn người dùng cục bộ được xác minh bằng đọc source. Chưa chỉnh code trong lượt baseline; cần Trug-Kin xử lý dữ liệu máy cá nhân và kiểm lại trước public. Không đăng giá trị đường dẫn vào Issue. Đây là gate privacy riêng với asset license và spoiler history; Issue#105. Không gọi regex secret của48tài liệu là kiểm secret/privacy toàn game.
+Cập nhật 03/12/2026 — lượt giải quyết #105. **Chủ đã duyệt repository Public và công khai cốt truyện/đáp án cùng lịch sử commit. Blocker spoiler đã gỡ.** Quyền asset/chi phí LFS, dependency đầy đủ và clone sạch là điều kiện riêng.
 
-# Known Issues và technical debt
+Main từ xa đã được tạo bằng push hợp lệ tại `4b10d3c3f7178a20af6866c90f4360cecae95917`; đó chỉ là tài liệu/workflow. Commit cập nhật này cũng không chứa Assets/Packages/ProjectSettings. **Baseline Unity chưa phát hành; #105 vẫn OPEN.**
 
-Cập nhật 02/12/2026. Phân loại sản phẩm tách riêng PASS kỹ thuật. Canon hiện hành: GDD v3.7; nội dung mở rộng dưới đây chưa thay canon.
+| Phạm vi | Trạng thái / tái hiện / xử lý | Issue |
+|---|---|---|
+| Public spoiler | RESOLVED theo chủ duyệt public nội dung/history. Không tự đổi visibility. | #105 |
+| Inventory user path | FIXED LOCAL: ConRoiR29Inventory output dùng OS Temp; compile/native hiện hành đạt; tool export cũ NOT RUN. | #105 #2 |
+| Asset rights | BLOCKED: source/derivation UNKNOWN,9CC0 được xác minh; không tự cho license toàn package. | #12 #105 |
+| LFS/capacity | PARTIAL:17path/preflight200; quota/zero-cost chưa rõ; D chưa đủ clone/import. | #105 |
+| Inspector exceptions | OPEN:92error hiện tại,3message/2stack families Editor stale Inspector; không errorCS trong full log. Không clear/filter. | #34 #74 |
+| Dependency toàn project | PARTIAL:10Settings GUID unresolved và400serializedrefs ở5legacy/config asset; main scene live0missing/broken không chứng minh toàn project. | #2 #105 |
+| .blend import/setup | UNKNOWN: Model.blend dùng scene r92 và4Editor callers; cần Blender/setup/quyền gốc, không tự bỏ. | #12 #105 |
+| Editor/runtime | PARTIAL: FullCaseSandboxPanel.DrawPreviewUI/Visual còn gameplay IMGUI/fixed viewer; PreviewLocalPlay.Boot composition; view UNITY_EDITOR. | #2 #15 #74 |
+| Naming/namespace | PARTIAL: PreviewLocal,InvestigationV36R107,Mau_*_TEST_ONLY; namespace92 chưa áp. | #16 |
+| T9 route | INCONCLUSIVE: direct target sau T10 từng giữ page; sidebar đúng, chưa sửa ngoài phạm vi. | #79 #35 |
+| Catalog / D | BLOCKED nguồn/review: staging/counter/fall; không fixture/true/23/108 mở gate. | #84 #94 |
+| Ending | Chưa nghiệm thu nội dung; không reviewed/fallChainReviewed. | #94 #96 |
+| SaveLoad | DEFERRED, IO-OPEN-01 OPEN; chỉ RAM, không disk profile. | #73 |
+| Player | BLOCKED WDAC theo lịch sử; build mới NOT RUN, không bypass. | #74 #104 |
+| Import timestamp | Ba message31.469occurrence lịch sử; DB stale sâu INCONCLUSIVE. Không xóa cache/sửa timestamp hàng loạt. | #34 |
+| Art/UI/audio/perf | PARTIAL; chưa art final/mixer/FPS Player; proposal giữ PROPOSED. | #4 #9 #10 #95 |
 
-| Mã / phạm vi | Trạng thái / cách tái hiện | Vị trí / hướng xử lý | Issue |
-|---|---|---|---|
-| BASELINE-PUBLIC | BLOCKED: remote chưa có main/game; lịch sử local chứa chi tiết vụ án | Owner quyết định quyền public history; không tự visibility/rewrite | #105 |
-| ASSET-RIGHTS/LFS | BLOCKED:5.473 payload chưa rõ nguồn;17 lớn/4>100MiB; quota chưa rõ | AssetLicenseManifest/LargeAssetManifest; duyệt theo package, không cắt dependency | #12 #105 |
-| EDITOR-BOUNDARY | REWORK REQUIRED: gameplay qua UNITY_EDITOR, không chứng minh Player | FullCasePreviewPanel.cs / FullCaseSandboxPanel; PreviewLocalPlay.Boot; tách composition khỏi chức năng theo lát | #2 #15 #74 |
-| IMGUI-REMAINING | PARTIAL: inspection/phone/inventory/journal/dialogue/cipher/comparison/pause/travel/ending vẫn legacy | FullCaseSandboxPanel.DrawPreviewUI/Visual; dựng uGUI và fixed viewer tay, parity trước retire | #21 #23–26 #30 #31 #71 |
-| CAMERA-VIEWER | REWORK REQUIRED: Visual tạo PreviewRenderUtility camera/light/material, fallback cube | Fixed viewer phải có authored camera/light/reference; clone model động cần giải thích lifecycle | #15 #24 #71 |
-| NAMESPACE-NAMING | PARTIAL: namespace92 chưa áp; PreviewLocal/V36R107/TEST_ONLY còn | NamingMigration và inventory mới; dependency nhỏ, GUID/schema giữ | #16 |
-| T9-PAGE-ROUTE | INCONCLUSIVE: checkpoint thấy target Page mở sau T10 có thể giữ Session.page T10; sidebar đúng | Reproduce nguồn target thật, so page và observation; chưa sửa khi chưa kiểm lại | #79 #35 |
-| UI-FOCUS-ESC | FAIL lượt thao tác claims-native-c sau modal focus rỗng; guard route sau đạt | Giữ failed artifact, reproduce mất focus; không quy thành validator regression | #19 #49 |
-| CONSOLE-INSPECTOR | OPEN: tích lũy GameObjectInspector.m_Targets/SerializedObjectNotCreatableException | Không Clear/filter/restart để che; tách khỏi C# compile; đọc log theo timestamp | #34 #74 |
-| IMPORT-TIMESTAMP | INCONCLUSIVE sâu:31.469 occurrence/3 message lịch sử, không31.469 lỗi độc lập | InteractionTarget31425,ActorPresentation24,InvestigationRamTests20; targeted3 đã giữ hash; không xóa Library | #34 |
-| IO-OPEN-01 | OPEN; SaveLoad đĩa khóa | Không retry/replay/profile IO; chỉ RAM; duyệt riêng trước triển khai | #73 |
-| PLAYER-WDAC | BLOCKED theo lịch sử3077/3033,0xc0e90002 | Chủ chọn Player hợp lệ, không disable/bypass Application Control | #74 #104 |
-| D-CONTENT/ENDING | BLOCKED nội dung; gate chốt hỏng gián đoạn INCONCLUSIVE | Không bật reviewed/fallChainReviewed hoặc tự grant/chỉnh grader để đạt | #84 #94 #96 |
-| AUDIO/PERF/ART | PARTIAL/NOT RUN: chưa mixer; không Player FPS; map chưa photoreal | Cue/rights, reference chuẩn và số đo cùng cảnh/phần cứng trước/sau | #9 #10 #32 #95 |
+## Dependency bằng chứng mới
 
-T4/T5 listener và T9/T10/claims renderer đã xử lý đúng phạm vi, không tiếp tục liệt kê như chưa làm. Các scene phụ chỉ Edit refs; override/prefab toàn project chưa kiểm hết. Build mới NOT RUN; build cũ không phải Player PASS. Source lock/scene cuối theo receipt kết thúc.
+AssetDatabase: Investigation có4.736dependencies; static check scene closure không có GUID không giải quyết/file thiếu, duplicate GUID0; Assets thiếu meta0. Đây chưa là clone/import proof. Kiểm mở rộng ProjectSettings thấy10GUID không resolve:2m_configObjects cũ trong EditorBuildSettings và8resource VFXManager; chưa thay Settings/package. Static toàn Assets có400reference không resolve ở5asset:2HDRP default resources (dormant),2Renderer.asset chứa APV debug resources obsolete và DefaultVolumeProfile có4custom/test script GUID cũ. Profile live có19component hợp lệ/null0 do VolumeProfile.OnEnable lọc null trong RAM; serialized orphan vẫn còn. Không gọi toàn project sạch/broken-reference0. Giữ nguyên profile/pipeline, không dùng YAML/script để xóa dấu vết; cần phân loại/cleanup thủ công theo phạm vi được phép và xác minh clean import.
+
+Assets/Art/Models/Model.blend được JourneyPresentation_v48_r92 tham chiếu và có bốn caller Editor lịch sử; không được kết luận unused hoặc xóa chỉ vì Investigation không dùng trực tiếp. Import .blend có dependency công cụ Blender cần xác minh/setup trên máy clone. Registry/builtin package lock có54entries, không file:/git: package ngoài repo; package resolution sạch chưa chạy.
+
+## Kiểm mới
+
+API T9/B4/RAM mới30/15/4 PASS, output `708cfa4d30f94489a0e0d03c3e3a2016`. Native T4/T5 mới PASS nguồn thật, thiếu/sai/đúng/lặp/mở lại và hai chu kỳ disable/enable; phone nguồn E/modal/close PASS. UI16 mới16/16 PASS, nonce `mg_08807f6727514060a97d6e506a5688f7`, có T9.return và cách ly T10. Esc/pause/resume kiểm bằng input thật PASS. Scene sau kiểm Edit Mode/dirty=false/missing0/broken0 trong scene chính. Native/full Player khác với API; build mới NOT RUN, Player BLOCKED theo WDAC lịch sử, không bypass.
+
+Sau các domain reload, Console hiện 92errors/164warnings/81logs. 92error entries gồm {"MissingReferenceException: The variable m_Targets of Editor doesn't exist anymore.": 12, 'SerializedObjectNotCreatableException: Object at index 0 is null': 69, "MissingReferenceException: The variable m_Targets of GameObjectInspector doesn't exist anymore.": 11}. Stack đều thuộc GameObjectInspector/Editor.CreateSerializedObject khi Inspector reload; không có `error CS` trong toàn log đã đọc. Không mặc định mọi lỗi vô hại; giữ Known Issue Editor và bằng chứng trước/sau. UI16 có88errors trước/sau không tăng; reload sau đó tăng4. Không Clear/filter.

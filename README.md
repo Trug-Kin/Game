@@ -1,3 +1,9 @@
+# Trạng thái repository — 03/12/2026
+
+Public đã được chủ duyệt, bao gồm thiết kế/cốt truyện và lịch sử commit. Main hiện mới có Docs/workflow; chưa có Assets/Packages/ProjectSettings nên **chưa phải baseline Unity có thể clone chơi**. Xem Issue#105 và Docs/Production/Handoff.md. Chưa đóng105 khi chưa có game push và clean clone bằng Unity6000.6.2f1/URP.
+
+---
+
 ## Quy trình nhóm — baseline 03/12/2026
 
 Project chính thức D:/ConRoi_Game, Unity6000.6.2f1 URP, main duy nhất. Đọc Docs/Production/Handoff.md và Issue#1. Game baseline chưa push; không coi tài liệu/Issue là project clone được. Trug-Kin tích hợp scene/gameplay, MeDoon33 giữ UI/UX/narrative/audio, anvodangiu giữ environment/3D/animation assets. Chỉ một owner chỉnh mỗi scene/prefab và không hai người chỉnh Investigation.
