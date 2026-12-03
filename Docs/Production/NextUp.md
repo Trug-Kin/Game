@@ -14,18 +14,18 @@ Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; depend
 
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| FIRST / PARTIAL | P2-001 / [#4](https://github.com/Trug-Kin/Game/issues/4) | Có UIUXGuide nền; chưa có commit/branch/PR bàn giao riêng của N2 trên remote | Typography/màu/spacing/state cụ thể, một màn điều tra mẫu; không chờ gameplay hoàn tất |
+| FIRST / WAITING REVIEW PR119 | P2-001 / [#4](https://github.com/Trug-Kin/Game/issues/4) | PR119 (docs/4-ui-style-guide) của N2 đã bàn giao UIUXGuide/màn mẫu, WAITING REVIEW; chưa coi đã nghiệm thu/merge | Typography/màu/spacing/state cụ thể, một màn điều tra mẫu; không chờ gameplay hoàn tất |
 | PARALLEL / PARTIAL | P2-002 / [#9](https://github.com/Trug-Kin/Game/issues/9) | Có AudioDirection/cue mẫu; chốt thiết kế độc lập | Âm mô hình vs hiện trường, routing/độ rõ/license và kiểm nghe đúng scope; không tự làm Mixer #42 |
-| NEXT / READY thiết kế | P2-003 / [#7](https://github.com/Trug-Kin/Game/issues/7) | Sau draft #4, soft #13 | Wireframe/flow normal-empty-error-back/cancel/pause, walkthrough; tích hợp prefab chờ contract #13/#18 |
+| NEXT / READY thiết kế | P2-003 / [#7](https://github.com/Trug-Kin/Game/issues/7) | Draft #4 đã có ở PR119, T4/T5 #13 có trên main; được làm wireframe thiết kế, tích hợp chờ artifact tương ứng | Wireframe/flow normal-empty-error-back/cancel/pause, walkthrough; tích hợp prefab chờ contract #13/#18 |
 
-N2 chỉ sửa UI/audio/narrative đúng path Issue; không validator hoặc scene Investigation. Tạo branch theo #4/#9/#7, push PR; Trug-Kin review/merge. Báo SHA/field/event cần nhận, không giả prefab chưa tồn tại.
+N2 nhận folder UI prefab thật `Assets/_Game/UI/Prefabs` (README/meta); đăng ký lock từng file, không lưu scene reference trong prefab asset. N2 chỉ sửa UI/audio/narrative đúng path Issue; không validator hoặc scene Investigation. Tạo branch theo #4/#9/#7, push PR; Trug-Kin review/merge. Báo SHA/field/event cần nhận, không giả prefab chưa tồn tại.
 
 ## anvodangiu — Người 3
 
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
 | FIRST / PARTIAL | P3-002 / [#10](https://github.com/Trug-Kin/Game/issues/10) | Giữ15 reference/mục tiêu URP/gap analysis đã đạt; không viết lại guide | Chỉ bổ sung ảnh greybox đối chiếu mục tiêu, cùng góc/điều kiện/camera và giới hạn; không đổi scene tích hợp |
-| NEXT / PARTIAL, WAITING DEPENDENCY | P3-004 / [#33](https://github.com/Trug-Kin/Game/issues/33) | Giữ ca31f58 art/export; chờ component/Layer/anchor/event #13 và IDs #18 | Phiếu metadata/license và prefab dựng tay đã kiểm; N1 tích hợp; không đóng chỉ vì có draft |
+| NEXT / PARTIAL, WAITING DEPENDENCY | P3-004 / [#33](https://github.com/Trug-Kin/Game/issues/33) | PR118 đã đồng bộ T4/T5 contract từ f339985, WAITING REVIEW; giữ ca31f58 art/export, các module/anchor và prefab còn chờ | Nhận/review PR118; phiếu metadata/license và prefab dựng tay vẫn cần kiểm, N1 tích hợp, #33 chưa đóng |
 | PARALLEL / IN PROGRESS (Draft PR117) | P3-031 / [#98](https://github.com/Trug-Kin/Game/issues/98) | Draft PR117 đã push phần chuẩn bị #98; Art Bible17 đủ bàn giao,95 là đầu vào đo chưa có | Chuẩn bị đúng gói vật liệu/nguồn/texel-density và đề xuất mẫu; chưa thay scene/material/nâng cấp hoặc tuyên bố tối ưu trước baseline #95 và gate liên quan |
 | WAITING DEPENDENCY | P3-006 / [#54](https://github.com/Trug-Kin/Game/issues/54) | Contract #33 chưa nghiệm thu | Chỉ nhận dựng greybox sau artifact gate, không coi READY chuẩn bị là READY tích hợp |
 

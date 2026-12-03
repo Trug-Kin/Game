@@ -6,6 +6,8 @@ PR113 merge commit `f33998559ee5f8c1e7c29070b617e17a305594da`, runtime `a28b3f8`
 
 #2 COMPLETED/CLOSED sau hậu kiểm main, phạm vi kiến trúc tối thiểu đúng checklist; production composition/IMGUI tiếp tục #15/#16. #3 ma trận/lock và thực hành N1 nhận art ca31f58, giữ source N3 và hai PR113/117 khác path đã đạt; đóng qua PR docs/3-runtime-handoff. Không giả thành viên đã setup Unity/SmartMerge hoặc thử prefab. #13 và #18 vẫn OPEN/PARTIAL: T4/T5 đã có contract/source→registry→UI notes thật, module Player/anchor/audio và claims/source còn thiếu không được gọi hoàn chỉnh. #33 giữ art/export đã đạt, prefab/metadata sản phẩm và tích hợp còn chờ; #14 OPEN/PARTIAL không chặn gameplay.
 
+Bàn giao mới: N2 đã gửi PR119 dùng contract T4, N3 đã gửi PR118 nhận contract/layer T4/T5; cả hai chỉ sửa tài liệu của mình, chưa nghiệm thu toàn Issue. Folder Assets/_Game/UI/Prefabs tạo tay, giao MeDoon33 qua README/CODEOWNERS/meta, chưa dựng prefab gameplay mới.
+
 NEXT UP: N1 #13 theo module, #18 song song module đã có; N2 #4 và #9, draft#7 sau draft4; N3 bổ sung ảnh đối chiếu #10, nhận T4/T5 contract để chuẩn bị prefab #33 đúng lock, hoàn thiện/bàn giao Draft PR117 #98. Không giao lại #12/#11/#17/#105. Không sửa Rulesets/quy trình Git, không tải LFS hay thêm chi phí.
 
 
