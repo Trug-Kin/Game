@@ -764,8 +764,9 @@ Owner: **MeDoon33**. Phối hợp: **Trug-Kin** (chốt đường dẫn thư m�
    - Font dùng theo `#5`: `Be Vietnam Pro` (`Text` / `TMP_Text`), `Lora` cho tiêu đề & thân thẻ `Evidence Card`.
 2. **Nguồn & License tài sản `#6` (`$0`, không tài nguyên ngoài chưa rõ quyền):**
    - Toàn bộ **14 icon `.svg` / `.png`** (`Docs/ArtDirection/UI/Icons/*`), **2 khung 9-slice** (`Docs/ArtDirection/UI/Frames/*`) và **ảnh [UIComponentSheet.png](UIComponentSheet.png)** là tài sản **tự thiết kế hoàn toàn cho dự án CON RỐI (`Project-authored`)**, chi phí `$0`, không dùng icon tải mạng chưa rõ license.
-3. **Quy tắc Ownership & Path trước khi đưa vào `Assets/`:**
-   - Tuân thủ `TeamRoles.md` (PR `#120`): hiện **chưa** có thư mục UI production chốt riêng trong `Assets/`, nên toàn bộ file của `#6` được lưu tạm chuẩn hóa trong `Docs/ArtDirection/UI/` (không tự tạo thư mục trong `Assets/` hoặc prefab production khi chưa có xác nhận path từ N1 ở `#3`).
+3. **Quy tắc Ownership & Path khi nhập `Assets/_Game/UI/` (`PR #120` đã merge `main`):**
+   - `PR #120` (`ecaa8cd`) đã mở thư mục `Assets/_Game/UI/Prefabs/` cho `MeDoon33` và giao `CODEOWNERS` (`/Assets/_Game/UI/ @MeDoon33`).
+   - Toàn bộ asset nguồn của `#6` vẫn giữ tại `Docs/ArtDirection/UI/` trong Issue thiết kế này; việc kéo import vào `Assets/_Game/UI/` (ví dụ `Sprites/`, `Fonts/`) để Unity Editor tự sinh `.meta` + 9-slice `Border` sẽ thực hiện thủ công trong Editor ở giai đoạn dựng prefab `#19`–`#31` (không tạo `.meta` bằng script).
 
 ---
 
