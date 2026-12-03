@@ -42,7 +42,7 @@ git push -u origin docs/4-ui-style-guide
 
 Thay tên branch và danh sách file theo công việc thật; không nhập nguyên các placeholder đường dẫn. Không `git add .` thiếu kiểm soát. Không commit Library/Temp/Logs/UserSettings/Build/cache/profile/backup/evidence riêng/secret. Giữ LFS Budget $0; không tải lại toàn bộ payload hoặc migrate LFS trong lượt này.
 
-Mở PR vào main bằng GitHub, điền template đầy đủ; WIP giữ Draft. Ghi Issue liên quan, không tự dùng từ khóa đóng Issue khi chưa nghiệm thu. Tác giả không tự approve. Yêu cầu ít nhất một thành viên khác review; thay diff phải duyệt lại. Reviewer kiểm phạm vi, ownership, dependency, naming, reference, kiểm thử/NOT RUN và cách hoàn tác, rồi Approve hoặc Request changes. Không approve chỉ vì Actions xanh.
+Mở PR vào main, điền template; WIP giữ Draft, không tự đóng Issue chưa nghiệm thu. Trug-Kin kiểm soát merge: PR thành viên cần Trug-Kin review/Approve; PR của Trug-Kin được tự merge sau tự kiểm diff/kiểm thử đúng phạm vi và required checks PASS, không cần approval của người khác. Chỉ Trug-Kin quyết định merge main. MeDoon33/anvodangiu vẫn có quyền push branch, tạo/review PR nhưng không tự merge. Trug-Kin đọc staged diff và PR diff, kiểm dependency/ownership/naming/reference/kiểm thử và NOT RUN trước tự merge; không tạo approval giả. PR thành viên phải được duyệt lại khi diff thay đổi. Actions PASS không chứng minh Unity gameplay PASS.
 
 ## Cập nhật branch và xử lý conflict
 
@@ -59,9 +59,9 @@ git merge --no-edit origin/main
 
 ## Trước và sau merge
 
-Trước merge: branch tích hợp main hiện tại; staged diff đúng scope, metadata/GUID đúng, Actions thành công, conversation đã giải quyết, review thật còn hiệu lực. Unity PR kiểm compile/Console, Hierarchy/Inspector, UnityEvent, prefab override, missing script/broken reference và gameplay đúng phạm vi. Build/Player báo riêng; PR docs không giả lập gameplay PASS. Không Clear Console để che lỗi.
+Trước merge: branch tích hợp main hiện tại; staged diff đúng scope, metadata/GUID đúng, Actions thành công, conversation đã giải quyết, review của Trug-Kin còn hiệu lực cho PR thành viên; PR Trug-Kin có self-review đúng phạm vi. Unity PR kiểm compile/Console, Hierarchy/Inspector, UnityEvent, prefab override, missing script/broken reference và gameplay đúng phạm vi. Build/Player báo riêng; PR docs không giả lập gameplay PASS. Không Clear Console để che lỗi.
 
-Merge bằng **Create a merge commit** sau khi đủ tiêu chí. Main có PR bắt buộc, một approval, dismiss stale approvals, conversation resolution, áp dụng admin, không force/delete/bypass; không yêu cầu linear history hoặc CODEOWNER review toàn repo. Required status check chỉ bật sau khi workflow thật thành công. Trong chuyển đổi, PR cấu hình vẫn phải có người khác review; không tự merge trước protection để né duyệt.
+Merge bằng **Create a merge commit** khi đủ tiêu chí. Ba Ruleset active cùng áp dụng main: **MAIN QUALITY GATE** không bypass (PR, Lightweight checks strict, conversation resolution, không force/delete); **MAIN REVIEW GATE** yêu cầu một approval cho thành viên, dismiss stale approvals, không CODEOWNER approval toàn cục; **MAIN MERGE OWNERSHIP** Restrict updates. Chỉ RepositoryRole admin5, hiện chỉ Trug-Kin, có ngoại lệ For pull requests only ở Review Gate và Merge Ownership. Không Always allow, không ngoại lệ Quality Gate. Branch Protection cũ đã gỡ sau khi ba gate mới active/được xác minh; không yêu cầu linear history. GitHub đếm approval hợp lệ, còn quy trình bắt Trug-Kin review/Approve PR thành viên trước khi chính Trug-Kin merge; không tự suy approval của thành viên khác là Trug-Kin đã review.
 
 Sau merge: người tích hợp xác nhận SHA main, mở Unity và smoke test đúng phần thay đổi. Ghi kết quả vào PR/Issue rồi mới đóng Issue đủ nghiệm thu. Tree sạch thì về main:
 
@@ -90,11 +90,11 @@ Thay đường dẫn executable theo Unity 6000.6.2f1 thực tế của từng m
 
 Workflow `PR hygiene`, job `Lightweight checks`, chạy `pull_request` trên Ubuntu tiêu chuẩn với `contents: read`, không secrets/Unity/license/service trả phí, checkout `lfs: false`. Kiểm branch, các mục PR, added-line whitespace/conflict marker, JSON/asmdef thay đổi, asset/meta mới/xóa và GUID mới trùng. Không coi lỗi baseline không liên quan là lỗi mới; không quét history/vendor/binary mù quáng. Không chứng minh authoring thủ công hay gameplay bằng text checks. Không upload artifact/cache.
 
-Repository đang public; standard hosted runner dùng miễn phí. Nếu đổi visibility hoặc runner, kiểm lại billing trước khi chạy; giữ LFS Budget $0. Không bật required check cho đến khi xác minh run thật thành công; nếu GitHub chặn workflow mới trước merge, báo WAITING thay vì bypass review.
+Repository đang public; standard hosted runner dùng miễn phí. Nếu đổi visibility hoặc runner, kiểm lại billing trước khi chạy; giữ LFS Budget $0. Không bật required check cho đến khi xác minh run thật thành công; nếu GitHub chặn workflow mới trước merge, báo WAITING thay vì bypass Quality Gate.
 
 ## Bàn giao chuyển đổi
 
-- Trug-Kin: bảo toàn `feature/2-runtime-contract`, [Draft PR #113](https://github.com/Trug-Kin/Game/pull/113); chưa phát triển gameplay tiếp hoặc merge WIP. PR `docs/14-git-workflow` riêng chờ người khác review.
+- Trug-Kin: bảo toàn `feature/2-runtime-contract`, [Draft PR #113](https://github.com/Trug-Kin/Game/pull/113); chưa phát triển gameplay tiếp hoặc merge WIP. PR #114 đã merge; PR #115 cập nhật chính sách Technical Lead, được Trug-Kin tự merge khi Quality Gate đạt.
 - MeDoon33: dùng `docs/4-ui-style-guide` hoặc branch phù hợp #4; #9 độc lập; #7 sau draft #4. Prefab tích hợp vẫn chờ contract module #13/#18.
 - anvodangiu: năm commit #12/#10/#11/#17/#33 trên main được giữ nguyên; công việc mới đi branch theo Issue. Draft #33 không đồng nghĩa contract tích hợp đã nghiệm thu.
 
@@ -108,3 +108,17 @@ SmartMerge cục bộ: PASS với executable Unity6000.6.2f1; fixture prefab bi�
 Checker: PASS 9 ca end-to-end biệt lập (PR hợp lệ, branch sai, thiếu mục PR, thiếu meta, GUID bị đổi, GUID mới trùng, JSON lỗi, marker/whitespace mới, xóa meta còn asset). Ca hợp lệ có lỗi whitespace/GUID trùng sẵn trong baseline để kiểm không báo lỗi không liên quan. Actions thực tế đã PASS trên PR #114 (run47053481804); Lightweight checks đã là required check strict trên main.
 
 Lượt này không chạy hồi quy gameplay/Build/Player mới. PR #114 đã được review thật và merge; CODEOWNERS/template/workflow đã có trên main. #14 còn mở cho xác nhận setup/test SmartMerge và bàn giao trên máy thành viên; không suy setup từ approval tài liệu.
+
+
+## Technical Lead merge control — quyết định hiện hành
+
+| Tình huống | Trug-Kin | MeDoon33 / anvodangiu |
+|---|---|---|
+| Push branch theo Issue / tạo PR / review PR | ALLOWED | ALLOWED |
+| Merge main khi checks PASS, không conflict, conversation đã giải quyết | ALLOWED, kể cả PR của mình không cần người khác Approve | DENIED bởi Restrict updates |
+| Merge khi required checks FAIL | DENIED, Quality Gate không bypass | DENIED |
+| Push trực tiếp / force push / xóa main | DENIED | DENIED |
+
+Đây là audit cấu hình và quyền; không giả đăng nhập thành viên hoặc thử push phá hoại. Ngoại lệ admin chỉ ở hai Ruleset review/update và chỉ qua PR. Tại thời điểm kiểm Trug-Kin là admin duy nhất; nếu sau này thêm admin, phải rà lại ngoại lệ vì vai trò admin5 cũng được hưởng quyền này. Repository public hỗ trợ branch Rulesets trên GitHub Free; không dùng push ruleset trả phí hoặc nâng plan.
+
+#14 vẫn PARTIAL nếu setup máy thành viên chưa nghiệm thu; không cần chờ xác nhận SmartMerge của hai thành viên để tiếp tục gameplay khi có lượt phát triển được giao riêng. Lượt Technical Lead merge control này chỉ cấu hình/docs; không phát triển hoặc merge Draft #113. Naming/ownership/Unity authoring thủ công và ngoại lệ Blender giữ nguyên.

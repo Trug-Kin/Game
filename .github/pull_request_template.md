@@ -51,6 +51,6 @@
 - [ ] Gameplay liên quan đạt kiểm thử — hoặc N/A có lý do.
 - [ ] Build/Player ghi riêng khi áp dụng; không suy từ Editor/Actions.
 - [ ] Không commit cache/profile/backup/secret.
-- [ ] Có review của người khác còn hiệu lực.
+- [ ] PR thành viên: Trug-Kin đã review/Approve; PR Trug-Kin: đã tự kiểm diff/kiểm thử đúng phạm vi. Chỉ Trug-Kin merge, required checks PASS.
 
 Áp dụng theo loại nhiệm vụ; PR tài liệu không giả lập gameplay PASS. Chưa đủ nghiệm thu giữ Draft.
