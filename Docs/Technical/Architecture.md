@@ -1,6 +1,6 @@
 # Kiến trúc hiện hành — lát T4/T5 và investigation binding
 
-Phiên sản xuất 03/12/2026, #2/#13; branch `feature/2-runtime-contract`, nền `b1f6f84`. Các kết quả bên dưới chỉ áp dụng module đã kiểm, không công nhận toàn game hoặc Player sẵn sàng.
+Phiên sản xuất 03/12/2026, #2/#13; PR113 đã merge `f33998559ee5f8c1e7c29070b617e17a305594da`, nền WIP `b1f6f84`. #2 đã nghiệm thu/đóng cho sơ đồ, ranh giới/API và lát chuyển tối thiểu; #13 còn PARTIAL theo module. Các kết quả bên dưới chỉ áp dụng module đã kiểm, không công nhận toàn game hoặc Player sẵn sàng.
 
 ## Luồng component và state
 
@@ -44,7 +44,7 @@ Các script gameplay nêu trên thuộc assembly mặc định `Assembly-CSharp`
 
 ## Phần tiếp theo đã giới hạn
 
-#15 tiếp tục production composition và đường presentation còn Editor; #16 tiếp tục namespace/menu/tên legacy theo nhóm caller; không kéo toàn debt vào lát #2 này. HUD/prompt/pause/phone/journal/inspection Player còn PARTIAL. #13 chốt contract theo module thực, #18 chốt source→registry→UI khi có receipt native. Chưa đủ kiểm thì #2/#13 giữ OPEN; Windows build và Player phải báo riêng, Actions không thay gameplay.
+#15 tiếp tục production composition và đường presentation còn Editor; #16 tiếp tục namespace/menu/tên legacy theo nhóm caller; không kéo toàn debt vào lát #2 này. HUD/prompt/pause/phone/journal/inspection Player còn PARTIAL. #13 chốt contract theo module thực, #18 chốt source→registry→UI khi có receipt native. #2 đã đạt phạm vi tối thiểu, #13 giữ OPEN cho contract module còn thiếu; Windows build và Player báo riêng, Actions không thay gameplay.
 
 Bằng chứng phiên: `LocalPreviewEvidence/Production02_20261203_164129` (local, không commit backup). API mới T9/B4/RAM 30/15/4 PASS; UI16 PASS sau adapter readiness; native T4/T5 PASS (thiếu/sai/đúng/lặp, nguồn thật/quyền, hai vòng disable/enable); T9.return/pause/Esc/P và T10 notes-isolation PASS. Windows build mới PASS 0 lỗi/31 cảnh báo; Player NOT RUN. Lần UI gọi trước bind và lần chọn sai bộ lọc Hierarchy giữ nguyên log FAIL, không replay command/nonce.
 
