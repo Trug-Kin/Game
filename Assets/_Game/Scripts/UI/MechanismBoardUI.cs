@@ -10,7 +10,7 @@ namespace ConRoi.UI
     // Editor-bound composition remains a separate migration task.
     public sealed class MechanismBoardUI : MonoBehaviour
     {
-        public PreviewLiveMechanismBinding Context;
+        public ConRoi.Investigation.InvestigationSessionBinding Context;
         public GameObject Panel;
         public Text Selection, Report;
         public RectTransform Diagram, Door;

@@ -16,7 +16,7 @@ namespace ConRoi.PreviewLocal
         {
             if(state!=PlayModeStateChange.ExitingEditMode ||
                 SceneManager.GetActiveScene().path!=PreviewLocalEditor.ScenePath ||
-                !UnityEngine.Object.FindAnyObjectByType<PreviewLiveMechanismBinding>())return;
+                !UnityEngine.Object.FindAnyObjectByType<ConRoi.Investigation.InvestigationSessionBinding>())return;
             string key="functional_v1_"+Guid.NewGuid().ToString("N");
             SessionState.SetString("PreviewLocal.RouteProfile",key);
             SessionState.SetString("PreviewFunctional.FreshProfile",key);

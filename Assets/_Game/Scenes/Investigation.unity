@@ -18822,7 +18822,7 @@ GameObject:
   - component: {fileID: 32535529}
   - component: {fileID: 32535530}
   m_Layer: 0
-  m_Name: T4_RepairMatch
+  m_Name: PuppetComparison
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -18867,8 +18867,8 @@ MonoBehaviour:
   CloseButton: {fileID: 926993297}
   Feedback: {fileID: 560712217}
   RepairCard: "Th\u1EBB bu\u1ED5i s\u1EEDa: r\u1ED1i s\xE2n kh\u1EA5u l\u1EDBn R-12. \u0110\u1ED1i chi\u1EBFu v\u1EDBi d\xE2y treo c\xF2n \u1EDF v\u1ECB tr\xED s\u1EEDa v\xE0 nh\xE3n R-12. R-03 l\xE0 r\u1ED1i t\u1EADp c\u1EE7a x\u01B0\u1EDFng."
-  Host: {fileID: 1127010867}
-  Context: {fileID: 1127010869}
+  GameplayHost: {fileID: 1127010867}
+  InvestigationBinding: {fileID: 1127010869}
   ValidatedMatch:
     m_PersistentCalls:
       m_Calls: []
@@ -72656,8 +72656,8 @@ MonoBehaviour:
   ZoomButton: {fileID: 282534520}
   PlaceButton: {fileID: 1462547932}
   CloseButton: {fileID: 87082700}
-  Host: {fileID: 1127010867}
-  Context: {fileID: 1127010869}
+  GameplayHost: {fileID: 1127010867}
+  InvestigationBinding: {fileID: 1127010869}
   Fabric:
     Root: {fileID: 1701542120}
     Target: {fileID: 1256509642}
@@ -653884,6 +653884,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cba001b3d8e4d1c4493725797099d1cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConRoi.PreviewLocal.FunctionalIntegration.PreviewLiveMechanismBinding
+  GameplayHost: {fileID: 1127010867}
   Configuration: {fileID: 1127010866}
   Parameters: {fileID: 11400000, guid: 0b76206c9fe372443bd5bc54680396e3, type: 2}
   NotesView: {fileID: 308536694}

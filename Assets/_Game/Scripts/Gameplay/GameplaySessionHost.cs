@@ -1,4 +1,3 @@
-#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,7 +24,21 @@ namespace ConRoi.Core
         public int RayInteractions {get;private set;}
         public Vector2 LastPointer {get;private set;}public int PointerEvents {get;private set;}public int KeyEvents {get;private set;}
         object context;string location="";bool initialized;
-        public void Initialize(FullInvestigationRuntime runtime){Runtime=runtime;Runtime.Changed+=Refresh;initialized=true;Refresh();}
+        public bool IsConfigured => Movement && Movement.controller && Look && Eye;
+        public bool IsInitialized => initialized;
+        // Logic-only initialization of existing Inspector-authored objects.
+        // The remaining Editor composition supplies the runtime and delegates.
+        public void Initialize(FullInvestigationRuntime runtime)
+        {
+            if (runtime == null) throw new ArgumentNullException(nameof(runtime));
+            if (!IsConfigured)
+                throw new InvalidOperationException("Gameplay host requires Movement (with controller), Look and Eye assigned in the Inspector before initialization.");
+            if (Runtime != null) Runtime.Changed -= Refresh;
+            Runtime = runtime;
+            Runtime.Changed += Refresh;
+            initialized = true;
+            Refresh();
+        }
         void Refresh(){if(!initialized)return;bool reset=context!=Runtime.DataContext||location!=Runtime.Location;context=Runtime.DataContext;location=Runtime.Location;
             foreach(var z in Zones)z.Value.SetActive(KeepZoneGeometryVisible||z.Key==location);
             var local=new HashSet<string>(Runtime.GetLocalEvidence().Select(e=>e.id));
@@ -45,20 +58,22 @@ namespace ConRoi.Core
             if(Focused&&k!=null&&k.eKey.wasPressedThisFrame){LastWorldKey=Focused.Key;RayInteractions++;Report(Interact(Focused),Focused);}
             if(Visible==null||Visible())Runtime.Advance(Mathf.Min(.1f,Time.unscaledDeltaTime));
         }
-        void Report(FullActionResult result,ConRoi.Interaction.InteractionTarget target=null){var displayed=PresentResult?.Invoke(target,result)??result;LastFeedback=displayed.Message;Feedback(displayed);}
+        void Report(FullActionResult result,ConRoi.Interaction.InteractionTarget target=null){var displayed=PresentResult?.Invoke(target,result)??result;LastFeedback=displayed.Message;Feedback?.Invoke(displayed);}
         public bool KeepZoneGeometryVisible;public bool ExternalUi;public string Profile {get;set;}
         FullActionResult Interact(ConRoi.Interaction.InteractionTarget target){if(target.LocationId!=Runtime.Location)return FullActionResult.Fail("location","chưa nghiệm thu: nguồn không ở khu hiện tại.");
-            switch(target.Action){case ConRoi.Interaction.InteractionAction.Evidence:var r=Runtime.TryCollect(target.StableId);return r.Success?Inspect(target.StableId):r;
-                case ConRoi.Interaction.InteractionAction.Actor:return Talk(target.StableId);
+            switch(target.Action){case ConRoi.Interaction.InteractionAction.Evidence:if(Inspect==null)return FullActionResult.Fail("configuration","Thiếu cấu hình trình bày vật chứng; chưa thu vật.");var r=Runtime.TryCollect(target.StableId);return r.Success?Inspect(target.StableId):r;
+                case ConRoi.Interaction.InteractionAction.Actor:return Talk!=null?Talk(target.StableId):FullActionResult.Fail("configuration","Thiếu cấu hình hội thoại.");
                 case ConRoi.Interaction.InteractionAction.Travel:return Runtime.TryTravel(target.StableId);
                 case ConRoi.Interaction.InteractionAction.Page:Runtime.SetModal(target.Page);return FullActionResult.Ok("chưa nghiệm thu: bàn thao tác nối runtime thật.");
                 case ConRoi.Interaction.InteractionAction.Appointment:return Runtime.TryOpenEndingSummary();default:return FullActionResult.Fail("target","chưa nghiệm thu: binding chưa có.");}
         }
+#if UNITY_EDITOR
+        // Transitional Editor presentation. Never builds fixed runtime UI.
         void OnGUI(){if(!initialized)return;if(Event.current.type==EventType.KeyDown||Event.current.type==EventType.KeyUp)KeyEvents++;if(Event.current.type==EventType.MouseDown||Event.current.type==EventType.MouseUp){LastPointer=Event.current.mousePosition;PointerEvents++;}if(ExternalUi){if(Runtime.Modal!=FullCaseModal.None||Runtime.Paused){var area=new Rect(Screen.width*.215f,Screen.height*.145f,Screen.width*.76f,Screen.height*.70f);GUI.BeginGroup(area);DrawPanel?.Invoke(area);GUI.EndGroup();}return;}GUI.Label(new Rect(12,8,Screen.width-24,45),"chưa nghiệm thu • Play Mode / controller thật + world proxy • WASD, chuột, E; P hồ sơ, Esc đóng/pause; F5/F6 profile riêng");
             if(Runtime.Modal!=FullCaseModal.None||Runtime.Paused){var panel=new Rect(12,55,Mathf.Min(Screen.width-24,1000),Screen.height-70);GUI.Box(panel,GUIContent.none);GUI.BeginGroup(panel);DrawPanel?.Invoke(panel);GUI.EndGroup();}
             else {GUI.Label(new Rect(Screen.width/2-8,Screen.height/2-12,25,25),"+");GUI.Label(new Rect(12,55,Screen.width-24,160),(Focused?"E • "+Focused.Label:"Đến bảng/vật/NPC, nhìn tâm vào collider trong 3.2 m")+"\n"+(Guide?.Invoke()??"")+"\n"+LastFeedback,new GUIStyle(GUI.skin.label){wordWrap=true});if(DebugIds?.Invoke()==true)GUI.Label(new Rect(12,220,Screen.width-24,45),"DEBUG • location="+Runtime.Location+" • target="+(Focused?Focused.StableId:""));}
         }
+#endif
         void OnDestroy(){if(Runtime!=null)Runtime.Changed-=Refresh;Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
     }
 }
-#endif

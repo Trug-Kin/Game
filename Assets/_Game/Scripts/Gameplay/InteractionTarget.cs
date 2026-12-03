@@ -1,4 +1,3 @@
-#if UNITY_EDITOR
 using UnityEngine;
 namespace ConRoi.Interaction
 {
@@ -12,4 +11,3 @@ namespace ConRoi.Interaction
         public ConRoi.Investigation.V36.R107.FullCaseModal Page;
     }
 }
-#endif

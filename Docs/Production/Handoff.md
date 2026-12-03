@@ -1,5 +1,28 @@
 # Bàn giao nghiệm thu tổng hợp — 03/12/2026
 
+## Production02 — kết quả lát runtime T4/T5, 03/12/2026
+
+Trug-Kin tiếp tục WIP trên feature/2-runtime-contract / PR113, nền b1f6f84; main đã tích hợp 7b62b28. Gameplay host/target WIP cũ được giữ, không viết lại. Đã tách logic T4/T5 khỏi UNITY_EDITOR và chuyển recording vào InvestigationSessionBinding theo source thật; binding đổi tên/di chuyển bằng Project Window, giữ GUID/MovedFrom; GameplayHost gán tay Inspector, root PuppetComparison đổi tên tay. UnityEvent/Button target fileID vẫn giữ. Architecture/IntegrationGuide/TeamRoles chứa ranh giới, API, ownership path thật và ví dụ Inspector.
+
+- PASS mới: T9/B4/RAM 30/15/4, UI16 (biệt lập); native T4 thiếu/sai/đúng/lặp/reopen/R12; T5 nguồn thật/quyền/rotation/zoom/place/reopen và hai vòng disable/enable; không ghi sớm hoặc trùng. T9.return/record-repeat, pause giữ tick, Esc/P; T10 note không đổi grade signature/flags; source→registry→UI chọn từng R03R12/T5.shoe/T5.fabric và note đúng ID PASS; phone E/modal/khóa movement/Esc.
+- Windows Build PASS: đúng Investigation, nonce 0924e5fdb18d4f2ba8546b3d90e7ce1e, 0 lỗi/31 cảnh báo, 68.6s. Player và gamepad phần cứng NOT RUN; CharacterController/WASD và chuột đã kiểm native. Không coi build PASS là gameplay Player PASS.
+- Cuối lượt kiểm: Edit Mode, scene sạch, missing script0/broken reference0. Console mới nhất0errors/32warnings; trước build có diagnostic UI gọi sớm gây1error và cảnh báo lịch sử/reload (195/196); đã lưu log/receipt, không Clear Console thủ công. Các cảnh báo compiler/editor legacy không mở rộng thành audit toàn project.
+- Settings: Unity build tự serialize GraphicsSettings; đã giữ bản phát sinh và trả nguyên byte b1f6f84, Packages/ProjectSettings diff rỗng. Không thay pipeline/version/package hoặc tải LFS.
+- Source locks125/1097/23/73 và GDD SHA giữ nguyên. R-12 illustration layer30 giữ nguyên; evidence.r12 tương tác layer0 giữ nguyên.
+- FAIL của thao tác kiểm được giữ: gọi ui-check trước adapter bound; bộ lọc Hierarchy giữ token khiến chọn không trúng component; một assertion T10 nhầm Media thay vì Reconstruction/page T10. Đã xác định nguyên nhân, dùng nonce/capture mới sau sửa điều kiện; không replay command cũ và không sửa logic để ép PASS.
+
+Bằng chứng local: LocalPreviewEvidence/Production02_20261203_164129, ProductionBaseline/0f0ed24b910e48e78c34761ebaa57f77, WindowsBuild/0924e5fdb18d4f2ba8546b3d90e7ce1e. Backup24file/meta +6tài liệu; before/module-before/docs-before manifests, source-locks-after.json, settings-build-restoration.json. Không commit backup/log/profile/Build.
+
+Hoàn tác: giữ scene ở Edit Mode, đối chiếu hash manifest và chỉ phục hồi nhóm file đã xác minh từ backup (bao gồm script+meta+caller+scene tương ứng); không reset/clean/restore cả tree, không xóa thay đổi người khác. Sau push/merge, sửa qua commit/PR mới, không rewrite lịch sử. Thao tác đổi asset/scene/reference vẫn qua Editor.
+
+Phần chưa nghiệm thu: #3 còn walkthrough nhận prefab/lock trên máy N2/N3; #13 các module Player/composition/inspection anchor/audio callback chưa có phải giữ PARTIAL/PLANNED; #18 source→registry→UI notes T4/T5 đã PASS; còn UI ground claims/source khác và bàn giao người nhận. #15/#16 giữ production composition/IMGUI/legacy naming ngoài lát này. #14 OPEN/PARTIAL không chặn gameplay; IO-OPEN-01 OPEN, D/ending chưa nghiệm thu.
+
+N2 nhận API/field/Button mapping T4/T5 ở IntegrationGuide để thiết kế #4/#7 và cue #9; chưa tự sửa Investigation hoặc validator. N3 giữ nguyên ca31f58 art/export, nhận InteractionTarget/ID/layer và nguồn đã kiểm; prefab #33 vẫn cần receipt tích hợp cụ thể. Draft PR117 #98 của anvodangiu chỉ sửa AssetRequirements, không trùng N1; chưa nghiệm thu/merge ở lượt này.
+
+
+## Checkpoint trước phiên Production02 (giữ lịch sử)
+
+
 Đây là chốt tiến độ, không phát triển gameplay và không có đợt audit toàn project. [NEXT UP](NextUp.md) là lối vào nhận việc; [TaskBreakdown](TaskBreakdown.md) có đủ 112 trạng thái/bằng chứng/đầu ra và dependency. Không đánh số lại hoặc giao lại Issue đã hoàn thành.
 
 ## Kết quả nghiệm thu
