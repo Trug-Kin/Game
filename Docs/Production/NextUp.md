@@ -1,14 +1,12 @@
 # NEXT UP — sau nghiệm thu 03/12/2026
 
-Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; dependency đã hoàn thành chỉ được dẫn làm đầu vào, không giao lại. [TaskBreakdown](TaskBreakdown.md) chứa đủ 112 Issue và kết quả rà; [GitWorkflow](GitWorkflow.md) là quy trình chung. Đã tiếp tục sản xuất lát T4/T5 trên PR113; xem receipt Production02 trong Handoff và contract IntegrationGuide. Không thêm đợt chuẩn bị.
+Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; dependency đã hoàn thành chỉ được dẫn làm đầu vào, không giao lại. [TaskBreakdown](TaskBreakdown.md) chứa đủ 112 Issue và kết quả rà; [GitWorkflow](GitWorkflow.md) là quy trình chung. PR113 đã merge f339985; #2 đã đóng, #3 đóng qua PR receipt ownership và giữ lịch sử/mã tại TaskBreakdown; xem receipt Production02 trong Handoff và contract IntegrationGuide. Không thêm đợt chuẩn bị.
 
 ## Trug-Kin — Người 1
 
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| FIRST / PARTIAL | P1-001 / [#2](https://github.com/Trug-Kin/Game/issues/2) | Tiếp tục nguyên WIP trên feature/2-runtime-contract / Draft PR #113; main mới nhất trước sửa, không làm hết debt #15/#16 | Đã có map/typed bridge, native T4/T5 và build mới PASS; chốt PR/diff và nghiệm thu theo scope, phần Player composition thuộc #15 |
-| PARALLEL / PARTIAL | P1-002 / [#3](https://github.com/Trug-Kin/Game/issues/3) | TeamRoles/CODEOWNERS đã có; chốt path file/prefab thật cho N2/N3, một owner, thực hành bàn giao scene | Ma trận path thật/lock đã ghi; N1 giữ scene, còn walkthrough nhận prefab/receipt N2/N3, không sửa đồng thời |
-| NEXT / PARTIAL | P1-003 / [#13](https://github.com/Trug-Kin/Game/issues/13) | Nhận kiến trúc tối thiểu #2 và ownership #3; không chờ mọi technical debt | T4/T5 có field/action/UnityEvent và native PASS trên branch; nhận draft #33; các module chưa có vẫn PARTIAL/PLANNED, không giả Player-ready |
+| FIRST / PARTIAL | P1-003 / [#13](https://github.com/Trug-Kin/Game/issues/13) | Đã nhận kiến trúc2/ownership3 và T4/T5 main f339985; tiếp tục module còn thiếu, không chờ mọi technical debt | T4/T5 có field/action/UnityEvent và native PASS trên branch; nhận draft #33; các module chưa có vẫn PARTIAL/PLANNED, không giả Player-ready |
 | WAITING DEPENDENCY | P1-005 / [#18](https://github.com/Trug-Kin/Game/issues/18) | Module T4/T5 đã có contract trên branch; UI notes chọn từng observation ID đã PASS; còn claims/source khác và nhận version đã merge | Source→validator→registry→UI, IDs và không cấp sớm/trùng, không đổi schema/rubric |
 | WAITING setup / PARTIAL | P1-004 / [#14](https://github.com/Trug-Kin/Game/issues/14) | Chỉ còn xác nhận SmartMerge trên máy thành viên; không chặn gameplay | Không cấu hình Git lại;34/35 được nhận artifact workflow đã có khi đến phạm vi kiểm |
 

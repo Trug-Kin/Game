@@ -23,7 +23,7 @@ Lock thật đã đăng ở #2/#3/#13: N1 giữ nhóm code/scene trên từ b1f6
 
 Bàn giao view/asset: (1) Issue ghi path + owner đang giữ + SHA nền + phạm vi + người nhận + điều kiện trả lock; (2) người khác gửi yêu cầu thay vì sửa cùng file; (3) commit/PR chứa file+meta, mapping/GUID và receipt test; (4) N1 kiểm phiên bản tích hợp, ghi SHA và kết quả vào Issue; (5) người nhận xác nhận đúng artifact rồi chuyển lock. Nếu cần sửa scene khi đang lock, chờ N1 chuyển quyền rõ, không dùng SmartMerge làm lý do sửa song song.
 
-Thực hành phía N1 đã giữ scene độc quyền, nhận art qua branch mà không ghi đè file N3, giữ GUID/fileID và Button callback qua rename. **Walkthrough nhận prefab thực trên máy N2/N3 chưa có receipt: WAITING**; #3 giữ phần này OPEN, không giả người nhận đã xác nhận. Không chặn thiết kế #4/#9/draft#7 hoặc art chuẩn bị #10/#98 độc lập.
+Thực hành/receipt #3 đã xác minh: N1 nhận nguyên AssetRequirements từ N3 commit ca31f58 (file trên main không đổi), dùng vào IntegrationGuide, giữ cả5commit N3 và scene N1 độc quyền; PR117 N3 sửa AssetRequirements trong khi PR113 N1 sửa nhóm code/scene/docs khác, hai danh sách path không trùng. PR113 merge f339985, hậu kiểm main T4→registry→UI→note PASS, GUID/fileID/Button giữ nguyên. N1 là người nhận xác nhận artifact/version; receipt local ownership-practice-receipt.json. Đây là bài kiểm nhận artifact/lock/không ghi đè thật, đủ phạm vi #3. **Setup/walkthrough prefab trên máy N2/N3 chưa được kiểm**, không giả đã chạy; đó là receipt cho nhiệm vụ sản phẩm tương ứng và #14 setup, không đặt thêm điều kiện máy thành viên để khóa ownership protocol. #3 được đóng sau PR tài liệu receipt này. Không chặn #4/#9/draft#7, #10/#98 độc lập.
 
 
 ## Checkpoint trước phiên sản xuất (giữ lịch sử)

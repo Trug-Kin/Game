@@ -15,7 +15,7 @@ Mỗi sản phẩm: file thực + owner + GUID/meta + dependencies + tên cũ→
 
 ## Component contract T4/T5 — phiên sản xuất 03/12/2026
 
-Phạm vi kiểm là Editor development trong `Assets/_Game/Scenes/Investigation.unity`; **Đã kiểm native Editor T4/T5 trên branch; WAITING merge/receipt người nhận**. Không coi bản contract hoặc UI16 PASS là Player-ready. N1 duyệt logic/reference scene; N2 có thể chuẩn bị view độc lập; N3 giữ nguyên [AssetRequirements](../ArtDirection/AssetRequirements.md) hợp lệ của #33, không viết lại art/export.
+Phạm vi kiểm là Editor development trong `Assets/_Game/Scenes/Investigation.unity`; **Đã kiểm native Editor T4/T5 và merge main tại f339985 (PR113)**. N1 nhận API để dùng/kiểm source→UI thật; N2/N3 nhận field/ID/path để bắt đầu phần độc lập, receipt prefab sản phẩm cụ thể vẫn cần kiểm khi giao. Không coi bản contract hoặc UI16 PASS là Player-ready. N1 duyệt logic/reference scene; N2 có thể chuẩn bị view độc lập; N3 giữ nguyên [AssetRequirements](../ArtDirection/AssetRequirements.md) hợp lệ của #33, không viết lại art/export.
 
 ### Host và bridge
 
