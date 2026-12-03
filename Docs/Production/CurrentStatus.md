@@ -2,7 +2,7 @@
 
 ## Trạng thái sau xử lý PR — 03/12/2026
 
-105 OPEN / 7 CLOSED (trước106/6). #10 COMPLETED qua PR123/1faf686; PR118/b494cc0 nhận partial T4/T5, #33 vẫn OPEN. PR119/121/122 đã REQUEST_CHANGES thực tế; PR117 giữ Draft chờ #95. Xem bảng nghiệm thu và finding ở [Handoff](Handoff.md), nhiệm vụ theo người tại [NEXT UP](NextUp.md). Không giao lại #10 hoặc gọi stack #4/#7/#5/#6 đã nghiệm thu.
+105 OPEN / 7 CLOSED (trước106/6). #10 COMPLETED qua PR123/1faf686; PR118/b494cc0 nhận partial T4/T5, #33 vẫn OPEN. PR124/e119dbc bổ sung inventory9prefab/metadata, #33 vẫn PARTIAL. PR119/121/122/126 đã REQUEST_CHANGES thực tế (#8 còn sửa nhầm Issue14/GDD§14 và diễn giải canon/gate); PR117/125 giữ Draft chờ #95. Xem bảng nghiệm thu và finding ở [Handoff](Handoff.md), nhiệm vụ theo người tại [NEXT UP](NextUp.md). Không giao lại #10 hoặc gọi stack #4/#7/#5/#6 đã nghiệm thu.
 
 #13/#18 tạm dừng theo yêu cầu, không sửa gameplay trong lượt này. #113 đã merge từ trước lượt này tại f339985 (13:17 UTC), không còn Draft. #14 OPEN/PARTIAL do setup máy thành viên, không sửa Rulesets/Git workflow.
 

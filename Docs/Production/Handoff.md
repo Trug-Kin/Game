@@ -13,9 +13,17 @@ Gameplay #13/#18 tạm dừng theo yêu cầu. Chỉ review sản phẩm và đ�
 | [122](https://github.com/Trug-Kin/Game/pull/122) | MeDoon33 / #6, stack #4/#7/#5 | REQUEST_CHANGES; OPEN/PARTIAL | 14 cặp SVG/PNG và hai frame mở được, alpha/kích thước đúng; sheet đã xem. Sửa caption folder #3, shortcut, vai trò merge và dependency. Unity Sprite Editor/9-slice/prefab/TMP/Play NOT RUN. |
 | [117](https://github.com/Trug-Kin/Game/pull/117) | anvodangiu / #98 | COMMENT; giữ DRAFT, OPEN/WAITING #95 | Tiếp nhận chuẩn bị PBR/texel-density/duplicate/kế hoạch; không nghiệm thu số đo toàn asset hoặc tối ưu. Chờ baseline trước chỉnh/xóa texture, kiểm reference/GUID và giữ phần contract mới khi đồng bộ main. |
 
-Mỗi PR được xử lý riêng. #123/#118 có Lightweight checks PASS đúng HEAD, không conflict/unresolved conversation; Trug-Kin Approve trước merge commit qua API bình thường, không bypass. PR121/122 phải tách an toàn hoặc nghiệm thu tuần tự #4→#7→#5→#6; không force/rewrite branch thành viên. Partial dùng Related to; chỉ #10 đủ nghiệm thu và đóng. Review chi tiết và receipt ở từng PR/Issue, không dùng Actions thay Unity/gameplay.
+PR mới phát sinh trong lượt đã được xử lý tiếp:
 
-NEXT UP: N2 sửa #119 trước, song song #9, rồi xử lý #7/#5/#6 theo stack; N3 không làm lại #10/#12/#11/#17, tiếp nhận T4/T5 #33 theo artifact/lock, #98 giữ Draft chờ #95. N1 dừng sau xử lý PR, #14 vẫn PARTIAL do setup máy thành viên. #113 thực tế đã merge trước lượt này (`f339985`, 13:17 UTC); không merge #113 hoặc sửa gameplay trong lượt review.
+| PR | Owner / Issue | Kết quả | Còn thiếu / bước tiếp |
+|---|---|---|---|
+| [124](https://github.com/Trug-Kin/Game/pull/124) | anvodangiu / #33 | APPROVED, MERGED e119dbc57f3ad72f6f38e53d85f490080a1e2c42; #33 vẫn OPEN | Đối chiếu9 GUID/component/layer, ActorPresentation meta và185ledger; inventory khoảng trống, không nghiệm thu prefab production/Inspector/Play. |
+| [125](https://github.com/Trug-Kin/Game/pull/125) | anvodangiu / #99–#103 | COMMENT; giữ DRAFT chờ #95 | Đọc41dòng chuẩn bị; chưa tái đo toàn project. Làm rõ5component missing/sáu tên được dẫn và cấu hình URP chưa mặc định active; xử lý mục6 trùng #117, không chỉnh asset trước baseline. |
+| [126](https://github.com/Trug-Kin/Game/pull/126) | MeDoon33 / #8 | REQUEST_CHANGES; #8 OPEN/PARTIAL | Giữ ma trận/timeline/handoff; sửa nhầm Issue14 Git workflow với GDD§14, tách diễn giải ngày hẹn chưa duyệt, không kết luận chuỗi D đủ khi INCONCLUSIVE. |
+
+Mỗi PR được xử lý riêng. #123/#118/#124 có Lightweight checks PASS đúng HEAD, không conflict/unresolved conversation; Trug-Kin Approve trước merge commit qua API bình thường, không bypass. PR121/122 phải tách an toàn hoặc nghiệm thu tuần tự #4→#7→#5→#6; không force/rewrite branch thành viên. Partial dùng Related to; chỉ #10 đủ nghiệm thu và đóng. Review chi tiết và receipt ở từng PR/Issue, không dùng Actions thay Unity/gameplay.
+
+NEXT UP: N2 sửa #119 trước, song song #9, rồi xử lý #7/#5/#6 theo stack; N3 không làm lại #10/#12/#11/#17, tiếp nhận T4/T5 #33 theo artifact/lock, #98 giữ Draft chờ #95. N2 sửa PR126 #8 song song tài liệu, N3 giữ Draft125 #99–#103 chờ #95. N1 dừng sau xử lý PR, #14 vẫn PARTIAL do setup máy thành viên. #113 thực tế đã merge trước lượt này (`f339985`, 13:17 UTC); không merge #113 hoặc sửa gameplay trong lượt review.
 
 Bảo toàn: backup/hash năm file gameplay+năm.meta và diff trước lượt tại LocalPreviewEvidence/PRReview_20261203_215302; chỉ merge Docs/ảnh, không Assets/Packages/ProjectSettings. Hoàn tác thay đổi đã merge bằng commit/PR sửa có review sau đối chiếu backup, không reset/clean/force/rewrite. Giữ naming/manual Unity; Blender Python/procedural/Geometry Nodes/AI được phép. IO-OPEN-01 OPEN, D/ending chưa nghiệm thu, LFS Budget $0. Không tái dùng kiểm gameplay cũ làm PASS mới.
 
