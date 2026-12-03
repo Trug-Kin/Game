@@ -1,5 +1,34 @@
 # Ownership ba thành viên
 
+## Ownership thực tế cho lát sản xuất #2/#3/#13 — 03/12/2026
+
+Gameplay đã được chủ duyệt tiếp tục; ghi nhận tạm dừng trong các checkpoint cũ bên dưới chỉ là lịch sử. Nền branch `b1f6f84`, main `7b62b28`. Mỗi dòng bao gồm `.meta` tương ứng; danh sách path đã kiểm có thật, không tự cấp quyền sửa cả cây mixed.
+
+| File / scene / prefab thật | Owner chính | Phối hợp / tích hợp / điều kiện bàn giao |
+|---|---|---|
+| `Assets/_Game/Scenes/Investigation.unity` | Trug-Kin | N2/N3 gửi yêu cầu và prefab/metadata qua Issue/PR; chỉ N1 sửa scene, kéo reference và kiểm nhập liệu. Không hai người giữ scene cùng lúc |
+| `_Game/Scripts/Gameplay/GameplaySessionHost.cs`, `InteractionTarget.cs`; `_Game/Scripts/Minigames/Runtime/PuppetComparison.cs`, `PhysicalEvidenceComparison.cs` (đều dưới Assets) | Trug-Kin | N2 dùng action/event theo IntegrationGuide, N3 cấp nguồn/art; không tự sửa validator |
+| `Assets/_Game/Scripts/Investigation/Runtime/InvestigationSessionBinding.cs`, `InvestigationPresentationAdapter.cs`; ba controller `Assets/_Game/Scripts/UI/HypothesisBoardUI.cs`, `MechanismBoardUI.cs`, `ConclusionPanelUI.cs` | Trug-Kin | N2 sửa trình bày theo contract, yêu cầu API mới vào #13, không chỉnh data/grader |
+| Hierarchy `UI/GameCanvas/T4_Panel`, `T5_Panel`, `T9_MechanismBoard`, `T10_HypothesisBoard`, `Claims_Dossier` **trong Investigation** | Trug-Kin giữ file scene; MeDoon33 sở hữu thiết kế/naming UI | N2 giao view bằng prefab độc lập sau khi đăng ký đường dẫn; N1 author tích hợp. Hiện chưa có prefab UI production tách sẵn, không giao path giả |
+| `Docs/ArtDirection/UIUXGuide.md`, `AudioDirection.md`; `Assets/ConRoiGame/Audio` | MeDoon33 | #4/#9 độc lập, #7 sau draft4; chỉ gói/file cụ thể ghi trong Issue, không thêm cue/clip chưa rõ quyền |
+| `Assets/PreviewLocal/Feedback07/Mau_fabric_TEST_ONLY.prefab`, `Mau_coat_TEST_ONLY.prefab` | anvodangiu | #33/#57: art/mesh/PBR/scale; N1 giữ InteractionTarget/ID và scene reference; rename theo Issue, không làm trong lát N1 |
+| `Assets/PreviewLocal/Feedback07/Mau_shoe_TEST_ONLY.prefab`, `Mau_shoecontrol_TEST_ONLY.prefab` | anvodangiu | #33/#58: bảo toàn dấu mòn/khuyết/vân, nguồn/collider và ID do N1 duyệt |
+| `Assets/PreviewLocal/Areas03/Khu_homestay.prefab`, `Khu_garden.prefab`, `Khu_station.prefab`, `Khu_theatre.prefab` | anvodangiu | Nhận từng prefab+meta theo Issue môi trường, không dời chứng cứ/spawn trong Investigation; N1 tích hợp, N2 đề xuất ambience |
+| `Docs/ArtDirection/AssetRequirements.md`, VisualDirection/EnvironmentGuide/PhotorealisticArtBible | anvodangiu | N1 đọc/nhận art contract, không viết lại. Draft PR117 #98 chỉ sửa AssetRequirements; không trùng code/scene N1 |
+| Architecture/IntegrationGuide/Handoff/NextUp và phần ownership của tài liệu chung | Trug-Kin điều phối | Owner gửi yêu cầu hẹp theo Issue, người đang lock tích hợp; tránh sửa đồng thời cùng file |
+
+### Lock đang thực hành và receipt
+
+Lock thật đã đăng ở #2/#3/#13: N1 giữ nhóm code/scene trên từ b1f6f84, mục tiêu typed runtime bridge T4/T5 và contract. Backup/hash 24 file/meta trước nhóm; scene author trực tiếp Editor (gán GameplayHost, đổi root PuppetComparison), không script/YAML dựng cấu trúc. N1 nhận tài liệu art `ca31f58` #33 và giữ nguyên, cùng năm commit N3 trong lịch sử main/branch. Đây là receipt **N3 tài liệu → N1 sử dụng**, không phải xác nhận N2/N3 đã thử prefab mới.
+
+Bàn giao view/asset: (1) Issue ghi path + owner đang giữ + SHA nền + phạm vi + người nhận + điều kiện trả lock; (2) người khác gửi yêu cầu thay vì sửa cùng file; (3) commit/PR chứa file+meta, mapping/GUID và receipt test; (4) N1 kiểm phiên bản tích hợp, ghi SHA và kết quả vào Issue; (5) người nhận xác nhận đúng artifact rồi chuyển lock. Nếu cần sửa scene khi đang lock, chờ N1 chuyển quyền rõ, không dùng SmartMerge làm lý do sửa song song.
+
+Thực hành phía N1 đã giữ scene độc quyền, nhận art qua branch mà không ghi đè file N3, giữ GUID/fileID và Button callback qua rename. **Walkthrough nhận prefab thực trên máy N2/N3 chưa có receipt: WAITING**; #3 giữ phần này OPEN, không giả người nhận đã xác nhận. Không chặn thiết kế #4/#9/draft#7 hoặc art chuẩn bị #10/#98 độc lập.
+
+
+## Checkpoint trước phiên sản xuất (giữ lịch sử)
+
+
 ## Technical Lead merge control — quy định hiện hành
 
 Trug-Kin là người duy nhất merge main; được tự merge PR của mình sau tự kiểm diff/kiểm thử đúng phạm vi và required checks PASS, không cần người khác Approve. PR MeDoon33/anvodangiu cần Trug-Kin review/Approve và merge. Không ai push trực tiếp main; Quality Gate không bypass. Review/Update gate chỉ miễn cho admin đã xác minh, chế độ For pull requests only; không force/delete/rewrite. Các ghi nhận review #114 trước đây là lịch sử, không phải yêu cầu mọi PR hiện tại cần người khác Approve.
