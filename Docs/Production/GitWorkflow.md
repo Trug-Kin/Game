@@ -1,28 +1,9 @@
-## Main-only workflow hiện hành
+# Git một branch main
 
-Main duy nhất; tree sạch mới pull --ff-only; xác nhận ownership/lock trước sửa, stage đúng file và meta, kiểm diff/secret/license, commit, kiểm remote rồi push khi đủ quyền. Có remote mới thì bảo toàn thay đổi và phối hợp Trug-Kin; không reset/clean/restore/force/branch phụ. Chỉ Trug-Kin tích hợp Investigation; MeDoon33 giữ UI/audio/narrative, anvodangiu giữ môi trường/model/material/animation.
+Repository https://github.com/Trug-Kin/Game; project D:/ConRoi_Game; không thao tác Git nguồn cũ.
 
-M0 chỉ phát hành baseline phát triển khi có Unity compile/play, dependency/meta/rights rõ, KnownIssues trung thực và remote/clone kiểm. Không đòi full game release. Bốn commit lịch sử hiện chứa spoiler; sửa file hiện tại không xóa lịch sử. Không tự visibility/rewrite để vượt chặn.
+Chỉ main. Nhận lock file/scene/prefab và ghi phạm vi trên Issue → kiểm git status → pull --ff-only khi tree sạch → làm đúng owner → kiểm thử/đổi tên an toàn → xem diff → stage đúng file/meta → commit → kiểm remote → push main → ghi SHA/evidence và bàn giao. Remote không fast-forward: giữ dữ liệu, phối hợp Trug-Kin; không reset/clean/restore gây mất dữ liệu, không force push/branch phụ. Không hai người sửa cùng scene/prefab. Chỉ N1 tích hợp Investigation.unity và cấu hình build/ProjectSettings theo phạm vi đã duyệt.
 
+Đợt tổ chức này working tree có hai file gameplay dở; vì vậy không pull tự động. Chỉ stage allowlist tài liệu/template/Tasks.json đã review. Không git add toàn bộ; gameplay giữ nguyên byte/hash trước-sau. Commit tài liệu không chứng nhận diff gameplay đã test đủ hoặc đã phát hành. Không commit Library/Temp/Logs/Obj/UserSettings/cache/profile/Build/backup/evidence riêng/secret.
 
----
-
-# Lịch sử trước checkpoint (không dùng thay trạng thái hiện hành)
-
-# Git một branch
-
-Căn cứ: GDD v3.7; cập nhật sản xuất 29/11/2026. Thiết kế không đồng nghĩa đã triển khai.
-
-Repo duy nhất https://github.com/Trug-Kin/Game; branch mặc định main đã xác minh repo trống, không branch phụ/PR. Không force push/reset/clean/restore/viết lại history, không đổi remote/git của nguồn linked worktree.
-
-1. Đọc Issue và ownership, nhận lock file, kiểm git status.
-2. Tree sạch mới git pull --ff-only origin main. Không ff được thì giữ local, N1 điều phối, không reset/ghi đè scene.
-3. Sửa đúng scope; asset move/rename Project window, meta/GUID đi cùng.
-4. Compile/Console, hồi quy mới và native UI theo TestingGuide.
-5. Review diff, stage đúng file, kiểm secret/rights/cache; commit có ý nghĩa.
-6. Kiểm origin/branch/remote tip rồi push main bình thường sau gate.
-7. Ghi SHA/evidence/giới hạn vào Issue, bàn giao output cho dependency.
-
-Convention feat(gameplay/ui/audio/narrative/environment/art), fix(interaction), refactor(core), docs(design/production), test(investigation). Không commit Library/Temp/Logs/Obj/UserSettings/Profiles/cache/backup/LocalPreviewEvidence/secret. Không tự license. Quyền dùng asset trong build không đồng nghĩa quyền phát hành source. LFS đã cài nhưng quota/quyền chưa xác minh; không push file vượt giới hạn hoặc thiếu dependency. Spoiler chờ quyết định công khai.
-
-29/11: remote kiểm vẫn Public/trống, chưa baseline game. LFS 3.5.1 có sẵn; 17 file ≥50MiB tổng 1.311.873.224 byte, 4 file >100MiB. Billing 404 nên quota chưa biết. Danh sách chính xác nội bộ ở LocalPreviewEvidence/ProductionMigration_20261127/lfs-file-requirements.csv. Không tự track/upload hoặc bỏ dependency khi chưa đủ quyền. Một commit tài liệu local không đồng nghĩa game đã push.
+GDD v3.7 là canon; proposal chưa duyệt không triển khai. Giữ Unity6000.6.2f1/URP, GUID/.meta/fileID, schema, evidence/observation ID, rubric và điều kiện chấm. Giữ T5.fabric, T5.shoe, T9.return, R03R12, R-03/R-12; T9 đúng tám tình huống, T10 chỉ ghi chú; không tự cấp observation hoặc mở gate23/108. D/ending chưa nghiệm thu, reviewed/fallChainReviewed không bật. IO-OPEN-01 OPEN; Save/Load profile đĩa khóa. Không đổi package/pipeline, không bypass Windows Application Control, không phát sinh phí LFS; Budget$0/Usage blocked giữ nguyên.

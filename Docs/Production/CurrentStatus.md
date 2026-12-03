@@ -1,9 +1,15 @@
-# Trạng thái hiện hành — 03/12/2026
+# Trạng thái hiện hành — tổ chức Issue
 
-Baseline Unity đã public trên [main](https://github.com/Trug-Kin/Game), có Assets/.meta/Packages/ProjectSettings/Docs/Source và17LFS payload thực tế. Game commit4b3ab61; bản sửa đã kiểm `e61d47b5a447b858acff0ca7f1a66f0f0941e921`. Clone độc lập import/compile/Investigation/gameplay Editor đạt; #105 đủ phạm vi baseline phát triển, không nghiệm thu Player hoặc toàn game.
+Gameplay đang tạm dừng. Baseline #105 vẫn COMPLETED/đóng tại584ba8a0f943f514e600a129f42d871bcfd6866c; không mở lại. Hai file core local dở được giữ ngoài commit docs, xem [Handoff](Handoff.md). Đợt này không thực hiện migration/rename asset/script hoặc Play/build mới.
 
-Lượt clone mới T9/B4/RAM/UI30/15/4/16; nativeT4/T5/phone/pause/controller. Phục hồi dependency pipeline bị bỏ sót bằng commit+pull GitHub, không chép file từ máy nguồn vào clone. GitLFS setup và một Editor trên GPU4GB được mô tả trong README.
+## NEXT UP — mở Issue nào đầu tiên
 
-112Issue đã có quy trình Unity thủ công/Blender linh hoạt và phân loại;5template hiện có. NEXTUP:Trug-Kin#2/#13;MeDoon33#4/#9/#7;anvodangiu#12/#10/#33.
+| Thành viên | FIRST | NEXT | PARALLEL | WAITING |
+|---|---|---|---|---|
+| Trug-Kin | [P1-001/#2](https://github.com/Trug-Kin/Game/issues/2): khi được tiếp tục, đọc diff đang dở, chốt runtime map/API tối thiểu | [P1-003/#13](https://github.com/Trug-Kin/Game/issues/13): chốt contract từng module ngay sau bản nền tảng, không chờ mọi debt #2 | [P1-002/#3](https://github.com/Trug-Kin/Game/issues/3): chốt owner/path/lock trước sửa scene | Refactor và gameplay đang tạm dừng; hai file core local không được ghi đè/commit lẫn docs |
+| MeDoon33 | [P2-001/#4](https://github.com/Trug-Kin/Game/issues/4): typography/màu/state và một màn mẫu | [P2-003/#7](https://github.com/Trug-Kin/Game/issues/7): wireframe sau draft style guide; gửi yêu cầu field/event cho N1 | [P2-002/#9](https://github.com/Trug-Kin/Game/issues/9): audio direction/cue/routing nháp, không đợi #13 | Prefab/callback tích hợp chờ contract module #13, dữ liệu #18; không sửa Investigation hoặc validator |
+| anvodangiu | [P3-001/#12](https://github.com/Trug-Kin/Game/issues/12): đọc ledger đã có, chỉ bổ sung gói thật sự sẽ dùng, không audit lại baseline | [P3-003/#11](https://github.com/Trug-Kin/Game/issues/11) sau draft reference; #33 là bước chốt prefab contract tiếp theo | [P3-002/#10](https://github.com/Trug-Kin/Game/issues/10): reference board/photorealistic target | Bản nháp #33 làm được; field/ID/interaction cần N1 chốt #13 trước prefab tích hợp. Không sửa scene chung |
 
-Manual authoring/naming/runtime/quality tiếp tục qua Issue. Player NOT RUN/WDAC lịch sử;Inspector lỗi lịch sử OPEN. D/ending chưa nghiệm thu;IO-OPEN-01OPEN,SaveLoadđĩakhóa;GDD3.7/flags/schema giữ nguyên. Chi tiết và bằng chứng trong [Handoff](Handoff.md), [KnownIssues](../Technical/KnownIssues.md), [AssetLicenseManifest](AssetLicenseManifest.md).
+Mỗi người chỉ có ba Issue ưu tiên ở bảng này. Các hàng tiếp theo trong danh sách đầy đủ không tự thành IN PROGRESS. Thứ tự là ưu tiên nhận việc, không phải khóa tuần tự tuyệt đối; chỉ HARD và artifact gate đã ghi mới chặn đầu ra tương ứng.
+
+Trạng thái từng Issue và đầy đủ ba chuỗi ở [TaskBreakdown](TaskBreakdown.md), [dependency](TaskDependencies.md). Không có thành viên được tự gán IN PROGRESS nếu chưa nhận lock. GDD3.7/D/ending/IO giữ nguyên.

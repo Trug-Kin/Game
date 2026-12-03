@@ -1,5 +1,7 @@
 # CON RỐI — Unity development baseline
 
+Đợt hiện hành: **tổ chức Issue, tạm dừng gameplay**. Mở [NEXT UP](Docs/Production/NextUp.md) để biết FIRST/NEXT/PARALLEL/WAITING của mình; [thứ tự đầy đủ](Docs/Production/TaskBreakdown.md), [quy chuẩn tên chung](Docs/Technical/NamingConvention.md). #105 vẫn đóng, baseline đã có; hai file gameplay local dở không thuộc commit quản lý.
+
 First-person detective/puzzle adventure tại Đà Lạt,Unity **6000.6.2f1**,URP. Đây là baseline phát triển nhóm,chưa production/release-ready. GDDv3.7 giữ canon;chuỗiD và ending **chưa nghiệm thu nội dung**.
 
 ## Clone và mở project
@@ -26,9 +28,9 @@ T4/T5/interaction/controller/camera/phone/pause có kiểm chức năng theo Han
 
 ## Nhóm và quy trình
 
-- Trug-Kin:Technical/Gameplay/Integration;NEXTUP#2/#13;chỉ N1 tích hợp scene chính.
+- Trug-Kin:Technical/Gameplay/Integration;NEXTUP#2/#3/#13;chỉ N1 tích hợp scene chính.
 - MeDoon33:UIUX/Narrative/Audio;NEXTUP#4/#9/#7;#7chờ draft#4.
-- anvodangiu:Environment/3D;NEXTUP#12/#10/#33;#33phối hợp#13.
+- anvodangiu:Environment/3D;NEXTUP#12/#10/#11;#33phối hợp#13.
 
 Main duy nhất,ownership/lockscene-prefab,tree sạch mới pull --ff-only,kiểmUnity/diff/.meta trước commit/push,ghiSHAIssue. Không branch phụ/force/reset bỏ công việc. [CONTRIBUTING](CONTRIBUTING.md) và mọi Issue/template có quy trình bắt buộc:script Unity chỉ logic/chức năng,cấu trúc cố định dựng thủ công trong Editor;Blender Python/procedural/GeometryNodes/AI/export được phép.
 

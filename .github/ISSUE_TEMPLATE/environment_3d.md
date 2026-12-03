@@ -1,59 +1,107 @@
 ---
-name: Environment 3D
-about: Công việc Environment 3D có ownership, dependency và nghiệm thu cụ thể
-title: '[Environment 3D] '
+name: Environment/3D
+about: Nhiệm vụ có thứ tự, dependency, ownership, naming và nghiệm thu bắt buộc
+title: '[P3-NNN] Tên chức năng cụ thể'
+labels: 'environment'
 assignees: 'anvodangiu'
 ---
 
-## Mục tiêu và hiện trạng
+# Thông tin nhiệm vụ — bắt buộc điền
 
-Mô tả hành vi/sản phẩm thực tế;phân biệt phần đã có chức năng và phần chưa nghiệm thu.Ý tưởng chưa duyệt triển khai giữ PROPOSED.
+- GitHub Issue Number: # (điền sau khi tạo)
+- Previous Task ID: mã cũ hoặc NEW, không đổi số Issue gốc
+- Execution Order: P3-NNN do N1 điều phối; proposal/deferred không chen chuỗi bắt buộc
+- Owner: anvodangiu; người phối hợp và người nhận:
+- Priority: priority-p0/p1/p2/p3/p4 (khác mã người)
+- Milestone: chọn M0–M6 hiện có
+- Trạng thái sản phẩm / khả năng bắt đầu: COMPLETED/PARTIAL/READY/IN PROGRESS/WAITING/BLOCKED/REWORK/PROPOSED/DEFERRED; nêu căn cứ
 
-## Phạm vi, owner và dependency
+# Mục tiêu
 
-- Owner:anvodangiu;phối hợp ai/Issue# nào?
-- File/scene/prefab thật được chỉnh:
-- File/hệ thống không được chỉnh:
-- Dependency/contract/input-output/Inspector/event:
+Giá trị cụ thể cho người chơi hoặc người nhận sản phẩm.
 
-## Checklist và sản phẩm bàn giao
+# Hiện trạng
 
-- [ ] Các bước công việc cụ thể
-- [ ] File/sản phẩm,nguồn/license nếu có asset
-- [ ] Kiểm chức năng/hình/âm thanh/UI theo phạm vi
+Đã có/chưa có/lỗi/asset liên quan; dẫn bằng chứng và giới hạn. Không nhận hoàn thành từ code.
 
-## Tiêu chí nghiệm thu và cách kiểm
+# Điều kiện bắt đầu — bắt buộc
 
-Nêu thao tác có thể kiểm chứng,Play/Edit/reference nếu dùng Unity;ghi PASS/FAIL/BLOCKED/NOT RUN/INCONCLUSIVE,kèm evidence và SHA.Không đóng Issue chỉ vì có code.
+- HARD dependency: #, sản phẩm nghiệm thu phải nhận.
+- SOFT dependency: #, bản nháp/phạm vi có thể chuẩn bị trước.
+- PARALLEL: #, phạm vi độc lập.
+- Người giao → nhận, version/SHA và gate tích hợp; kiểm không tạo vòng.
 
-## Ước tính và bàn giao
+# Tài liệu cần đọc
 
-Nhỏ/vừa/lớn hoặc thời gian có căn cứ;người chờ kết quả;commit/SHA.
+Path thật; tối thiểu CONTRIBUTING, NamingConvention, TeamRoles và tài liệu module.
+
+# Công việc cần thực hiện
+
+- [ ] Chốt từng bước chức năng/sản phẩm của Issue này, không để checklist chung thay scope.
+
+# File/Scene/Prefab được phép chỉnh — ownership bắt buộc
+
+Path/file/.meta thật, owner đang giữ lock, scene/prefab cụ thể. Folder mới phải ghi là đề xuất/chưa tồn tại. Chỉ Trug-Kin tích hợp Investigation.
+
+# Phần không được chỉnh
+
+Path owner khác, validator/rubric/schema/ID; nguồn gốc và lịch sử; package/pipeline/ProjectSettings ngoài phạm vi duyệt.
+
+# Yêu cầu gameplay / đồ họa / UI/UX / âm thanh
+
+Ghi yêu cầu áp dụng riêng, mục không liên quan ghi N/A có lý do; giữ canon và trạng thái chưa nghiệm thu.
+
+# QUY CHUẨN ĐẶT TÊN VÀ CHUẨN HÓA TÀI NGUYÊN LIÊN QUAN
+
+- Phạm vi cũ và mới cần rà trong Issue:
+- Tên cũ/path đã xác minh hoặc “Không phát hiện tên cần sửa” kèm phạm vi:
+- Tên mới đề xuất, chức năng thật, owner rename và người phối hợp:
+- Mapping caller/field/namespace/serialized reference/UnityEvent/GUID/meta phải giữ:
+- Đọc Docs/Technical/NamingConvention.md; không chỉ đổi tên file bên ngoài.
+
+- [ ] Kiểm kê tên cũ trong phạm vi nhiệm vụ và xác định tên chức năng mới.
+- [ ] Kiểm caller/dependency, GUID/.meta; backup/hash trước sửa.
+- [ ] Đổi tên asset qua Project Window, GameObject qua Hierarchy; đồng bộ C# file/class nếu cần.
+- [ ] Cập nhật namespace/caller và đường dẫn; không find-replace toàn project.
+- [ ] Khi đổi serialized field, dùng migration phù hợp và chứng minh dữ liệu Inspector không mất.
+- [ ] Kiểm serialized reference, UnityEvent, prefab override; compile, missing script, broken reference.
+- [ ] Kiểm gameplay liên quan; quét lại phạm vi và ghi mapping tên cũ → tên mới.
+
+# Sản phẩm bàn giao
+
+File/script/prefab/scene/model/audio/tài liệu cụ thể; source/license nếu có; mapping tên, version/SHA, reference và người nhận.
+
+# Tiêu chí nghiệm thu
+
+- [ ] Hoàn thành sản phẩm riêng và tên chức năng, file/nội dung nhất quán.
+- [ ] Không còn tên thử nghiệm không phù hợp trong phạm vi; có mapping hoặc phạm vi không phát hiện lỗi tên.
+- [ ] Reference/dependency/GUID/meta/UnityEvent/prefab override giữ đúng; field migration giữ dữ liệu nếu có.
+- [ ] Cấu trúc Unity dựng thủ công; không builder cố định còn lại trong phần đã chuyển; Edit/Play/missing/broken đã kiểm nếu dùng Unity.
+- [ ] Kiểm thử đúng phạm vi; không nhận code/screenshot/API thay native/Player/nội dung.
+- [ ] Commit/push đúng owner; cập nhật Issue và tài liệu, người nhận xác nhận output.
+
+# Cách kiểm thử
+
+Thao tác đầu vào/đầu ra cụ thể, trạng thái thiếu/sai/đúng/lặp/close-reopen nếu áp dụng; nonce mới, không replay/log cũ; ghi PASS/FAIL/BLOCKED/NOT RUN/INCONCLUSIVE.
+
+# Issue tiếp theo
+
+Issue nào được mở khóa, ai nhận, đầu ra nào là điều kiện; không chỉ ghi số Issue.
 
 ## QUY TRÌNH PHÁT TRIỂN BẮT BUỘC
 
-### 1. Script Unity
+Script Unity chỉ dùng cho logic/chức năng: controller, interaction, validator, state/data/event, UI/audio/animation logic; Save/Load chỉ khi được duyệt. Không tự dựng cấu trúc gameplay cố định.
 
-Script chỉ thực hiện logic/chức năng: controller, interaction, minigame, validator, state, data, event, UI/audio/animation logic; Save/Load chỉ khi được duyệt. Không dùng script tự dựng cấu trúc gameplay cố định.
+GameObject, Hierarchy, parent/child, Transform, Prefab, Add/Remove Component, gắn script, serialized reference, Inspector, UnityEvent/Button OnClick, Canvas/Panel/Button/Text/Image, Camera, Collider/Rigidbody, Animator, AudioSource, Lighting/Material/Volume phải tạo và cấu hình trực tiếp bằng Unity Editor. Reference thiết kế có trước Play và sản phẩm chỉnh sửa được trong Edit Mode.
 
-### 2. Unity Editor thủ công
+Không Editor Script dựng scene/gameplay, runtime bootstrap dựng cả hệ thống, AddComponent/gán reference thiết kế hàng loạt, sinh UI cố định bằng code, YAML editing, reflection/SerializedObject hoặc tool tạm để né thao tác thủ công. Runtime object động thật sự cần thiết, hiệu ứng runtime, script chức năng, automated test biệt lập và chẩn đoán chỉ đọc được phép; không dùng ngoại lệ dựng sẵn cả gameplay.
 
-Thực hiện trực tiếp trong Unity Editor: tạo GameObject/Hierarchy/parent-child/Transform/Prefab; Add/Remove Component, gắn script, Inspector/reference, UnityEvent/Button OnClick; Canvas/Panel/UI; Collider/Rigidbody/Camera/Animator/AudioSource; Lighting/Volume/Material. Reference thiết kế phải được cấu hình trước Play Mode.
+**Blender:** được dùng thao tác thủ công, Blender Python, procedural generation, Geometry Nodes, AI hỗ trợ và tự động export/xử lý mesh. Sau import Unity, bố trí scene/gameplay, component, collider và reference vẫn cấu hình thủ công.
 
-### 3. Không được
+Nhiệm vụ tài liệu/audio/Blender chỉ áp dụng phần liên quan; không yêu cầu Unity evidence nếu không dùng Unity. Kiểm Play, thoát Play, missing/broken reference theo phạm vi; không nhận screenshot/fixture là gameplay tự nhiên. Lượt tổ chức Issue này không thực hiện bất kỳ migration hoặc đổi tên asset/script thực tế nào.
 
-Không Editor Script dựng gameplay; không dựng toàn Hierarchy/Canvas/UI cố định bằng code; không AddComponent hàng loạt hoặc gán reference thiết kế tự động; không runtime bootstrap dựng cả scene; không sửa YAML, dùng reflection/SerializedObject hoặc tạo tool tạm rồi xóa để né thao tác Editor.
+# Git workflow
 
-### 4. Ngoại lệ hợp lệ
+Chỉ main. Nhận lock file/scene/prefab và ghi phạm vi trên Issue → kiểm git status → pull --ff-only khi tree sạch → làm đúng owner → kiểm thử/đổi tên an toàn → xem diff → stage đúng file/meta → commit → kiểm remote → push main → ghi SHA/evidence và bàn giao. Remote không fast-forward: giữ dữ liệu, phối hợp Trug-Kin; không reset/clean/restore gây mất dữ liệu, không force push/branch phụ. Không hai người sửa cùng scene/prefab. Chỉ N1 tích hợp Investigation.unity và cấu hình build/ProjectSettings theo phạm vi đã duyệt.
 
-Đối tượng thực sự phát sinh động trong gameplay, hiệu ứng runtime, script chức năng, automated test biệt lập và chẩn đoán không dựng gameplay được phép. Không dùng ngoại lệ để tự tạo sẵn toàn bộ hệ thống.
-
-### 5. Blender
-
-Map/model/asset3D được dựng thủ công, Blender Python, procedural generation, Geometry Nodes, AI hỗ trợ, xử lý mesh/export tự động. Sau import Unity, bố trí môi trường, scene, gameplay component, Collider, reference và điểm tương tác phải thực hiện thủ công trong Editor; không tự ráp toàn map gameplay bằng script Unity.
-
-### 6. Nghiệm thu
-
-Nhiệm vụ Unity phải có scene/prefab/component được lưu và chỉnh sửa được trong Edit Mode; không cần chạy script dựng scene để tiếp tục. Kiểm Play, sau thoát Play, missing script/broken reference và lưu bằng chứng đúng phạm vi. Issue tài liệu/audio/Blender chỉ áp dụng phần liên quan, không bắt bằng chứng Unity nếu công việc không dùng Unity. Không báo PASS vượt bằng chứng.
-
-Main duy nhất; giữ ownership, không nhiều người sửa cùng scene/prefab, tree sạch mới pull --ff-only. Kiểm Unity/diff/meta rồi commit/push main và ghi SHA Issue. Không force/reset bỏ công việc. GDD3.7 canon;D/ending chưa nghiệm thu,không đổi reviewed/fallChainReviewed/rubric/schema/observation IDs hoặc bật SaveLoad profile đĩa.
+GDD v3.7 là canon; proposal chưa duyệt không triển khai. Giữ Unity6000.6.2f1/URP, GUID/.meta/fileID, schema, evidence/observation ID, rubric và điều kiện chấm. Giữ T5.fabric, T5.shoe, T9.return, R03R12, R-03/R-12; T9 đúng tám tình huống, T10 chỉ ghi chú; không tự cấp observation hoặc mở gate23/108. D/ending chưa nghiệm thu, reviewed/fallChainReviewed không bật. IO-OPEN-01 OPEN; Save/Load profile đĩa khóa. Không đổi package/pipeline, không bypass Windows Application Control, không phát sinh phí LFS; Budget$0/Usage blocked giữ nguyên.

@@ -1,35 +1,37 @@
-# Lộ trình phát triển nhóm ba người
+# Thứ tự phát triển CON RỐI
 
-Cập nhật 02/12/2026. Phân loại sản phẩm tách riêng PASS kỹ thuật. Canon hiện hành: GDD v3.7; nội dung mở rộng dưới đây chưa thay canon.
+Đợt tổ chức Issue 03/12/2026. [Roadmap #1](https://github.com/Trug-Kin/Game/issues/1) điều phối lâu dài, không đóng trong đợt này. Baseline #105 đã đóng tại584ba8a0f943f514e600a129f42d871bcfd6866c; không kiểm toán asset lại hoặc áp naming/manual acceptance mới hồi tố.
 
-| Milestone | Đầu ra | Điều kiện rời milestone | Có thể song song |
-|---|---|---|---|
-| M0 DEVELOPMENT BASELINE | Repo mở/chạy được, quyền/dependency, ownership, Known Issues | Remote SHA, clone compile/play và meta đầy đủ; không đòi full game | N2 style/audio; N3 reference/license |
-| M1 WORKSHOP VERTICAL SLICE | Xưởng điều tra được bằng nguồn thật | Loop khám–đối chiếu–ghi–kết luận có căn cứ, UI/art/audio đọc được, người mới kiểm | Ba người theo contract |
-| M2 INVESTIGATION FOUNDATION | Inspection/journal/dialogue/observation tái dùng vừa đủ | Flow runtime trên map thứ hai; không framework lớn trước nhu cầu | M1/M3 cùng lát |
-| M3 WORLD AND STORY | Map/NPC/thoại/route theo canon | Mỗi địa điểm có lý do điều tra và đầu ra | Art và narrative sau contract |
-| M4 REALISTIC PRESENTATION | Photorealistic URP, evidence cận, audio/UI rõ | Reference hợp pháp, trước/sau, người chơi đọc được, perf đo | Áp dụng từ xưởng, không đợi M3 xong |
-| M5 EXPANDED GAMEPLAY | Chọn proposal giá trị nhất | Duyệt nội dung và một lát playtest có kết quả | Có thể kéo timeline/hint sớm nếu core thật sự cần |
-| M6 INTEGRATION AND RELEASE | QA, perf, Player, nội dung và quyền phát hành | Chủ nghiệm thu + người mới, ending/chuỗi D và Windows Player hợp lệ | Fix/polish có lock |
+112 Issue giữ nguyên số: 25 P1 +38 P2 +36 P3 +4 SHARED +7 PROPOSED +1 DEFERRED +Roadmap. Mã P1/P2/P3 là người và thứ tự ưu tiên, không phải priority. Priority dùng label priority-p0…p4. Previous Task ID giữ trong Issue và Tasks.json. Danh sách đầy đủ tại [TaskBreakdown](TaskBreakdown.md), dependency tại [TaskDependencies](TaskDependencies.md), quy chuẩn tên tại [NamingConvention](../Technical/NamingConvention.md).
 
-Ngắn hạn: M0 và một lát xưởng; trung hạn: M1/M2 cùng map thứ hai; dài hạn: M3–M6. Không ấn ngày khi chưa biết năng lực/phần cứng/cost asset. P0 chặn baseline; P1 core; P2 quality/content cần; P3 mở rộng; P4 tương lai. Priority khác milestone. Không mọi Issue mở rộng đều là cam kết thực hiện.
+## Trạng thái
 
-## NEXT UP
+COMPLETED chỉ khi nghiệm thu đủ; PARTIAL có sản phẩm một phần; READY đủ bắt đầu phạm vi đã ghi; IN PROGRESS chỉ khi thành viên thật sự nhận lock; WAITING chờ đầu ra chỉ rõ; BLOCKED có trở ngại cụ thể; REWORK phải sửa kiến trúc/chất lượng; PROPOSED chưa được duyệt; DEFERRED hoãn. Bảng tách trạng thái sản phẩm và khả năng bắt đầu để PARTIAL không bị hiểu là đã sẵn sàng tích hợp. Không gán IN PROGRESS trong lượt này vì gameplay đang tạm dừng.
 
-| Thứ tự | Người | Issue | Đầu ra và lý do ưu tiên | Bắt đầu / dependency / người nhận |
+## Milestone
+
+Giữ M0–M6 hiện có: nền tảng/baseline; lát xưởng; nền tảng điều tra; thế giới/cốt truyện; trình bày chân thực; mở rộng được duyệt; tích hợp/phát hành. Không đổi milestone chỉ vì đổi mã thứ tự; không ép polish chờ hoàn tất toàn thế giới. M5 là tương lai có phê duyệt, không phải cam kết triển khai mọi proposal.
+
+## NEXT UP — mở Issue nào đầu tiên
+
+| Thành viên | FIRST | NEXT | PARALLEL | WAITING |
 |---|---|---|---|---|
-| 1 | Trug-Kin | [#105](https://github.com/Trug-Kin/Game/issues/105) [B01] Baseline phát triển: quyền phát hành, dependency và clone acceptance | Quyền phát hành + dependency/clone | Chốt từng blocker; chưa push nếu chưa đủ |
-| 2 | Trug-Kin | [#2](https://github.com/Trug-Kin/Game/issues/2) [F01] Kiến trúc chính thức | Ranh giới runtime/Editor | Bản sơ đồ hiện có; không viết framework lớn |
-| 3 | Trug-Kin | [#13](https://github.com/Trug-Kin/Game/issues/13) [F02] Component interaction contract | Component contract | Sau bản #2; MeDoon33/anvodangiu đang chờ |
-| 4 | MeDoon33 | [#4](https://github.com/Trug-Kin/Game/issues/4) [U01] UI Style Guide | UI Style Guide | Typography/state/màn điều tra mẫu |
-| 5 | MeDoon33 | [#9](https://github.com/Trug-Kin/Game/issues/9) [S01] Audio Direction | Audio Direction | Cue/mixer/license; làm song song #4 |
-| 6 | MeDoon33 | [#7](https://github.com/Trug-Kin/Game/issues/7) [U04] Wireframe toàn vòng chơi | Wireframe/flow | Sau draft #4; Trug-Kin nhận contract |
-| 7 | anvodangiu | [#12](https://github.com/Trug-Kin/Game/issues/12) [A03] Asset inventory và redistribution rights | Asset rights | Nguồn/license/quyền public; baseline đang chờ |
-| 8 | anvodangiu | [#10](https://github.com/Trug-Kin/Game/issues/10) [A01] Visual Direction | Photorealistic direction | Reference hợp pháp, tỷ lệ và vật liệu |
-| 9 | anvodangiu | [#33](https://github.com/Trug-Kin/Game/issues/33) [A04] Asset contract | Asset contract | Draft song song; chốt với #13 |
+| Trug-Kin | [P1-001/#2](https://github.com/Trug-Kin/Game/issues/2): khi được tiếp tục, đọc diff đang dở, chốt runtime map/API tối thiểu | [P1-003/#13](https://github.com/Trug-Kin/Game/issues/13): chốt contract từng module ngay sau bản nền tảng, không chờ mọi debt #2 | [P1-002/#3](https://github.com/Trug-Kin/Game/issues/3): chốt owner/path/lock trước sửa scene | Refactor và gameplay đang tạm dừng; hai file core local không được ghi đè/commit lẫn docs |
+| MeDoon33 | [P2-001/#4](https://github.com/Trug-Kin/Game/issues/4): typography/màu/state và một màn mẫu | [P2-003/#7](https://github.com/Trug-Kin/Game/issues/7): wireframe sau draft style guide; gửi yêu cầu field/event cho N1 | [P2-002/#9](https://github.com/Trug-Kin/Game/issues/9): audio direction/cue/routing nháp, không đợi #13 | Prefab/callback tích hợp chờ contract module #13, dữ liệu #18; không sửa Investigation hoặc validator |
+| anvodangiu | [P3-001/#12](https://github.com/Trug-Kin/Game/issues/12): đọc ledger đã có, chỉ bổ sung gói thật sự sẽ dùng, không audit lại baseline | [P3-003/#11](https://github.com/Trug-Kin/Game/issues/11) sau draft reference; #33 là bước chốt prefab contract tiếp theo | [P3-002/#10](https://github.com/Trug-Kin/Game/issues/10): reference board/photorealistic target | Bản nháp #33 làm được; field/ID/interaction cần N1 chốt #13 trước prefab tích hợp. Không sửa scene chung |
 
-## Hợp tác
+Mỗi người chỉ có ba Issue ưu tiên ở bảng này. Các hàng tiếp theo trong danh sách đầy đủ không tự thành IN PROGRESS. Thứ tự là ưu tiên nhận việc, không phải khóa tuần tự tuyệt đối; chỉ HARD và artifact gate đã ghi mới chặn đầu ra tương ứng.
 
-N1 chốt contract/tích hợp; N2 UI/narrative/audio; N3 environment/3D/animation asset. Tài liệu làm ngay được; gameplay nhóm trên clone chỉ bắt đầu khi M0 đủ. Mỗi lát xưởng phải được cả ba xem/nghe/chơi, không đợi cả thế giới xong.
+## Công việc song song và điểm tích hợp
 
-Main duy nhất; tree sạch mới pull --ff-only; xác nhận ownership/lock trước sửa, stage đúng file và meta, kiểm diff/secret/license, commit, kiểm remote rồi push khi đủ quyền. Có remote mới thì bảo toàn thay đổi và phối hợp Trug-Kin; không reset/clean/restore/force/branch phụ. Chỉ Trug-Kin tích hợp Investigation; MeDoon33 giữ UI/audio/narrative, anvodangiu giữ môi trường/model/material/animation.
+| Giai đoạn | N1 | N2 | N3 | Gate bàn giao |
+|---|---|---|---|---|
+| Foundation | #2/#3 rồi bản module #13/#18 | #4/#9; draft #7/#5/#6/#8 | #12/#10/#11; draft #33/#17 | Contract có version/SHA, owner và field/event cụ thể; không đợi full game |
+| Xưởng | #70/#72/#71, logic #75–79 theo nguồn | #19/#22/#24/#27/#29/#28; #36/#39; cue #32/#42–44 | #54–64, từng gói rối/vải/giày/cơ cấu | N2/N3 giao prefab/UI/model/cue; N1 gắn reference bằng Inspector và tích hợp scene |
+| Full game | #82/#83/#80/#81/#94 theo canon | #23/#25/#26, thoại #37/#38, UI #20/#21/#30/#31, audio #45–48 | #86–93 từng địa điểm; nhân vật #65–69 | Draft map/thoại được làm trước loop xưởng; tích hợp state và nội dung theo gate riêng |
+| Chất lượng | #34/#35/#74 và công việc chung #95/#96/#104 | #49–53, readability/audio/UX | #97–103, LOD/collision/material/performance | Chỉ công nhận từng phần đã đo/kiểm. Player và nội dung chưa nghiệm thu không nhận PASS từ Editor |
+| Proposal | #106/#107/#109 khi được duyệt | #108/#110/#111 khi được duyệt | #112 khi được duyệt | Ngoài chuỗi bắt buộc; không tự triển khai |
+
+HARD: phải có đầu ra nghiệm thu của Issue trước. SOFT: nhận bản nháp/phạm vi để chuẩn bị; không buộc đóng toàn Issue. PARALLEL: không phụ thuộc chiều hoàn thành. Artifact gate bắt buộc ghi đúng phần contract cần nhận; không suy trạng thái READY tích hợp từ việc đã có code/tài liệu.
+
+GDD v3.7 là canon; proposal chưa duyệt không triển khai. Giữ Unity6000.6.2f1/URP, GUID/.meta/fileID, schema, evidence/observation ID, rubric và điều kiện chấm. Giữ T5.fabric, T5.shoe, T9.return, R03R12, R-03/R-12; T9 đúng tám tình huống, T10 chỉ ghi chú; không tự cấp observation hoặc mở gate23/108. D/ending chưa nghiệm thu, reviewed/fallChainReviewed không bật. IO-OPEN-01 OPEN; Save/Load profile đĩa khóa. Không đổi package/pipeline, không bypass Windows Application Control, không phát sinh phí LFS; Budget$0/Usage blocked giữ nguyên.

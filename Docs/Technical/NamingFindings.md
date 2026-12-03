@@ -1,3 +1,11 @@
+# Phân công xử lý tên từ đợt tổ chức Issue
+
+Quy chuẩn duy nhất: [NamingConvention](NamingConvention.md). #16 chỉ điều phối tên kỹ thuật/menu và migration cross-module của N1; N2 chuẩn hóa UI/audio trong Issue của mình, N3 chuẩn hóa art/model/map. Ví dụ cụ thể #27(T5 UI), #29(T9/T10 UI), #57/#58(vải/giày), #32/#44(audio legacy), #15(binding), #86–93(gói map). 24 Issue có ví dụ tên hiện hữu đã xác minh; mọi Issue có nhiệm vụ rà/chuẩn hóa riêng hoặc phải ghi không phát hiện tên cần sửa. Không chạy lại inventory tài nguyên trong lượt này.
+
+Không có rename thực tế. Các số đếm/entry dưới là snapshot lịch sử, không kết quả scan mới. Không sửa log/backup hoặc ID nghiệp vụ để xóa tên cũ.
+
+---
+
 # Tên thử nghiệm còn lại
 
 Cập nhật 02/12/2026. Phân loại sản phẩm tách riêng PASS kỹ thuật. Canon hiện hành: GDD v3.7; nội dung mở rộng dưới đây chưa thay canon.
