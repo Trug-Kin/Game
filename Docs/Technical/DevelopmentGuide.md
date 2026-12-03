@@ -1,5 +1,7 @@
 # Hướng dẫn phát triển CON RỐI
 
+**Workflow hiện hành:** theo [GitWorkflow](../Production/GitWorkflow.md), branch theo Issue/PR thay main-only từ 03/12/2026. Các checkpoint 02/12 và ghi chú “Chỉ main, chưa commit/push” phía dưới được giữ làm lịch sử, không phải chỉ dẫn hiện hành.
+
 ## T9 uGUI — checkpoint 02/12/2026
 
 T9 đã chuyển trong scene Investigation: root `MechanismBoard`, panel `UI/GameCanvas/T9_MechanismBoard`, hai Text, mười Button/Label và diagram gồm Image cùng P/ĐK/Tư. Tổng 29 GO/125 document mới được tạo/duplicate/parent bằng Unity GUI; không dùng builder/YAML/API gán reference. `MechanismBoardUI` gắn Add Component; 19 reference thiết kế và binding `PreviewLiveMechanismBinding.MechanismView` gán bằng Object Picker Inspector. Mười persistent OnClick RuntimeOnly, mỗi nút đúng một target/method; Navigation Automatic. Không nhận Object Picker là kéo thả. Component bật, panel đóng khi Edit, scene lưu/mở lại sạch. Không tạo prefab riêng vì binding theo scene.
@@ -52,13 +54,13 @@ Mỗi nhóm nhỏ: đọc dependency → backup/hash → script chức năng và
 
 DoD bắt buộc có ảnh Hierarchy/Inspector trước/sau, danh sách GO/component tạo/gắn, field kéo thả và UnityEvent, diff source/scene, nonce và kết quả mới, kiểm sau thoát Play. Có sẵn trong Edit Mode chưa chứng minh provenance thủ công; GameObject count không chứng minh uGUI nếu vẫn dùng IMGUI. Đọc Docs/Technical/ManualAuthoringAudit.md và DiagnosticTransportReview.md.
 
-Trug-Kin tích hợp/scene chung; MeDoon33 UI/UX/narrative/audio, không grader; anvodangiu environment/3D, không gameplay logic hoặc vị trí vật chứng có nghĩa điều tra. Không hai người cùng sửa một scene/prefab. Giữ P0–P4 và NEXT UP #2→#13→#18; #4/#7/#9; #10/#12/#33 (#33 chờ #13). Chỉ main; status → pull --ff-only khi sạch → đúng ownership → test → diff → commit → kiểm remote → push → Issue/SHA. Bảo toàn local nếu xung đột, phối hợp N1; không force/reset/clean/restore.
+Trug-Kin tích hợp/scene chung; MeDoon33 UI/UX/narrative/audio, không grader; anvodangiu environment/3D, không gameplay logic hoặc vị trí vật chứng có nghĩa điều tra. Không hai người cùng sửa một scene/prefab. Giữ P0–P4 và NEXT UP #2→#13→#18; #4/#7/#9; #10/#12/#33 (#33 chờ #13). Main ổn định; branch theo Issue → kiểm thử → commit/push branch → PR → review thật → kiểm tích hợp → merge → kiểm main → Issue/SHA. Bảo toàn local nếu xung đột, phối hợp N1; không force/reset/clean/restore.
 
 Ending chưa nghiệm thu nội dung; reviewed/fallChainReviewed không bật; T10 chỉ ghi chú, T9 tám tình huống; IO-OPEN-01 OPEN; không Save/Load profile đĩa, không phát triển T6–T8. GDD v3.7 là căn cứ duy nhất. Không đổi ProjectSettings/package/URP.
 
 Project local chính thức D:/ConRoi_Game; nguồn đối chứng C:/ConRoi_PREVIEW_LOCAL_20261111 giữ nguyên. GDD v3.7 là căn cứ duy nhất. Unity 6000.6.2f1, URP; mở Assets/_Game/Scenes/Investigation.unity. Không dùng menu dựng scene tự động hoặc sửa YAML để dựng gameplay.
 
-Baseline game chưa có trên GitHub; chưa cho nhóm bắt đầu sửa game từ clone. Sau khi push đủ gate và xác minh, dùng `git clone --single-branch --branch main https://github.com/Trug-Kin/Game.git`. Hiện remote Public, main là nhánh mặc định nhưng chưa có branch/commit remote.
+Baseline đã có trên main; #105 giữ CLOSED. Không cần clone lại để dùng branch/PR. Xem README và GitWorkflow; trạng thái lịch sử trước baseline không phải hướng dẫn hiện hành.
 
 Đọc Handoff, CurrentStatus, NamingMigration, Architecture, IntegrationGuide và KnownIssues. CurrentStatus quyết định trạng thái mới; báo cáo cũ chỉ đúng phiên/phạm vi ghi trong bằng chứng. Tên cũ trong mapping/MovedFrom/schema tương thích không có nghĩa đã đổi hết project.
 
@@ -70,7 +72,7 @@ Baseline game chưa có trên GitHub; chưa cho nhóm bắt đầu sửa game t�
 
 Không hai người cùng sửa scene/prefab. Các việc chuẩn bị tài liệu độc lập có thể làm song song; chưa mở gameplay ownership từ clone. P0 baseline/contract/rights → P1 vertical slice xưởng → P2 gameplay/map → P3 polish → P4 nghiệm thu.
 
-Git: status → khi sạch pull --ff-only → làm đúng ownership → kiểm thử → diff → commit → kiểm remote → push main → cập nhật Issue/SHA. Bảo toàn local nếu remote đổi, phối hợp N1; không force/reset/clean/restore hoặc tạo branch phụ.
+Main ổn định; branch theo Issue (`feature/<issue-number>-<functional-name>`, `fix/<issue-number>-<functional-name>`, `docs/<issue-number>-<functional-name>`). Nhận ownership/lock có path, owner, SHA nền, phạm vi và điều kiện bàn giao; tree sạch mới cập nhật main bằng `pull --ff-only`, sau đó tạo branch. Kiểm thử, stage đúng file/.meta, xem staged diff, commit/push branch và mở PR; ít nhất một người khác review, duyệt lại khi diff thay đổi, giải quyết conversation/conflict, kiểm bản tích hợp trước merge và kiểm lại main sau merge. Không push trực tiếp main, force push, rewrite lịch sử, bypass hay xóa main; không reset/clean/restore làm mất local. Không hai người sửa cùng scene/prefab; N1 tích hợp Investigation.unity. Giữ naming, Unity authoring thủ công và ngoại lệ Blender Python/procedural/Geometry Nodes/AI. Chi tiết tại [GitWorkflow](https://github.com/Trug-Kin/Game/blob/main/Docs/Production/GitWorkflow.md).
 
 Mỗi nhóm migration phải có backup/hash, diff, compile/Console, Inspector/reference/override và hồi quy mới. Asset qua Project Window; Hierarchy/UI/reference qua Inspector. Không sửa ProjectSettings/Packages/URP. `ProjectSettings/ProjectSettings.asset` / `PlayerSettings.productName` hiện `Con Roi`; đề xuất `CON RỐI` cần chủ duyệt riêng, chưa sửa.
 

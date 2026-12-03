@@ -1,9 +1,110 @@
-# Git một branch main
+# Git workflow: main ổn định, branch theo Issue và Pull Request
 
-Repository https://github.com/Trug-Kin/Game; project D:/ConRoi_Game; không thao tác Git nguồn cũ.
+Quyết định chủ dự án ngày 03/12/2026 thay quy trình main-only. Repository: https://github.com/Trug-Kin/Game; project chính thức `D:/ConRoi_Game`; Unity **6000.6.2f1 / URP**. Không cần clone lại, không có develop/release. [Issue #14 / P1-004](https://github.com/Trug-Kin/Game/issues/14) theo dõi chuyển đổi; #105 giữ CLOSED, #1 giữ OPEN.
 
-Chỉ main. Nhận lock file/scene/prefab và ghi phạm vi trên Issue → kiểm git status → pull --ff-only khi tree sạch → làm đúng owner → kiểm thử/đổi tên an toàn → xem diff → stage đúng file/meta → commit → kiểm remote → push main → ghi SHA/evidence và bàn giao. Remote không fast-forward: giữ dữ liệu, phối hợp Trug-Kin; không reset/clean/restore gây mất dữ liệu, không force push/branch phụ. Không hai người sửa cùng scene/prefab. Chỉ N1 tích hợp Investigation.unity và cấu hình build/ProjectSettings theo phạm vi đã duyệt.
+## Nhận việc và khóa tài nguyên
 
-Đợt tổ chức này working tree có hai file gameplay dở; vì vậy không pull tự động. Chỉ stage allowlist tài liệu/template/Tasks.json đã review. Không git add toàn bộ; gameplay giữ nguyên byte/hash trước-sau. Commit tài liệu không chứng nhận diff gameplay đã test đủ hoặc đã phát hành. Không commit Library/Temp/Logs/Obj/UserSettings/cache/profile/Build/backup/evidence riêng/secret.
+Đọc Issue, dependency, NEXT UP và NamingConvention. Ghi comment lock trước sửa scene/prefab: đường dẫn thật, owner, SHA nền, phạm vi, điều kiện bàn giao. Một scene/prefab chỉ một người chỉnh cùng thời điểm. CODEOWNERS chỉ định tuyến review, không khóa file hoặc cấp quyền sửa ngoài vai trò.
 
-GDD v3.7 là canon; proposal chưa duyệt không triển khai. Giữ Unity6000.6.2f1/URP, GUID/.meta/fileID, schema, evidence/observation ID, rubric và điều kiện chấm. Giữ T5.fabric, T5.shoe, T9.return, R03R12, R-03/R-12; T9 đúng tám tình huống, T10 chỉ ghi chú; không tự cấp observation hoặc mở gate23/108. D/ending chưa nghiệm thu, reviewed/fallChainReviewed không bật. IO-OPEN-01 OPEN; Save/Load profile đĩa khóa. Không đổi package/pipeline, không bypass Windows Application Control, không phát sinh phí LFS; Budget$0/Usage blocked giữ nguyên.
+| Người | Phạm vi | Bàn giao |
+|---|---|---|
+| Trug-Kin | Gameplay/core/runtime, investigation/logic, scene tích hợp, build/test | Tích hợp `Assets/_Game/Scenes/Investigation.unity`; chốt contract #13/#18 |
+| MeDoon33 | UI prefab, audio, narrative, font/icon | UI/audio theo contract; không sửa validator để đổi tên UI |
+| anvodangiu | Environment/model/map/material/texture/animation, prefab vật chứng | Asset + .meta + thông số/source/license; không đổi observation ID |
+
+UI prefab/font/icon thuộc N2 nhưng chưa có thư mục standalone được Git theo dõi để đặt rule riêng. `Assets/Art/UI` và `Assets/Art/Models` có ở local nhưng bị loại khỏi baseline Git; không giả chúng đã có trên remote. Khi bàn giao asset mới, chốt đường dẫn thật trên Issue rồi bổ sung CODEOWNERS có phạm vi. Các vùng art được Git theo dõi có rule riêng. Các thư mục legacy trộn UI/code/art như `Assets/PreviewLocal` cần lock chính xác từng file, không giao toàn thư mục cho artist. ProjectSettings/Packages chỉ đổi khi được duyệt riêng, không đổi trong chuyển workflow.
+
+## Một vòng làm việc
+
+Chỉ chạy lệnh chuyển branch/cập nhật khi `git status --short` sạch. Nếu bẩn: dừng cập nhật main, backup/hash và đưa WIP vào branch phù hợp trước; không reset/clean/restore hoặc ghi đè công việc.
+
+```powershell
+git status --short
+git switch main
+git fetch origin
+git log --oneline main..origin/main
+git diff --stat main..origin/main
+git pull --ff-only origin main
+git switch -c docs/4-ui-style-guide
+```
+
+Branch dùng tên chức năng ASCII: `feature/<issue-number>-<functional-name>`, `fix/<issue-number>-<functional-name>`, `docs/<issue-number>-<functional-name>`. Ví dụ tài liệu #4 có thể dùng `docs/4-ui-style-guide`; #9 dùng `docs/9-audio-direction`. Không tạo branch chỉ theo tên người.
+
+Làm đúng scope/ownership, naming và thao tác Editor thủ công. Stage file đã kiểm riêng lẻ:
+
+```powershell
+git diff
+git add -- <duong-dan-file> <duong-dan-meta-neu-co>
+git diff --cached
+git commit -m "docs(ui): define style guide for #4"
+git push -u origin docs/4-ui-style-guide
+```
+
+Thay tên branch và danh sách file theo công việc thật; không nhập nguyên các placeholder đường dẫn. Không `git add .` thiếu kiểm soát. Không commit Library/Temp/Logs/UserSettings/Build/cache/profile/backup/evidence riêng/secret. Giữ LFS Budget $0; không tải lại toàn bộ payload hoặc migrate LFS trong lượt này.
+
+Mở PR vào main bằng GitHub, điền template đầy đủ; WIP giữ Draft. Ghi Issue liên quan, không tự dùng từ khóa đóng Issue khi chưa nghiệm thu. Tác giả không tự approve. Yêu cầu ít nhất một thành viên khác review; thay diff phải duyệt lại. Reviewer kiểm phạm vi, ownership, dependency, naming, reference, kiểm thử/NOT RUN và cách hoàn tác, rồi Approve hoặc Request changes. Không approve chỉ vì Actions xanh.
+
+## Cập nhật branch và xử lý conflict
+
+Tree sạch và WIP đã bảo toàn trước khi cập nhật:
+
+```powershell
+git fetch origin
+git log --oneline HEAD..origin/main
+git diff --stat HEAD...origin/main
+git merge --no-edit origin/main
+```
+
+Đọc file trùng và phối hợp owner trước merge. Branch đã chia sẻ không rebase cần force push. Conflict C# xử lý cùng owner, compile/test lại. Scene/prefab dùng SmartMerge để hỗ trợ; không chọn cả file ours/theirs để loại bỏ công việc người khác. Nếu chưa hòa giải an toàn, giữ nguyên conflict và backup rồi bàn giao Trug-Kin; không commit marker. Không sửa YAML để dựng gameplay hoặc dùng merge tool thay authoring thủ công.
+
+## Trước và sau merge
+
+Trước merge: branch tích hợp main hiện tại; staged diff đúng scope, metadata/GUID đúng, Actions thành công, conversation đã giải quyết, review thật còn hiệu lực. Unity PR kiểm compile/Console, Hierarchy/Inspector, UnityEvent, prefab override, missing script/broken reference và gameplay đúng phạm vi. Build/Player báo riêng; PR docs không giả lập gameplay PASS. Không Clear Console để che lỗi.
+
+Merge bằng **Create a merge commit** sau khi đủ tiêu chí. Main có PR bắt buộc, một approval, dismiss stale approvals, conversation resolution, áp dụng admin, không force/delete/bypass; không yêu cầu linear history hoặc CODEOWNER review toàn repo. Required status check chỉ bật sau khi workflow thật thành công. Trong chuyển đổi, PR cấu hình vẫn phải có người khác review; không tự merge trước protection để né duyệt.
+
+Sau merge: người tích hợp xác nhận SHA main, mở Unity và smoke test đúng phần thay đổi. Ghi kết quả vào PR/Issue rồi mới đóng Issue đủ nghiệm thu. Tree sạch thì về main:
+
+```powershell
+git switch main
+git pull --ff-only origin main
+```
+
+Chỉ xóa branch đã merge khi chắc không còn WIP hoặc người khác phụ thuộc; không xóa main. Nếu main đã diverge thì dừng và bàn giao, không force/reset. Hoàn tác thay đổi đã merge bằng một PR sửa/hoàn tác được review riêng; không rewrite lịch sử. Khôi phục file từ backup chỉ sau khi xác minh hash và bảo toàn phiên bản hiện tại.
+
+## SmartMerge trên từng máy Windows
+
+Hiện project đã Force Text và Visible Meta Files. Không đổi ProjectSettings/Packages. Xác minh executable:
+
+```powershell
+Test-Path 'D:/data_unity/6000.6.2f1/Editor/Data/Tools/UnityYAMLMerge.exe'
+git config --local merge.unityyamlmerge.name 'Unity SmartMerge 6000.6.2f1'
+git config --local merge.unityyamlmerge.driver '"D:/data_unity/6000.6.2f1/Editor/Data/Tools/UnityYAMLMerge.exe" merge -p %O %B %A %A'
+git config --local merge.unityyamlmerge.recursive binary
+git check-attr merge -- Assets/_Game/Scenes/Investigation.unity
+```
+
+Thay đường dẫn executable theo Unity 6000.6.2f1 thực tế của từng máy; không copy `.git/config`. Driver nhận base/remote/local/output theo cú pháp Unity; test trước bằng fixture biệt lập, không tạo conflict trên Investigation. `.gitattributes` chỉ gán driver cho `*.unity`/`*.prefab`; rule LFS chính xác đặt sau và được giữ nguyên. Không áp dụng mọi `.asset`, không renormalize repo. SmartMerge không bảo đảm semantic gameplay: sau merge kiểm lại Hierarchy/Inspector/GUID/.meta/UnityEvent/override/reference/gameplay.
+
+## Actions nhẹ và chi phí
+
+Workflow `PR hygiene`, job `Lightweight checks`, chạy `pull_request` trên Ubuntu tiêu chuẩn với `contents: read`, không secrets/Unity/license/service trả phí, checkout `lfs: false`. Kiểm branch, các mục PR, added-line whitespace/conflict marker, JSON/asmdef thay đổi, asset/meta mới/xóa và GUID mới trùng. Không coi lỗi baseline không liên quan là lỗi mới; không quét history/vendor/binary mù quáng. Không chứng minh authoring thủ công hay gameplay bằng text checks. Không upload artifact/cache.
+
+Repository đang public; standard hosted runner dùng miễn phí. Nếu đổi visibility hoặc runner, kiểm lại billing trước khi chạy; giữ LFS Budget $0. Không bật required check cho đến khi xác minh run thật thành công; nếu GitHub chặn workflow mới trước merge, báo WAITING thay vì bypass review.
+
+## Bàn giao chuyển đổi
+
+- Trug-Kin: bảo toàn `feature/2-runtime-contract`, [Draft PR #113](https://github.com/Trug-Kin/Game/pull/113); chưa phát triển gameplay tiếp hoặc merge WIP. PR `docs/14-git-workflow` riêng chờ người khác review.
+- MeDoon33: dùng `docs/4-ui-style-guide` hoặc branch phù hợp #4; #9 độc lập; #7 sau draft #4. Prefab tích hợp vẫn chờ contract module #13/#18.
+- anvodangiu: năm commit #12/#10/#11/#17/#33 trên main được giữ nguyên; công việc mới đi branch theo Issue. Draft #33 không đồng nghĩa contract tích hợp đã nghiệm thu.
+
+NamingConvention vẫn bắt buộc. Script Unity chỉ logic/chức năng; cấu trúc cố định author trực tiếp bằng Editor. Blender Python/procedural/Geometry Nodes/AI/export được phép. Giữ GDD v3.7, GUID/fileID/ID/schema/rubric; không bật reviewed/fallChainReviewed, mở gate hoặc Save/Load đĩa. D/ending chưa nghiệm thu.
+
+
+## Kết quả kiểm cấu hình chuyển đổi
+
+SmartMerge cục bộ: PASS với executable Unity6000.6.2f1; fixture prefab biệt lập giữ cả thay đổi tên từ remote và trạng thái active từ local, exit 0. Rule .unity/.prefab dùng unityyamlmerge; FBX LFS vẫn merge=lfs. Fixture không nằm trong Assets hoặc scene gameplay.
+
+Checker: PASS 9 ca end-to-end biệt lập (PR hợp lệ, branch sai, thiếu mục PR, thiếu meta, GUID bị đổi, GUID mới trùng, JSON lỗi, marker/whitespace mới, xóa meta còn asset). Ca hợp lệ có lỗi whitespace/GUID trùng sẵn trong baseline để kiểm không báo lỗi không liên quan. Run Actions thực tế được theo dõi trên PR chuyển đổi; trước khi có run xanh không bật required check.
+
+Lượt này không chạy hồi quy gameplay/Build/Player mới. Branch Protection đang bật, nhưng CODEOWNERS/template/workflow chỉ có hiệu lực từ main sau khi PR chuyển đổi được duyệt và merge. Không đóng #14 trước khi hoàn tất bàn giao và kiểm sau merge.

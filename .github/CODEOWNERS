@@ -1,0 +1,20 @@
+# Review routing only; not a file lock. Last matching rule wins.
+# Shared/legacy paths require per-file coordination in the Issue.
+* @Trug-Kin
+/.github/ @Trug-Kin
+/Assets/_Game/Scripts/ @Trug-Kin
+/Assets/_Game/Scenes/ @Trug-Kin
+/Assets/Scripts/ @Trug-Kin
+/Assets/Tests/ @Trug-Kin
+/Assets/Art/Characters/ @anvodangiu
+/Assets/Art/Environment/ @anvodangiu
+/Assets/Art/Gameplay/ @anvodangiu
+/Assets/Art/InvestigationV36/ @anvodangiu
+/Assets/ConRoiGame/Audio/ @MeDoon33
+/Docs/ArtDirection/ @anvodangiu
+/Docs/ArtDirection/UIUXGuide.md @MeDoon33
+/Docs/ArtDirection/AudioDirection.md @MeDoon33
+/Docs/GameDesign/Story.md @MeDoon33
+/Docs/GameDesign/Characters.md @MeDoon33
+/Docs/GameDesign/NarrativeExpansion.md @MeDoon33
+# UI prefabs/fonts not yet present as tracked standalone assets: coordinate exact new path in the Issue, then add a scoped rule.

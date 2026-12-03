@@ -1,5 +1,13 @@
 # Definition of Done
 
+## Chuyển Git workflow — 03/12/2026
+
+Quyết định mới thay quy định main-only: **main ổn định + branch theo Issue + PR + một người khác review + kiểm thử trước/sau merge**. Xem [GitWorkflow](https://github.com/Trug-Kin/Game/blob/docs/14-git-workflow/Docs/Production/GitWorkflow.md) và [#14](https://github.com/Trug-Kin/Game/issues/14). File cấu hình/tài liệu đang trên branch chuyển đổi, chờ review thật trước khi vào main; không giả đã merge.
+
+Gameplay đang tạm dừng. Năm file WIP #2/#13 đã được backup/hash và commit trên `feature/2-runtime-contract`, [Draft PR #113](https://github.com/Trug-Kin/Game/pull/113); không merge khi chưa nghiệm thu. Remote main ca31f584a9a16c73dbe7bb9dd4cb7800a309ee99 giữ nguyên năm commit của anvodangiu. Các ghi chú “hai file core chưa commit” bên dưới phản ánh thời điểm tổ chức Issue trước chuyển đổi, không phải trạng thái WIP hiện tại.
+
+Giữ assignment, Execution Order, milestone, dependency, trạng thái Issue, naming và ownership. Unity cấu trúc cố định vẫn author thủ công; Blender Python/procedural/Geometry Nodes/AI được phép. Trug-Kin chỉ tiếp tục gameplay khi được phép; MeDoon33 dùng branch #4/#9, anvodangiu dùng branch theo công việc mới; không push trực tiếp main hoặc clone lại.
+
 Trạng thái COMPLETED yêu cầu sản phẩm đã kiểm đúng phạm vi, không suy từ code tồn tại. Áp dụng từ giai đoạn mới, không hồi tố #105; giữ giới hạn baseline Editor và D/ending chưa nghiệm thu.
 
 - [ ] Hoàn thành sản phẩm và checklist riêng của Issue; người nhận xác nhận contract/version/SHA.
@@ -27,3 +35,10 @@ Không Editor Script dựng scene/gameplay, runtime bootstrap dựng cả hệ t
 Nhiệm vụ tài liệu/audio/Blender chỉ áp dụng phần liên quan; không yêu cầu Unity evidence nếu không dùng Unity. Kiểm Play, thoát Play, missing/broken reference theo phạm vi; không nhận screenshot/fixture là gameplay tự nhiên. Lượt tổ chức Issue này không thực hiện bất kỳ migration hoặc đổi tên asset/script thực tế nào.
 
 GDD v3.7 là canon; proposal chưa duyệt không triển khai. Giữ Unity6000.6.2f1/URP, GUID/.meta/fileID, schema, evidence/observation ID, rubric và điều kiện chấm. Giữ T5.fabric, T5.shoe, T9.return, R03R12, R-03/R-12; T9 đúng tám tình huống, T10 chỉ ghi chú; không tự cấp observation hoặc mở gate23/108. D/ending chưa nghiệm thu, reviewed/fallChainReviewed không bật. IO-OPEN-01 OPEN; Save/Load profile đĩa khóa. Không đổi package/pipeline, không bypass Windows Application Control, không phát sinh phí LFS; Budget$0/Usage blocked giữ nguyên.
+
+## Git/PR acceptance
+
+- [ ] Branch theo Issue, PR đầy đủ, main đã tích hợp trước merge; ít nhất một người khác review còn hiệu lực.
+- [ ] Actions phù hợp đã kiểm; không suy gameplay PASS từ Actions.
+- [ ] Kiểm đúng phạm vi trước và sau merge; xác nhận SHA main và người nhận.
+- [ ] Không bypass/force push/ghi đè local; chỉ đóng Issue đủ nghiệm thu.
