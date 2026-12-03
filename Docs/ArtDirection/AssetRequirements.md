@@ -112,35 +112,44 @@ Kiểm kê trực tiếp trên các file prefab/FBX và sổ quyền hiện hàn
 
 ---
 
-## 6. Chuẩn bị Lighting, Atmosphere, LOD, Collision & Performance (`#99`–`#103` — `Draft` trước baseline `#95`)
+> *(Lưu ý đánh số: Mục `6` của tài liệu thuộc gói chuẩn bị `#98` trên Draft PR `#117`; mục dưới đây dùng số `7` để không trùng khi ghép sau baseline `#95`.)*
+
+## 7. Chuẩn bị Lighting, Atmosphere, LOD, Collision & Performance (`#99`–`#103` — `Draft` trước baseline `#95`)
 
 > **Trạng thái cổng phụ thuộc:** Các Issue `#99`–`#103` đều đã qua hard dependency `#17` (`Photorealistic Art Bible`, `CLOSED`), nhưng vẫn **phụ thuộc đầu vào đo `#95`** (`Performance baseline greybox bước 0` của `Trug-Kin`). Mục này chỉ ghi nhận **số liệu kiểm kê tĩnh hiện có** trong repo để lập phương án sẵn; **chưa chỉnh sửa scene, light, volume, LOD, collider hay asset thật** và **không tuyên bố tối ưu / FPS `PASS`** trước `#95`.
 
-### 6.1. `#99` (`P3-032`) Lighting có động cơ — Kiểm kê `97` đèn trong `Investigation.unity`
+### 7.1. `#99` (`P3-032`) Lighting có động cơ — Kiểm kê `97` đèn trong `Investigation.unity`
 
 - **Số liệu hiện trạng đọc từ `Assets/_Game/Scenes/Investigation.unity`:**
   - Tổng cộng **`97`** `Light` component (`94 Point`, `2 Directional`, `1 Spot`, `0 Area`), `0 ReflectionProbe`.
   - Đổ bóng: **`95 / 97` đèn tắt bóng (`m_Shadows.m_Type = 0`)**, chỉ **`2 / 97` đèn bật Soft Shadows**; `RenderSettings.m_Sun = {fileID: 0}` (chưa gán `m_Sun`); `m_AmbientSkyColor = {0.45, 0.45, 0.43, 1}`.
   - Dải thông số đèn hiện có: `m_Range = 1.60m – 18.00m`, `m_Intensity = 0.22 – 10.00`.
+- **Cấu hình URP được dẫn (`GraphicsSettings.asset` & `QualitySettings.asset`):**
+  - `GraphicsSettings.asset` (`m_CustomRenderPipeline`) và `QualitySettings.asset` (`m_CurrentQuality: 1`, mức `PC`) đều trỏ tới `Assets/Art/Environment/JourneyV48/SceneryR22/Pipeline.asset` (`guid: 0bfa9c6aeb18980418152188539ceb0b`: `RenderScale = 1`, `HDR = 1`, `MainLightShadowmapResolution = 2048`, `AdditionalLightsPerObjectLimit = 4`, `ShadowDistance = 50`, `ShadowCascadeCount = 4`); mức `Mobile` (`0`) dùng `Assets/Settings/Mobile_RPAsset.asset` (`RenderScale = 0.8`). Lưu ý không mặc định mọi gói settings khác ngoài `PC`/`Mobile` dùng chung một asset mà phải kiểm đúng Quality active khi đo `#95`.
 - **Phương án chuẩn bị sau `#95` (theo `LightingAndMaterials.md` & `SceneryR22/Pipeline.asset`):**
   - Rà nguồn chồng lấn trên từng vùng để tuân thủ cứng giới hạn URP `AdditionalLightsPerObjectLimit = 4`, `ShadowDistance = 50m`, `ShadowCascadeCount = 4`.
   - Gán đúng `m_Sun` cho ánh sáng ban ngày ngoài trời, giữ đèn thực dụng có động cơ (`đèn bàn xưởng`, `đèn sạp chợ`, `đèn tiếp tân/hậu đài`) có bóng tiếp xúc chọn lọc trong vùng điều tra thay vì bật shadow đại trà; giữ vùng soi cận vật chứng sáng đều không clipping chữ/vết mòn.
 
-### 6.2. `#100` (`P3-033`) Atmosphere & Visual Consistency — Kiểm kê `DefaultVolumeProfile.asset` & `WorldMist`
+### 7.2. `#100` (`P3-033`) Atmosphere & Visual Consistency — Kiểm kê Volume Profile & `WorldMist`
 
-- **Số liệu hiện trạng đọc từ `Assets/Settings/DefaultVolumeProfile.asset` & `Investigation.unity`:**
+- **Số liệu hiện trạng trên các cấu hình URP & Volume (`Assets/Settings/` & `Investigation.unity`):**
   - Unity built-in fog tắt (`m_Fog: 0`); hiệu ứng không gian hiện chạy qua RendererFeature `Regional atmosphere` (`WorldMist.shader`).
-  - `DefaultVolumeProfile.asset` đang chứa **`5` thành phần script thử nghiệm bị missing (`m_Script: {fileID: 0}`)** thuộc `Unity.RenderPipelines.Core.Editor.Tests` / `UnityEngine.Rendering.Tests` (`CopyPasteTestComponent1`, `CopyPasteTestComponent2`, `CopyPasteTestComponent3`, `VolumeComponentSupportedEverywhere`, `VolumeComponentSupportedOnAnySRP`) và `TestVolume`.
+  - **Phân biệt Volume Profile active trên Pipeline vs Global Default:**
+    - Cả `SceneryR22/Pipeline.asset` (dòng 95) và `Mobile_RPAsset.asset` (dòng 94) đang gắn `m_VolumeProfile` tới **`Assets/Settings/SampleSceneProfile.asset`** (`guid: 10fc4df2da32a41aaa32d77bc913491c`), trong đó đang bật `Tonemapping` (`active: 1`), `Bloom` (`active: 1`, `intensity: 0.25`), `Vignette` (`active: 1`, `intensity: 0.2`) và tắt `MotionBlur` (`active: 0`).
+    - **`Assets/Settings/DefaultVolumeProfile.asset`** (`guid: ab09877e2e707104187f6f83e2f62510`) được gắn tại `URPDefaultVolumeProfileSettings.m_VolumeProfile` trong `Assets/Settings/UniversalRenderPipelineGlobalSettings.asset` (dòng 216), **chưa phải profile gắn trên `SceneryR22/Pipeline.asset`**; `Investigation.unity` cũng không gắn override dùng 2 GUID này.
+  - **Phân tách `5` component missing vs `TestVolume` trong `DefaultVolumeProfile.asset`:**
+    - Đúng **`5` thành phần bị missing script (`m_Script: {fileID: 0}`)** thuộc URP Core tests: `CopyPasteTestComponent2` (dòng 57), `VolumeComponentSupportedEverywhere` (dòng 252), `CopyPasteTestComponent3` (dòng 427), `VolumeComponentSupportedOnAnySRP` (dòng 869), `CopyPasteTestComponent1` (dòng 978).
+    - Thành phần thứ **6** là **`TestVolume`** (dòng 837, `param.m_Value: 123`) mang tên test nhưng **không** có `m_Script: {fileID: 0}` — nó giữ script ref `{fileID: 11500000, guid: 74955a4b0b4243bc87231e8b59ed9140, type: 3}` (không nằm trong `Assets/` hay `Library/PackageCache/`), cần kiểm tra riêng chứ không gộp làm `6` missing script.
 - **Phương án chuẩn bị sau `#95`:**
-  - Dọn các component test/missing khỏi Volume Profile qua Unity Editor sau khi chốt khóa với N1; giữ `DepthOfField` và `MotionBlur` tắt khi soi cận vật chứng; tinh chỉnh mật độ `WorldMist` tách lớp tiền–trung–hậu cảnh cho Đồi/Hồ/Chợ mà không làm mờ độ tương phản điều tra.
+  - Chốt khóa với N1 trước khi dọn `5` missing component + `TestVolume` trong `DefaultVolumeProfile.asset` và rà lại `SampleSceneProfile.asset` (đặc biệt `Bloom`/`Vignette` khi soi cận vật chứng); tinh chỉnh `WorldMist` tách lớp tiền–trung–hậu cảnh cho Đồi/Hồ/Chợ mà không làm mờ độ tương phản điều tra.
 
-### 6.3. `#101` (`P3-034`) LOD & `#102` (`P3-035`) Collision — Kiểm kê trên scene & prefab
+### 7.3. `#101` (`P3-034`) LOD & `#102` (`P3-035`) Collision — Kiểm kê trên scene & prefab
 
 - **LOD (`#101`):** Hiện có **`0 LODGroup`** trong toàn bộ `Investigation.unity` và **`0 LODGroup`** trên cả 5 prefab đã kiểm (`TraceCrossing`, `Khu_garden`, `Khu_homestay`, `Khu_station`, `Khu_theatre`). Nhóm ưu tiên dựng `LOD0–LOD2` / cull khoảng xa sau `#95`: tán thông/cây lặp (`SlopeFoliage_1/2`), nhà xa trên đồi (`School`, `Slope`, `Garden`) và các cụm `Areas03`.
 - **Collision (`#102`):** Trong `Investigation.unity` hiện có **`2,685 MeshCollider`**, `1,650 BoxCollider`, `6 CapsuleCollider`, `0 SphereCollider`, `0 Rigidbody`. Ngược lại, 4 prefab `Assets/PreviewLocal/Areas03/Khu_*.prefab` đã dùng **`59 BoxCollider` và `0 MeshCollider`**.
   - Hướng xử lý sau `#95`: thay các `MeshCollider` không cần độ chính xác hình học phức tạp (prop trang trí, tường/bệ đơn giản, vật thể nền) bằng `BoxCollider`/`CapsuleCollider`, đồng thời **giữ nguyên mặt đi bộ và toàn bộ collider tương tác `isTrigger = false`, không `Layer 29/30`** theo contract `3.2m` raycast.
 
-### 6.4. `#103` (`P3-036`) Art Performance & Memory — Kiểm kê tải tài nguyên nặng (`Assets/Art` + `Assets/PreviewLocal`)
+### 7.4. `#103` (`P3-036`) Art Performance & Memory — Kiểm kê tải tài nguyên nặng (`Assets/Art` + `Assets/PreviewLocal`)
 
 - **Tổng số lượng đã kiểm kê:** `4,143` `.asset`, `874` `.mat`, `78` `.png`, `62` `.prefab`, `58` `.fbx`.
 - **Top file dung lượng lớn nhất (thuộc danh sách cần đối chiếu trong profiler `#95`):**
