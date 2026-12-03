@@ -1,5 +1,13 @@
 # Thứ tự phát triển CON RỐI
 
+## Chuyển Git workflow — 03/12/2026
+
+Quyết định mới thay quy định main-only: **main ổn định + branch theo Issue + PR + một người khác review + kiểm thử trước/sau merge**. Xem [GitWorkflow](https://github.com/Trug-Kin/Game/blob/docs/14-git-workflow/Docs/Production/GitWorkflow.md) và [#14](https://github.com/Trug-Kin/Game/issues/14). File cấu hình/tài liệu đang trên branch chuyển đổi, chờ review thật trước khi vào main; không giả đã merge.
+
+Gameplay đang tạm dừng. Năm file WIP #2/#13 đã được backup/hash và commit trên `feature/2-runtime-contract`, [Draft PR #113](https://github.com/Trug-Kin/Game/pull/113); không merge khi chưa nghiệm thu. Remote main ca31f584a9a16c73dbe7bb9dd4cb7800a309ee99 giữ nguyên năm commit của anvodangiu. Các ghi chú “hai file core chưa commit” bên dưới phản ánh thời điểm tổ chức Issue trước chuyển đổi, không phải trạng thái WIP hiện tại.
+
+Giữ assignment, Execution Order, milestone, dependency, trạng thái Issue, naming và ownership. Unity cấu trúc cố định vẫn author thủ công; Blender Python/procedural/Geometry Nodes/AI được phép. Trug-Kin chỉ tiếp tục gameplay khi được phép; MeDoon33 dùng branch #4/#9, anvodangiu dùng branch theo công việc mới; không push trực tiếp main hoặc clone lại.
+
 Đợt tổ chức Issue 03/12/2026. [Roadmap #1](https://github.com/Trug-Kin/Game/issues/1) điều phối lâu dài, không đóng trong đợt này. Baseline #105 đã đóng tại584ba8a0f943f514e600a129f42d871bcfd6866c; không kiểm toán asset lại hoặc áp naming/manual acceptance mới hồi tố.
 
 112 Issue giữ nguyên số: 25 P1 +38 P2 +36 P3 +4 SHARED +7 PROPOSED +1 DEFERRED +Roadmap. Mã P1/P2/P3 là người và thứ tự ưu tiên, không phải priority. Priority dùng label priority-p0…p4. Previous Task ID giữ trong Issue và Tasks.json. Danh sách đầy đủ tại [TaskBreakdown](TaskBreakdown.md), dependency tại [TaskDependencies](TaskDependencies.md), quy chuẩn tên tại [NamingConvention](../Technical/NamingConvention.md).

@@ -4,7 +4,7 @@ Baseline đã có trên main tại584ba8a0f943f514e600a129f42d871bcfd6866c, #105
 
 Sau clone: đọc [NEXT UP](../Production/NextUp.md), mở FIRST của mình, đọc owner/dependency/naming; chỉ nhận file lock đúng role. [TaskBreakdown](../Production/TaskBreakdown.md) là danh sách đầy đủ; [NamingConvention](NamingConvention.md) là nguồn tên chung. Tên path đề xuất mới phải ghi “chưa tồn tại”, không giả đã có prefab.
 
-Lượt này không Play/kiểm hồi quy mới, không author Hierarchy/ref hoặc rename gameplay. Unity được xác nhận Edit Mode và scene sạch bằng snapshot mới. Hai file code core local từ đợt trước đã backup/hash/diff và giữ nguyên, chưa commit. Không làm tiếp phần này cho tới lượt được giao lại.
+Chuyển workflow không phát triển thêm gameplay. Năm file WIP #2/#13 đã được commit/push trên `feature/2-runtime-contract`, giữ [Draft PR #113](https://github.com/Trug-Kin/Game/pull/113), chưa đủ nghiệm thu và không merge. Không cần clone lại. Kết quả kiểm trong PR phân biệt compile, reference, gameplay và Player.
 
 ## QUY TRÌNH PHÁT TRIỂN BẮT BUỘC
 
@@ -18,4 +18,8 @@ Không Editor Script dựng scene/gameplay, runtime bootstrap dựng cả hệ t
 
 Nhiệm vụ tài liệu/audio/Blender chỉ áp dụng phần liên quan; không yêu cầu Unity evidence nếu không dùng Unity. Kiểm Play, thoát Play, missing/broken reference theo phạm vi; không nhận screenshot/fixture là gameplay tự nhiên. Lượt tổ chức Issue này không thực hiện bất kỳ migration hoặc đổi tên asset/script thực tế nào.
 
-Chỉ main. Nhận lock file/scene/prefab và ghi phạm vi trên Issue → kiểm git status → pull --ff-only khi tree sạch → làm đúng owner → kiểm thử/đổi tên an toàn → xem diff → stage đúng file/meta → commit → kiểm remote → push main → ghi SHA/evidence và bàn giao. Remote không fast-forward: giữ dữ liệu, phối hợp Trug-Kin; không reset/clean/restore gây mất dữ liệu, không force push/branch phụ. Không hai người sửa cùng scene/prefab. Chỉ N1 tích hợp Investigation.unity và cấu hình build/ProjectSettings theo phạm vi đã duyệt.
+Main ổn định; branch theo Issue (`feature/<issue-number>-<functional-name>`, `fix/<issue-number>-<functional-name>`, `docs/<issue-number>-<functional-name>`). Nhận ownership/lock có path, owner, SHA nền, phạm vi và điều kiện bàn giao; tree sạch mới cập nhật main bằng `pull --ff-only`, sau đó tạo branch. Kiểm thử, stage đúng file/.meta, xem staged diff, commit/push branch và mở PR; ít nhất một người khác review, duyệt lại khi diff thay đổi, giải quyết conversation/conflict, kiểm bản tích hợp trước merge và kiểm lại main sau merge. Không push trực tiếp main, force push, rewrite lịch sử, bypass hay xóa main; không reset/clean/restore làm mất local. Không hai người sửa cùng scene/prefab; N1 tích hợp Investigation.unity. Giữ naming, Unity authoring thủ công và ngoại lệ Blender Python/procedural/Geometry Nodes/AI. Chi tiết tại [GitWorkflow](https://github.com/Trug-Kin/Game/blob/main/Docs/Production/GitWorkflow.md).
+
+## Kiểm tích hợp branch/PR
+
+Đọc [GitWorkflow](../Production/GitWorkflow.md) để cập nhật main, tạo branch, review và cài SmartMerge đúng Unity6000.6.2f1. Lock scene/prefab bằng path/owner/SHA nền/phạm vi/điều kiện bàn giao. Kiểm bản tích hợp trước merge và kiểm main sau merge; Actions không thay compile/Inspector/UnityEvent/reference/gameplay. Giữ LFS và metadata, không sửa ProjectSettings/Packages trong chuyển đổi.

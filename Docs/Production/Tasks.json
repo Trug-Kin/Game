@@ -133,20 +133,20 @@
   },
   {
     "id": "F05",
-    "title": "[P1-004] Integration workflow một branch",
+    "title": "[P1-004] Git workflow theo Issue và Pull Request",
     "owner": "Trug-Kin",
     "kind": "programming",
     "paths": "Docs/Production/GitWorkflow.md; CONTRIBUTING.md",
     "dependencies": [],
-    "goal": "Integration workflow một branch theo GDD v3.7 và phạm vi sản xuất hiện hành",
+    "goal": "Git workflow theo Issue và Pull Request theo GDD v3.7 và phạm vi sản xuất hiện hành",
     "input": "GDD v3.7, Architecture, IntegrationGuide và output dependency đã nhận",
-    "output": "Contract/mapping và nhóm dependency có bằng chứng cho Integration workflow một branch",
+    "output": "Contract/mapping và nhóm dependency có bằng chứng cho Git workflow theo Issue và Pull Request",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
     "status": "PARTIAL",
     "issue": 14,
     "scope": [
-      "Chốt main duy nhất/pull ff-only/lock file",
+      "Chốt main ổn định/branch theo Issue/PR-review/lock file",
       "kiểm staged diff và remote trước push",
       "diễn tập bàn giao không reset/force/ghi đè scene"
     ],
@@ -159,8 +159,8 @@
     "artifactGate": "Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu.",
     "naming": {
       "old": "Không xác nhận tên lỗi cụ thể trong sản phẩm riêng của Issue này; sản phẩm chưa được bàn giao đầy đủ",
-      "proposed": "Tên chức năng theo sản phẩm: Integration workflow một branch; không dùng mã F05 làm tên production",
-      "action": "Rà tài nguyên cũ/mới thật sự được dùng hoặc sửa để Chốt main duy nhất/pull ff-only/lock file.. Ghi từng mapping hoặc ghi “Không phát hiện tên cần sửa” kèm phạm vi. Không ép đổi tên vô ích.",
+      "proposed": "Tên chức năng theo sản phẩm: Git workflow theo Issue và Pull Request; không dùng mã F05 làm tên production",
+      "action": "Rà tài nguyên cũ/mới thật sự được dùng hoặc sửa để Chốt main ổn định/branch theo Issue/PR-review/lock file.. Ghi từng mapping hoặc ghi “Không phát hiện tên cần sửa” kèm phạm vi. Không ép đổi tên vô ích.",
       "verifiedConcrete": false
     }
   },

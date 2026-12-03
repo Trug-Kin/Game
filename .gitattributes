@@ -11,6 +11,10 @@
 *.wav binary
 *.mp3 binary
 
+# Unity scene/prefab merge only. Exact LFS rules below retain precedence.
+*.unity merge=unityyamlmerge
+*.prefab merge=unityyamlmerge
+
 # Exact large-asset paths for the development baseline; preserve serialized bytes.
 "Assets/Art/Environment/JourneyV48/DamR100/D99_FLOWERS_Red_2_BoundR100.asset" filter=lfs diff=lfs merge=lfs -text
 "Assets/Art/Environment/JourneyV48/DamR98/L98_35_BoundR98.asset" filter=lfs diff=lfs merge=lfs -text
