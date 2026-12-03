@@ -691,3 +691,91 @@ Kiểm tra tự động qua bảng `cmap` của các file gốc tải từ kho G
 - **Bàn giao cho N1 (`Trug-Kin`) & các Issue kế tiếp:**
   - Tiếp nhận `#6` (`Icon button panel states` — vẽ icon sprite thay thế `U+25B8`/`U+2713`) và `#19`–`#31`.
   - Khi N1 mở `#3`/`#13`: chốt thư mục đặt static `.ttf` + `OFL.txt` + `TMP_FontAsset` trong `Assets/`, và xác nhận lộ trình giữ `UnityEngine.UI.Text` hay migrate sang `TMP_Text`.
+
+
+---
+
+# PHẦN IV — UI COMPONENT & ICON SYSTEM (`#6` / `P2-005`)
+
+Cập nhật: 03/12/2026 theo Issue `#6` (`P2-005` — Icon button panel states / UI Component & Icon System).
+Owner: **MeDoon33**. Phối hợp: **Trug-Kin** (chốt đường dẫn thư mục UI asset/prefab `#3`, tích hợp contract `#13`/`#15`).
+
+### Kiểm tra Preflight & Artifact đầu vào
+- `#4` (`docs/4-ui-style-guide` @ `bc24bce1`, PR `#119`): Đã nhận Design Tokens, 7 states và màn mẫu `PuppetComparisonPanel`.
+- `#7` (`docs/7-wireframe-ui-flow` @ `82b11409`): Đã nhận kiểm kê 13 màn hình (`S-01`..`S-13`), User Flow & Wireframes.
+- `#5` (`docs/5-typography-vietnamese-font` @ `90409a68`, PR `#121`): Đã nhận bộ font `Be Vietnam Pro` + `Lora` + `Noto Sans`, đồng thời kế thừa phát hiện `U+25B8` (`▸`) và `U+2713` (`✓`) thiếu trong font để xử lý bằng sprite icon trong `#6`.
+
+---
+
+## 18. Hệ thống 14 Icon Vector & PNG nền trong suốt
+
+### 18.1. Quy chuẩn thiết kế chung
+- **Lưới chuẩn & Tỉ lệ:** Thiết kế trên khung **`24 x 24 px`**, chừa safe padding tối thiểu **`2–3 px`** mỗi cạnh để hình bóng (silhouette) không dính viền nút.
+- **Nét & Hình khối:** Stroke đồng nhất **`2 px`** trên lưới `24 x 24` (`stroke-linecap="round"`, `stroke-linejoin="round"`), ưu tiên nét đơn rõ ràng, nhận diện ngay cả ở cỡ hiển thị nhỏ **`20 x 20 px`** và **`24 x 24 px`**.
+- **Màu xuất & Nhuộm màu runtime:** Xuất PNG nền trong suốt RGBA **`64 x 64 px`** với sắc trắng **`#FFFFFF`** thuần để Unity `Image.color` nhuộm trực tiếp theo từng token (`Text.OnDark`, `Text.OnPaper`, `Accent.LampAmber`, `State.VerifiedDark`, `State.ErrorDark`, `State.Disabled`).
+- **Quy tắc chống mơ hồ:** Mọi Icon Button khi hiển thị phải kèm **nhãn chữ** hoặc **Tooltip** giải thích ngắn (không dùng icon trần đơn lẻ cho khái niệm phức tạp).
+
+### 18.2. Danh mục 14 Icon chức năng & Nguồn editable
+
+| Tên Production | Chức năng theo GDD v3.7 & UI Flow | Nguồn Vector Editable (`.svg`) | Asset PNG trong suốt (`64x64`) |
+|---|---|---|---|
+| `Icon_Interact` | Tương tác vật/điểm (`E` prompt) | `Docs/ArtDirection/UI/Icons/Icon_Interact.svg` | `Docs/ArtDirection/UI/Icons/Icon_Interact.png` |
+| `Icon_Inspect` | Kiểm tra / Soi cận vật chứng (`S-06`) | `Docs/ArtDirection/UI/Icons/Icon_Inspect.svg` | `Docs/ArtDirection/UI/Icons/Icon_Inspect.png` |
+| `Icon_Phone` | Điện thoại 3 chức năng (`S-05`) | `Docs/ArtDirection/UI/Icons/Icon_Phone.svg` | `Docs/ArtDirection/UI/Icons/Icon_Phone.png` |
+| `Icon_Journal` | Hồ sơ điều tra (`S-07`) | `Docs/ArtDirection/UI/Icons/Icon_Journal.svg` | `Docs/ArtDirection/UI/Icons/Icon_Journal.png` |
+| `Icon_Inventory` | Kho vật chứng đã thu (`S-07`) | `Docs/ArtDirection/UI/Icons/Icon_Inventory.svg` | `Docs/ArtDirection/UI/Icons/Icon_Inventory.png` |
+| `Icon_Note` | Ghi chú / Bảng giả thuyết (`S-12`) | `Docs/ArtDirection/UI/Icons/Icon_Note.svg` | `Docs/ArtDirection/UI/Icons/Icon_Note.png` |
+| `Icon_Compare` | Đối chiếu (`T4`, `T5`, `S-08`, `S-09`) | `Docs/ArtDirection/UI/Icons/Icon_Compare.svg` | `Docs/ArtDirection/UI/Icons/Icon_Compare.png` |
+| `Icon_Back` | Quay lại / Trả vật (`R`) | `Docs/ArtDirection/UI/Icons/Icon_Back.svg` | `Docs/ArtDirection/UI/Icons/Icon_Back.png` |
+| `Icon_Settings` | Cài đặt âm lượng & chữ (`S-02`) | `Docs/ArtDirection/UI/Icons/Icon_Settings.svg` | `Docs/ArtDirection/UI/Icons/Icon_Settings.png` |
+| `Icon_Pause` | Tạm dừng (`Esc` / `S-02`) | `Docs/ArtDirection/UI/Icons/Icon_Pause.svg` | `Docs/ArtDirection/UI/Icons/Icon_Pause.png` |
+| `Icon_Locked` | Trạng thái khóa / Chưa đủ điều kiện (`Finalize`, `Save/Load`) | `Docs/ArtDirection/UI/Icons/Icon_Locked.svg` | `Docs/ArtDirection/UI/Icons/Icon_Locked.png` |
+| `Icon_Warning` | Cảnh báo / Lỗi / Thiếu dữ liệu | `Docs/ArtDirection/UI/Icons/Icon_Warning.svg` | `Docs/ArtDirection/UI/Icons/Icon_Warning.png` |
+| `Icon_Verified` | Đã ghi nhận / Đã chọn hợp lệ (thay `U+2713` `✓` thiếu trong font) | `Docs/ArtDirection/UI/Icons/Icon_Verified.svg` | `Docs/ArtDirection/UI/Icons/Icon_Verified.png` |
+| `Icon_FocusChevron` | Con trỏ Focus bàn phím/tay cầm (thay `U+25B8` `▸` thiếu trong font) | `Docs/ArtDirection/UI/Icons/Icon_FocusChevron.svg` | `Docs/ArtDirection/UI/Icons/Icon_FocusChevron.png` |
+
+---
+
+## 19. UI Component Sheet & Thông số triển khai chi tiết
+
+![UI Component & Icon System Sheet](UIComponentSheet.png)
+
+### 19.1. Bảng thông số 8 Component UI chuẩn (`1920 x 1080`, `CanvasScaler Match = 0.5`)
+
+| Component | Kích thước & Padding chuẩn | Sprite / 9-Slice Border (`px`) | Phân biệt trạng thái phi màu (`Normal/Hover/Focus/Pressed/Selected/Disabled`) |
+|---|---|---|---|
+| **1. Primary Button** | Cao `52–56 px`, Rộng `>= 160 px`, Pad ngang `20 px`, Gap icon–chữ `10 px` | `ButtonFrame_9Slice.png` (`64x64`, Border `L/R/T/B = 16 px`, `Sliced`) | `Normal` viền `#C88D3E` `2px`; `Hover` sáng nền; `Focus` viền `3px` + `Icon_FocusChevron`; `Pressed` tối nền `0.08s`; `Selected` nền `#C88D3E` chữ tối; `Disabled` `Icon_Locked` + mờ chữ |
+| **2. Secondary Button** | Cao `48–52 px`, Rộng `>= 140 px`, Pad ngang `20 px`, Gap icon–chữ `10 px` | `ButtonFrame_9Slice.png` (`Border = 16 px`, `Sliced`) | `Normal` nền `#2A3138`, viền `#4A525B` `1px`; `Hover` `#343C45`; `Focus` viền `3px` + `Icon_FocusChevron`; `Selected` thanh dọc trái `5px` + `Icon_Verified`; `Disabled` `Icon_Locked` + `#5C636B` |
+| **3. Icon Button** | `48 x 48 px` (tối thiểu `44 x 44 px`), Icon giữa `24 x 24 px` | `ButtonFrame_9Slice.png` (`Border = 16 px`, `Sliced`) | Đủ 6 state viền/nền như Secondary; bắt buộc gắn Tooltip mô tả chức năng khi Hover/Focus |
+| **4. Evidence Card** | Rộng `340–420 px`, Cao linh hoạt `>= 180 px`, Pad `20 px` đều 4 cạnh | `PanelFrame_9Slice.png` (`Border = 16 px`, `Sliced`) | `Normal` giấy `#E8E0CE` viền `1px`; `Selected` giấy `#DDD2BA`, viền `#C88D3E` `3px`, thanh trái `6px` + `Icon_Verified`; `Disabled/Locked` nền tối `#202428` + `Icon_Locked` |
+| **5. Panel** | Rộng `680–1360 px`, Pad `24–28 px`, Header `64 px`, Footer `72–76 px` | `PanelFrame_9Slice.png` (`Border = 16 px`, `Sliced`) | `Normal` `#1E2328 @ 96%`, viền `#4A525B` `2px`; `Error Bar` nền `#2D1E1E`, viền `#D46A62` `2px` + `Icon_Warning` |
+| **6. Modal** | Max `1440 x 860 px`, kèm `Backdrop` `#121518 @ 88%` (`RaycastTarget = ON`) | `PanelFrame_9Slice.png` + `Backdrop` stretch `(0..1)` | Khóa `Movement` + `Look`, hiện Cursor qua `GameplaySessionHost.OwnInput()`; `SortingOrder`: HUD(`0`) < Modal(`10`) < Journal(`20`) < Pause(`30`) < Confirm(`40`) |
+| **7. Tooltip** | Max rộng `360 px`, Pad `10 px` dọc × `14 px` ngang, Offset `8 px` | `PanelFrame_9Slice.png` (`Border = 16 px`, viền `#C88D3E` `1px`) | Nền `#171B1F`, tiêu đề `Be Vietnam Pro SemiBold 16 px`, nội dung `15 px`, tắt `RaycastTarget` toàn bộ |
+| **8. Interaction Prompt & Tab Bar** | **Prompt:** Cao `48–50 px`, Keycap `32 x 32 px`, Pad `8 x 12 px`, `Y = +112 px`. **Tab:** Cao `48–50 px`, Rộng `>= 132 px` | `ButtonFrame_9Slice.png` | **Tab Selected:** nền `#2A3138`, gạch dưới `4 px #C88D3E`, chữ SemiBold + icon sáng; **Tab Hover:** `#343C45`; **Tab Disabled:** `Icon_Locked` + chữ mờ `#5C636B` |
+
+---
+
+## 20. Cấu hình Unity uGUI, Nguồn/License & Chốt Ownership trước khi nhập `Assets/`
+
+1. **Cấu hình Import Sprite đề xuất khi chuyển vào Unity (`#19`–`#31`):**
+   - `Texture Type = Sprite (2D and UI)`, `Sprite Mode = Single`, `Pixels Per Unit = 100`.
+   - `Filter Mode = Bilinear`, `Compression = None` (hoặc `High Quality` cho sprite icon nhỏ tránh răng cưa), `Generate Mip Maps = Off`.
+   - Với `PanelFrame_9Slice.png` và `ButtonFrame_9Slice.png`: mở **Sprite Editor** đặt `Border L=16, R=16, T=16, B=16`, trên `Image` component chọn `Image Type = Sliced`, bật `Fill Center = On`.
+   - Font dùng theo `#5`: `Be Vietnam Pro` (`Text` / `TMP_Text`), `Lora` cho tiêu đề & thân thẻ `Evidence Card`.
+2. **Nguồn & License tài sản `#6` (`$0`, không tài nguyên ngoài chưa rõ quyền):**
+   - Toàn bộ **14 icon `.svg` / `.png`** (`Docs/ArtDirection/UI/Icons/*`), **2 khung 9-slice** (`Docs/ArtDirection/UI/Frames/*`) và **ảnh [UIComponentSheet.png](UIComponentSheet.png)** là tài sản **tự thiết kế hoàn toàn cho dự án CON RỐI (`Project-authored`)**, chi phí `$0`, không dùng icon tải mạng chưa rõ license.
+3. **Quy tắc Ownership & Path trước khi đưa vào `Assets/`:**
+   - Tuân thủ `TeamRoles.md` (PR `#120`): hiện **chưa** có thư mục UI production chốt riêng trong `Assets/`, nên toàn bộ file của `#6` được lưu tạm chuẩn hóa trong `Docs/ArtDirection/UI/` (không tự tạo thư mục trong `Assets/` hoặc prefab production khi chưa có xác nhận path từ N1 ở `#3`).
+
+---
+
+## 21. Báo cáo QA (`#6`) & Giới hạn `NOT RUN`
+
+| Hạng mục QA | Trạng thái | Kết quả kiểm tra thực tế |
+|---|---|---|
+| Nhất quán với `#4` (Tokens) & `#5` (Fonts) | **PASS** | Sheet dùng chính xác bảng màu `#4` và font `Be Vietnam Pro` + `Lora` (`#5`); thay thế hoàn chỉnh 2 glyph thiếu `U+25B8`/`U+2713` bằng `Icon_FocusChevron` & `Icon_Verified`. |
+| Nhận diện icon ở kích thước nhỏ (`20x20`, `24x24`) | **PASS** | Kiểm trực quan trên [UIComponentSheet.png](UIComponentSheet.png): 14 silhouette tách biệt rõ trên cả nền tối `#2A3138` và nền giấy `#E8E0CE`. |
+| Phân biệt `Focus`, `Selected`, `Disabled`, `Error` phi màu | **PASS** | Focus có viền `3px` + `Icon_FocusChevron`; Selected có thanh dọc + `Icon_Verified`; Disabled có `Icon_Locked` + mờ; Error có `Icon_Warning` + khung riêng. |
+| Tương phản nền sáng/tối & Khả năng đọc tiếng Việt | **PASS** (trên thiết kế/sheet) | Kiểm trực quan chữ tiếng Việt đầy đủ dấu trên nút, tab, tooltip, card và prompt không bị chồng/cắt. |
+| Quy chuẩn tái sử dụng đa phân giải (`720p`/`1080p`/`1440p`) | **PASS** (thông số) | Gắn `CanvasScaler Match=0.5`, `9-slice Border=16px`, `LayoutGroup` và hit target `>= 48px`. |
+| **Import vào Unity `Assets/`, dựng prefab & Play Mode** | **NOT RUN** | **Unity Play Mode & Prefab authoring: `NOT RUN`** — chưa thực hiện vì phạm vi `#6` chỉ bàn giao bộ icon + component sheet + spec; prefab production thuộc `#19`–`#31` sau khi chốt đường dẫn ở `#3`/`#13`. |
