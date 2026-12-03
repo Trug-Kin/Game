@@ -58,11 +58,11 @@ namespace ConRoi.Core
             if(Focused&&k!=null&&k.eKey.wasPressedThisFrame){LastWorldKey=Focused.Key;RayInteractions++;Report(Interact(Focused),Focused);}
             if(Visible==null||Visible())Runtime.Advance(Mathf.Min(.1f,Time.unscaledDeltaTime));
         }
-        void Report(FullActionResult result,ConRoi.Interaction.InteractionTarget target=null){var displayed=PresentResult?.Invoke(target,result)??result;LastFeedback=displayed.Message;Feedback(displayed);}
+        void Report(FullActionResult result,ConRoi.Interaction.InteractionTarget target=null){var displayed=PresentResult?.Invoke(target,result)??result;LastFeedback=displayed.Message;Feedback?.Invoke(displayed);}
         public bool KeepZoneGeometryVisible;public bool ExternalUi;public string Profile {get;set;}
         FullActionResult Interact(ConRoi.Interaction.InteractionTarget target){if(target.LocationId!=Runtime.Location)return FullActionResult.Fail("location","chưa nghiệm thu: nguồn không ở khu hiện tại.");
-            switch(target.Action){case ConRoi.Interaction.InteractionAction.Evidence:var r=Runtime.TryCollect(target.StableId);return r.Success?Inspect(target.StableId):r;
-                case ConRoi.Interaction.InteractionAction.Actor:return Talk(target.StableId);
+            switch(target.Action){case ConRoi.Interaction.InteractionAction.Evidence:if(Inspect==null)return FullActionResult.Fail("configuration","Thiếu cấu hình trình bày vật chứng; chưa thu vật.");var r=Runtime.TryCollect(target.StableId);return r.Success?Inspect(target.StableId):r;
+                case ConRoi.Interaction.InteractionAction.Actor:return Talk!=null?Talk(target.StableId):FullActionResult.Fail("configuration","Thiếu cấu hình hội thoại.");
                 case ConRoi.Interaction.InteractionAction.Travel:return Runtime.TryTravel(target.StableId);
                 case ConRoi.Interaction.InteractionAction.Page:Runtime.SetModal(target.Page);return FullActionResult.Ok("chưa nghiệm thu: bàn thao tác nối runtime thật.");
                 case ConRoi.Interaction.InteractionAction.Appointment:return Runtime.TryOpenEndingSummary();default:return FullActionResult.Fail("target","chưa nghiệm thu: binding chưa có.");}

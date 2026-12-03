@@ -11,7 +11,7 @@ namespace ConRoi.UI
     public sealed class HypothesisBoardUI : MonoBehaviour
     {
         [Header("Assign all design references in the Inspector")]
-        public PreviewLiveMechanismBinding Context;
+        public ConRoi.Investigation.InvestigationSessionBinding Context;
         public GameObject Panel;
         public Text Selection;
         public Text Notes;

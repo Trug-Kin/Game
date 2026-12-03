@@ -1,4 +1,4 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 using UnityEngine;
 using UnityEngine.UI;
 using ConRoi.Investigation;
@@ -8,7 +8,7 @@ namespace ConRoi.UI
     // Logic for Inspector-authored controls. Editor-bound composition remains pending.
     public sealed class ConclusionPanelUI : MonoBehaviour
     {
-        public PreviewLiveMechanismBinding Context;
+        public ConRoi.Investigation.InvestigationSessionBinding Context;
         public GameObject Panel;
         public Text Selection, Status;
         public Button DraftButton, PreviousObservationButton, NextObservationButton, GroundButton;

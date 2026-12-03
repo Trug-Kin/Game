@@ -1,0 +1,101 @@
+using System;
+using System.Linq;
+using UnityEngine;
+using ConRoi.Core;
+using ConRoi.Minigames;
+using ConRoi.Investigation.V36.R107;
+#if UNITY_EDITOR
+using ConRoi.PreviewLocal.MechTest;
+#endif
+
+namespace ConRoi.Investigation
+{
+    // Logic-only bridge. The component and all design references are authored in the Editor.
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "ConRoi.PreviewLocal.FunctionalIntegration", "Assembly-CSharp", "PreviewLiveMechanismBinding")]
+    public sealed class InvestigationSessionBinding : MonoBehaviour
+    {
+        [Tooltip("The existing gameplay host assigned in the Inspector, never found or created at runtime.")]
+        public GameplaySessionHost GameplayHost;
+        FullInvestigationRuntime bound;
+        Func<InvestigationSession> sessionProvider;
+        public InvestigationSession Session => sessionProvider?.Invoke();
+        public bool IsBound => isActiveAndEnabled && GameplayHost && bound != null &&
+            GameplayHost.Runtime == bound && bound.InvestigationModelActive && Session != null;
+
+        // A provider keeps RAM restore/replacement on the same canonical session; no disk IO.
+        public void Bind(FullInvestigationRuntime runtime, Func<InvestigationSession> currentSession)
+        {
+            if (runtime == null) throw new ArgumentNullException(nameof(runtime));
+            if (currentSession == null) throw new ArgumentNullException(nameof(currentSession));
+            if (!GameplayHost || GameplayHost.Runtime != runtime)
+                throw new InvalidOperationException("Assign GameplayHost in the Inspector and initialize it before binding the investigation session.");
+            bound = runtime;
+            sessionProvider = currentSession;
+        }
+
+        public bool TryRecordPuppetComparison(PuppetComparison source)
+        {
+            if (!IsBound || !source || !source.isActiveAndEnabled || !source.IsConfigured ||
+                source.GameplayHost != GameplayHost || source.InvestigationBinding != this ||
+                !source.CanRecordObservation || bound.Paused || bound.Location != "workshop" ||
+                bound.Modal != FullCaseModal.Comparison) return false;
+            return RecordOnce("R03R12", "T4_REPAIR_MATCH_TEST_ONLY",
+                "Thẻ buổi sửa, dây treo và nhãn cùng khớp R-12; R-03 là rối tập, không phải rối đang sửa.");
+        }
+
+        public bool TryRecordPhysicalComparison(PhysicalEvidenceComparison source)
+        {
+            if (!IsBound || !source || !source.isActiveAndEnabled || !source.IsConfigured ||
+                source.GameplayHost != GameplayHost || source.InvestigationBinding != this ||
+                !source.CanRecordObservation || bound.Paused || bound.Modal != FullCaseModal.Comparison) return false;
+            return source.IsFabricMode
+                ? RecordOnce("T5.fabric", "T5_PHYSICAL_MATCH_TEST_ONLY",
+                    "Mép rách, đoạn chỉ và họa tiết dệt khớp mẫu cổ tay áo đã thu; không xác định thời điểm hoặc người kéo D.")
+                : RecordOnce("T5.shoe", "T5_PHYSICAL_MATCH_TEST_ONLY",
+                    "Chỗ mòn và vết khuyết gót khớp mẫu giày đã thu; chỉ hỗ trợ nhận diện, không xác định tuyệt đối hoặc thứ tự dấu vết.");
+        }
+
+        bool RecordOnce(string id, string provenance, string text)
+        {
+            var dossier = Session?.dossier;
+            if (dossier == null || dossier.finalized) return false;
+            var existing = dossier.observations.FirstOrDefault(o => o.id == id);
+            if (existing != null)
+                return existing.kind == "observation" && existing.source == provenance;
+            // Existing schema/IDs/provenance are preserved. No fixture grants, grading or gate changes.
+            dossier.observations.Add(new ObservationRecord { id = id, source = provenance, kind = "observation", text = text });
+            return true;
+        }
+
+#if UNITY_EDITOR
+        // Transitional Editor presentation adapter. Production composition remains tracked in #15.
+        public GameplayConfiguration Configuration;
+        public MechTestConfig Parameters;
+        public ConRoi.UI.HypothesisBoardUI NotesView;
+        public ConRoi.UI.MechanismBoardUI MechanismView;
+        public ConRoi.UI.ConclusionPanelUI ClaimsView;
+        bool configurationErrorReported;
+        public InvestigationPresentationAdapter Adapter { get; private set; }
+
+        public bool TryBind()
+        {
+            if (!Application.isPlaying) return false;
+            if (!Configuration || !Parameters || !GameplayHost || Configuration.Host != GameplayHost)
+            {
+                if (!configurationErrorReported)
+                    Debug.LogError("Investigation binding is not configured. Assign GameplayHost, Configuration (with the same Host), Parameters and views in the Inspector before Play Mode.", this);
+                configurationErrorReported = true;
+                return false;
+            }
+            configurationErrorReported = false;
+            if (GameplayHost.Runtime == null) return false;
+            if (bound == GameplayHost.Runtime && Adapter != null) return true;
+            Adapter = new InvestigationPresentationAdapter(Configuration, Parameters.parameters, NotesView, MechanismView, ClaimsView);
+            Bind(GameplayHost.Runtime, () => Adapter.Session);
+            return true;
+        }
+        void Update() { if (TryBind()) Adapter.Tick(Time.unscaledDeltaTime); }
+#endif
+        void OnDestroy() { bound = null; sessionProvider = null; }
+    }
+}

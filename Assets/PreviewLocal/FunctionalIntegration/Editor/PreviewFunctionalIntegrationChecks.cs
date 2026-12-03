@@ -90,7 +90,7 @@ namespace ConRoi.PreviewLocal
         static void RunB3Play()
         {
             Check("play_mode",Application.isPlaying);
-            var binding=UnityEngine.Object.FindAnyObjectByType<PreviewLiveMechanismBinding>();
+            var binding=UnityEngine.Object.FindAnyObjectByType<ConRoi.Investigation.InvestigationSessionBinding>();
             Check("main_binding_present",binding!=null && binding.IsBound);
             var runtime=binding.Configuration.Host.Runtime;
             Check("world_board_live_kernel",runtime.FunctionalPreviewEnabled && runtime.LivePreviewTrial!=null);

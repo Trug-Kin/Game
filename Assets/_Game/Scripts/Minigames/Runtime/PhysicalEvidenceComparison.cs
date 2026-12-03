@@ -6,13 +6,11 @@ using UnityEngine.Serialization;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
-#if UNITY_EDITOR
 using ConRoi.Core;
 using ConRoi.Interaction;
 using ConRoi.Investigation.V36.R107;
 using ConRoi.PreviewLocal.FunctionalIntegration;
 using ConRoi.Investigation;
-#endif
 namespace ConRoi.Minigames
 {
     // All visual objects, details and references must be authored in the Editor.
@@ -45,12 +43,10 @@ namespace ConRoi.Minigames
         public Text Help, Result;
         public Button ModeButton, PickButton, TurnButton, ZoomButton, PlaceButton, CloseButton;
         [Header("Investigation context")]
-#if UNITY_EDITOR
         [FormerlySerializedAs("Host")]
         public ConRoi.Core.GameplaySessionHost GameplayHost;
         [FormerlySerializedAs("Context")]
-        public PreviewLiveMechanismBinding InvestigationBinding;
-#endif
+        public ConRoi.Investigation.InvestigationSessionBinding InvestigationBinding;
         [Header("Authored visual boards and feature codes")]
         public Board Fabric=new Board(), Shoe=new Board();
         public Vector2 InspectPosition=new Vector2(-400,40);
@@ -59,11 +55,17 @@ namespace ConRoi.Minigames
         readonly HashSet<string> verifiedSources=new HashSet<string>();
         int mode;
         bool open;
-#if UNITY_EDITOR
         Action<Rect> previousDraw;
-#endif
         State Current => states[mode];
         Board Visual => mode==0?Fabric:Shoe;
+        public bool IsOpen => open;
+        public bool IsFabricMode => mode == 0;
+        public bool IsConfigured => GameplayHost && InvestigationBinding && Panel && Panel != gameObject && Help && Result &&
+            ModeButton && PickButton && TurnButton && ZoomButton && PlaceButton && CloseButton &&
+            Fabric != null && Shoe != null && Fabric.Ready && Shoe.Ready;
+        public bool CanRecordObservation => open && Current.completed && Current.placed && Current.selected >= 0 &&
+            Current.turns == 0 && Current.inspected.Contains(Current.selected) &&
+            Visual.Features(Current.selected) == Visual.Expected && SourcesReady();
         public bool FabricCompleted => states[0].completed;
         public bool ShoeCompleted => states[1].completed;
         // Fixed button actions are persistent UnityEvents authored in the Inspector.
@@ -71,7 +73,6 @@ namespace ConRoi.Minigames
         void LateUpdate()
         {
             var k=Keyboard.current;
-#if UNITY_EDITOR
             if(!GameplayHost||GameplayHost.Runtime==null)return;
             if(open&&(GameplayHost.Runtime.Modal!=FullCaseModal.Comparison||GameplayHost.Runtime.Paused)){Close();return;}
             if(!open&&k!=null&&k.eKey.wasPressedThisFrame&&GameplayHost.Focused)
@@ -87,7 +88,6 @@ namespace ConRoi.Minigames
                     Open();
                 }
             }
-#endif
             if(!open)return;
             if(k!=null)
             {
@@ -113,29 +113,23 @@ namespace ConRoi.Minigames
         }
         public void Open()
         {
-            if(!Panel||!Help||!Result||!Fabric.Ready||!Shoe.Ready)return;
-#if UNITY_EDITOR
+            if(!IsConfigured||!InvestigationBinding.IsBound)return;
             if(!GameplayHost||GameplayHost.Runtime==null||GameplayHost.Runtime.Paused)return;
             if(!open)previousDraw=GameplayHost.DrawPanel;
             GameplayHost.DrawPanel=SuppressLegacyBody;
             GameplayHost.Runtime.SetModal(FullCaseModal.Comparison);
-#endif
             open=true;Panel.SetActive(true);Apply();
         }
-#if UNITY_EDITOR
         void SuppressLegacyBody(Rect area){}
-#endif
         public void Close()
         {
             if(!open)return;
             open=false;if(Panel)Panel.SetActive(false);
-#if UNITY_EDITOR
             if(GameplayHost)
             {
                 GameplayHost.DrawPanel=previousDraw;
                 if(GameplayHost.Runtime!=null&&GameplayHost.Runtime.Modal==FullCaseModal.Comparison)GameplayHost.Runtime.Cancel();
             }
-#endif
         }
         public void ToggleMode(){if(open)SetMode(1-mode);}
         void SetMode(int value){mode=value;Apply();}
@@ -167,27 +161,15 @@ namespace ConRoi.Minigames
         }
         bool SourcesReady()
         {
-#if UNITY_EDITOR
             if(!GameplayHost||GameplayHost.Runtime==null||!GameplayHost.Runtime.HasPermission("test.samples"))return false;
             string first=mode==0?"fabric":"shoeprint",second=mode==0?"coat":"shoe";
             return verifiedSources.Contains(first)&&verifiedSources.Contains(second)&&
                 GameplayHost.Runtime.GetRecords().Any(x=>x.id==first&&x.viewed)&&
                 GameplayHost.Runtime.GetRecords().Any(x=>x.id==second&&x.viewed);
-#else
-            return false;
-#endif
         }
         void RecordObservation()
         {
-#if UNITY_EDITOR
-            if(!SourcesReady()||!InvestigationBinding||InvestigationBinding.Adapter==null)return;
-            var dossier=InvestigationBinding.Adapter.Session.dossier;if(dossier==null||dossier.finalized)return;
-            string id=mode==0?"T5.fabric":"T5.shoe";
-            if(dossier.observations.Any(x=>x.id==id))return;
-            dossier.observations.Add(new ObservationRecord{id=id,kind="observation",source="T5_PHYSICAL_MATCH_TEST_ONLY",
-                text=mode==0?"Mép rách, đoạn chỉ và họa tiết dệt khớp mẫu cổ tay áo đã thu; không xác định thời điểm hoặc người kéo D.":
-                "Chỗ mòn và vết khuyết gót khớp mẫu giày đã thu; chỉ hỗ trợ nhận diện, không xác định tuyệt đối hoặc thứ tự dấu vết."});
-#endif
+            if(InvestigationBinding)InvestigationBinding.TryRecordPhysicalComparison(this);
         }
         void Apply()
         {

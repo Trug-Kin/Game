@@ -18822,7 +18822,7 @@ GameObject:
   - component: {fileID: 32535529}
   - component: {fileID: 32535530}
   m_Layer: 0
-  m_Name: T4_RepairMatch
+  m_Name: PuppetComparison
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -653884,6 +653884,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cba001b3d8e4d1c4493725797099d1cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConRoi.PreviewLocal.FunctionalIntegration.PreviewLiveMechanismBinding
+  GameplayHost: {fileID: 1127010867}
   Configuration: {fileID: 1127010866}
   Parameters: {fileID: 11400000, guid: 0b76206c9fe372443bd5bc54680396e3, type: 2}
   NotesView: {fileID: 308536694}
