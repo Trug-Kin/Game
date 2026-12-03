@@ -1,5 +1,28 @@
 # Bàn giao nghiệm thu tổng hợp — 03/12/2026
 
+## Xử lý PR thành viên — 03/12/2026 (kết quả mới nhất)
+
+Gameplay #13/#18 tạm dừng theo yêu cầu. Chỉ review sản phẩm và đồng bộ main, không sửa gameplay/config Unity/Rulesets. Trước lượt 112 Issue:106 OPEN/6 CLOSED; sau nghiệm thu #10:105 OPEN/7 CLOSED.
+
+| PR | Owner / Issue | Kết quả | Còn thiếu / bước tiếp |
+|---|---|---|---|
+| [123](https://github.com/Trug-Kin/Game/pull/123) | anvodangiu / #10 | APPROVED, MERGED `1faf6868d2f0fb55ba0e1195d3f3d99d25fb4fee`; #10 CLOSED/Completed | Đã xem năm JPEG SchoolCourtyard/DaLatSlope/LanGarden/TheatreBackstage/Office, chú thích Scene/Game View, phân tích tám trục, reference/URP/naming/link và hồ sơ quyền phân phối. Greybox chỉ chứng minh phạm vi tài liệu, không visual/FPS toàn game. |
+| [118](https://github.com/Trug-Kin/Game/pull/118) | anvodangiu / #33 | APPROVED, MERGED `b494cc00aa2af7e78105d8f83538ddb0b7bfa694`; #33 OPEN/PARTIAL | Main đã tích hợp vào branch; Key/StableId/LocationId, layer/raycast/RectTransform khớp contract T4/T5. Còn module khác, prefab/metadata/kiểm tay Unity. |
+| [119](https://github.com/Trug-Kin/Game/pull/119) | MeDoon33 / #4 | REQUEST_CHANGES; OPEN/PARTIAL | Sửa R/Enter T4, ownership/folder #3 đã chốt; giữ tokens/style/màn mẫu hợp lệ. |
+| [121](https://github.com/Trug-Kin/Game/pull/121) | MeDoon33 / #5, stack #4/#7 | REQUEST_CHANGES; các Issue OPEN/PARTIAL | Review riêng #7: Media/Phone, hai claim prototype vs bốn kết luận canon, shortcut, placeholder không canon. #5: tracking 0.2em/1%, fallback ảnh/văn bản, bằng chứng glyph. Không merge stack trước #4/#7 đạt. |
+| [122](https://github.com/Trug-Kin/Game/pull/122) | MeDoon33 / #6, stack #4/#7/#5 | REQUEST_CHANGES; OPEN/PARTIAL | 14 cặp SVG/PNG và hai frame mở được, alpha/kích thước đúng; sheet đã xem. Sửa caption folder #3, shortcut, vai trò merge và dependency. Unity Sprite Editor/9-slice/prefab/TMP/Play NOT RUN. |
+| [117](https://github.com/Trug-Kin/Game/pull/117) | anvodangiu / #98 | COMMENT; giữ DRAFT, OPEN/WAITING #95 | Tiếp nhận chuẩn bị PBR/texel-density/duplicate/kế hoạch; không nghiệm thu số đo toàn asset hoặc tối ưu. Chờ baseline trước chỉnh/xóa texture, kiểm reference/GUID và giữ phần contract mới khi đồng bộ main. |
+
+Mỗi PR được xử lý riêng. #123/#118 có Lightweight checks PASS đúng HEAD, không conflict/unresolved conversation; Trug-Kin Approve trước merge commit qua API bình thường, không bypass. PR121/122 phải tách an toàn hoặc nghiệm thu tuần tự #4→#7→#5→#6; không force/rewrite branch thành viên. Partial dùng Related to; chỉ #10 đủ nghiệm thu và đóng. Review chi tiết và receipt ở từng PR/Issue, không dùng Actions thay Unity/gameplay.
+
+NEXT UP: N2 sửa #119 trước, song song #9, rồi xử lý #7/#5/#6 theo stack; N3 không làm lại #10/#12/#11/#17, tiếp nhận T4/T5 #33 theo artifact/lock, #98 giữ Draft chờ #95. N1 dừng sau xử lý PR, #14 vẫn PARTIAL do setup máy thành viên. #113 thực tế đã merge trước lượt này (`f339985`, 13:17 UTC); không merge #113 hoặc sửa gameplay trong lượt review.
+
+Bảo toàn: backup/hash năm file gameplay+năm.meta và diff trước lượt tại LocalPreviewEvidence/PRReview_20261203_215302; chỉ merge Docs/ảnh, không Assets/Packages/ProjectSettings. Hoàn tác thay đổi đã merge bằng commit/PR sửa có review sau đối chiếu backup, không reset/clean/force/rewrite. Giữ naming/manual Unity; Blender Python/procedural/Geometry Nodes/AI được phép. IO-OPEN-01 OPEN, D/ending chưa nghiệm thu, LFS Budget $0. Không tái dùng kiểm gameplay cũ làm PASS mới.
+
+Kiểm mới trong lượt review: snapshot nonce mới xác minh Edit Mode, Investigation scene sạch, missing script0/broken reference0, Console trước/sau0errors/212warnings; không Clear. Hash10file gameplay/meta, nguồn125/1097/23/73 và canon GDD đều khớp manifest. Compile lại/gameplay/Build/Player NOT RUN vì chỉ Docs/ảnh thay đổi. Branch feature/2-runtime-contract giữ nguyên ecaa8cd.
+
+## Checkpoint trước lượt xử lý PR (giữ lịch sử)
+
 ## Nghiệm thu sau merge PR113
 
 PR113 merge commit `f33998559ee5f8c1e7c29070b617e17a305594da`, runtime `a28b3f8`, contract `784304a`; mọi lượt Lightweight checks ở đúng head cuối PASS,0conversation chưa giải quyết, merge API bình thường (không bypass Quality Gate). Main local đã fast-forward; source/config không đổi so với cây commit đã kiểm, chỉ một số file CRLF/LF được chuẩn hóa khi checkout. Hậu kiểm main bằng Play mới: E T4 thiếu/đúng/lặp → canonical UI → notes không đổi grade PASS, sau đó xác minh Edit sạch/missing0/broken0. Console cuối lúc hậu kiểm0errors/212warnings; giữ warning legacy/reload/DIAG, không nhận đã sửa hết183warning nền và không Clear thủ công. Player/gamepad phần cứng NOT RUN.
