@@ -15,7 +15,7 @@ Mỗi sản phẩm: file thực + owner + GUID/meta + dependencies + tên cũ→
 
 ## Component contract T4/T5 — phiên sản xuất 03/12/2026
 
-Phạm vi kiểm là Editor development trong `Assets/_Game/Scenes/Investigation.unity`; **Đã kiểm native Editor T4/T5 trên branch; WAITING merge/receipt người nhận**. Không coi bản contract hoặc UI16 PASS là Player-ready. N1 duyệt logic/reference scene; N2 có thể chuẩn bị view độc lập; N3 giữ nguyên [AssetRequirements](../ArtDirection/AssetRequirements.md) hợp lệ của #33, không viết lại art/export.
+Phạm vi kiểm là Editor development trong `Assets/_Game/Scenes/Investigation.unity`; **Đã kiểm native Editor T4/T5 và merge main tại f339985 (PR113)**. N1 nhận API để dùng/kiểm source→UI thật; N2/N3 nhận field/ID/path để bắt đầu phần độc lập, receipt prefab sản phẩm cụ thể vẫn cần kiểm khi giao. Không coi bản contract hoặc UI16 PASS là Player-ready. N1 duyệt logic/reference scene; N2 có thể chuẩn bị view độc lập; N3 giữ nguyên [AssetRequirements](../ArtDirection/AssetRequirements.md) hợp lệ của #33, không viết lại art/export.
 
 ### Host và bridge
 
@@ -45,7 +45,7 @@ Cả hai: modal do runtime/host sở hữu; mở → Comparison, movement/look k
 
 ### Ví dụ Inspector thực tế cho MeDoon33
 
-Dùng Canvas **đã có** `UI/GameCanvas` trong Investigation làm mẫu đọc, không tự sửa scene chung. `UI/GameCanvas/T4_Panel` chứa năm nút và Text. Controller đặt trên GameplaySystems/PuppetComparison, không đặt trên Panel sẽ bị tắt. N2 nhận lock và dựng prefab UI riêng bằng Editor sau khi đường dẫn sản phẩm được đăng ký; hiện chưa có prefab UI production tách sẵn, không giả định path tồn tại.
+Dùng Canvas **đã có** `UI/GameCanvas` trong Investigation làm mẫu đọc, không tự sửa scene chung. `UI/GameCanvas/T4_Panel` chứa năm nút và Text. Controller đặt trên GameplaySystems/PuppetComparison, không đặt trên Panel sẽ bị tắt. N2 nhận lock và dựng prefab UI riêng bằng Editor sau khi đường dẫn sản phẩm được đăng ký; folder **Assets/_Game/UI/Prefabs** đã tạo trực tiếp Project Window và bàn giao MeDoon33, chưa có prefab gameplay mới; N1 gán scene refs trên instance.
 
 N1 tích hợp: kéo T4_Panel vào Panel, Text vào Feedback, các Button đúng field, nguồn evidence.r03/evidence.r12 và hai source phụ đúng field; gán GameplaySystems host/binding. Inspector Button OnClick kéo controller → chọn method tương ứng ở trên, một listener/nút. Canvas/EventSystem giữ cấu hình scene hiện hành. Chơi tới workshop → nhìn r03/r12 → E; Check khi thiếu/sai không có observation; chọn cả ba R12 → Check ghi một R03R12; Check lại, close/reopen vẫn một bản ghi. Không dùng fixture hoặc event grant thay route này.
 
