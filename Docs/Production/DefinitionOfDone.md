@@ -2,7 +2,7 @@
 
 ## Chuyển Git workflow — 03/12/2026
 
-Quyết định mới thay quy định main-only: **main ổn định + branch theo Issue + PR + một người khác review + kiểm thử trước/sau merge**. Xem [GitWorkflow](https://github.com/Trug-Kin/Game/blob/docs/14-git-workflow/Docs/Production/GitWorkflow.md) và [#14](https://github.com/Trug-Kin/Game/issues/14). File cấu hình/tài liệu đang trên branch chuyển đổi, chờ review thật trước khi vào main; không giả đã merge.
+Quy trình **main ổn định + branch theo Issue + PR + một người khác review + kiểm thử trước/sau merge** đã có trên main qua [PR #114](https://github.com/Trug-Kin/Game/pull/114), merge commit `1236e945df773b3b58e15ce21126c1338a543fe8`. anvodangiu đã APPROVE đúng head e09468e2; checks PASS, không conflict/conversation chưa giải quyết. Xem [GitWorkflow](GitWorkflow.md) và [#14](https://github.com/Trug-Kin/Game/issues/14). Protection và required check Lightweight checks đang có hiệu lực; không bypass.
 
 Gameplay đang tạm dừng. Năm file WIP #2/#13 đã được backup/hash và commit trên `feature/2-runtime-contract`, [Draft PR #113](https://github.com/Trug-Kin/Game/pull/113); không merge khi chưa nghiệm thu. Remote main ca31f584a9a16c73dbe7bb9dd4cb7800a309ee99 giữ nguyên năm commit của anvodangiu. Các ghi chú “hai file core chưa commit” bên dưới phản ánh thời điểm tổ chức Issue trước chuyển đổi, không phải trạng thái WIP hiện tại.
 

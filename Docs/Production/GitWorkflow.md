@@ -105,6 +105,6 @@ NamingConvention vẫn bắt buộc. Script Unity chỉ logic/chức năng; cấ
 
 SmartMerge cục bộ: PASS với executable Unity6000.6.2f1; fixture prefab biệt lập giữ cả thay đổi tên từ remote và trạng thái active từ local, exit 0. Rule .unity/.prefab dùng unityyamlmerge; FBX LFS vẫn merge=lfs. Fixture không nằm trong Assets hoặc scene gameplay.
 
-Checker: PASS 9 ca end-to-end biệt lập (PR hợp lệ, branch sai, thiếu mục PR, thiếu meta, GUID bị đổi, GUID mới trùng, JSON lỗi, marker/whitespace mới, xóa meta còn asset). Ca hợp lệ có lỗi whitespace/GUID trùng sẵn trong baseline để kiểm không báo lỗi không liên quan. Run Actions thực tế được theo dõi trên PR chuyển đổi; trước khi có run xanh không bật required check.
+Checker: PASS 9 ca end-to-end biệt lập (PR hợp lệ, branch sai, thiếu mục PR, thiếu meta, GUID bị đổi, GUID mới trùng, JSON lỗi, marker/whitespace mới, xóa meta còn asset). Ca hợp lệ có lỗi whitespace/GUID trùng sẵn trong baseline để kiểm không báo lỗi không liên quan. Actions thực tế đã PASS trên PR #114 (run47053481804); Lightweight checks đã là required check strict trên main.
 
-Lượt này không chạy hồi quy gameplay/Build/Player mới. Branch Protection đang bật, nhưng CODEOWNERS/template/workflow chỉ có hiệu lực từ main sau khi PR chuyển đổi được duyệt và merge. Không đóng #14 trước khi hoàn tất bàn giao và kiểm sau merge.
+Lượt này không chạy hồi quy gameplay/Build/Player mới. PR #114 đã được review thật và merge; CODEOWNERS/template/workflow đã có trên main. #14 còn mở cho xác nhận setup/test SmartMerge và bàn giao trên máy thành viên; không suy setup từ approval tài liệu.
