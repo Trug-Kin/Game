@@ -117,3 +117,13 @@ GDD v3.7 là canon; proposal chưa duyệt không triển khai. Giữ Unity6000.
 - Backup/hash và cách hoàn tác:
 
 Không push trực tiếp main. PR thành viên cần Trug-Kin review/Approve còn hiệu lực; PR Trug-Kin không cần approval người khác nhưng phải tự kiểm và đạt Quality Gate; chưa nghiệm thu giữ Draft. Actions không thay kiểm Unity/gameplay; tài liệu chỉ áp dụng kiểm phù hợp. Naming và Unity thủ công bắt buộc; Blender Python/procedural/Geometry Nodes/AI được phép.
+
+
+## Nghiệm thu và đóng Issue
+- PR liên quan / khai báo hoàn thành: mặc định Related to #<issue-number>.
+- Tiêu chí áp dụng đã đạt / bằng chứng / commit hoặc PR:
+- Phần còn thiếu / dependency / người nhận:
+- Chỉ Closes #<issue-number> khi toàn bộ AC áp dụng đã đạt trước merge; còn hậu kiểm dùng Related to rồi đóng thủ công sau kiểm main.
+- Trug-Kin kiểm closing keyword trước merge; sau merge xác minh CLOSED/Completed, kiểm main và cập nhật NEXT UP.
+
+Không closing keyword trong commit WIP/Draft, không đóng vì Actions xanh hoặc có draft. N/A ghi rõ, không giả gameplay PASS. Quy tắc chung: Docs/Production/GitWorkflow.md; naming/ownership/Unity thủ công/ngoại lệ Blender giữ nguyên.

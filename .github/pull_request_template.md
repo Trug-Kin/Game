@@ -1,5 +1,6 @@
 ## Issue liên quan
-<!-- #số Issue; không tự đóng Issue chưa nghiệm thu -->
+<!-- Mặc định Related to #<issue-number>. Chỉ Closes #<issue-number> khi toàn bộ AC áp dụng đã đạt trước merge; mỗi Issue một dòng. Còn hậu kiểm dùng Related to. -->
+Related to #<issue-number>
 
 ## Mục tiêu
 
@@ -54,3 +55,12 @@
 - [ ] PR thành viên: Trug-Kin đã review/Approve; PR Trug-Kin: đã tự kiểm diff/kiểm thử đúng phạm vi. Chỉ Trug-Kin merge, required checks PASS.
 
 Áp dụng theo loại nhiệm vụ; PR tài liệu không giả lập gameplay PASS. Chưa đủ nghiệm thu giữ Draft.
+
+
+## Nghiệm thu và đóng Issue
+- [ ] Trug-Kin đã kiểm từng Issue, phạm vi và closing keyword trước merge.
+- [ ] Partial/WIP/Draft hoặc còn nghiệm thu sau tích hợp: Related to; không Closes/Fixes/Resolves.
+- [ ] Closes chỉ cho Issue đạt toàn bộ AC áp dụng trước merge, không suy từ Actions.
+- [ ] Sau merge main: kiểm đúng phạm vi, xác minh Issue CLOSED/Completed hoặc đóng thủ công sau nghiệm thu, cập nhật NEXT UP.
+
+Không closing keyword trong commit WIP/Draft. Hồi quy thì mở lại hoặc tạo bug có bằng chứng; không xóa lịch sử. Quy tắc tại Docs/Production/GitWorkflow.md.
