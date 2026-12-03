@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -34,8 +35,10 @@ namespace ConRoi.Minigames
         [TextArea(3, 6)] public string RepairCard = "Thẻ buổi sửa: rối sân khấu lớn R-12. Đối chiếu với dây treo còn ở vị trí sửa và nhãn R-12. R-03 là rối tập của xưởng.";
         [Header("Investigation integration — validation pending")]
 #if UNITY_EDITOR
-        public ConRoi.Core.GameplaySessionHost Host;
-        public PreviewLiveMechanismBinding Context;
+        [FormerlySerializedAs("Host")]
+        public ConRoi.Core.GameplaySessionHost GameplayHost;
+        [FormerlySerializedAs("Context")]
+        public PreviewLiveMechanismBinding InvestigationBinding;
 #endif
         public UnityEvent ValidatedMatch = new UnityEvent();
         [SerializeField] Puppet card, cord, label;
@@ -54,22 +57,22 @@ namespace ConRoi.Minigames
         void LateUpdate()
         {
 #if UNITY_EDITOR
-            if (!Host || Host.Runtime == null) return;
-            if (open && (Host.Runtime.Modal != FullCaseModal.Comparison || Host.Runtime.Paused))
+            if (!GameplayHost || GameplayHost.Runtime == null) return;
+            if (open && (GameplayHost.Runtime.Modal != FullCaseModal.Comparison || GameplayHost.Runtime.Paused))
             { Close(); return; }
             var keyboard = Keyboard.current;
-            if (!open && !Host.Runtime.Paused && keyboard != null && keyboard.eKey.wasPressedThisFrame &&
-                Host.Focused && (Host.Focused.StableId == "r03" || Host.Focused.StableId == "r12")) Open();
+            if (!open && !GameplayHost.Runtime.Paused && keyboard != null && keyboard.eKey.wasPressedThisFrame &&
+                GameplayHost.Focused && (GameplayHost.Focused.StableId == "r03" || GameplayHost.Focused.StableId == "r12")) Open();
 #endif
         }
         public void Open()
         {
             if (!Panel || !Feedback || !R03 || !R12 || !SuspensionSource || !PropLabelSource) return;
 #if UNITY_EDITOR
-            if (!Host || Host.Runtime == null || Host.Runtime.Paused || Host.Runtime.Location != "workshop") return;
-            if (!open) previousDraw = Host.DrawPanel;
-            Host.DrawPanel = SuppressLegacyBody;
-            Host.Runtime.SetModal(FullCaseModal.Comparison);
+            if (!GameplayHost || GameplayHost.Runtime == null || GameplayHost.Runtime.Paused || GameplayHost.Runtime.Location != "workshop") return;
+            if (!open) previousDraw = GameplayHost.DrawPanel;
+            GameplayHost.DrawPanel = SuppressLegacyBody;
+            GameplayHost.Runtime.SetModal(FullCaseModal.Comparison);
 #endif
             open = true; Panel.SetActive(true); Show("Chọn con rối cho từng nguồn, rồi bấm Đối chiếu.");
         }
@@ -82,10 +85,10 @@ namespace ConRoi.Minigames
             open = false;
             if (Panel) Panel.SetActive(false);
 #if UNITY_EDITOR
-            if (Host)
+            if (GameplayHost)
             {
-                Host.DrawPanel = previousDraw;
-                if (Host.Runtime != null && Host.Runtime.Modal == FullCaseModal.Comparison) Host.Runtime.Cancel();
+                GameplayHost.DrawPanel = previousDraw;
+                if (GameplayHost.Runtime != null && GameplayHost.Runtime.Modal == FullCaseModal.Comparison) GameplayHost.Runtime.Cancel();
             }
 #endif
         }
@@ -110,8 +113,8 @@ namespace ConRoi.Minigames
         bool RecordValidatedObservation()
         {
 #if UNITY_EDITOR
-            if (!completed || !Context || Context.Adapter == null) return false;
-            var dossier = Context.Adapter.Session.dossier;
+            if (!completed || !InvestigationBinding || InvestigationBinding.Adapter == null) return false;
+            var dossier = InvestigationBinding.Adapter.Session.dossier;
             if (dossier == null || dossier.finalized) return false;
             // Existing RAM list/schema; only this validated source, never P2.staged or T10.
             if (!dossier.observations.Exists(o => o.id == "R03R12"))

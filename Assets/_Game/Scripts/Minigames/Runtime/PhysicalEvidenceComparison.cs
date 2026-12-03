@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
@@ -45,8 +46,10 @@ namespace ConRoi.Minigames
         public Button ModeButton, PickButton, TurnButton, ZoomButton, PlaceButton, CloseButton;
         [Header("Investigation context")]
 #if UNITY_EDITOR
-        public ConRoi.Core.GameplaySessionHost Host;
-        public PreviewLiveMechanismBinding Context;
+        [FormerlySerializedAs("Host")]
+        public ConRoi.Core.GameplaySessionHost GameplayHost;
+        [FormerlySerializedAs("Context")]
+        public PreviewLiveMechanismBinding InvestigationBinding;
 #endif
         [Header("Authored visual boards and feature codes")]
         public Board Fabric=new Board(), Shoe=new Board();
@@ -69,17 +72,17 @@ namespace ConRoi.Minigames
         {
             var k=Keyboard.current;
 #if UNITY_EDITOR
-            if(!Host||Host.Runtime==null)return;
-            if(open&&(Host.Runtime.Modal!=FullCaseModal.Comparison||Host.Runtime.Paused)){Close();return;}
-            if(!open&&k!=null&&k.eKey.wasPressedThisFrame&&Host.Focused)
+            if(!GameplayHost||GameplayHost.Runtime==null)return;
+            if(open&&(GameplayHost.Runtime.Modal!=FullCaseModal.Comparison||GameplayHost.Runtime.Paused)){Close();return;}
+            if(!open&&k!=null&&k.eKey.wasPressedThisFrame&&GameplayHost.Focused)
             {
-                string id=Host.Focused.StableId;
+                string id=GameplayHost.Focused.StableId;
                 string expected=(id=="coat"||id=="shoe")?"homestay":"workshop";
                 if(new[]{"fabric","coat","shoeprint","shoe","shoecontrol"}.Contains(id))
                 {
                     // A real E interaction at the correct source; a fixture record alone never certifies a source.
-                    if(Host.Runtime.Location==expected&&Host.Focused.LocationId==expected&&
-                        Host.Runtime.GetRecords().Any(x=>x.id==id&&x.viewed))verifiedSources.Add(id);
+                    if(GameplayHost.Runtime.Location==expected&&GameplayHost.Focused.LocationId==expected&&
+                        GameplayHost.Runtime.GetRecords().Any(x=>x.id==id&&x.viewed))verifiedSources.Add(id);
                     mode=(id=="shoeprint"||id=="shoe"||id=="shoecontrol")?1:0;
                     Open();
                 }
@@ -112,10 +115,10 @@ namespace ConRoi.Minigames
         {
             if(!Panel||!Help||!Result||!Fabric.Ready||!Shoe.Ready)return;
 #if UNITY_EDITOR
-            if(!Host||Host.Runtime==null||Host.Runtime.Paused)return;
-            if(!open)previousDraw=Host.DrawPanel;
-            Host.DrawPanel=SuppressLegacyBody;
-            Host.Runtime.SetModal(FullCaseModal.Comparison);
+            if(!GameplayHost||GameplayHost.Runtime==null||GameplayHost.Runtime.Paused)return;
+            if(!open)previousDraw=GameplayHost.DrawPanel;
+            GameplayHost.DrawPanel=SuppressLegacyBody;
+            GameplayHost.Runtime.SetModal(FullCaseModal.Comparison);
 #endif
             open=true;Panel.SetActive(true);Apply();
         }
@@ -127,10 +130,10 @@ namespace ConRoi.Minigames
             if(!open)return;
             open=false;if(Panel)Panel.SetActive(false);
 #if UNITY_EDITOR
-            if(Host)
+            if(GameplayHost)
             {
-                Host.DrawPanel=previousDraw;
-                if(Host.Runtime!=null&&Host.Runtime.Modal==FullCaseModal.Comparison)Host.Runtime.Cancel();
+                GameplayHost.DrawPanel=previousDraw;
+                if(GameplayHost.Runtime!=null&&GameplayHost.Runtime.Modal==FullCaseModal.Comparison)GameplayHost.Runtime.Cancel();
             }
 #endif
         }
@@ -165,11 +168,11 @@ namespace ConRoi.Minigames
         bool SourcesReady()
         {
 #if UNITY_EDITOR
-            if(!Host||Host.Runtime==null||!Host.Runtime.HasPermission("test.samples"))return false;
+            if(!GameplayHost||GameplayHost.Runtime==null||!GameplayHost.Runtime.HasPermission("test.samples"))return false;
             string first=mode==0?"fabric":"shoeprint",second=mode==0?"coat":"shoe";
             return verifiedSources.Contains(first)&&verifiedSources.Contains(second)&&
-                Host.Runtime.GetRecords().Any(x=>x.id==first&&x.viewed)&&
-                Host.Runtime.GetRecords().Any(x=>x.id==second&&x.viewed);
+                GameplayHost.Runtime.GetRecords().Any(x=>x.id==first&&x.viewed)&&
+                GameplayHost.Runtime.GetRecords().Any(x=>x.id==second&&x.viewed);
 #else
             return false;
 #endif
@@ -177,8 +180,8 @@ namespace ConRoi.Minigames
         void RecordObservation()
         {
 #if UNITY_EDITOR
-            if(!SourcesReady()||!Context||Context.Adapter==null)return;
-            var dossier=Context.Adapter.Session.dossier;if(dossier==null||dossier.finalized)return;
+            if(!SourcesReady()||!InvestigationBinding||InvestigationBinding.Adapter==null)return;
+            var dossier=InvestigationBinding.Adapter.Session.dossier;if(dossier==null||dossier.finalized)return;
             string id=mode==0?"T5.fabric":"T5.shoe";
             if(dossier.observations.Any(x=>x.id==id))return;
             dossier.observations.Add(new ObservationRecord{id=id,kind="observation",source="T5_PHYSICAL_MATCH_TEST_ONLY",
