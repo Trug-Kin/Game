@@ -4,9 +4,10 @@ Cập nhật `03/12/2026` theo `#33` (`P3-004`). Canon hiện hành: **GDD v3.7*
 Owner: **anvodangiu** (Environment / 3D Artist). Phối hợp: **Trug-Kin** (N1 — chốt component/Inspector contract `#13` và tích hợp `Investigation.unity`), **MeDoon33** (N2 — nhu cầu trình bày/mô tả vật chứng).  
 Đầu vào liên quan: [AssetLicenseManifest.md](../Production/AssetLicenseManifest.md) (`#12`, commit `f22fc07`), [VisualDirection.md](VisualDirection.md) (`#10`, commit `d88ca00`), [EnvironmentGuide.md](EnvironmentGuide.md) (`#11`, commit `6145613`), [PhotorealisticArtBible.md](PhotorealisticArtBible.md) (`#17`, commit `5275595`), [NamingConvention.md](../Technical/NamingConvention.md), [EvidenceArtGuide.md](EvidenceArtGuide.md).
 
-> **Trạng thái cổng phụ thuộc (`Artifact Gate` với `#13`):**  
-> - **Đã hoàn thiện trong tài liệu này:** Toàn bộ quy chuẩn art/export 3D (`scale`, `pivot`, `axes`, `UV`, `material`, `collision`, `LOD`, quy ước đặt tên, đặc điểm vật chứng được phép thể hiện, và phiếu bàn giao metadata/license/prefab).  
-> - **Đang `WAITING` từ `#13` (`@Trug-Kin`):** Chốt cấu hình component/Inspector cụ thể (`InteractionTarget`, `PuppetComparison`, `PhysicalEvidenceComparison`, `GameplaySessionHost`, `UnityEvent`/callback) trước khi đóng gói prefab tích hợp. File `Docs/Technical/IntegrationGuide.md` hiện thuộc lock `#13` của `Trug-Kin` nên không chỉnh sửa trong lượt này.
+> **Trạng thái cổng phụ thuộc (`Artifact Gate` với `#13` / `#18`):**
+> - **Đã hoàn thiện quy chuẩn art/export (`ca31f58`):** Toàn bộ quy chuẩn 3D (`scale`, `pivot`, `axes`, `UV`, `material`, `collision`, `LOD`), quy ước đặt tên, đặc điểm vật chứng được phép thể hiện, và phiếu bàn giao metadata/license/prefab.
+> - **Đã đồng bộ lát T4/T5 từ `#13` / `#18` (`f339985`):** Đã tiếp nhận contract component, layer, raycast `3.2m` và đường dẫn nguồn thực của `InteractionTarget`, `PuppetComparison` (T4), `PhysicalEvidenceComparison` (T5) và prefab môi trường từ [IntegrationGuide.md](../Technical/IntegrationGuide.md).
+> - **Còn `WAITING` trước khi đóng `#33`:** Contract `#13`/`#18` cho các module ngoài T4/T5 (T6–T9 hiện trường, `InspectionAnchor`/`InteractionPoint` hiện vẫn `PLANNED`), cùng bước dựng và kiểm prefab tay trong Unity Editor. File `Docs/Technical/IntegrationGuide.md` vẫn do `@Trug-Kin` quản lý nên không sửa tại lượt này.
 
 ---
 
@@ -64,17 +65,25 @@ Mỗi gói asset / prefab trước khi bàn giao sang `Trug-Kin` (N1) để tíc
 3. **Nguồn gốc & License:** Khớp một mục đã `CLEARED` trong [AssetLicenseManifest.md](../Production/AssetLicenseManifest.md) (ghi rõ `Author`, `License`, `Attribution` nếu cần). Nếu phát sinh gói asset mới hoặc vượt `>= 50MiB` / `> 100MiB`, bắt buộc cập nhật `AssetLicenseManifest.md` và `LargeAssetManifest.csv` trước khi push.
 4. **Kiểm tra kỹ thuật 3D:** Xác nhận `Scale (1,1,1)`, `Pivot`, `UV`, `Normal`, `LOD`, `Collider` đơn giản, `0` missing material/z-fighting.
 5. **Bằng chứng Editor thủ công:** Xác nhận Prefab/Hierarchy/Component/Light/Collider dựng trực tiếp trong Unity Editor (`0` builder script), kèm ảnh chụp `Inspector` + ảnh vật chứng cận cảnh trên nền sáng/tối.
-6. **Hợp đồng Component & Mapping tên (`WAITING #13`):**
+6. **Hợp đồng Component & Mapping tên (đã đồng bộ lát T4/T5 từ `f339985`; phần còn lại `WAITING #13/#18`):**
    - Ghi mapping `tên cũ → tên mới` (hoặc `Không phát hiện tên cần sửa`).
-   - Danh sách `SerializedField` / `InteractionTarget` / `UnityEvent` / `Bounds` cần nối với script của N1 — **phần tên field/script/callback chính thức sẽ khóa theo contract của `#13` ngay khi `@Trug-Kin` bàn giao**.
+   - Áp dụng đúng quy chuẩn component/layer ở Mục `4.1` cho lát T4/T5; các module ngoài T4/T5 chờ contract bổ sung từ `#13`/`#18`.
+
+### 4.1. Contract Component, Layer & Nguồn thực đã chốt cho lát T4/T5 ([IntegrationGuide.md](../Technical/IntegrationGuide.md), `f339985`)
+
+- **`InteractionTarget` & Raycast (`3.2m`):** Prefab vật chứng dùng `ConRoi.Interaction.InteractionTarget` (`Key`, `StableId`, `LocationId`, `Label`, `Action`; `Sign` tùy chọn; `Page` khi action `Page`). Raycast bỏ qua **`layer 29`, `layer 30` và `trigger`**, nên collider trên root/mesh con phải **tắt `isTrigger`** để tương tác được; vật chứng tĩnh không thêm `Rigidbody`.
+- **Phân tách Layer R-12:** `R12_Investigation` dưới `World/Map_r107_reused_LOCAL/Investigation_V36_R107/Repair_clip_illustration` giữ **`layer 30`** (visual minh họa legacy); nguồn tương tác thật `World/Xưởng/evidence.r12` giữ **`layer 0`** — tuyệt đối không đổi layer hàng loạt toàn prefab/project.
+- **T4 (`PuppetComparison`):** Controller tại `GameplaySystems/PuppetComparison` giữ reference tới `R03`, `R12`, `SuspensionSource`, `PropLabelSource`; giữ nguyên `R03R12` và `RepairCard`.
+- **T5 (`PhysicalEvidenceComparison`):** Board T5 hiện là `RectTransform` uGUI (chưa có API mesh 3D hay component `InspectionAnchor`/`InteractionPoint` độc lập — đang `PLANNED`), nhưng vẫn chuẩn bị pivot inspect theo Mục `1`. Prefab nguồn hiện hành `Assets/PreviewLocal/Feedback07/Mau_fabric_TEST_ONLY.prefab` & `Mau_coat_TEST_ONLY.prefab` (cùng `Mau_shoe_TEST_ONLY` / `Mau_shoecontrol_TEST_ONLY`) giữ nguyên ở `#33` và đổi tên sang `FabricFragment` / `CoatCuff` / `WornShoe` / `ReferenceShoe` qua Editor tại `#57`/`#58`.
+- **Map Prefab & Animation:** Chỉ N1 sửa `Investigation.unity`; N3 nhận lock từng file + `.meta` cho các prefab môi trường thật (`Assets/PreviewLocal/Areas03/Khu_homestay.prefab`, `Khu_garden`, `Khu_station`, `Khu_theatre`...), không nhận cả gói mixed. Chưa có animation-event callback gameplay mới ở lát này (`#69` phối hợp N1/N2 trước khi thêm event).
 
 ---
 
 ## 5. Quy chuẩn đặt tên & Giới hạn kiểm thử (`#33` / `P3-004`)
 
 - **Phạm vi file đã chỉnh của `#33`:** Chỉ cập nhật [AssetRequirements.md](AssetRequirements.md) (chuẩn hóa tiêu đề thành **`Asset Contract — CON RỐI`**, không dùng mã `A04` làm tên production).
-- **File không chỉnh tại lượt này:** Không sửa [IntegrationGuide.md](../Technical/IntegrationGuide.md) (đang thuộc lock `#13` của `@Trug-Kin`), không chạm `Assets/`, `.meta`, `Investigation.unity`, `Packages/`, `ProjectSettings/` hay `URP`.
-- **Mapping đổi tên phạm vi `#33`:** **Không phát hiện tên asset/code cần sửa** trong phạm vi file `Docs/ArtDirection/AssetRequirements.md` (các ví dụ đổi tên prefab/asset thực tế ghi ở Mục 2 chỉ là quy chuẩn định hướng cho `#54`–`#69` và `#86`–`#93`).
+- **File không chỉnh tại lượt này:** Không sửa [IntegrationGuide.md](../Technical/IntegrationGuide.md), không chạm `Assets/`, `.meta`, `Investigation.unity`, `Packages/`, `ProjectSettings/` hay `URP`.
+- **Mapping đổi tên phạm vi `#33`:** **Không phát hiện tên asset/code cần sửa** trong phạm vi file `Docs/ArtDirection/AssetRequirements.md` (các ví dụ đổi tên prefab/asset thực tế ghi ở Mục 2 và Mục 4.1 chỉ là quy chuẩn định hướng cho `#54`–`#69` và `#86`–`#93`).
 - **Giới hạn kiểm thử (`NOT RUN` & `WAITING`):**
-  - **`NOT RUN`:** Tạo prefab tay, gắn component/Inspector reference, kiểm Edit/Play Mode trên Unity (thuộc các Issue sản xuất `#54`–`#69` và `#86`–`#93`).
-  - **`WAITING #13`:** Chốt phần `InteractionTarget` / `PuppetComparison` / `PhysicalEvidenceComparison` serialized field contract từ `@Trug-Kin` trước khi đóng gói prefab tích hợp chính thức.
+  - **`NOT RUN`:** Tạo prefab tay, gắn `InteractionTarget`/collider/layer và kiểm Edit/Play Mode trên Unity (thuộc các Issue sản xuất `#54`–`#69` và `#86`–`#93`).
+  - **`WAITING #13/#18`:** Chờ `@Trug-Kin` chốt contract các module còn lại ngoài T4/T5 (`T6`–`T9` hiện trường, `InspectionAnchor`/`InteractionPoint` đang `PLANNED`) và nghiệm thu prefab bàn giao trước khi đóng `#33`.
