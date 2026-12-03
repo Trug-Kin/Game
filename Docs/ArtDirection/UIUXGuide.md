@@ -323,3 +323,257 @@ Mọi triển khai ở `#19`–`#31` phải dựng trực tiếp trong Unity Edi
   1. Review các token, quy tắc modal/focus và màn mẫu `PuppetComparisonPanel` trong `Docs/ArtDirection/UIUXGuide.md`.
   2. Khi mở `#3` và `#13`, chốt giúp N2 đường dẫn thư mục chứa UI prefab riêng và các contract component còn thiếu ở bảng Mục 5.5 (đặc biệt phần tách HUD/Prompt, Phone, Journal và trường `RepairCardText` optional nếu muốn tách thẻ giấy khỏi `Feedback` trên `PuppetComparison`).
   3. Không tự đóng `#5`, `#6`, `#7` hoặc các Issue prefab `#19`–`#31` từ tài liệu `#4` này.
+
+
+---
+
+# PHẦN II — WIREFRAME & UI FLOW TOÀN VÒNG CHƠI (`#7` / `P2-003`)
+
+Cập nhật: 03/12/2026 theo Issue `#7` (`P2-003` — Wireframe và UI Flow).
+Owner: **MeDoon33**. Phối hợp: **Trug-Kin** (contract component/state/tích hợp `Investigation.unity`).
+
+### Artifact đầu vào đã tiếp nhận cho `#7`
+- **UI Style Guide (`#4` draft):** Nhánh `docs/4-ui-style-guide`, commit `bc24bce13896c0100bbdfb7b105250419774a78a`, file `Docs/ArtDirection/UIUXGuide.md` (`SHA256: B18976A8987286592211971C1728BF91E8093C3C1578E72ED51DE286421EB10B`).
+- **Component Contract (`#13` ở `main` `f3399855`):** `Docs/Technical/IntegrationGuide.md` (blob `c08b1acc8a0f7b8f0a5ff11a2bf5bd46f7d4bf8a`, `SHA256: 0084E838A25171B0128D7D9FDF0F9EBA7DDF1BD423855075A01C09EEFC198C30`) cùng các script thật `GameplaySessionHost.cs`, `PuppetComparison.cs`, `PhysicalEvidenceComparison.cs`, `MechanismBoardUI.cs`, `HypothesisBoardUI.cs`, `ConclusionPanelUI.cs`, `GameplayConfiguration.cs`.
+
+---
+
+## 7. Kiểm kê màn hình thực sự cần theo GDD v3.7
+
+Chỉ lập danh sách các màn hình phục vụ đúng vòng chơi điều tra GDD v3.7; không phát sinh màn hình trang bị, cửa hàng, timer hoặc hệ thống ngoài canon:
+
+| Mã luồng | Màn hình / Panel | Vai trò trong vòng chơi | Hiện trạng kỹ thuật trên `main` (`f3399855`) | Issue triển khai |
+|---|---|---|---|---|
+| `S-01` | **Main Menu** | Vào mới / Tiếp tục (khi Save/Load mở) / Cài đặt / Thoát | **CHƯA CÓ** standalone uGUI | `#20` (`P2-024`) |
+| `S-02` | **Pause & Settings** | Tạm dừng (`Esc`), cài đặt âm lượng, cỡ chữ, phụ đề, giảm hiệu ứng | **PARTIAL** (`GameplayConfiguration.Pause`, Editor fallback) | `#21` (`P2-025`) |
+| `S-03` | **Explore HUD & Interaction Prompt** | Tâm ngắm nhẹ, mục tiêu ngắn, prompt `[E] + Động từ`, phản hồi gần nhất | **PARTIAL** (`GameplaySessionHost.OnGUI` fallback & `GameplayConfiguration` Text) | `#22` (`P2-009`) |
+| `S-04` | **Dialogue & Subtitle Overlay** | Lời khai NPC, chọn chủ đề hỏi dựa trên chứng cứ đã biết, phụ đề tiếng Việt | **PARTIAL / IMGUI** (`GameplaySessionHost.Talk` delegate) | `#23` (`P2-012`) |
+| `S-05` | **Phone (3 chức năng)** | `Liên lạc` / `Việc trước mắt` / `Hồ sơ` (không quay/phát lại sự kiện) | **PARTIAL / IMGUI** (`GameplayConfiguration.Media`) | `#23` (`P2-012`) |
+| `S-06` | **Evidence Inspection (3D / Chi tiết)** | Soi, xoay, phóng, đọc bản chép chữ, ghi nhận chi tiết vật chứng | **PARTIAL / IMGUI** (`GameplaySessionHost.Inspect`) | `#24` (`P2-010`) |
+| `S-07` | **Inventory & Investigation Journal (`P`)** | Danh mục vật chứng đã thu, tách rõ: Quan sát / Lời khai / Giả thuyết | **PARTIAL / IMGUI** (`FullCaseModal.Inspect`, `Config.Notebook`) | `#25`, `#26` |
+| `S-08` | **Puppet Comparison (`T4`)** | Đối chiếu Thẻ sửa / Dây treo / Nhãn đạo cụ (`R-03` / `R-12`) | **ĐÃ CÓ uGUI Runtime** (`PuppetComparison.cs`, `T4_Panel`) | `#27` (`P2-011`) |
+| `S-09` | **Physical Evidence Comparison (`T5`)** | Soi & ghép vải (`T5.fabric`) và giày (`T5.shoe`) chọn–đặt | **ĐÃ CÓ uGUI Runtime** (`PhysicalEvidenceComparison.cs`, `T5_Panel`) | `#27` (`P2-011`) |
+| `S-10` | **Minigames phụ trợ (`T1`–`T3`, `T6`–`T8`, `T11`)** | Mật mã tư thế, ghép mép giấy, phiếu hàng, lớp sàn, vòng bụi hộp đinh, bước sửa–tầm với, hỏi lại | **CHƯA CÓ** standalone uGUI component ở `_Game/Scripts/` | `#28`, `#30` |
+| `S-11` | **Mechanism Board (`T9`)** | Bàn cơ cấu rút gọn `D/C/L/M/P/ĐK` với đúng 8 tình huống hữu hạn + `RecordObservation` | **ĐÃ CÓ `#if UNITY_EDITOR` uGUI** (`MechanismBoardUI.cs`, `T9_MechanismBoard`) | `#29` (`P2-015`) |
+| `S-12` | **Hypothesis Board (`T10`)** | Gắn quan sát vào thẻ giả thuyết (`Phù hợp / Mâu thuẫn / Chưa phân biệt`, chỉ ghi chú) | **ĐÃ CÓ `#if UNITY_EDITOR` uGUI** (`HypothesisBoardUI.cs`, `T10_HypothesisBoard`) | `#29` (`P2-015`) |
+| `S-13` | **Conclusion & Ending Summary** | Chọn 4 kết luận + gắn căn cứ hoặc `Chưa đủ chứng minh`; xem tóm tắt kết | **ĐÃ CÓ `#if UNITY_EDITOR` uGUI** (`ConclusionPanelUI.cs`, `Claims_Dossier`; `Finalize` khóa) | `#31` (`P2-032`) |
+
+---
+
+## 8. Sơ đồ User Flow toàn vòng chơi (Khám → Hỏi → Đối chiếu → Ghi chú → Kết luận)
+
+```text
+[S-01 Main Menu] --(Bắt đầu)--> [S-03 Explore (World 3D: WASD + Chuột)]
+                                   |
+   +-------------------------------+-------------------------------+-------------------------------+
+   | (Esc khi Modal==None)         | (P khi không Pause/gõ chữ)    | (E vào Target trong 3.2m)     |
+   v                               v                               v                               |
+[S-02 Pause/Settings]       [S-07 Journal / Inventory]     +-------+-------+-------+-------+       |
+   | (Esc/Resume)                  | (Esc/P)               |               |               |       |
+   +-----> [S-03] <----------------+                 [Evidence]         [Actor]         [Page/T4/T5]|
+                                                         |                 |               |       |
+                                                         v                 v               v       |
+                                                   [S-06 Inspect]   [S-04 Dialogue]  [S-08/S-09/   |
+                                                   (Xoay/Zoom/Chữ)  (Hỏi theo clue)   S-10/S-11]   |
+                                                         |                 |               |       |
+                                                         +--------+--------+---------------+       |
+                                                                  | (Thu quan sát vào dossier)     |
+                                                                  v                                |
+                                                           [S-03 Explore] <------------------------+
+                                                                  |
+                                        (Mở Phone [S-05] xem Việc trước mắt / Liên lạc / Hồ sơ)
+                                                                  |
+                                        (Sau khi thử T9 [S-11] & RecordObservation)
+                                                                  v
+                                                        [S-12 Hypothesis Board T10]
+                                                        (Đánh dấu ghi chú cá nhân — không chấm)
+                                                                  |
+                                                                  v
+                                                        [S-13 Conclusion Panel]
+                                            (Gắn căn cứ hoặc chọn "Chưa đủ chứng minh")
+                                                                  |
+                                                     (Confirm — Ending còn LOCKED)
+                                                                  v
+                                                      [Tóm tắt giới hạn hồ sơ / Kết]
+```
+
+- **Quy tắc chống lạc hướng & mắc kẹt:**
+  1. Mọi màn con (`S-04`..`S-13`) đều có ít nhất 2 đường thoát nhất quán: nút `Đóng` hiển thị trên màn hình và phím `Esc` (`Runtime.Cancel()`).
+  2. Chưa đủ dữ kiện để vào bước tiếp theo (ví dụ thiếu observation khi mở `T10` hoặc `Conclusion`): panel vẫn mở được để người chơi đọc **trạng thái trống hướng dẫn (`Empty State`)**, tuyệt đối không khóa im lặng không giải thích.
+  3. Mở `Phone` (`S-05`) tab `Việc trước mắt` luôn nhắc câu hỏi điều tra hiện tại mà không tiết lộ đáp án hay tọa độ debug.
+
+---
+
+## 9. Wireframes các màn hình chính (theo Design Tokens `#4`)
+
+*(Màn mẫu đối chiếu `S-08 PuppetComparisonPanel` đã thiết kế chi tiết tại Mục 4 ở Phần I).*
+
+### 9.1. `S-03` Explore HUD + Interaction Prompt + Subtitle (`1920 x 1080`)
+
+```text
++--------------------------------------------------------------------------------------------------+
+|  Safe Margin: 48px ngang, 36px dọc | >60% trung tâm màn hình hoàn toàn trống                     |
+|                                                                                                  |
+|  +-- MỤC TIÊU (Top-Left, max 420x80px) --+              +-- PHÍM NHANH (Top-Right, max 260px) -+ |
+|  | #121518 @ 78% | Viền #4A525B 1px      |              | [P] Hồ sơ  [Esc] Tạm dừng          | |
+|  | Việc trước mắt:                       |              +--------------------------------------+ |
+|  | Kiểm tra xưởng rối và dấu trên sàn.   |                                                       |
+|  +---------------------------------------+                                                       |
+|                                                                                                  |
+|                                            (+) Tâm ngắm 4px                                      |
+|                                                #EFECE4 @ 75%                                     |
+|                                                                                                  |
+|                                    +--------------------------------+                            |
+|                                    | [E] Kiểm tra dấu trên sàn      |  <- Y=+112px (ẩn khi có    |
+|                                    | (#121518 @ 82%, Keycap #C88D3E)|     Subtitle/Modal)        |
+|                                    +--------------------------------+                            |
+|                                                                                                  |
+|  +----------------------- SUBTITLE BOX (Y=+72px, max 960px, tối đa 2 dòng) --------------------+ |
+|  | Hà: Chiều hôm đó chú Tư dặn khóa cửa sau rồi mới lên gác sửa con rối lớn.                   | |
+|  +---------------------------------------------------------------------------------------------+ |
++--------------------------------------------------------------------------------------------------+
+```
+
+### 9.2. `S-06` Evidence Inspection (Vật chứng 3D + Bản chép chữ)
+
+```text
++--------------------------------------------------------------------------------------------------+
+|  [Backdrop #121518 @ 80% — giữ >= 55% vùng nhìn bên phải sáng đều cho vật chứng 3D]              |
+|                                                                                                  |
+|  +-- THẺ VẬT CHỨNG (Trái: 640px ~ 34%, Paper #E8E0CE) --+  +-- VÙNG SOI 3D (Phải: 62%, mở) ----+ |
+|  | [Title.Section 24px] MẢNH VẢI RÁCH TRÊN DÂY          |  |                                   | |
+|  | [Caption.Meta 16px]  Nguồn: Xưởng rối · Tầng 2       |  |                                   | |
+|  | ---------------------------------------------------- |  |        [Vật thể 3D cận cảnh]      | |
+|  | [MÔ TẢ VẬT LÝ — không kết luận người]                |  |      (Giữ chuột trái để xoay,     | |
+|  | Mảnh vải thô sẫm màu mắc ở đoạn dây ngang tầm tay.   |  |       Cuộn chuột để phóng to)     | |
+|  | Mép rách xước ngang, lộ ba sợi chỉ đan chéo.         |  |                                   | |
+|  |                                                      |  |                                   | |
+|  | +--- BẢN CHÉP CHỮ / CHI TIẾT PHI MÀU (#D7CEB9) ----+ |  |                                   | |
+|  | | • Sợi chỉ lộ: 3 sợi dọc, mép rách hình răng cưa. | |  |                                   | |
+|  | +--------------------------------------------------+ |  |  [Xoay] [Phóng] [Đặt lại] [Cất R]| |
+|  +------------------------------------------------------+  +-----------------------------------+ |
++--------------------------------------------------------------------------------------------------+
+```
+
+### 9.3. `S-05` Phone (3 chức năng) & `S-07` Investigation Journal (`P`)
+
+```text
++--------------------------------------------------------------------------------------------------+
+|  Panel 1360 x 800px | Nền #1E2328 | Header: [HỒ SƠ ĐIỀU TRA]   (Tab: Quan sát | Lời khai | Notes)|
+|  ----------------------------------------------------------------------------------------------  |
+|  CỘT TRÁI (38%: Danh sách mục đã thu)          | CỘT PHẢI (62%: Chi tiết nguồn trên nền #E8E0CE) |
+|  +------------------------------------------+  | +---------------------------------------------+ |
+|  | ▸ [✓] R-03 không khớp buổi sửa R-12      |  | | QUAN SÁT ĐÃ GHI                             | |
+|  |   Nguồn: Đối chiếu rối sửa tại xưởng     |  | | Nguồn: Xưởng rối · Đối chiếu thực tế        | |
+|  | ---------------------------------------- |  | | Nội dung: Thẻ buổi sửa và dây treo khớp với | |
+|  |   [✓] Vết trượt & dấu giày đè trên sàn   |  | | rối sân khấu R-12, không khớp R-03.         | |
+|  |   Nguồn: Tầng 2 xưởng                    |  | |                                             | |
+|  | ---------------------------------------- |  | | [EMPTY STATE khi chưa có dữ kiện]:          | |
+|  |   (Ẩn hoàn toàn mục chưa khám)           |  | | "Chưa có quan sát nào được ghi. Hãy đến     | |
+|  +------------------------------------------+  | |  gần vật chứng hoặc NPC và nhấn E để xem."  | |
+|                                                | +---------------------------------------------+ |
+|  Footer: [Phone: Liên lạc | Việc trước mắt]                                      [ Đóng (P/Esc) ]|
++--------------------------------------------------------------------------------------------------+
+```
+
+### 9.4. `S-11` Mechanism Board (`T9`) & `S-12` Hypothesis Board (`T10`)
+
+```text
++--- [S-11: BÀN CƠ CẤU MÔ HÌNH (T9)] -----------------------+--- [S-12: BẢNG GIẢ THUYẾT (T10)] -------+
+|  [!] Mô hình thử luật — không phải video sự kiện          |  [?] Ghi chú cá nhân — không chấm điểm |
+|                                                           |                                         |
+|  Chọn tình huống (1/8): [< Trước]  [Tình huống]  [Sau >] |  Giả thuyết: [< Trước] [Thẻ] [Sau >]    |
+|  +-----------------------------------------------------+  |  Quan sát:   [< Trước] [Mục] [Sau >]    |
+|  | SƠ ĐỒ: [Bản lề]---[Cánh L]---[Chốt C]---[Dây D]     |  |                                         |
+|  |        (Tư tại P)              (Người tại ĐK)       |  |  Đánh dấu quan hệ (khóa nếu trống):     |
+|  |        [Vật chèn / Móc M]                           |  |  [Phù hợp] [Mâu thuẫn] [Chưa phân biệt] |
+|  +-----------------------------------------------------+  |                                         |
+|  Report: Trạng thái D, C, L & vị trí Tư / người tại ĐK   |  Danh sách ghi chú (2 mục/trang):       |
+|  Điều khiển: [Bắt đầu] [Thả D] [Xóa giữ] [Tua] [Tạm dừng] |  [< Trang trước]          [Trang sau >] |
+|  Chốt:       [Ghi quan sát mô hình] (chỉ mở khi Done)     |                                         |
+|  Chuyển:     [Mở bảng giả thuyết]           [Đóng (Esc)] |                            [Đóng (Esc)] |
++-----------------------------------------------------------+-----------------------------------------+
+```
+
+### 9.5. `S-13` Conclusion Panel & `S-02` Pause / Settings
+
+```text
++--- [S-13: HỒ SƠ KẾT LUẬN] --------------------------------+--- [S-02: TẠM DỪNG & CÀI ĐẶT] --------+
+|  Mục kết luận: [Đổi mục kết luận (4 mục)]                 |  GAME ĐANG TẠM DỪNG                     |
+|  Căn cứ chọn:  [< Trước] [Quan sát] [Sau >] [Gắn/Bỏ]      |                                         |
+|  -------------------------------------------------------  |  [ Tiếp tục (Esc) ]                     |
+|  Lựa chọn kết luận:                                       |  [ Cài đặt âm lượng & chữ ]             |
+|   [ Chưa đủ chứng minh ]  [ Khải ]  [ Người khác ]        |  [ Hướng dẫn điều khiển ]               |
+|  Trạng thái căn cứ: Đã gắn N mục / Chưa đủ                |                                         |
+|  -------------------------------------------------------  |  [!] Lưu/Tải hồ sơ đĩa: ĐANG KHÓA       |
+|  [ Xác nhận lựa chọn ]   [ Chốt hồ sơ (LOCKED) ]  [Đóng]  |      (IO-OPEN-01 — chỉ giữ RAM phiên)   |
++-----------------------------------------------------------+-----------------------------------------+
+```
+
+---
+
+## 10. Quy chuẩn 7 Trạng thái luồng & Hành vi Modal / Focus / Cancel
+
+### 10.1. Đặc tả trạng thái dữ liệu và điều khiển (`Normal`, `Empty`, `Error`, `Locked`, `Back`, `Cancel`, `Pause`)
+
+| Trạng thái | Khi nào xảy ra | Hành vi UI bắt buộc & Thông điệp mẫu |
+|---|---|---|
+| **Normal** | Đầy đủ dữ liệu, điều kiện hợp lệ | Hiển thị đúng danh sách/nút theo State Matrix `#4`; nút chính sẵn sàng nhận thao tác |
+| **Empty** | Chưa khám vật chứng nào (`S-06`, `S-07`), chưa có ghi chú (`T10`), chưa có model (`T9` trước `Start`) | Hiện văn bản hướng dẫn trung tính (*"Chưa có quan sát nào được ghi..."* hoặc *"Chọn một trong tám tình huống rồi bắt đầu"*); khóa các nút hành động phụ thuộc (`Mark*`, `Release/Clear/FastForward`, `Ground/Confirm`) bằng trạng thái `Disabled` |
+| **Error** | Thiếu Inspector reference (`!IsConfigured`), sai nguồn/đối chiếu chưa khớp (`T4`/`T5`), thiếu căn cứ kết luận | Chặn mở hoặc báo rõ trong `Feedback Bar` với nền `#2D1E1E`, viền `#D46A62` + tiền tố `[!]`; **không** tự xóa lựa chọn RAM và **không** fail im lặng |
+| **Locked** | Tính năng bị khóa theo quy định GDD/hệ thống: `FinalizeRecord` (`ConclusionPanelUI`), `RecordButton` khi `!kernel.Done` (`T9`), `Save/Load` đĩa (`IO-OPEN-01`) | Hiển thị rõ nhãn trạng thái `[Đã khóa]` hoặc `interactable = false` kèm lý do ngắn (ví dụ: *"Chỉ ghi sau khi lượt thử hoàn tất"* / *"Ending chưa nghiệm thu nội dung"*); không giả lập tính năng đã mở |
+| **Back (`R`)** | Đang soi vật chứng (`S-06`) hoặc thoát bước con trong minigame (`T5`/`T4`) | Trả về khung nhìn/lớp ngay trước đó, giữ nguyên RAM state đã ghi; không ảnh hưởng khi đang nhập chữ |
+| **Cancel (`Esc`)** | Bấm `Esc` hoặc nút `Đóng` ở bất kỳ modal nào | `GameplaySessionHost` gọi `Runtime.Cancel()` nếu `Modal != None` (đóng lớp trên cùng, trả movement/look/cursor về `Explore` hoặc lớp dưới); nếu `Modal == None` thì mở/đóng `Pause` |
+| **Pause** | `Runtime.Paused == true` | Dừng chuyển động, khóa raycast world, tạm dừng mô phỏng `T9` và hạ/tạm dừng audio nền theo `AudioDirection.md`; mọi panel minigame đang mở (`T4`/`T5`) tự đóng an toàn qua `LateUpdate` mà không mất state RAM |
+
+### 10.2. Modal Owner, Focus & Chống xung đột `DrawPanel`
+- **Modal Owner duy nhất:** `GameplaySessionHost.Runtime` (`FullInvestigationRuntime.Modal` + `Paused`). Mọi panel uGUI không tự ý mở/đổi `Cursor.lockState` trực tiếp; mọi quyền khóa di chuyển (`Movement.enabled`), khóa nhìn (`Look.enabled`) và hiện con trỏ chuột đi qua `GameplaySessionHost.OwnInput()`.
+- **Chống chồng lấn Legacy IMGUI:** Khi panel uGUI mở (`PuppetComparison.Open`, `PhysicalEvidenceComparison.Open`), controller lưu `previousDraw = GameplayHost.DrawPanel`, thay bằng `SuppressLegacyBody` trong lúc mở và trả lại `previousDraw` khi `Close()`/`OnDisable()`.
+- **Focus Rule (Keyboard & Gamepad):**
+  - `MechanismBoardUI`, `HypothesisBoardUI`, `ConclusionPanelUI` đã gọi `EventSystem.SetSelectedGameObject(...)` vào nút đầu tiên hợp lệ ngay frame panel mở (`opened`/`becameVisible`).
+  - Các panel uGUI runtime mới (`T4`, `T5`, `HUD`, `Journal`, `Phone`, `Pause`) khi nâng cấp ở `#19`–`#27` phải áp dụng cùng quy tắc: đặt focus vào control tương tác đầu tiên (không đặt vào `CloseButton`), giữ vòng lặp `Navigation` trong modal, và dịch chuyển focus tự động nếu button đang chọn chuyển sang `interactable = false`.
+  - Khi `TextInputFocused?.Invoke() == true`, `GameplaySessionHost` bỏ qua phím tắt `P` và `F5/F6` để tránh đóng mất panel khi người chơi đang gõ.
+
+---
+
+## 11. Bảng UI Interaction → Component → Input / Output & Ranh giới API
+
+| Hành động UI | Component phụ trách | Input thật | Output / State | Trạng thái API trên `main` (`f3399855`) |
+|---|---|---|---|---|
+| Di chuyển & nhìn | `GameplaySessionHost` + `DieuKhienDiChuyen` + `DieuKhienGocNhin` | `WASD` + Chuột (khi `Runtime.CanMove`) | Di chuyển Player, `Focused` target trong `3.2 m` | **ĐÃ CÓ (Runtime)** |
+| Tương tác thế giới (`E`) | `GameplaySessionHost` + `InteractionTarget` | Phím `E` khi `Focused != null` | Gọi `TryCollect`/`Inspect`, `Talk`, `TryTravel`, `SetModal(Page)` hoặc `TryOpenEndingSummary` | **ĐÃ CÓ (Runtime)** |
+| Đóng modal / Pause (`Esc`) | `GameplaySessionHost` | Phím `Esc` | `Runtime.Cancel()` (nếu `Modal != None`) hoặc `SetPaused(!Paused)` | **ĐÃ CÓ (Runtime)** |
+| Mở/Đóng Hồ sơ (`P`) | `GameplaySessionHost` | Phím `P` (khi `!Paused` & `!typing`) | `SetModal(FullCaseModal.Inspect)` hoặc `Cancel()` | **ĐÃ CÓ (Runtime)** |
+| Đối chiếu Rối sửa (`T4`) | `PuppetComparison` | `E` vào `r03`/`r12`; `CycleCard`/`Cord`/`Label`, `Check`, `Close` | Ghi `R03R12` qua `InvestigationSessionBinding.TryRecordPuppetComparison` khi đủ 3 lựa chọn `R12` | **ĐÃ CÓ (Runtime uGUI)** |
+| Đối chiếu Vật lý (`T5`) | `PhysicalEvidenceComparison` | `E` vào `fabric`/`coat`/`shoeprint`/`shoe`; nút hoặc `1/2/Tab/Q/Z/F/R` | Ghi `T5.fabric` / `T5.shoe` khi đủ nguồn thật + soi zoom + đặt đúng góc | **ĐÃ CÓ (Runtime uGUI)** |
+| Bàn cơ cấu (`T9`) | `MechanismBoardUI` + `InvestigationPresentationAdapter` | 10 nút (`Previous/NextScenario`, `Start`, `Release`, `ClearHolds`, `FastForward`, `ToggleRunning`, `Record`, `Notes`, `Close`) | Hiển thị sơ đồ `D/C/L` và ghi `T9.return` sau `Done` | **ĐÃ CÓ (`#if UNITY_EDITOR` uGUI — chờ tách Runtime Player ở `#13`/`#15`)** |
+| Bảng giả thuyết (`T10`) | `HypothesisBoardUI` + `InvestigationPresentationAdapter` | 11 nút chọn giả thuyết/quan sát, `Mark*`, phân trang notes, `Close` | Ghi chú `dossier.notes` (không tham gia chấm kết luận) | **ĐÃ CÓ (`#if UNITY_EDITOR` uGUI — chờ tách Runtime Player)** |
+| Hồ sơ kết luận | `ConclusionPanelUI` + `InvestigationPresentationAdapter` | 10 nút (`Draft`, `Obs`, `Ground`, `Insufficient/Khai/Other`, `Confirm`, `Finalize`, `Close`) | Lưu draft/confirm kết luận; `Finalize` khóa | **ĐÃ CÓ (`#if UNITY_EDITOR` uGUI — chờ tách Runtime Player)** |
+| Main Menu, Pause/Settings Standalone, Explore HUD/Prompt uGUI | Hiện qua `GameplayConfiguration` (`#if UNITY_EDITOR`) & `OnGUI` | Start, Resume, Volume/Text settings, Prompt text | Điều hướng vào game & hiển thị HUD | **CHƯA CÓ standalone runtime — CHỜ N1 (`#13`, `#15`)** |
+| Phone 3 chức năng, Dialogue Panel, Evidence Inspection 3D UI, Journal uGUI, `T1`–`T3`/`T6`–`T8`/`T11` | Hiện là legacy IMGUI (`DrawPanel` / `Inspect` / `Talk`) | Chọn topic, xoay 3D, chọn–đặt vật | Đọc hội thoại, mở chủ đề mới, thu chi tiết vật chứng | **CHƯA CÓ component uGUI độc lập — CHỜ N1 (`#13`, `#15`, `#18`)** |
+
+---
+
+## 12. Walkthrough kiểm tra luồng & Giới hạn bàn giao `#7`
+
+### 12.1. Kết quả Desktop Walkthrough (trên đặc tả & đối chiếu mã nguồn C# tại `main` `f3399855`)
+
+| Ca kiểm thử (Walkthrough) | Kịch bản đi qua | Kết quả rà thiết kế & mã nguồn | Điểm rủi ro / Việc cần xử lý ở `#19`–`#31` |
+|---|---|---|---|
+| **WT-01: Vòng chơi bình thường (Normal)** | Menu → Explore → `E` soi vật (`S-06`) → `P` xem hồ sơ (`S-07`) → Hỏi NPC/Phone (`S-04`/`S-05`) → `T4`/`T5` (`S-08`/`S-09`) → `T9` chờ hồi & ghi (`S-11`) → `T10` ghi chú (`S-12`) → `Conclusion` chọn `Chưa đủ chứng minh` (`S-13`) | Khớp mạch GDD v3.7 và flow trạng thái trong `UIUXGuide.md` | Cần N1 tách `T9`/`T10`/`Conclusion` khỏi `#if UNITY_EDITOR` và cấp prefab HUD/Inspection/Phone/Journal ở `#13`/`#15` |
+| **WT-02: Trạng thái thiếu dữ liệu (`Empty`)** | Vừa vào game chưa có chứng cứ/observation: mở `Journal (P)`, mở `T10`, mở `Conclusion`, mở `T9` trước khi bấm `Start` | `T9` đã khóa 5 nút điều khiển khi `!hasModel` và hiển thị hướng dẫn; `T10` khóa `Mark*` khi `!CanMarkNote`; bản thiết kế `S-07` bổ sung empty text rõ | Khi dựng prefab `Journal`/`Phone` thật ở `#23`/`#25`/`#26`, bắt buộc kiểm empty text không bị trống trơn màn hình |
+| **WT-03: Gián đoạn (`Esc` / `Pause` / `OnDisable`)** | Đang chọn dở `T4` (`card=R12, cord=Unassigned`) hoặc đang soi `T5` thì bấm `Esc` | `GameplaySessionHost` gọi `Runtime.Cancel()`; `LateUpdate` của `T4`/`T5` đóng panel, trả `DrawPanel` và `OwnInput()` trả chuột/di chuyển; state `card`/`states[]` giữ nguyên trong RAM | `T4`/`T5` hiện chưa tự gọi `EventSystem.SetSelectedGameObject` khi mở lại; cần bổ sung focus entry ở `#19` |
+| **WT-04: Khóa nhập chữ & Rapid Toggle (`Cancel`)** | Bấm `P` khi đang focus ô nhập chữ (`TextInputFocused == true`) hoặc bấm `Esc` khi `Modal != None` | `GameplaySessionHost.Update` kiểm `typing` trước khi xử lý `P` và `F5/F6`; `Esc` ưu tiên đóng `Modal` trước khi bật `Paused` | Khi thêm modal chồng lớp (`Pause` đè lên `Journal`), cần giữ stack layer `sortingOrder` ở Mục 3.6 để không lộ panel dưới |
+| **WT-05: Tính năng khóa & Thiếu cấu hình (`Locked` / `Error`)** | Bấm `Finalize` khi chưa mở gate, hoặc chưa gán đủ Inspector field (`!IsConfigured`) | `ConclusionPanelUI` giữ `FinalizeButton.interactable = CanFinalizeDraft`; `T9/T10/Claims` tự tắt `Panel` và báo `Debug.LogError` rõ cấu hình thiếu; `Save/Load` đĩa khóa | Không hiển thị nút Save/Load đĩa như tính năng sẵn sàng trong UI người chơi |
+| **WT-06: Quay lại (`Back`) & Sai lựa chọn (`Error`) trên wireframe** | Đang soi vật (`S-06`) hoặc đối chiếu `T4`/`T5` (`S-08`/`S-09`) bấm `R` (`Back`), hoặc bấm `Đối chiếu` khi thiếu/sai lựa chọn | `R` ở `S-06`/`S-09` trả về khung nhìn trước và giữ RAM; `T4`/`T5` khi thiếu/sai giữ nguyên lựa chọn hiện có, `Feedback Bar` đổi viền `Error`/`Warning` kèm `[!]`/`[?]` mà không mất dữ liệu đã chọn | Đảm bảo nút `R` chỉ bắt sự kiện khi không focus ô nhập chữ và không xung đột `CloseButton` |
+| **WT-07: Điều hướng bàn phím (`Modal Focus`)** | Mở `S-08`, `S-11`, `S-12`, `S-13` rồi điều hướng bằng phím mũi tên/Tab; bấm `Bắt đầu` hoặc làm nút đang focus chuyển `Disabled` | `T9`/`T10`/`Conclusion` đã gọi `EventSystem.SetSelectedGameObject(...)` vào nút đầu hợp lệ; khi `!hasModel` hoặc `!CanMarkNote`, các nút phụ khóa `interactable = false` | Bổ sung `SetSelectedGameObject` khi mở cho `T4`/`T5` và fallback chuyển focus sang nút hợp lệ kế tiếp ở `#19` để không rơi focus |
+
+### 12.2. Naming Audit & Phạm vi bàn giao `#7`
+- **File chỉnh sửa trong `#7`:** `Docs/ArtDirection/UIUXGuide.md` (giữ nguyên Mục 1–6 từ `#4` `bc24bce1`, bổ sung Phần II Mục 7–12) và đồng bộ 1 bảng lưu ý điều khiển ngắn trong `Docs/UserGuide/Controls.md`.
+- **Naming Audit:** Tiêu đề phần tài liệu dùng `Wireframe & UI Flow` (không dùng mã `U04` làm tên production); mọi mã `S-01`..`S-13` và `T1`–`T11` chỉ dùng nội bộ đặc tả luồng, không hiển thị lên UI người chơi.
+- **Tình trạng kiểm thử (`NOT RUN`):**
+  - **Đạt phần tài liệu & đối chiếu mã:** Sơ đồ luồng, wireframe 6 nhóm màn hình chính, 7 trạng thái, modal/focus/cancel, bảng API đã có vs chờ N1, và 7 ca desktop walkthrough (`Normal`, `Empty`, `Error`, `Back`, `Cancel`, `Pause`, `Modal Focus`).
+  - **`NOT RUN`:** Unity Play Mode: **NOT RUN** — ngoài phạm vi triển khai tài liệu `#7` (chưa dựng prefab mới, chưa chạy Play Mode trong Editor, chưa test tay cầm phần cứng `Gamepad` nhánh `T5`, chưa chạy playtest người mới thật `#53`). Không dùng desktop walkthrough để thay thế nghiệm thu prefab Unity (`#19`–`#31`) hay playtest người mới.
+- **Yêu cầu bàn giao sang N1 (`Trug-Kin`):**
+  1. Review/merge `#4` (`docs/4-ui-style-guide`) trước, sau đó review `#7` (`docs/7-wireframe-ui-flow`).
+  2. Chốt ở `#3` và `#13`/`#15`: (a) folder chứa prefab UI riêng cho N2, (b) tách `T9`/`T10`/`Conclusion` khỏi `#if UNITY_EDITOR`, (c) contract component độc lập cho `Explore HUD/Prompt`, `Pause/Settings`, `Phone (3 chức năng)`, `Dialogue`, `Evidence Inspection 3D` và `Journal/Inventory` (hiện đang ở `PreviewLocal` / legacy IMGUI).
