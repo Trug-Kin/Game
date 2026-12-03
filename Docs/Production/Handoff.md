@@ -1,5 +1,32 @@
 # Bàn giao nghiệm thu tổng hợp — 03/12/2026
 
+## Review PR đợt2 — 03/12/2026 (mới nhất)
+
+Gameplay13/18 tạm dừng. Main đầu lượt9947e1e, tree sạch. Không PR thành viên merge, không Issue mới đóng:112Issue/105OPEN/7CLOSED.
+
+| PR | HEAD đã kiểm | Kết quả | Bước tiếp |
+|---|---|---|---|
+|119|bc24bce|Không commit mới, giữ REQUEST_CHANGES|Sửa finding #4 trước, không review trùng|
+|121|90409a6|Không commit mới, giữ REQUEST_CHANGES|Nhận riêng #7/#5 sau #4, không nhập stack chưa đạt|
+|122|3cab4a4|Không commit mới, giữ REQUEST_CHANGES|Sửa finding và stack #4/#7/#5|
+|126|2862d9a|Không commit mới, giữ REQUEST_CHANGES|Sửa Issue14/GDD§14, proposal ngày hẹn và D INCONCLUSIVE|
+|128|0e97e0e|REQUEST_CHANGES mới;9/32 OPEN/PARTIAL|Đã đọc cả draft9 b39446b +cue sheet; sửa Phone/Media, API thật/PLANNED, draft chưa nghiệm thu, source/license và merge owner|
+|129|2617840|REQUEST_CHANGES mới;36 OPEN/PARTIAL|Chứa parent126 chưa đạt; sửa T5 OR nhưng nói cả2, samples_need nhắc nguồn chưa khám, giới hạn T4, canon/proposal và QA/path|
+|117|a34e282|Giữ DRAFT chờ95|Không tối ưu material/texture/xóa asset|
+|125|a29df4c|Giữ DRAFT chờ95|Đã bổ sung tài liệu5null/TestVolume, pipeline và mục7; không nghiệm thu asset/hiệu năng|
+
+Review mới: [128](https://github.com/Trug-Kin/Game/pull/128#pullrequestreview-6173526341), [129](https://github.com/Trug-Kin/Game/pull/129#pullrequestreview-6173527095). Issue32/36 có comment receipt, giữ Related to, không Closes. Không bắt đóng toàn bộ soft dependency: #36 không có hard; trở ngại stack là chính các commit parent chưa được nghiệm thu nằm trong diff. Sửa parent hoặc tách PR sạch, không force/rewrite.
+
+Kiểm dữ liệu mới:46cue/19cột/IDduy nhất;13WAV tracked đúng2file48kHz/11file22.05kHz;5WAV local EXCLUDED không thuộc public và giữ nguyên, không tái nhập bằng đổi tên. Kenney Interface/UI Audio/Impact công bốCC0; Foley chưa có link pack/file xác minh, yêu cầu PENDING. Không tải audio bundle/LFS. Nghe/audio binding/dialogue runtime/compile lại/gameplay/Build/Player NOT RUN.
+
+Snapshot GitHub:8PR mergeable=true, không conflict xác nhận; nhiều branch BEHIND main, conversation0unresolved. PR128/129 checks success đúng HEAD nhưng không thay acceptance; REQUEST_CHANGES chưa được sửa. N1 dừng sau review; N2 sửa119 trước rồi stack7/5/6, có thể sửa126/128/129 độc lập trên tài liệu; N3 tiếp tục33 theo artifact/lock,117/125 giữ Draft chờ95. Không gameplay/Rulesets/Packages/ProjectSettings đổi, giữ naming/Unity thủ công/ngoại lệ Blender.
+
+Kiểm mới: Unity Edit Mode, Investigation sạch, missing0/broken0, Console0errors/212warnings trước/sau, không Clear. Hash10file gameplay/meta và nguồn125/1097/23/73/GDD khớp. Đây không phải compile/gameplay/audio PASS.
+
+Backup/hash/diff: LocalPreviewEvidence/PRReviewRound2_20261203_225607 (không commit). Giữ5file gameplay+5meta, branch feature/2-runtime-contract và nguồn125/1097/23/73/GDD. Hoàn tác bằng commit/PR mới sau đối chiếu backup, không reset/clean/force/rewrite. Không mở đợt audit mới.
+
+## Checkpoint trước review đợt2 (giữ lịch sử)
+
 ## Xử lý PR thành viên — 03/12/2026 (kết quả mới nhất)
 
 Gameplay #13/#18 tạm dừng theo yêu cầu. Chỉ review sản phẩm và đồng bộ main, không sửa gameplay/config Unity/Rulesets. Trước lượt 112 Issue:106 OPEN/6 CLOSED; sau nghiệm thu #10:105 OPEN/7 CLOSED.

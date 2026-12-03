@@ -1,5 +1,11 @@
 # Current Status — nghiệm thu 03/12/2026
 
+## Review PR đợt2 — 03/12/2026
+
+8PR thành viên chưa merge, không Issue mới đóng:112Issue/105OPEN/7CLOSED. 119/121/122/126 không commit sửa mới; giữ Request changes, không review trùng. 128(9/32) và129(36/stack8) đã Request changes thật; xem [Handoff](Handoff.md), [NEXT UP](NextUp.md). 117/125 giữ Draft chờ95;125 có bổ sung tài liệu, chưa nghiệm thu tối ưu. Gameplay13/18 tạm dừng, không Rulesets/Packages/ProjectSettings đổi.
+
+## Checkpoint trước review đợt2 (giữ lịch sử)
+
 ## Trạng thái sau xử lý PR — 03/12/2026
 
 105 OPEN / 7 CLOSED (trước106/6). #10 COMPLETED qua PR123/1faf686; PR118/b494cc0 nhận partial T4/T5, #33 vẫn OPEN. PR124/e119dbc bổ sung inventory9prefab/metadata, #33 vẫn PARTIAL. PR119/121/122/126 đã REQUEST_CHANGES thực tế (#8 còn sửa nhầm Issue14/GDD§14 và diễn giải canon/gate); PR117/125 giữ Draft chờ #95. Xem bảng nghiệm thu và finding ở [Handoff](Handoff.md), nhiệm vụ theo người tại [NEXT UP](NextUp.md). Không giao lại #10 hoặc gọi stack #4/#7/#5/#6 đã nghiệm thu.
