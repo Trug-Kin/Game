@@ -122,3 +122,15 @@ Lượt này không chạy hồi quy gameplay/Build/Player mới. PR #114 đã �
 Đây là audit cấu hình và quyền; không giả đăng nhập thành viên hoặc thử push phá hoại. Ngoại lệ admin chỉ ở hai Ruleset review/update và chỉ qua PR. Tại thời điểm kiểm Trug-Kin là admin duy nhất; nếu sau này thêm admin, phải rà lại ngoại lệ vì vai trò admin5 cũng được hưởng quyền này. Repository public hỗ trợ branch Rulesets trên GitHub Free; không dùng push ruleset trả phí hoặc nâng plan.
 
 #14 vẫn PARTIAL nếu setup máy thành viên chưa nghiệm thu; không cần chờ xác nhận SmartMerge của hai thành viên để tiếp tục gameplay khi có lượt phát triển được giao riêng. Lượt Technical Lead merge control này chỉ cấu hình/docs; không phát triển hoặc merge Draft #113. Naming/ownership/Unity authoring thủ công và ngoại lệ Blender giữ nguyên.
+
+## Nghiệm thu và đóng Issue — áp dụng cho mọi Issue còn mở
+
+PR phải khai báo Issue liên quan. Mặc định dùng `Related to #<issue-number>` khi làm một phần, WIP/Draft hoặc còn phải nghiệm thu sau tích hợp. Không dùng closing keyword trong commit WIP/Draft.
+
+Chỉ khi **toàn bộ acceptance criteria áp dụng đã đạt trước merge**, Trug-Kin đã đọc sản phẩm/diff/bằng chứng và không còn phần bàn giao chưa kiểm, PR mới ghi `Closes #<issue-number>`; nhiều Issue ghi từng dòng. Không dùng Closes/Fixes/Resolves chỉ vì có commit, tài liệu draft, PR, merge một phần hoặc Actions xanh. Các mục Unity không áp dụng cho docs-only ghi N/A rõ, không giả kiểm gameplay.
+
+Trug-Kin kiểm closing keyword và artifact gate trước merge. PR vào default branch **main** mới dùng cơ chế đóng tự động có sẵn của GitHub; không cần bot/workflow đóng Issue riêng. Trug-Kin tự merge PR của mình khi MAIN QUALITY GATE đạt; PR thành viên do Trug-Kin review/merge. Không đổi Rulesets hoặc quyền thành viên.
+
+Sau merge kiểm main đúng phạm vi, xác minh state CLOSED và reason Completed, cập nhật NEXT UP/TaskBreakdown. Nếu còn cần nghiệm thu sau tích hợp: dùng Related to, chỉ đóng thủ công sau khi kiểm đạt. Nếu có hồi quy: mở lại Issue hoặc tạo bug phù hợp, giữ lịch sử và bằng chứng FAIL. #1 luôn OPEN; #105 giữ CLOSED nếu không hồi quy; #14 PARTIAL khi setup máy thành viên chưa xác nhận; #2/#13 và Draft #113 không tự đóng/merge.
+
+Giữ owner, mã P1/P2/P3, milestone, dependency, naming và ownership. Tài nguyên trong Issue vẫn phải chuẩn hóa tên đúng phạm vi; Unity cấu trúc cố định dựng thủ công, script chỉ logic; Blender Python/procedural/Geometry Nodes/AI được phép. Issue hoàn thành không giao lại; ledger/guide đã đạt tiếp tục được dùng làm đầu vào, cập nhật gói mới trong Issue sản xuất tương ứng.
