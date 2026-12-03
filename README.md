@@ -9,7 +9,7 @@ First-person detective/puzzle adventure tại Đà Lạt,Unity **6000.6.2f1**,UR
 Clone vào thư mục mới bằng Git và Git LFS đã cài:
 
 ```powershell
-git -c filter.lfs.process= -c filter.lfs.smudge= -c filter.lfs.required=false clone --single-branch --branch main https://github.com/Trug-Kin/Game.git ConRoi
+git -c filter.lfs.process= -c filter.lfs.smudge= -c filter.lfs.required=false clone --branch main https://github.com/Trug-Kin/Game.git ConRoi
 cd ConRoi
 git lfs install --local
 git lfs pull
@@ -32,7 +32,7 @@ T4/T5/interaction/controller/camera/phone/pause có kiểm chức năng theo Han
 - MeDoon33:UIUX/Narrative/Audio;NEXTUP#4/#9/#7;#7chờ draft#4.
 - anvodangiu:Environment/3D;NEXTUP#12/#10/#11;#33phối hợp#13.
 
-Main duy nhất,ownership/lockscene-prefab,tree sạch mới pull --ff-only,kiểmUnity/diff/.meta trước commit/push,ghiSHAIssue. Không branch phụ/force/reset bỏ công việc. [CONTRIBUTING](CONTRIBUTING.md) và mọi Issue/template có quy trình bắt buộc:script Unity chỉ logic/chức năng,cấu trúc cố định dựng thủ công trong Editor;Blender Python/procedural/GeometryNodes/AI/export được phép.
+Main ổn định; branch theo Issue (`feature/<issue-number>-<functional-name>`, `fix/<issue-number>-<functional-name>`, `docs/<issue-number>-<functional-name>`). Nhận ownership/lock có path, owner, SHA nền, phạm vi và điều kiện bàn giao; tree sạch mới cập nhật main bằng `pull --ff-only`, sau đó tạo branch. Kiểm thử, stage đúng file/.meta, xem staged diff, commit/push branch và mở PR; ít nhất một người khác review, duyệt lại khi diff thay đổi, giải quyết conversation/conflict, kiểm bản tích hợp trước merge và kiểm lại main sau merge. Không push trực tiếp main, force push, rewrite lịch sử, bypass hay xóa main; không reset/clean/restore làm mất local. Không hai người sửa cùng scene/prefab; N1 tích hợp Investigation.unity. Giữ naming, Unity authoring thủ công và ngoại lệ Blender Python/procedural/Geometry Nodes/AI. Chi tiết tại [GitWorkflow](https://github.com/Trug-Kin/Game/blob/main/Docs/Production/GitWorkflow.md).
 
 ## License và attribution
 

@@ -102,6 +102,18 @@ Nhiệm vụ tài liệu/audio/Blender chỉ áp dụng phần liên quan; khôn
 
 # Git workflow
 
-Chỉ main. Nhận lock file/scene/prefab và ghi phạm vi trên Issue → kiểm git status → pull --ff-only khi tree sạch → làm đúng owner → kiểm thử/đổi tên an toàn → xem diff → stage đúng file/meta → commit → kiểm remote → push main → ghi SHA/evidence và bàn giao. Remote không fast-forward: giữ dữ liệu, phối hợp Trug-Kin; không reset/clean/restore gây mất dữ liệu, không force push/branch phụ. Không hai người sửa cùng scene/prefab. Chỉ N1 tích hợp Investigation.unity và cấu hình build/ProjectSettings theo phạm vi đã duyệt.
+Main ổn định; branch theo Issue (`feature/<issue-number>-<functional-name>`, `fix/<issue-number>-<functional-name>`, `docs/<issue-number>-<functional-name>`). Nhận ownership/lock có path, owner, SHA nền, phạm vi và điều kiện bàn giao; tree sạch mới cập nhật main bằng `pull --ff-only`, sau đó tạo branch. Kiểm thử, stage đúng file/.meta, xem staged diff, commit/push branch và mở PR; ít nhất một người khác review, duyệt lại khi diff thay đổi, giải quyết conversation/conflict, kiểm bản tích hợp trước merge và kiểm lại main sau merge. Không push trực tiếp main, force push, rewrite lịch sử, bypass hay xóa main; không reset/clean/restore làm mất local. Không hai người sửa cùng scene/prefab; N1 tích hợp Investigation.unity. Giữ naming, Unity authoring thủ công và ngoại lệ Blender Python/procedural/Geometry Nodes/AI. Chi tiết tại [GitWorkflow](https://github.com/Trug-Kin/Game/blob/main/Docs/Production/GitWorkflow.md).
 
 GDD v3.7 là canon; proposal chưa duyệt không triển khai. Giữ Unity6000.6.2f1/URP, GUID/.meta/fileID, schema, evidence/observation ID, rubric và điều kiện chấm. Giữ T5.fabric, T5.shoe, T9.return, R03R12, R-03/R-12; T9 đúng tám tình huống, T10 chỉ ghi chú; không tự cấp observation hoặc mở gate23/108. D/ending chưa nghiệm thu, reviewed/fallChainReviewed không bật. IO-OPEN-01 OPEN; Save/Load profile đĩa khóa. Không đổi package/pipeline, không bypass Windows Application Control, không phát sinh phí LFS; Budget$0/Usage blocked giữ nguyên.
+
+
+## Branch / Pull Request / Review
+- Branch theo Issue:
+- SHA main nền:
+- Ownership/lock comment (path, owner, phạm vi, điều kiện bàn giao):
+- PR và người review khác tác giả:
+- Kiểm thử trước merge / phần NOT RUN:
+- Kiểm thử sau merge / người nhận / SHA main:
+- Backup/hash và cách hoàn tác:
+
+Không push trực tiếp main. Ít nhất một approval còn hiệu lực; chưa nghiệm thu giữ Draft. Actions không thay kiểm Unity/gameplay; tài liệu chỉ áp dụng kiểm phù hợp. Naming và Unity thủ công bắt buộc; Blender Python/procedural/Geometry Nodes/AI được phép.

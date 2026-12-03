@@ -1,5 +1,13 @@
 # NEXT UP
 
+## Chuyển Git workflow — 03/12/2026
+
+Quyết định mới thay quy định main-only: **main ổn định + branch theo Issue + PR + một người khác review + kiểm thử trước/sau merge**. Xem [GitWorkflow](https://github.com/Trug-Kin/Game/blob/docs/14-git-workflow/Docs/Production/GitWorkflow.md) và [#14](https://github.com/Trug-Kin/Game/issues/14). File cấu hình/tài liệu đang trên branch chuyển đổi, chờ review thật trước khi vào main; không giả đã merge.
+
+Gameplay đang tạm dừng. Năm file WIP #2/#13 đã được backup/hash và commit trên `feature/2-runtime-contract`, [Draft PR #113](https://github.com/Trug-Kin/Game/pull/113); không merge khi chưa nghiệm thu. Remote main ca31f584a9a16c73dbe7bb9dd4cb7800a309ee99 giữ nguyên năm commit của anvodangiu. Các ghi chú “hai file core chưa commit” bên dưới phản ánh thời điểm tổ chức Issue trước chuyển đổi, không phải trạng thái WIP hiện tại.
+
+Giữ assignment, Execution Order, milestone, dependency, trạng thái Issue, naming và ownership. Unity cấu trúc cố định vẫn author thủ công; Blender Python/procedural/Geometry Nodes/AI được phép. Trug-Kin chỉ tiếp tục gameplay khi được phép; MeDoon33 dùng branch #4/#9, anvodangiu dùng branch theo công việc mới; không push trực tiếp main hoặc clone lại.
+
 ## NEXT UP — mở Issue nào đầu tiên
 
 | Thành viên | FIRST | NEXT | PARALLEL | WAITING |
