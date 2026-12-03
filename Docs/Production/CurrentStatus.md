@@ -1,5 +1,15 @@
 # Current Status — nghiệm thu 03/12/2026
 
+## Trạng thái sau xử lý PR — 03/12/2026
+
+105 OPEN / 7 CLOSED (trước106/6). #10 COMPLETED qua PR123/1faf686; PR118/b494cc0 nhận partial T4/T5, #33 vẫn OPEN. PR124/e119dbc bổ sung inventory9prefab/metadata, #33 vẫn PARTIAL. PR119/121/122/126 đã REQUEST_CHANGES thực tế (#8 còn sửa nhầm Issue14/GDD§14 và diễn giải canon/gate); PR117/125 giữ Draft chờ #95. Xem bảng nghiệm thu và finding ở [Handoff](Handoff.md), nhiệm vụ theo người tại [NEXT UP](NextUp.md). Không giao lại #10 hoặc gọi stack #4/#7/#5/#6 đã nghiệm thu.
+
+#13/#18 tạm dừng theo yêu cầu, không sửa gameplay trong lượt này. #113 đã merge từ trước lượt này tại f339985 (13:17 UTC), không còn Draft. #14 OPEN/PARTIAL do setup máy thành viên, không sửa Rulesets/Git workflow.
+
+Chẩn đoán mới: Unity Edit Mode, Investigation sạch, missing0/broken0, Console0errors/212warnings trước/sau; không Clear. Hash10file gameplay/meta và nguồn125/1097/23/73 cùng GDD khớp. Compile lại/gameplay/Build/Player NOT RUN cho docs-only; Actions không thay Unity. Không thay Assets/Packages/ProjectSettings hoặc tải LFS.
+
+## Checkpoint trước lượt xử lý PR (giữ lịch sử)
+
 ## Nghiệm thu sau merge PR113
 
 PR113 merge commit `f33998559ee5f8c1e7c29070b617e17a305594da`, runtime `a28b3f8`, contract `784304a`; mọi lượt Lightweight checks ở đúng head cuối PASS,0conversation chưa giải quyết, merge API bình thường (không bypass Quality Gate). Main local đã fast-forward; source/config không đổi so với cây commit đã kiểm, chỉ một số file CRLF/LF được chuẩn hóa khi checkout. Hậu kiểm main bằng Play mới: E T4 thiếu/đúng/lặp → canonical UI → notes không đổi grade PASS, sau đó xác minh Edit sạch/missing0/broken0. Console cuối lúc hậu kiểm0errors/212warnings; giữ warning legacy/reload/DIAG, không nhận đã sửa hết183warning nền và không Clear thủ công. Player/gamepad phần cứng NOT RUN.
