@@ -128,3 +128,8 @@ HARD: phải có đầu ra nghiệm thu của Issue trước. SOFT: nhận bản
 | [PROPOSED-X05 / #110](https://github.com/Trug-Kin/Game/issues/110) | Không có | [P2-006 / #8](https://github.com/Trug-Kin/Game/issues/8), [P2-017 / #36](https://github.com/Trug-Kin/Game/issues/36) | Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu. | Không có |
 | [PROPOSED-X06 / #111](https://github.com/Trug-Kin/Game/issues/111) | Không có | [P2-001 / #4](https://github.com/Trug-Kin/Game/issues/4), [P2-008 / #19](https://github.com/Trug-Kin/Game/issues/19), [P1-010 / #70](https://github.com/Trug-Kin/Game/issues/70) | Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu. | Không có |
 | [PROPOSED-X07 / #112](https://github.com/Trug-Kin/Game/issues/112) | Không có | [P3-002 / #10](https://github.com/Trug-Kin/Game/issues/10), [P3-003 / #11](https://github.com/Trug-Kin/Game/issues/11), [P2-006 / #8](https://github.com/Trug-Kin/Game/issues/8) | Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu. | Không có |
+
+
+## Kết quả nghiệm thu artifact — 03/12/2026
+
+Không đổi bất kỳ hard/soft/parallel edge nào.11/12/17đủ sản phẩm tài liệu;10còn ảnh nhưng reference draft đã nhận làm softinput cho11/17;33chưa đủ component13/data18/prefab nên54–64vàmap86–93vẫn chờ phần tương ứng.17mở chuẩn bị98–103, không cho nâng cấp scene trước baseline #95 theo GDD§10.8. Workflowartifact14đã có trênmain, setupPARTIALkhông chặn34/35hoặc gameplay; phải ghi SHA/artifact thực nhận. Xem TaskBreakdown/NextUp mới, không giao lại Issue đã đóng.

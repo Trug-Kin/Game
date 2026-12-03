@@ -1,46 +1,40 @@
-# NEXT UP
+# NEXT UP — sau nghiệm thu 03/12/2026
 
-## Technical Lead merge control — quy định hiện hành
+Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; dependency đã hoàn thành chỉ được dẫn làm đầu vào, không giao lại. [TaskBreakdown](TaskBreakdown.md) chứa đủ 112 Issue và kết quả rà; [GitWorkflow](GitWorkflow.md) là quy trình chung. Lượt này chỉ tài liệu/metadata, không gameplay. Sau lượt này không cần thêm đợt chuẩn bị; bắt đầu nhiệm vụ sản xuất khi được giao.
 
-Trug-Kin là người duy nhất merge main; được tự merge PR của mình sau tự kiểm diff/kiểm thử đúng phạm vi và required checks PASS, không cần người khác Approve. PR MeDoon33/anvodangiu cần Trug-Kin review/Approve và merge. Không ai push trực tiếp main; Quality Gate không bypass. Review/Update gate chỉ miễn cho admin đã xác minh, chế độ For pull requests only; không force/delete/rewrite. Các ghi nhận review #114 trước đây là lịch sử, không phải yêu cầu mọi PR hiện tại cần người khác Approve.
+## Trug-Kin — Người 1
 
-#14 còn PARTIAL nếu setup máy thành viên chưa xác nhận, nhưng không chặn tiếp tục gameplay ở lượt được giao riêng. Lượt cấu hình này vẫn dừng gameplay, #113 giữ Draft. Naming/ownership/Unity thủ công và ngoại lệ Blender không đổi.
+| Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
+|---|---|---|---|
+| FIRST / PARTIAL | P1-001 / [#2](https://github.com/Trug-Kin/Game/issues/2) | Tiếp tục nguyên WIP trên feature/2-runtime-contract / Draft PR #113; main mới nhất trước sửa, không làm hết debt #15/#16 | Runtime map/boundary và lát chuyển có compile/reference/gameplay mới, không chỉ tài liệu |
+| PARALLEL / PARTIAL | P1-002 / [#3](https://github.com/Trug-Kin/Game/issues/3) | TeamRoles/CODEOWNERS đã có; chốt path file/prefab thật cho N2/N3, một owner, thực hành bàn giao scene | Ma trận cụ thể, lock path/owner/SHA/phạm vi/bàn giao, không ghi đè Investigation |
+| NEXT / PARTIAL | P1-003 / [#13](https://github.com/Trug-Kin/Game/issues/13) | Nhận kiến trúc tối thiểu #2 và ownership #3; không chờ mọi technical debt | Contract class/path/API/field/event/modal/cursor/Inspector đã kiểm từng module; nhận draft #33 hợp lệ, không viết lại art/export |
+| WAITING DEPENDENCY | P1-005 / [#18](https://github.com/Trug-Kin/Game/issues/18) | Khi module #13 đạt | Source→validator→registry→UI, IDs và không cấp sớm/trùng, không đổi schema/rubric |
+| WAITING setup / PARTIAL | P1-004 / [#14](https://github.com/Trug-Kin/Game/issues/14) | Chỉ còn xác nhận SmartMerge trên máy thành viên; không chặn gameplay | Không cấu hình Git lại;34/35 được nhận artifact workflow đã có khi đến phạm vi kiểm |
 
-## Chuyển Git workflow — 03/12/2026
+## MeDoon33 — Người 2
 
-[PR #114](https://github.com/Trug-Kin/Game/pull/114), merge1236e945, đã đưa branch theo Issue/PR và cấu hình nền tảng vào main; approval của anvodangiu ở #114 được giữ làm bằng chứng lịch sử. Quyền review/merge hiện hành đã được thay bằng ba Ruleset Technical Lead nêu trên; required check Lightweight checks vẫn bắt buộc, Quality Gate không bypass. Xem [GitWorkflow](GitWorkflow.md) và [#14](https://github.com/Trug-Kin/Game/issues/14).
+| Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
+|---|---|---|---|
+| FIRST / PARTIAL | P2-001 / [#4](https://github.com/Trug-Kin/Game/issues/4) | Có UIUXGuide nền; chưa có commit/branch/PR bàn giao riêng của N2 trên remote | Typography/màu/spacing/state cụ thể, một màn điều tra mẫu; không chờ gameplay hoàn tất |
+| PARALLEL / PARTIAL | P2-002 / [#9](https://github.com/Trug-Kin/Game/issues/9) | Có AudioDirection/cue mẫu; chốt thiết kế độc lập | Âm mô hình vs hiện trường, routing/độ rõ/license và kiểm nghe đúng scope; không tự làm Mixer #42 |
+| NEXT / READY thiết kế | P2-003 / [#7](https://github.com/Trug-Kin/Game/issues/7) | Sau draft #4, soft #13 | Wireframe/flow normal-empty-error-back/cancel/pause, walkthrough; tích hợp prefab chờ contract #13/#18 |
 
-Gameplay đang tạm dừng. Năm file WIP #2/#13 đã được backup/hash và commit trên `feature/2-runtime-contract`, [Draft PR #113](https://github.com/Trug-Kin/Game/pull/113); không merge khi chưa nghiệm thu. Remote main ca31f584a9a16c73dbe7bb9dd4cb7800a309ee99 giữ nguyên năm commit của anvodangiu. Các ghi chú “hai file core chưa commit” bên dưới phản ánh thời điểm tổ chức Issue trước chuyển đổi, không phải trạng thái WIP hiện tại.
+N2 chỉ sửa UI/audio/narrative đúng path Issue; không validator hoặc scene Investigation. Tạo branch theo #4/#9/#7, push PR; Trug-Kin review/merge. Báo SHA/field/event cần nhận, không giả prefab chưa tồn tại.
 
-Giữ assignment, Execution Order, milestone, dependency, trạng thái Issue, naming và ownership. Unity cấu trúc cố định vẫn author thủ công; Blender Python/procedural/Geometry Nodes/AI được phép. Trug-Kin chỉ tiếp tục gameplay khi được phép; MeDoon33 dùng branch #4/#9, anvodangiu dùng branch theo công việc mới; không push trực tiếp main hoặc clone lại.
+## anvodangiu — Người 3
 
-## NEXT UP — mở Issue nào đầu tiên
+| Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
+|---|---|---|---|
+| FIRST / PARTIAL | P3-002 / [#10](https://github.com/Trug-Kin/Game/issues/10) | Giữ15 reference/mục tiêu URP/gap analysis đã đạt; không viết lại guide | Chỉ bổ sung ảnh greybox đối chiếu mục tiêu, ghi cùng góc/điều kiện/camera và giới hạn; branch/PR mới, không đổi scene tích hợp |
+| NEXT / PARTIAL, WAITING DEPENDENCY | P3-004 / [#33](https://github.com/Trug-Kin/Game/issues/33) | Giữ ca31f58 art/export; chờ component/Layer/anchor/event #13 và IDs #18 | Phiếu metadata/license và prefab dựng tay đã kiểm; N1 tích hợp; không đóng chỉ vì có draft |
+| PARALLEL / READY chuẩn bị | P3-031 / [#98](https://github.com/Trug-Kin/Game/issues/98) | Art Bible #17 đã đủ bàn giao;95 là đầu vào đo chưa có | Chuẩn bị đúng gói vật liệu/nguồn/texel-density và đề xuất mẫu; chưa thay scene/material/nâng cấp hoặc tuyên bố tối ưu trước baseline #95 và gate liên quan |
+| WAITING DEPENDENCY | P3-006 / [#54](https://github.com/Trug-Kin/Game/issues/54) | Contract #33 chưa nghiệm thu | Chỉ nhận dựng greybox sau artifact gate, không coi READY chuẩn bị là READY tích hợp |
 
-| Thành viên | FIRST | NEXT | PARALLEL | WAITING |
-|---|---|---|---|---|
-| Trug-Kin | [P1-001/#2](https://github.com/Trug-Kin/Game/issues/2): khi được tiếp tục, đọc diff đang dở, chốt runtime map/API tối thiểu | [P1-003/#13](https://github.com/Trug-Kin/Game/issues/13): chốt contract từng module ngay sau bản nền tảng, không chờ mọi debt #2 | [P1-002/#3](https://github.com/Trug-Kin/Game/issues/3): chốt owner/path/lock trước sửa scene | Refactor và gameplay đang tạm dừng; hai file core local không được ghi đè/commit lẫn docs |
-| MeDoon33 | [P2-001/#4](https://github.com/Trug-Kin/Game/issues/4): typography/màu/state và một màn mẫu | [P2-003/#7](https://github.com/Trug-Kin/Game/issues/7): wireframe sau draft style guide; gửi yêu cầu field/event cho N1 | [P2-002/#9](https://github.com/Trug-Kin/Game/issues/9): audio direction/cue/routing nháp, không đợi #13 | Prefab/callback tích hợp chờ contract module #13, dữ liệu #18; không sửa Investigation hoặc validator |
-| anvodangiu | [P3-001/#12](https://github.com/Trug-Kin/Game/issues/12): đọc ledger đã có, chỉ bổ sung gói thật sự sẽ dùng, không audit lại baseline | [P3-003/#11](https://github.com/Trug-Kin/Game/issues/11) sau draft reference; #33 là bước chốt prefab contract tiếp theo | [P3-002/#10](https://github.com/Trug-Kin/Game/issues/10): reference board/photorealistic target | Bản nháp #33 làm được; field/ID/interaction cần N1 chốt #13 trước prefab tích hợp. Không sửa scene chung |
+N3 đọc VisualDirection/EnvironmentGuide/ArtBible/AssetRequirements đã có và NamingConvention; không làm lại guide đã nghiệm thu. Blender Python/procedural/Geometry Nodes/AI được phép; vào Unity phải author scene/prefab/component/reference/collider bằng Editor. Không tự dời vật chứng, đổi ID hoặc sửa Investigation.
 
-Mỗi người chỉ có ba Issue ưu tiên ở bảng này. Các hàng tiếp theo trong danh sách đầy đủ không tự thành IN PROGRESS. Thứ tự là ưu tiên nhận việc, không phải khóa tuần tự tuyệt đối; chỉ HARD và artifact gate đã ghi mới chặn đầu ra tương ứng.
+## Một vòng làm việc duy nhất
 
-Xem [danh sách đầy đủ](TaskBreakdown.md) và [dependency](TaskDependencies.md).
+NEXT UP → Issue READY đúng scope → đọc dependency/ownership/naming → main sạch, fetch/đọc diff/pull ff-only → branch theo Issue → làm/kiểm thử/naming → commit/push branch → PR → Trug-Kin review/self-review và kiểm tích hợp → Quality Gate PASS → Trug-Kin merge → kiểm main/nghiệm thu/đóng Issue → đồng bộ main và nhận việc tiếp. Không ai push trực tiếp main, không force/rewrite; một người giữ mỗi scene/prefab.
 
-
-## Bàn giao sau merge PR #114
-
-- Main local/remote: `1236e945df773b3b58e15ce21126c1338a543fe8`. Branch gameplay `feature/2-runtime-contract`: `55da2050ef9a920f852d72d4f3392f906f052dd3`, đã tích hợp main và push; [PR #113](https://github.com/Trug-Kin/Game/pull/113) vẫn Draft, không merge, chưa được tiếp tục phát triển gameplay.
-- WIP năm file + năm .meta giữ hash gốc trên disk/backup; Git C# dùng LF theo attributes sẵn có, nội dung đã đối chiếu tương đương. Không sửa chức năng, GUID/fileID/Inspector/UnityEvent; giữ năm commit của anvodangiu.
-- PASS: Assets Refresh qua Ctrl+R; Editor đã idle, Console 0 lỗi (183 cảnh báo giữ nguyên); scene Edit Mode sạch, missing/broken0/0, snapshot button/target/reference so với trước merge không đổi. Không chạy clean/full rebuild, gameplay hồi quy hoặc Player mới trong lượt docs/config.
-- PASS: nguồn125/1097/23/73, oldProfiles72/settings30 và GDD hash khớp; ProjectSettings/Packages không đổi, LFS không tải lại.
-- #14 giữ OPEN/PARTIAL: quy trình trên repository đã hoạt động; còn WAITING MeDoon33/anvodangiu xác nhận cập nhật main, cài/test SmartMerge cục bộ và diễn tập PR/lock đúng ownership trên máy của mình. Approval PR tài liệu không được suy thành setup máy đã hoàn tất.
-
-| Thành viên | Việc tiếp theo | Điều kiện |
-|---|---|---|
-| Trug-Kin | Giữ WIP #2/#13 trên feature/2-runtime-contract; nhận xác nhận setup cho #14 | Gameplay tạm dừng, không bỏ Draft #113 |
-| MeDoon33 | Tree sạch rồi đồng bộ main; tạo docs/4-ui-style-guide hoặc docs/9-audio-direction; #7 sau draft #4 | Cài/test SmartMerge theo GitWorkflow; prefab tích hợp vẫn chờ #13/#18 |
-| anvodangiu | Tree sạch rồi đồng bộ main; công việc mới dùng branch theo Issue thật, tiếp tục phối hợp #33 | Giữ năm commit hợp lệ; không sửa scene tích hợp; prefab contract chờ phần tương ứng #13 |
-
-Mỗi người ghi xác nhận trong #14: SHA main, đường dẫn UnityYAMLMerge6000.6.2f1 trên máy mình, kết quả fixture biệt lập và PR/lock đã thử. Không cần clone lại, không tạo conflict thử trên Investigation. Nếu có WIP: backup/hash và commit lên branch đúng Issue trước khi chuyển main; không reset/clean/restore làm mất dữ liệu.
-
-Quy trình lệnh/review/merge/cập nhật branch và cài SmartMerge nằm trong [GitWorkflow](GitWorkflow.md). Sau merge kiểm main đúng phạm vi trước đóng Issue. CODEOWNERS không khóa file. Naming bắt buộc; Unity cấu trúc cố định author thủ công; Blender Python/procedural/Geometry Nodes/AI được phép. D/ending vẫn chưa nghiệm thu, không mở gate hoặc Save/Load đĩa.
+Mặc định PR `Related to`; chỉ `Closes` khi đủ toàn bộ nghiệm thu trước merge. Còn cần kiểm sau tích hợp thì đóng thủ công sau kiểm main. Dùng hướng dẫn [GitWorkflow](GitWorkflow.md#nghiệm-thu-và-đóng-issue--áp-dụng-cho-mọi-issue-còn-mở), không cần đọc112 Issue mới biết việc kế tiếp. Không báo PASS cho NOT RUN, Actions không thay Unity/gameplay.

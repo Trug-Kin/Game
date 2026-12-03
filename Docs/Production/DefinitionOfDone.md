@@ -48,3 +48,12 @@ GDD v3.7 là canon; proposal chưa duyệt không triển khai. Giữ Unity6000.
 - [ ] Actions phù hợp đã kiểm; không suy gameplay PASS từ Actions.
 - [ ] Kiểm đúng phạm vi trước và sau merge; xác nhận SHA main và người nhận.
 - [ ] Không bypass Quality Gate/force push/ghi đè local; chỉ đóng Issue đủ nghiệm thu.
+
+## Nghiệm thu và đóng Issue
+
+Theo [quy tắc chung GitWorkflow](GitWorkflow.md); áp dụng mọi Issue còn mở, không hồi tố baseline #105.
+
+- [ ] Đã kiểm toàn bộ AC áp dụng và bằng chứng sản phẩm; N/A rõ, không suy gameplay PASS từ Actions.
+- [ ] Trug-Kin đã kiểm closing keyword: đủ toàn bộ trước merge mới Closes; partial/WIP/Draft hoặc còn hậu kiểm dùng Related to. Không closing keyword trong commit WIP/Draft.
+- [ ] Sau merge main đã kiểm đúng phạm vi; xác minh CLOSED/Completed hoặc đóng thủ công sau nghiệm thu, cập nhật NEXT UP/TaskBreakdown.
+- [ ] Có hồi quy thì mở lại Issue hoặc tạo bug phù hợp, giữ FAIL/lịch sử; không đóng Roadmap1 hoặc Issue còn thiếu như14/setup,2/13/gameplay.

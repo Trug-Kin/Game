@@ -88,7 +88,7 @@
     ],
     "executionOrder": "P1-005",
     "previousTaskId": "F03",
-    "readiness": "READY",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -176,7 +176,7 @@
     "output": "Contract/mapping và nhóm dependency có bằng chứng cho Tách runtime khỏi Editor host",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "REWORK",
+    "status": "PARTIAL",
     "issue": 15,
     "scope": [
       "Tách composition đang phụ thuộc Editor khỏi logic chạy game",
@@ -185,7 +185,7 @@
     ],
     "executionOrder": "P1-006",
     "previousTaskId": "F06",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       2,
       13,
@@ -211,7 +211,7 @@
     "output": "Contract/mapping và nhóm dependency có bằng chứng cho Migration tên và GUID theo nhóm nhỏ",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "REWORK",
+    "status": "PARTIAL",
     "issue": 16,
     "scope": [
       "Điều phối mapping tên kỹ thuật, namespace và menu của N1 theo nhóm dependency nhỏ",
@@ -382,7 +382,7 @@
     "output": "uGUI prefab/wireframe dựng thủ công, reference contract và ảnh cho Navigation focus và cancel",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 19,
     "scope": [
       "Định nghĩa focus đầu vào và thứ tự navigation từng modal",
@@ -391,7 +391,7 @@
     ],
     "executionOrder": "P2-008",
     "previousTaskId": "U05",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -418,7 +418,7 @@
     "output": "uGUI prefab/wireframe dựng thủ công, reference contract và ảnh cho Main Menu",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 20,
     "scope": [
       "Thiết kế luồng vào game/settings/thoát và trạng thái chờ",
@@ -427,7 +427,7 @@
     ],
     "executionOrder": "P2-024",
     "previousTaskId": "U06",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -454,7 +454,7 @@
     "output": "uGUI prefab/wireframe dựng thủ công, reference contract và ảnh cho Settings và Pause",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 21,
     "scope": [
       "Tách pause khỏi modal và settings",
@@ -463,7 +463,7 @@
     ],
     "executionOrder": "P2-025",
     "previousTaskId": "U07",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -490,7 +490,7 @@
     "output": "uGUI prefab/wireframe dựng thủ công, reference contract và ảnh cho HUD và interaction prompt",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 22,
     "scope": [
       "Chuẩn hóa động từ/phím thật trên prompt",
@@ -499,7 +499,7 @@
     ],
     "executionOrder": "P2-009",
     "previousTaskId": "U08",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -526,7 +526,7 @@
     "output": "uGUI prefab/wireframe dựng thủ công, reference contract và ảnh cho Phone ba chức năng",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 23,
     "scope": [
       "Thiết kế điện thoại cho liên lạc/việc trước mắt/hồ sơ",
@@ -535,7 +535,7 @@
     ],
     "executionOrder": "P2-012",
     "previousTaskId": "U09",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -562,7 +562,7 @@
     "output": "uGUI prefab/wireframe dựng thủ công, reference contract và ảnh cho Evidence Inspection",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 24,
     "scope": [
       "Thiết kế inspection đọc/xoay/phóng/reset",
@@ -571,7 +571,7 @@
     ],
     "executionOrder": "P2-010",
     "previousTaskId": "U10",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -598,7 +598,7 @@
     "output": "uGUI prefab/wireframe dựng thủ công, reference contract và ảnh cho Evidence Inventory",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 25,
     "scope": [
       "Thiết kế danh mục vật đã thu cùng trạng thái đã xem",
@@ -607,7 +607,7 @@
     ],
     "executionOrder": "P2-013",
     "previousTaskId": "U11",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -634,7 +634,7 @@
     "output": "uGUI prefab/wireframe dựng thủ công, reference contract và ảnh cho Investigation Journal",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 26,
     "scope": [
       "Tổ chức quan sát/lời kể/giả thuyết/câu hỏi chưa giải",
@@ -643,7 +643,7 @@
     ],
     "executionOrder": "P2-014",
     "previousTaskId": "U12",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -670,7 +670,7 @@
     "output": "uGUI prefab/wireframe dựng thủ công, reference contract và ảnh cho T4 T5 presentation polish",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 27,
     "scope": [
       "Nâng presentation T4/T5 từ greybox thành vật thể dễ đọc",
@@ -679,7 +679,7 @@
     ],
     "executionOrder": "P2-011",
     "previousTaskId": "U13",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -706,7 +706,7 @@
     "output": "uGUI prefab/wireframe dựng thủ công, reference contract và ảnh cho T6 T7 T8 panels",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 28,
     "scope": [
       "Thiết kế UI riêng cho lớp dấu vết/đối chiếu hộp/trình tự sửa",
@@ -715,7 +715,7 @@
     ],
     "executionOrder": "P2-016",
     "previousTaskId": "U14",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -742,7 +742,7 @@
     "output": "uGUI prefab/wireframe dựng thủ công, reference contract và ảnh cho T9 T10 panels",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 29,
     "scope": [
       "Review T9/T10 uGUI đã author",
@@ -751,7 +751,7 @@
     ],
     "executionOrder": "P2-015",
     "previousTaskId": "U15",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -778,7 +778,7 @@
     "output": "uGUI prefab/wireframe dựng thủ công, reference contract và ảnh cho T1 T2 T3 T11 panels",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 30,
     "scope": [
       "Thiết kế UI mật mã/ghép giấy/gói hàng/hỏi đối chứng",
@@ -787,7 +787,7 @@
     ],
     "executionOrder": "P2-027",
     "previousTaskId": "U16",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -814,7 +814,7 @@
     "output": "uGUI prefab/wireframe dựng thủ công, reference contract và ảnh cho Conclusion và ending UI",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 31,
     "scope": [
       "Review panel kết luận uGUI và xác nhận trung tính",
@@ -823,7 +823,7 @@
     ],
     "executionOrder": "P2-032",
     "previousTaskId": "U17",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -1154,7 +1154,7 @@
     "output": "Cue sheet/asset có quyền/event mapping/Mixer preset và nghe kiểm cho Audio Mixer và volume settings",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 42,
     "scope": [
       "Tạo Audio Mixer và nhóm bus thủ công trong Editor",
@@ -1163,7 +1163,7 @@
     ],
     "executionOrder": "P2-020",
     "previousTaskId": "S03",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -1190,7 +1190,7 @@
     "output": "Cue sheet/asset có quyền/event mapping/Mixer preset và nghe kiểm cho Ambience xưởng",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 43,
     "scope": [
       "Sản xuất ambience xưởng có vị trí và lớp gần/xa",
@@ -1199,7 +1199,7 @@
     ],
     "executionOrder": "P2-021",
     "previousTaskId": "S04",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -1226,7 +1226,7 @@
     "output": "Cue sheet/asset có quyền/event mapping/Mixer preset và nghe kiểm cho Mechanism và interaction SFX",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 44,
     "scope": [
       "Sản xuất cue tương tác/cơ cấu theo trạng thái có thật",
@@ -1235,7 +1235,7 @@
     ],
     "executionOrder": "P2-022",
     "previousTaskId": "S05",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -1262,7 +1262,7 @@
     "output": "Cue sheet/asset có quyền/event mapping/Mixer preset và nghe kiểm cho Ambience các map",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 45,
     "scope": [
       "Lập ambience riêng cho từng map có vai trò",
@@ -1271,7 +1271,7 @@
     ],
     "executionOrder": "P2-029",
     "previousTaskId": "S06",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -1297,7 +1297,7 @@
     "output": "Cue sheet/asset có quyền/event mapping/Mixer preset và nghe kiểm cho Music tiết chế",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 46,
     "scope": [
       "Đề xuất chủ đề nhạc tiết chế và khoảng lặng",
@@ -1306,7 +1306,7 @@
     ],
     "executionOrder": "P2-030",
     "previousTaskId": "S07",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -1334,7 +1334,7 @@
     "output": "Cue sheet/asset có quyền/event mapping/Mixer preset và nghe kiểm cho Dialogue audio sau quyết định",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "extraBlocker": "Lồng tiếng chưa được chốt; không sản xuất trước quyết định",
     "issue": 47,
     "scope": [
@@ -1344,7 +1344,7 @@
     ],
     "executionOrder": "P2-031",
     "previousTaskId": "S08",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -1374,7 +1374,7 @@
     "output": "Cue sheet/asset có quyền/event mapping/Mixer preset và nghe kiểm cho Audio mix và chú thích cuối",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 48,
     "scope": [
       "Cân mức sáu bus và subtitle cue",
@@ -1383,7 +1383,7 @@
     ],
     "executionOrder": "P2-033",
     "previousTaskId": "S09",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13
     ],
@@ -1409,7 +1409,7 @@
     "output": "Báo cáo UX với bước tái hiện/ảnh/thiết bị/giới hạn cho QA điều hướng và focus",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 49,
     "scope": [
       "Chạy ma trận focus/cancel/reopen/keyboard cho từng modal",
@@ -1418,7 +1418,7 @@
     ],
     "executionOrder": "P2-034",
     "previousTaskId": "Q01",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [],
     "artifactGate": "Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu.",
     "naming": {
@@ -1443,7 +1443,7 @@
     "output": "Báo cáo UX với bước tái hiện/ảnh/thiết bị/giới hạn cho QA dễ đọc chữ vật chứng",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 50,
     "scope": [
       "Kiểm chữ Việt/contrast/zoom và chi tiết phi màu sắc",
@@ -1452,7 +1452,7 @@
     ],
     "executionOrder": "P2-035",
     "previousTaskId": "Q02",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [],
     "artifactGate": "Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu.",
     "naming": {
@@ -1476,7 +1476,7 @@
     "output": "Báo cáo UX với bước tái hiện/ảnh/thiết bị/giới hạn cho QA minigame chọn đặt",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 51,
     "scope": [
       "Chơi chọn–đặt thiếu/sai/đúng/lặp ở minigame có thật",
@@ -1485,7 +1485,7 @@
     ],
     "executionOrder": "P2-036",
     "previousTaskId": "Q03",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [],
     "artifactGate": "Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu.",
     "naming": {
@@ -1509,7 +1509,7 @@
     "output": "Báo cáo UX với bước tái hiện/ảnh/thiết bị/giới hạn cho QA HUD và prompt",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 52,
     "scope": [
       "Kiểm động từ/phím/mục tiêu HUD theo ngữ cảnh",
@@ -1518,7 +1518,7 @@
     ],
     "executionOrder": "P2-037",
     "previousTaskId": "Q04",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [],
     "artifactGate": "Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu.",
     "naming": {
@@ -1542,7 +1542,7 @@
     "output": "Báo cáo UX với bước tái hiện/ảnh/thiết bị/giới hạn cho Ghi nhận người mới chơi do chủ tổ chức",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 53,
     "scope": [
       "Chuẩn bị protocol người chơi chưa biết đáp án",
@@ -1551,7 +1551,7 @@
     ],
     "executionOrder": "P2-038",
     "previousTaskId": "Q05",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [],
     "artifactGate": "Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu.",
     "naming": {
@@ -1606,7 +1606,7 @@
     "output": "Inventory/contract/editable/source-rights và mẫu tham chiếu cho Environment Guide",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "PARTIAL",
+    "status": "COMPLETED",
     "issue": 11,
     "scope": [
       "Viết quy tắc kiến trúc/địa hình/đường đi theo địa điểm",
@@ -1615,7 +1615,7 @@
     ],
     "executionOrder": "P3-003",
     "previousTaskId": "A02",
-    "readiness": "READY",
+    "readiness": "COMPLETED",
     "softDependencies": [
       10
     ],
@@ -1639,7 +1639,7 @@
     "output": "Inventory/contract/editable/source-rights và mẫu tham chiếu cho Asset inventory và redistribution rights",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "PARTIAL",
+    "status": "COMPLETED",
     "issue": 12,
     "scope": [
       "Duy trì ledger theo gói tài nguyên mới hoặc được chỉnh trong công việc thực tế; giữ kết quả #105 đã nghiệm thu",
@@ -1648,7 +1648,7 @@
     ],
     "executionOrder": "P3-001",
     "previousTaskId": "A03",
-    "readiness": "READY",
+    "readiness": "COMPLETED",
     "softDependencies": [],
     "artifactGate": "Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu.",
     "naming": {
@@ -1679,7 +1679,7 @@
     ],
     "executionOrder": "P3-004",
     "previousTaskId": "A04",
-    "readiness": "READY",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13,
       12,
@@ -1705,7 +1705,7 @@
     "output": "Inventory/contract/editable/source-rights và mẫu tham chiếu cho Art Bible",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "PARTIAL",
+    "status": "COMPLETED",
     "issue": 17,
     "scope": [
       "Hợp nhất Art Bible từ VisualDirection và các guide chuyên môn",
@@ -1714,7 +1714,7 @@
     ],
     "executionOrder": "P3-005",
     "previousTaskId": "A05",
-    "readiness": "READY",
+    "readiness": "COMPLETED",
     "softDependencies": [
       10,
       11
@@ -1741,7 +1741,7 @@
     "output": "Prefab/scene môi trường dựng Editor + model/texture/feature manifest cho Greybox xưởng và tuyến đi",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 54,
     "scope": [
       "Chốt vùng đi/điểm nhìn và tuyến vào xưởng",
@@ -1750,7 +1750,7 @@
     ],
     "executionOrder": "P3-006",
     "previousTaskId": "W01",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       13
@@ -1778,7 +1778,7 @@
     "output": "Prefab/scene môi trường dựng Editor + model/texture/feature manifest cho Môi trường xưởng",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 55,
     "scope": [
       "Thay khối môi trường xưởng bằng kiến trúc/props có tỷ lệ",
@@ -1787,7 +1787,7 @@
     ],
     "executionOrder": "P3-007",
     "previousTaskId": "W02",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       13
@@ -1814,7 +1814,7 @@
     "output": "Prefab/scene môi trường dựng Editor + model/texture/feature manifest cho R03 R12 và thẻ dây nhãn",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 56,
     "scope": [
       "Làm bộ rối và bộ thẻ/dây/nhãn cận",
@@ -1823,7 +1823,7 @@
     ],
     "executionOrder": "P3-008",
     "previousTaskId": "W03",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       13
@@ -1850,7 +1850,7 @@
     "output": "Prefab/scene môi trường dựng Editor + model/texture/feature manifest cho Mảnh vải và cổ tay áo",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 57,
     "scope": [
       "Làm vải và cổ tay áo với mép rách/chỉ/họa tiết",
@@ -1859,7 +1859,7 @@
     ],
     "executionOrder": "P3-009",
     "previousTaskId": "W04",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       13
@@ -1886,7 +1886,7 @@
     "output": "Prefab/scene môi trường dựng Editor + model/texture/feature manifest cho Giày và dấu giày",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 58,
     "scope": [
       "Làm giày/dấu giày với hình mòn và khuyết rõ",
@@ -1895,7 +1895,7 @@
     ],
     "executionOrder": "P3-010",
     "previousTaskId": "W05",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       13
@@ -1922,7 +1922,7 @@
     "output": "Prefab/scene môi trường dựng Editor + model/texture/feature manifest cho Vệt trượt và đinh vãi theo lớp",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 59,
     "scope": [
       "Làm các lớp dấu vết mặt sàn tách biệt",
@@ -1931,7 +1931,7 @@
     ],
     "executionOrder": "P3-011",
     "previousTaskId": "W06",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       13
@@ -1958,7 +1958,7 @@
     "output": "Prefab/scene môi trường dựng Editor + model/texture/feature manifest cho Hộp đinh và vòng bụi",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 60,
     "scope": [
       "Làm hộp đinh/vòng bụi và các vật gần giống",
@@ -1967,7 +1967,7 @@
     ],
     "executionOrder": "P3-012",
     "previousTaskId": "W07",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       13
@@ -1994,7 +1994,7 @@
     "output": "Prefab/scene môi trường dựng Editor + model/texture/feature manifest cho Dụng cụ và bước sửa",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 61,
     "scope": [
       "Làm bộ dụng cụ và hình trình tự sửa",
@@ -2003,7 +2003,7 @@
     ],
     "executionOrder": "P3-013",
     "previousTaskId": "W08",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       13
@@ -2030,7 +2030,7 @@
     "output": "Prefab/scene môi trường dựng Editor + model/texture/feature manifest cho Cơ cấu lan can và tầm với",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 62,
     "scope": [
       "Làm cơ cấu theo kích thước/vị trí đã chốt",
@@ -2039,7 +2039,7 @@
     ],
     "executionOrder": "P3-014",
     "previousTaskId": "W09",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       13
@@ -2066,7 +2066,7 @@
     "output": "Prefab/scene môi trường dựng Editor + model/texture/feature manifest cho Nguồn vật chứng hiện trường T9",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 63,
     "scope": [
       "Làm asset nguồn quan sát hiện trường được duyệt",
@@ -2075,7 +2075,7 @@
     ],
     "executionOrder": "P3-015",
     "previousTaskId": "W10",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       13
@@ -2106,7 +2106,7 @@
     "output": "Prefab/scene môi trường dựng Editor + model/texture/feature manifest cho Prefab collision và bàn giao",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 64,
     "scope": [
       "Đóng gói prefab xưởng/props và collider thủ công",
@@ -2115,7 +2115,7 @@
     ],
     "executionOrder": "P3-016",
     "previousTaskId": "W11",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       13
@@ -2142,7 +2142,7 @@
     "output": "Prefab/scene môi trường dựng Editor + model/texture/feature manifest cho Lighting material xưởng sau baseline",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "extraBlocker": "Chỉ sau legacy/full xưởng và baseline cùng phiên; lượt này không chỉnh đồ họa",
     "issue": 97,
     "scope": [
@@ -2152,7 +2152,7 @@
     ],
     "executionOrder": "P3-017",
     "previousTaskId": "W12",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       95
     ],
@@ -2179,7 +2179,7 @@
     "output": "Map/prefab tái dùng và scope/tuyến/source manifest cho Hồ Xuân Hương và cầu Ông Đạo",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 86,
     "scope": [
       "Làm brief hồ/cầu với vai trò đầu mối và đường đi giới hạn",
@@ -2188,7 +2188,7 @@
     ],
     "executionOrder": "P3-018",
     "previousTaskId": "L01",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       85,
@@ -2217,7 +2217,7 @@
     "output": "Map/prefab tái dùng và scope/tuyến/source manifest cho Chợ đêm Đà Lạt",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 87,
     "scope": [
       "Làm khu chợ và tuyến vào có mốc nhận diện",
@@ -2226,7 +2226,7 @@
     ],
     "executionOrder": "P3-019",
     "previousTaskId": "L02",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       85,
@@ -2255,7 +2255,7 @@
     "output": "Map/prefab tái dùng và scope/tuyến/source manifest cho Trường Đà Lạt lớp203",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 88,
     "scope": [
       "Làm hành lang/lớp học phục vụ tài liệu và lịch sử",
@@ -2264,7 +2264,7 @@
     ],
     "executionOrder": "P3-020",
     "previousTaskId": "L03",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       85,
@@ -2293,7 +2293,7 @@
     "output": "Map/prefab tái dùng và scope/tuyến/source manifest cho Dốc và nhà Tùng",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 89,
     "scope": [
       "Làm tuyến dốc và không gian nhà theo địa hình",
@@ -2302,7 +2302,7 @@
     ],
     "executionOrder": "P3-021",
     "previousTaskId": "L04",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       85,
@@ -2331,7 +2331,7 @@
     "output": "Map/prefab tái dùng và scope/tuyến/source manifest cho Vườn nhà Lan",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 90,
     "scope": [
       "Làm sân/lối vào nhà với phạm vi nhỏ",
@@ -2340,7 +2340,7 @@
     ],
     "executionOrder": "P3-022",
     "previousTaskId": "L05",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       85,
@@ -2369,7 +2369,7 @@
     "output": "Map/prefab tái dùng và scope/tuyến/source manifest cho Nhà hát hậu đài",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 91,
     "scope": [
       "Làm hậu đài/phòng nghề thay vì cả nhà hát",
@@ -2378,7 +2378,7 @@
     ],
     "executionOrder": "P3-023",
     "previousTaskId": "L06",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       85,
@@ -2407,7 +2407,7 @@
     "output": "Map/prefab tái dùng và scope/tuyến/source manifest cho Homestay tiếp tân và phòng",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 92,
     "scope": [
       "Làm quầy tiếp tân và một phòng có vai trò",
@@ -2416,7 +2416,7 @@
     ],
     "executionOrder": "P3-024",
     "previousTaskId": "L07",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       85,
@@ -2445,7 +2445,7 @@
     "output": "Map/prefab tái dùng và scope/tuyến/source manifest cho Ga khu hẹn theo GDD",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 93,
     "scope": [
       "Làm khu hẹn tại ga với luồng vào/ra rõ",
@@ -2454,7 +2454,7 @@
     ],
     "executionOrder": "P3-025",
     "previousTaskId": "L08",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       12,
       85,
@@ -2483,7 +2483,7 @@
     "output": "Editable/FBX/rig/animation/material và specification cho Model nhân vật theo hồ sơ",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 65,
     "scope": [
       "Thiết kế nhân vật tỷ lệ thực tế phù hợp tuổi/nghề",
@@ -2492,7 +2492,7 @@
     ],
     "executionOrder": "P3-026",
     "previousTaskId": "C01",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [],
     "artifactGate": "Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu.",
     "naming": {
@@ -2517,7 +2517,7 @@
     "output": "Editable/FBX/rig/animation/material và specification cho Trang phục và consistency vật chứng",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 66,
     "scope": [
       "Làm trang phục phù hợp bối cảnh và nhất quán vật chứng",
@@ -2526,7 +2526,7 @@
     ],
     "executionOrder": "P3-027",
     "previousTaskId": "C02",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [],
     "artifactGate": "Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu.",
     "naming": {
@@ -2551,7 +2551,7 @@
     "output": "Editable/FBX/rig/animation/material và specification cho Props nhân vật",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 67,
     "scope": [
       "Làm props cá nhân theo nhân vật và hành vi",
@@ -2560,7 +2560,7 @@
     ],
     "executionOrder": "P3-028",
     "previousTaskId": "C03",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [],
     "artifactGate": "Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu.",
     "naming": {
@@ -2585,7 +2585,7 @@
     "output": "Editable/FBX/rig/animation/material và specification cho Rig nhân vật",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 68,
     "scope": [
       "Rig nhân vật theo animation contract",
@@ -2594,7 +2594,7 @@
     ],
     "executionOrder": "P3-029",
     "previousTaskId": "C04",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [],
     "artifactGate": "Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu.",
     "naming": {
@@ -2618,7 +2618,7 @@
     "output": "Editable/FBX/rig/animation/material và specification cho Animation idle walk talk interact",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 69,
     "scope": [
       "Sản xuất idle/walk/turn/talk/sit/interact",
@@ -2627,7 +2627,7 @@
     ],
     "executionOrder": "P3-030",
     "previousTaskId": "C05",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [],
     "artifactGate": "Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu.",
     "naming": {
@@ -2651,7 +2651,7 @@
     "output": "Ảnh trước/sau cùngcamera và sốđo cùngphiên cho PBR material và texture",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "READY",
     "issue": 98,
     "scope": [
       "Thiết lập PBR/texel-density và variation theo vật liệu",
@@ -2660,7 +2660,7 @@
     ],
     "executionOrder": "P3-031",
     "previousTaskId": "V01",
-    "readiness": "WAITING",
+    "readiness": "READY",
     "softDependencies": [
       95
     ],
@@ -2686,7 +2686,7 @@
     "output": "Ảnh trước/sau cùngcamera và sốđo cùngphiên cho Lighting có động cơ",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "READY",
     "issue": 99,
     "scope": [
       "Bố trí nguồn sáng có lý do và exposure nhất quán",
@@ -2695,7 +2695,7 @@
     ],
     "executionOrder": "P3-032",
     "previousTaskId": "V02",
-    "readiness": "WAITING",
+    "readiness": "READY",
     "softDependencies": [
       95
     ],
@@ -2721,7 +2721,7 @@
     "output": "Ảnh trước/sau cùngcamera và sốđo cùngphiên cho Atmosphere và visual consistency",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "READY",
     "issue": 100,
     "scope": [
       "Chọn atmosphere theo địa điểm và nhịp điều tra",
@@ -2730,7 +2730,7 @@
     ],
     "executionOrder": "P3-033",
     "previousTaskId": "V03",
-    "readiness": "WAITING",
+    "readiness": "READY",
     "softDependencies": [
       95
     ],
@@ -2756,7 +2756,7 @@
     "output": "Ảnh trước/sau cùngcamera và sốđo cùngphiên cho LOD theo khoảng nhìn",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "READY",
     "issue": 101,
     "scope": [
       "Lập LOD theo khoảng nhìn và camera cận",
@@ -2765,7 +2765,7 @@
     ],
     "executionOrder": "P3-034",
     "previousTaskId": "V04",
-    "readiness": "WAITING",
+    "readiness": "READY",
     "softDependencies": [
       95
     ],
@@ -2791,7 +2791,7 @@
     "output": "Ảnh trước/sau cùngcamera và sốđo cùngphiên cho Collision tối ưu",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "READY",
     "issue": 102,
     "scope": [
       "Giảm collider phức tạp có căn cứ",
@@ -2800,7 +2800,7 @@
     ],
     "executionOrder": "P3-035",
     "previousTaskId": "V05",
-    "readiness": "WAITING",
+    "readiness": "READY",
     "softDependencies": [
       95
     ],
@@ -2826,7 +2826,7 @@
     "output": "Ảnh trước/sau cùngcamera và sốđo cùngphiên cho Art performance và memory",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "READY",
     "issue": 103,
     "scope": [
       "Đo triangle/draw-call/texture memory/light cost",
@@ -2835,7 +2835,7 @@
     ],
     "executionOrder": "P3-036",
     "previousTaskId": "V06",
-    "readiness": "WAITING",
+    "readiness": "READY",
     "softDependencies": [
       95
     ],
@@ -2859,7 +2859,7 @@
     "output": "Component/validator/source→UI→observation flow, Inspector binding và test cho Player và interaction production",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "PARTIAL",
     "issue": 70,
     "scope": [
       "Củng cố controller/camera/interaction hiện có",
@@ -2868,7 +2868,7 @@
     ],
     "executionOrder": "P1-010",
     "previousTaskId": "G01",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13,
       18,
@@ -2894,7 +2894,7 @@
     "output": "Component/validator/source→UI→observation flow, Inspector binding và test cho Evidence System và inspection",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "PARTIAL",
     "issue": 71,
     "scope": [
       "Thay inspection/inventory IMGUI và camera tự tạo",
@@ -2903,7 +2903,7 @@
     ],
     "executionOrder": "P1-012",
     "previousTaskId": "G02",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13,
       18,
@@ -2930,7 +2930,7 @@
     "output": "Component/validator/source→UI→observation flow, Inspector binding và test cho Investigation Session và registry",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "PARTIAL",
     "issue": 72,
     "scope": [
       "Chốt session/registry canonical và adapter boundary",
@@ -2939,7 +2939,7 @@
     ],
     "executionOrder": "P1-011",
     "previousTaskId": "G03",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13,
       18,
@@ -2970,7 +2970,7 @@
     "output": "Component/validator/source→UI→observation flow, Inspector binding và test cho T4 T5 hoàn thiện tích hợp từ greybox",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 75,
     "scope": [
       "Hoàn thiện tích hợp T4/T5 từ baseline chức năng",
@@ -2979,7 +2979,7 @@
     ],
     "executionOrder": "P1-014",
     "previousTaskId": "G04",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13,
       18
@@ -3007,7 +3007,7 @@
     "output": "Component/validator/source→UI→observation flow, Inspector binding và test cho T6 lớp dấu vết gameplay",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 76,
     "scope": [
       "Triển khai T6 lớp dấu vết sau contract",
@@ -3016,7 +3016,7 @@
     ],
     "executionOrder": "P1-015",
     "previousTaskId": "G05",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13,
       18
@@ -3044,7 +3044,7 @@
     "output": "Component/validator/source→UI→observation flow, Inspector binding và test cho T7 hộp đinh gameplay",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 77,
     "scope": [
       "Triển khai T7 đối chiếu hộp/vòng bụi sau art",
@@ -3053,7 +3053,7 @@
     ],
     "executionOrder": "P1-016",
     "previousTaskId": "G06",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13,
       18
@@ -3082,7 +3082,7 @@
     "output": "Component/validator/source→UI→observation flow, Inspector binding và test cho T8 trình tự sửa gameplay",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 78,
     "scope": [
       "Triển khai T8 trình tự sửa/tầm với sau contract",
@@ -3091,7 +3091,7 @@
     ],
     "executionOrder": "P1-017",
     "previousTaskId": "G07",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13,
       18
@@ -3119,7 +3119,7 @@
     "output": "Component/validator/source→UI→observation flow, Inspector binding và test cho T9 nguồn quan sát hiện trường",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 79,
     "scope": [
       "Tích hợp nguồn hiện trường T9 từ asset #63",
@@ -3128,7 +3128,7 @@
     ],
     "executionOrder": "P1-018",
     "previousTaskId": "G08",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13,
       18
@@ -3158,7 +3158,7 @@
     "output": "Component/validator/source→UI→observation flow, Inspector binding và test cho Catalog v3.7 mapping dẫn xuất",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 84,
     "scope": [
       "Rà catalog và source mapping dẫn xuất",
@@ -3167,7 +3167,7 @@
     ],
     "executionOrder": "P1-019",
     "previousTaskId": "G09",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13,
       18
@@ -3199,7 +3199,7 @@
     "output": "Component/validator/source→UI→observation flow, Inspector binding và test cho Vòng chơi xưởng tự nhiên",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 85,
     "scope": [
       "Tích hợp vòng xưởng có câu hỏi→khám→đối chiếu→ghi nhận",
@@ -3208,7 +3208,7 @@
     ],
     "executionOrder": "P1-020",
     "previousTaskId": "G10",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13,
       18
@@ -3236,7 +3236,7 @@
     "output": "Component/validator/source→UI→observation flow, Inspector binding và test cho T1 T2 T3 gameplay",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 80,
     "scope": [
       "Lập lát cắt T1/T2/T3 cho vòng điều tra toàn game",
@@ -3245,7 +3245,7 @@
     ],
     "executionOrder": "P1-022",
     "previousTaskId": "G11",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13,
       18
@@ -3273,7 +3273,7 @@
     "output": "Component/validator/source→UI→observation flow, Inspector binding và test cho T11 đối chiếu hỏi lại",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 81,
     "scope": [
       "Triển khai hỏi lại T11 theo vật chứng đã có",
@@ -3282,7 +3282,7 @@
     ],
     "executionOrder": "P1-023",
     "previousTaskId": "G12",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13,
       18
@@ -3309,7 +3309,7 @@
     "output": "Component/validator/source→UI→observation flow, Inspector binding và test cho Dialogue logic",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 82,
     "scope": [
       "Củng cố hội thoại theo chủ đề và dữ liệu đã biết",
@@ -3318,7 +3318,7 @@
     ],
     "executionOrder": "P1-021",
     "previousTaskId": "G13",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13,
       18
@@ -3346,7 +3346,7 @@
     "output": "Component/validator/source→UI→observation flow, Inspector binding và test cho Scene transitions",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 83,
     "scope": [
       "Chuyển từ zone/spawn hiện có sang transition contract",
@@ -3355,7 +3355,7 @@
     ],
     "executionOrder": "P1-013",
     "previousTaskId": "G14",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [
       13,
       18
@@ -3383,7 +3383,7 @@
     "output": "Component/validator/source→UI→observation flow, Inspector binding và test cho Conclusion và ending chưa nghiệm thu nội dung",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 94,
     "scope": [
       "Giữ UI kết luận đã hoạt động và hoàn thiện nguồn hợp lệ",
@@ -3392,7 +3392,7 @@
     ],
     "executionOrder": "P1-024",
     "previousTaskId": "G15",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [],
     "artifactGate": "Chủ nghiệm thu nội dung chuỗi D/ending trước mở gate; giữ reviewed/fallChainReviewed false.",
     "naming": {
@@ -3448,7 +3448,7 @@
     "output": "Engine/native/build/performance report có nonce/sourceSHA cho Hồi quy gameplay và RAM đúng lượt",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "READY",
     "issue": 34,
     "scope": [
       "Đóng gói bộ kiểm T9/B4/RAM/UI đúng source",
@@ -3457,7 +3457,7 @@
     ],
     "executionOrder": "P1-008",
     "previousTaskId": "P01",
-    "readiness": "WAITING",
+    "readiness": "READY",
     "softDependencies": [],
     "artifactGate": "Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu.",
     "naming": {
@@ -3481,7 +3481,7 @@
     "output": "Engine/native/build/performance report có nonce/sourceSHA cho Kiểm bridge và T10 isolation",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "READY",
     "issue": 35,
     "scope": [
       "Kiểm T4/T5 và finite-return bridge",
@@ -3490,7 +3490,7 @@
     ],
     "executionOrder": "P1-009",
     "previousTaskId": "P02",
-    "readiness": "WAITING",
+    "readiness": "READY",
     "softDependencies": [],
     "artifactGate": "Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu.",
     "naming": {
@@ -3548,7 +3548,7 @@
     "output": "Engine/native/build/performance report có nonce/sourceSHA cho Kiểm tự nhiên toàn vòng xưởng",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 96,
     "scope": [
       "Chạy QA vòng xưởng trên commit/source khóa",
@@ -3557,7 +3557,7 @@
     ],
     "executionOrder": "SHARED-003",
     "previousTaskId": "P04",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [],
     "artifactGate": "Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu.",
     "naming": {
@@ -3618,7 +3618,7 @@
     "output": "Engine/native/build/performance report có nonce/sourceSHA cho Tích hợp cuối và release candidate",
     "acceptance": "Kiểm từng bước scope, đầu ra contract và evidence; xem Issue đầy đủ. Không nâng trạng thái bằng code tồn tại.",
     "estimate": "2–4 ngày công, ước tính",
-    "status": "WAITING",
+    "status": "WAITING DEPENDENCY",
     "issue": 104,
     "scope": [
       "Tích hợp release candidate sau các gate nội dung/kỹ thuật",
@@ -3627,7 +3627,7 @@
     ],
     "executionOrder": "SHARED-004",
     "previousTaskId": "P06",
-    "readiness": "WAITING",
+    "readiness": "WAITING DEPENDENCY",
     "softDependencies": [],
     "artifactGate": "Contract/đặc tả đúng module được N1 và owner sản phẩm chốt trước tích hợp; bản nháp không đồng nghĩa dependency đã nghiệm thu.",
     "naming": {
