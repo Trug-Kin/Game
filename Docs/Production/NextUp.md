@@ -1,4 +1,4 @@
-# NEXT UP — sau review PR đợt2, 03/12/2026
+# NEXT UP — Người 1 sản xuất contract, 04/12/2026
 
 Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; dependency đã hoàn thành chỉ được dẫn làm đầu vào, không giao lại. [TaskBreakdown](TaskBreakdown.md) chứa đủ 112 Issue và kết quả rà; [GitWorkflow](GitWorkflow.md) là quy trình chung. PR113 đã merge f339985; #2 đã đóng, #3 đóng qua PR receipt ownership và giữ lịch sử/mã tại TaskBreakdown; xem receipt Production02 trong Handoff và contract IntegrationGuide. Không thêm đợt chuẩn bị.
 
@@ -6,8 +6,8 @@ Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; depend
 
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| PAUSED theo yêu cầu chủ dự án / PARTIAL | P1-003 / [#13](https://github.com/Trug-Kin/Game/issues/13) | Đã nhận kiến trúc2/ownership3 và T4/T5 main f339985; tiếp tục module còn thiếu, không chờ mọi technical debt | T4/T5 có field/action/UnityEvent và native PASS trên branch; nhận draft #33; các module chưa có vẫn PARTIAL/PLANNED, không giả Player-ready |
-| PAUSED / PARTIAL | P1-005 / [#18](https://github.com/Trug-Kin/Game/issues/18) | Module T4/T5 đã có contract trên branch; UI notes chọn từng observation ID đã PASS; còn claims/source khác và nhận version đã merge | Source→validator→registry→UI, IDs và không cấp sớm/trùng, không đổi schema/rubric |
+| IN PROGRESS / chờ hậu kiểm main | P1-003 / [#13](https://github.com/Trug-Kin/Game/issues/13) | Đã nhận kiến trúc2/ownership3 và T4/T5 main f339985; module Player/Input/Interaction/Inspection/Anchor/Audio/session đã có contract và implementation phù hợp; chờ PR/hậu kiểm, không chờ mọi technical debt | T4/T5 có field/action/UnityEvent và native PASS trên branch; nhận draft #33; các module chưa có vẫn PARTIAL/PLANNED, không giả Player-ready |
+| NEXT / PARTIAL | P1-005 / [#18](https://github.com/Trug-Kin/Game/issues/18) | Module T4/T5 đã có contract trên branch; UI notes chọn từng observation ID đã PASS; cảhai claims/T10 đã có kiểm native mới; tiếp tục source map/permission và read API theo version đã merge | Source→validator→registry→UI, IDs và không cấp sớm/trùng, không đổi schema/rubric |
 | WAITING setup / PARTIAL | P1-004 / [#14](https://github.com/Trug-Kin/Game/issues/14) | Chỉ còn xác nhận SmartMerge trên máy thành viên; không chặn gameplay | Không cấu hình Git lại;34/35 được nhận artifact workflow đã có khi đến phạm vi kiểm |
 
 ## MeDoon33 — Người 2
@@ -38,7 +38,7 @@ N2 nhận folder UI prefab thật `Assets/_Game/UI/Prefabs` (README/meta); đăn
 
 N3 đọc VisualDirection/EnvironmentGuide/ArtBible/AssetRequirements đã có và NamingConvention; không làm lại guide đã nghiệm thu. Blender Python/procedural/Geometry Nodes/AI được phép; vào Unity phải author scene/prefab/component/reference/collider bằng Editor. Không tự dời vật chứng, đổi ID hoặc sửa Investigation.
 
-Trong lượt này N1 chỉ xử lý PR; #13/#18 tạm dừng cho tới yêu cầu tiếp tục, không giao thêm gameplay. #113 đã merge trước lượt này tại `f339985` (03/12/2026 13:17 UTC), không còn là Draft; không có thao tác merge #113 trong lượt review.
+N1 đã được duyệt tiếp tục #13/#18; không review/merge PR thành viên trong lượt sản xuất này. #113 đã merge trước lượt này tại `f339985` (03/12/2026 13:17 UTC), không còn là Draft; không có thao tác merge #113 trong lượt review.
 
 Đợt2: #119/#121/#122/#126 không có commit mới, giữ Request changes, không review trùng. Không PR thành viên merge/Issue mới đóng. Branch BEHIND cần đồng bộ main sau sửa, không đồng nghĩa conflict.
 

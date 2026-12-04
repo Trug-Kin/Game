@@ -1,3 +1,15 @@
+## Sản xuất component contract 04/12/2026 — #13
+
+Branch feature/13-gameplay-module-contracts từ main5632ebf. Tận dụng contract T4/T5 PR118 và phiếu9prefab/metadata PR124; không làm lại #2/#3 hoặc art guide đã nghiệm thu. Host có state getter/UnityEvent context và InteractionCompleted; InteractionTarget có optional authored pose/point; MechanismSimulation có FrameAdvanced/ReadCurrentFrame trả bản sao. IntegrationGuide chứa module Player/Input/Interaction/Inspection/Anchor/Audio/session với API thật, field/reference, owner, Inspector và điều kiện kiểm. Player composition/3D inspection/audio sink còn ở Issue chuyên biệt, không nhận đã triển khai.
+
+PASS mới: compile0errors; T9/B4/RAM30/15/4, UI16 (kiểm EngineChecks biệt lập); callback/copy8scenario biệt lập; native T4 thiếu/sai/đúng/lặp/reopen, T5 quyền/nguồn/vải/giày, cả3observation→cả2claims và T10 (note không đổi grade signature); native T9.return Done+Record/dedup/pause/Esc/P; phone E/modal/W/Esc/no grant. Windows build Investigation5770d949:0errors/31warnings, không chạy Player. Player/gamepad phần cứng NOT RUN; D/ending INCONCLUSIVE; IO-OPEN-01 OPEN. Console không Clear; warning legacy CS0618/Burst Code Integrity/reload DIAG được giữ, không bypass WDAC.
+
+Unity thủ công: evidence.fabric gán hai Transform field qua Object Picker và Save. Không tạo scene/prefab bằng code/YAML. Kiểm read-only scene: bỏ riêng fields/events mới để so với bản nền thì toàn bộ nội dung cũ trùng, GUID/meta/fileID/caller/UnityEvent cũ giữ nguyên. Không rename ngoài owner; tên API bổ sung mô tả chức năng. Source125/1097/23/73 và GDD hash giữ nguyên; feature/2-runtime-contract ecaa8cd không đổi. Build tự serialize GraphicsSettings: lưu bản generated ở evidence rồi phục hồi byte gốc đã hash; diff Packages/ProjectSettings=0.
+
+Evidence mới: LocalPreviewEvidence/ProductionContracts_20261204_112330 (ignored), before-manifest/model-before/settings-before-build/source-locks-current, receipt native/compile/regression/model-copy/WindowsBuild, scene-reference-invariant. Không commit cache/backup/log. Hoàn tác: branch/PR mới khôi phục logic từ source backup hoặc parent, bỏ fields/ref mới qua Inspector; không reset/rewrite hay ghi đè WIP.
+
+#13 chờ PR/hậu kiểm main trước đóng; #18 tiếp theo theo module đã đủ dependency. N2 nhận getter/event/Inspector để làm view/cue riêng; N3 nhận optional anchor/point và phiếu9prefab, không đổi layer29/30 hoặc tự đặt evidence ID. #33 giữ OPEN: prefab/metadata sản phẩm chưa nghiệm thu; không giao N3 làm lại art/export. #14 PARTIAL không chặn sản xuất. Không review/merge PR thành viên trong lượt này.
+
 # Current Status — nghiệm thu 03/12/2026
 
 ## Review PR đợt2 — 03/12/2026
