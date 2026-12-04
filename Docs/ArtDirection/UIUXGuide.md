@@ -1,20 +1,20 @@
 # UI Style Guide & UX Guidelines — CON RỐI
 
 Căn cứ: GDD v3.7 §9 & §10.4–10.5, [VisualDirection.md](VisualDirection.md), [NamingConvention.md](../Technical/NamingConvention.md), [IntegrationGuide.md](../Technical/IntegrationGuide.md), [TaskDependencies.md](../Production/TaskDependencies.md).
-Cập nhật: 03/12/2026 theo Issue `#4` (`P2-001` — UI Style Guide).
+Cập nhật: 04/12/2026 theo Issue `#4` (`P2-001` — UI Style Guide, đã rà soát review PR `#119`).
 Owner: **MeDoon33** (UI/UX, Narrative, Audio). Phối hợp: **Trug-Kin** (contract component/state/tích hợp `Investigation.unity`), **anvodangiu** (model/texture vật chứng cận cảnh).
 
-Tài liệu này là quy chuẩn thiết kế UI/UX chính thức cho toàn bộ các màn hình và prefab uGUI của CON RỐI ở mốc M0. Phạm vi `#4` dừng ở thiết kế hệ thống UI, một màn hình mẫu trực quan và quy chuẩn triển khai uGUI thủ công; chọn file font Việt/license thuộc `#5`, bộ icon thuộc `#6`, wireframe toàn vòng chơi thuộc `#7`, dựng prefab sản xuất thuộc `#19`–`#31`.
+Tài liệu này là quy chuẩn thiết kế UI/UX chính thức cho toàn bộ các màn hình và prefab uGUI của CON RỐI ở mốc M0. Phạm vi `#4` dừng ở thiết kế hệ thống UI, một màn hình mẫu trực quan và quy chuẩn triển khai uGUI thủ công; chọn file font Việt/license thuộc `#5`, bộ icon thuộc `#6`, wireframe toàn vòng chơi thuộc `#7`, thư mục prefab gốc `Assets/_Game/UI/Prefabs` đã chốt ở `#3`, dựng prefab sản xuất thuộc `#19`–`#31`.
 
 ---
 
-## 1. Kiểm tra hiện trạng & Phân loại baseline (`main` `f3399855`)
+## 1. Kiểm tra hiện trạng & Phân loại baseline (`origin/main` `63a1f148`)
 
-Đối chiếu bản gốc `Docs/ArtDirection/UIUXGuide.md` (02/12/2026), `Investigation.unity` (`UI/GameCanvas`, `T4_Panel`, `T5_Panel`) và `IntegrationGuide.md`:
+Đối chiếu bản gốc `Docs/ArtDirection/UIUXGuide.md` (02/12/2026), `Investigation.unity` (`UI/GameCanvas`, `T4_Panel`, `T5_Panel`), `Assets/_Game/UI/Prefabs/README.md` (`#3`, `ecaa8cd`) và `IntegrationGuide.md` (`#13` `5addd571`, `#18` `18e80681`):
 
 | Nhóm nội dung | Phân loại | Hiện trạng quan sát được & Quyết định xử lý |
 |---|---|---|
-| Flow chuẩn toàn vòng chơi & bảng màn hình (`Main Menu` → `Conclusion`) | **KEEP** | Giữ nguyên mạch `Explore → E → Inspect/So sánh → R/Esc`, quy tắc khóa modal, không lộ ID/debug label và không đổi canon/grader |
+| Flow chuẩn toàn vòng chơi & bảng màn hình (`Main Menu` → `Conclusion`) | **KEEP** | Giữ nguyên mạch `Explore → E → Inspect/So sánh → Esc` (riêng `R` mới có ở viewer/`T5`; hỗ trợ `R` toàn cục cho `T4`/modal khác là `PLANNED`), quy tắc khóa modal, không lộ ID/debug label và không đổi canon/grader |
 | Nguyên tắc handoff wireframe/prefab & authoring thủ công Editor | **KEEP** | Giữ nguyên quy tắc dựng tay trong Unity Editor, cấm script sinh UI/YAML/Reflection, giữ Play Mode walkthrough khi dựng prefab |
 | Cảnh báo GDD v3.7 (không mã hóa đáp án bằng màu, không mở ending/gate) | **KEEP** | Giữ nguyên làm nền bắt buộc cho mọi quy chuẩn bên dưới |
 | Mục Style & Accessibility + ngưỡng `1080p` | **IMPROVE** | Bản gốc mới nêu định hướng chung (`4.5:1`, không ép diegetic); bổ sung bảng mã màu Hex/RGBA, thang chữ px cụ thể gắn với `CanvasScaler` `1920 x 1080` (`Match = 0.5`) đang có trong `Investigation.unity` |
@@ -25,7 +25,7 @@ Tài liệu này là quy chuẩn thiết kế UI/UX chính thức cho toàn bộ
 
 ## 2. Flow chuẩn theo GDD v3.7
 
-Explore → prompt `E` theo ngữ cảnh → inspect / đối chiếu → `R` / `Esc` đóng về explore. Journal / Phone mở riêng; chọn fact đã khám → xem nguồn → ghi giả thuyết (T10 chỉ là ghi chú cá nhân, không tham gia chấm). Conclusion chọn claim + grounds → confirm → hiển thị giới hạn kết luận; finalization giữ khóa cho tới khi nội dung được duyệt. `Esc` luôn đóng lớp trên cùng trước; pause/resume không mất dữ liệu RAM; movement/camera khóa khi mở modal. Không chồng nhiều panel che nhau, không lộ ID nội bộ (`T1`–`T11`, `P1`–`P3`, `Đ1`–`Đ6`, `R03R12`, `TEST_ONLY`, namespace, debug label) ra chữ người chơi.
+Explore → prompt `E` theo ngữ cảnh → inspect / đối chiếu → `Esc` (hoặc `R` tại `T5`/viewer đã kiểm) đóng về explore. Journal / Phone mở riêng; chọn fact đã khám → xem nguồn → ghi giả thuyết (T10 chỉ là ghi chú cá nhân, không tham gia chấm). Conclusion chọn claim + grounds → confirm → hiển thị giới hạn kết luận; finalization giữ khóa cho tới khi nội dung được duyệt. `Esc` luôn đóng lớp trên cùng trước; pause/resume không mất dữ liệu RAM; movement/camera khóa khi mở modal. Không chồng nhiều panel che nhau, không lộ ID nội bộ (`T1`–`T11`, `P1`–`P3`, `Đ1`–`Đ6`, `R03R12`, `TEST_ONLY`, namespace, debug label) ra chữ người chơi.
 
 | Màn | Input / State | UI Output / Điều hướng | Acceptance |
 |---|---|---|---|
@@ -83,7 +83,7 @@ Quy chuẩn kích thước tính trên khung tham chiếu `1920 x 1080` (`Match 
 | `Control.Button` | `20 px` | `18 px` | Medium / SemiBold | `1.15` | Nhãn nút hành động, tab, ô chọn–đặt |
 | `HUD.Prompt` | `20 px` | `18 px` | Medium | `1.20` | Interaction prompt (`E · Kiểm tra...`), mục tiêu góc trên |
 | `Subtitle.Dialogue` | `22 px` | `20 px` | Regular / Medium | `1.30` | Phụ đề lời thoại NPC, chú thích âm thanh |
-| `Caption.Meta` | `16 px` | `16 px` | Regular / Italic | `1.25` | Nguồn thu, gợi ý phím (`R / Esc · Đóng`), nhãn phụ |
+| `Caption.Meta` | `16 px` | `16 px` | Regular / Italic | `1.25` | Nguồn thu, gợi ý phím (`Esc · Đóng`), nhãn phụ |
 
 - **Quy tắc khả năng đọc tiếng Việt:**
   - Không đặt bất kỳ chữ người chơi nào nhỏ hơn `16 px` ở `1080p`.
@@ -105,8 +105,8 @@ Quy chuẩn kích thước tính trên khung tham chiếu `1920 x 1080` (`Match 
   - Gap giữa 2 cột chính: `24 px`; gap giữa các nút cùng nhóm: `12 px` (ngang) hoặc `12–16 px` (dọc); gap giữa icon và chữ trong cùng 1 nút: `8–10 px`.
 - **Quy tắc Alignment (Căn lề):**
   - **Căn trái (`Left`):** Toàn bộ đoạn văn bản hồ sơ, lời khai, feedback dài, danh sách vật chứng, tiêu đề cột (tiếng Việt đọc nhanh và ổn định nhất khi căn trái).
-  - **Căn giữa (`Center`):** Nhãn nút hành động ngắn (`Đối chiếu`, `Đóng`), badge phím tắt (`[E]`, `[R]`), chữ trong `Interaction Prompt`, và `Subtitle` tối đa 2 dòng.
-  - **Căn phải (`Right`):** Nhóm nút hành động chính ở Footer modal (`[Đóng (R)]` bên trái, `[Đối chiếu (Enter)]` nằm ngoài cùng bên phải để thuận mắt đọc từ trái sang phải).
+  - **Căn giữa (`Center`):** Nhãn nút hành động ngắn (`Đối chiếu`, `Đóng`), badge phím tắt (`[E]`, `[Esc]`), chữ trong `Interaction Prompt`, và `Subtitle` tối đa 2 dòng.
+  - **Căn phải (`Right`):** Nhóm nút hành động chính ở Footer modal (`[Đóng]` bên trái, `[Đối chiếu]` nằm ngoài cùng bên phải để thuận mắt đọc từ trái sang phải).
 
 ### 3.4. Quy chuẩn Panel, Button, Icon & Interaction Prompt
 
@@ -140,9 +140,9 @@ Quy chuẩn kích thước tính trên khung tham chiếu `1920 x 1080` (`Match 
   4. `30` — Pause & Settings (`System` layer).
   5. `40` — Confirm Dialog (`Critical` layer — ví dụ xác nhận trước khi chốt kết luận hoặc thoát về Main Menu).
 - **Quy tắc khóa Input & Cursor:** Khi bất kỳ tầng `>= 10` mở, host (`GameplaySessionHost`) khóa movement & camera look, hiện con trỏ chuột và ẩn Explore HUD/Interaction Prompt; nếu có legacy `DrawPanel`, panel uGUI mới phải báo host để không chồng 2 giao diện cùng lúc.
-- **Quy tắc `Back` (`R`) vs `Cancel` (`Esc`):**
-  - `Esc` luôn đóng **duy nhất lớp trên cùng** (ví dụ đang mở Journal đè lên Inspect thì `Esc` đóng Journal về Inspect, bấm `Esc` lần nữa mới về Explore; ở Explore thì `Esc` mở Pause).
-  - `R` dùng để trả/cất vật đang soi hoặc đóng màn đối chiếu hiện tại về trạng thái trước đó (không chặn khi người chơi đang gõ trong ô nhập chữ nếu có).
+- **Quy tắc `Cancel` (`Esc`) vs `Back` (`R` — theo module):**
+  - `Esc` luôn đóng **duy nhất lớp trên cùng** qua `Runtime.Cancel()` (ví dụ đang mở Journal đè lên Inspect thì `Esc` đóng Journal về Inspect, bấm `Esc` lần nữa mới về Explore; ở Explore thì `Esc` mở Pause).
+  - `R` hiện chỉ là phím `Close/Cất` riêng của `T5` (`PhysicalEvidenceComparison.LateUpdate`) và viewer đã kiểm; `PuppetComparison` (`T4`) hiện **chỉ xử lý `E` để mở**, đóng qua `CloseButton` (`Close()`) hoặc `Esc` (`Runtime.Cancel()`). Hỗ trợ phím `R` làm nút Back toàn cục cho `T4` và các modal mới thuộc trạng thái **`PLANNED` (chờ `#13` / `#19`)** — không mô tả là đã hoạt động trong runtime.
   - Đóng/Cancel **không được xóa** lựa chọn hoặc ghi chú đã lưu hợp lệ trong RAM, trừ khi có nút xác nhận đặt lại riêng.
 - **Quy tắc `Focus`:**
   - Khi mở modal bằng bàn phím/tay cầm hoặc chuột, controller focus (thuộc `#19`) đặt focus mặc định vào control tương tác chính đầu tiên (không đặt vào nút `Đóng` để tránh bấm nhầm).
@@ -184,7 +184,7 @@ Màn mẫu nâng cấp trực tiếp giao diện cho **`T4_Panel`** trong `Inves
 |    |  Panel Container: 1360 x 780 px | Nền Surface.PanelDark (#1E2328 @ 96%) | Viền 2px     |    |
 |    |                                                                                        |    |
 |    |  [HEADER: H 64px | Surface.HeaderFooter #171B1F | Padding 28px | Viền đáy #4A525B]     |    |
-|    |   ĐỐI CHIẾU RỐI SỬA TẠI XƯỞNG                                  [R / Esc · Quay lại]    |    |
+|    |   ĐỐI CHIẾU RỐI SỬA TẠI XƯỞNG                                       [ Đóng (Esc) ]     |    |
 |    |  ------------------------------------------------------------------------------------  |    |
 |    |  [BODY: Padding 28px | Layout 2 cột | Gap giữa 2 cột: 24px]                            |    |
 |    |                                                                                        |    |
@@ -216,8 +216,8 @@ Màn mẫu nâng cấp trực tiếp giao diện cho **`T4_Panel`** trong `Inves
 |    |  [FEEDBACK BAR: Min-H 84px | Padding 16x20px | Nền #171B1F | Viền 1.5px #4A525B]       |    |
 |    |   [?] Chọn con rối cho từng nguồn, rồi bấm Đối chiếu.                                  |    |
 |    |  ------------------------------------------------------------------------------------  |    |
-|    |  [FOOTER: H 76px | Padding 28px | Căn phải | Gap giữa 2 nút: 16px]                    |    |
-|    |                                            [ Đóng (R) ]      [ Đối chiếu (Enter) ]     |    |
+|    |  [FOOTER: H 76px | Padding 28px | Căn phải | Gap giữa 2 nút: 16px]                     |    |
+|    |                                            [ Đóng ]              [ Đối chiếu ]         |    |
 |    |                                            (Secondary 52px)   (Primary #382B1B 52px)   |    |
 |    +----------------------------------------------------------------------------------------+    |
 +--------------------------------------------------------------------------------------------------+
@@ -249,7 +249,7 @@ Màn mẫu nâng cấp trực tiếp giao diện cho **`T4_Panel`** trong `Inves
 4. **Hỗ trợ đầy đủ thao tác chọn–đặt, không timer:**
    - Tuân thủ GDD v3.7 §6 & §9: dùng thao tác nhấn nút tuần tự (`CycleCard`, `CycleCord`, `CycleLabel`), có `Focus` ring `3 px` cho bàn phím/tay cầm, không cần kéo thả hay bấm nhanh.
 
-> **Ghi chú trung thực:** Màn hình trên là **mockup thiết kế** cho Issue `#4`, bám sát contract `PuppetComparison.cs` nhưng **chưa phải** prefab/gameplay đã tích hợp vào `Investigation.unity`. Không tạo thêm bất kỳ evidence ID, observation ID hoặc nhánh suy luận nào ngoài GDD v3.7.
+> **Ghi chú trung thực & Contract phím `T4`:** Màn hình trên là **mockup thiết kế** cho Issue `#4`, bám sát contract `PuppetComparison.cs`, **chưa phải** prefab/gameplay đã tích hợp vào `Assets/_Game/UI/Prefabs` hay `Investigation.unity`. `PuppetComparison.LateUpdate` hiện chỉ xử lý phím `E` để mở; nút `[Đóng]` và `[Đối chiếu]` gọi `Close()` / `Check()` qua `UnityEvent` persistent (trên UI chuẩn, `Enter` chỉ là sự kiện `Submit` của Unity `EventSystem` khi focus đang nằm trên đúng nút đó, **không** phải hotkey Check toàn panel; còn phím `R` là phím riêng của `T5`, hỗ trợ `R`/`Enter` làm hotkey toàn panel cho `T4` hiện là **`PLANNED`**, chờ `#13`/`#19`). Không tạo thêm bất kỳ evidence ID, observation ID hoặc nhánh suy luận nào ngoài GDD v3.7.
 
 ---
 
@@ -285,13 +285,13 @@ Mọi triển khai ở `#19`–`#31` phải dựng trực tiếp trong Unity Edi
 
 ### 5.5. Component & Reference dự kiến (Đã có vs Chờ Contract từ N1)
 
-| Màn / Hệ thống | Contract & Reference ĐÃ CÓ trên `main` (`f3399855`) | Phần CHƯA CÓ — Chờ contract từ N1 (`#13` / `#15` / `#18`) |
+| Màn / Hệ thống | Contract & Reference ĐÃ CÓ trên `main` (`63a1f148`) | Phần CHƯA CÓ — Chờ triển khai / contract (`PLANNED` / `NOT RUN`) |
 |---|---|---|
-| **Host & Session Bridge** | `ConRoi.Core.GameplaySessionHost`, `ConRoi.Interaction.InteractionTarget`, `ConRoi.Investigation.InvestigationSessionBinding` (khóa Move/Look/Cursor, `DrawPanel`, `IsBound`) | Chuẩn hóa HUD/Prompt standalone tách khỏi `Assets/PreviewLocal/GameplayConfiguration.cs` (`#13`, `#15`) |
-| **Puppet Comparison (T4)** | `ConRoi.Minigames.PuppetComparison` (`GameplaySystems/PuppetComparison`): `Panel`, `Feedback` (`Text`), `CardButton`, `CordButton`, `LabelButton`, `CheckButton`, `CloseButton`, `ValidatedMatch` UnityEvent, `R03/R12/SuspensionSource/PropLabelSource` | Nếu tách cột trái `RepairCardText` thành `Text` riêng khỏi `Feedback`, cần N1 duyệt thêm field optional trên `PuppetComparison.cs` ở `#13`/`#27`; hiện tại giữ 100% tương thích bằng cách đặt text thẻ sửa cố định trên prefab hoặc giữ nguyên binding `Feedback` |
-| **Physical Comparison (T5)** | `ConRoi.Minigames.PhysicalEvidenceComparison`: `Panel`, `Help`/`Result` (`Text`), `Mode`/`Pick`/`Turn`/`Zoom`/`Place`/`CloseButton`, `Fabric`/`Shoe` board `Root + Target/A/B/C RectTransform` | Chưa có UnityEvent riêng cho SFX thành công/lỗi; chưa có contract camera/mesh 3D (`InspectionAnchor` là `PLANNED`) |
-| **Mechanism / Hypothesis / Conclusion (T9 / T10 / Claims)** | `MechanismBoardUI`, `HypothesisBoardUI`, `ConclusionPanelUI` (`_Game/Scripts/UI/*.cs`) đã có Context/Panel/Selection/Button binding trong `UNITY_EDITOR` | Đang thuộc Editor/UI prototype; chờ tách khỏi `UNITY_EDITOR` sang runtime player composition (`#13`, `#15`, `#29`, `#30`, `#31`) |
-| **HUD, Prompt, Phone, Journal, Menu, Settings** | Hiện nằm trong `PreviewLocal/GameplayConfiguration.cs` và legacy IMGUI (`FullCaseSandboxPanel`/`FullCasePreviewPanel`) | **Chờ hoàn toàn contract N1 (`#13`, `#15`, `#18`)** và chốt folder prefab riêng (`#3`) trước khi N2 dựng prefab sản xuất (`#19`–`#26`) |
+| **Host & Session Bridge** | `ConRoi.Core.GameplaySessionHost`, `ConRoi.Interaction.InteractionTarget`, `ConRoi.Investigation.InvestigationSessionBinding` (khóa Move/Look/Cursor, `DrawPanel`, `IsBound`, `ReadObservations/Claims/Notes` `#18`) | Chuẩn hóa HUD/Prompt standalone tách khỏi `Assets/PreviewLocal/GameplayConfiguration.cs` (`#15`, `#22`) |
+| **Puppet Comparison (T4)** | `ConRoi.Minigames.PuppetComparison` (`GameplaySystems/PuppetComparison`): `Panel`, `Feedback` (`Text`), `CardButton`, `CordButton`, `LabelButton`, `CheckButton`, `CloseButton`, `ValidatedMatch` UnityEvent, `R03/R12/SuspensionSource/PropLabelSource`; thư mục UI prefab **`Assets/_Game/UI/Prefabs`** đã có trên `main` (`ecaa8cd`, `#3` CLOSED) | `RepairCardText` optional tách cột trái khỏi `Feedback` giữ **`PLANNED`** (`#13`/`#27`); hotkey toàn panel `R`/`Enter` cho `T4` giữ **`PLANNED`**; prefab `PuppetComparisonPanel` chưa dựng trong `Assets/_Game/UI/Prefabs` (`NOT RUN` — chỉ xin lock file cụ thể khi dựng ở `#27`). Khi dựng prefab, controller giữ ở root riêng khác `Panel` và không lưu scene ref trong asset prefab |
+| **Physical Comparison (T5)** | `ConRoi.Minigames.PhysicalEvidenceComparison`: `Panel`, `Help`/`Result` (`Text`), `Mode`/`Pick`/`Turn`/`Zoom`/`Place`/`CloseButton`, `Fabric`/`Shoe` board `Root + Target/A/B/C RectTransform`; phím `1/2`, `Tab`, `Q`, `Z`, `F`, `R` | Chưa có UnityEvent riêng cho SFX thành công/lỗi; chưa có contract mesh 3D (`InspectionAnchor`/`InteractionPoint` tùy chọn trên `InteractionTarget` ở `#13`, view 3D `#24` là `PLANNED`) |
+| **Mechanism / Hypothesis / Conclusion (T9 / T10 / Claims)** | `MechanismBoardUI`, `HypothesisBoardUI`, `ConclusionPanelUI` (`_Game/Scripts/UI/*.cs`) đã có Context/Panel/Selection/Button binding trong `UNITY_EDITOR` | Đang thuộc Editor/UI prototype; chờ tách khỏi `UNITY_EDITOR` sang runtime player composition (`#15`, `#29`, `#30`, `#31`) |
+| **HUD, Prompt, Phone, Journal, Menu, Settings** | Đường dẫn prefab **`Assets/_Game/UI/Prefabs`** và quyền sở hữu (`README.md`, `.github/CODEOWNERS` `@MeDoon33`) đã chốt tại `#3` (`CLOSED`, `ecaa8cd`); màn chạy thử vẫn nằm ở `PreviewLocal/GameplayConfiguration.cs` & legacy IMGUI | **Chưa có prefab UI gameplay mới nào trong `Assets/_Game/UI/Prefabs`** (`NOT RUN`); controller/component runtime standalone cho HUD/Phone/Journal vẫn chờ `#15` & từng Issue `#19`–`#26` (xin lock từng file `.prefab` + `.meta` trước khi tạo/sửa) |
 
 ---
 
@@ -316,10 +316,13 @@ Mọi triển khai ở `#19`–`#31` phải dựng trực tiếp trong Unity Edi
   - `T9_MechanismBoard`, `T10_HypothesisBoard`, `T10_MarkContradiction` → chuyển `#29`, `#30` phối hợp N1.
   - ID nghiệp vụ `T5.fabric`, `T5.shoe`, `T9.return`, `R03R12`, `R-03`, `R-12` **giữ nguyên tuyệt đối**.
 
-### 6.3. Giới hạn `NOT RUN` & Hướng dẫn bàn giao N1 (`Trug-Kin`)
-- **Phạm vi file đã sửa:** Chỉ `Docs/ArtDirection/UIUXGuide.md` (đúng lock file của MeDoon33). Không sửa `Assets/`, `.meta`, `Investigation.unity`, script C#, `Packages/` hay `ProjectSettings/`.
-- **Mục `NOT RUN`:** Chưa dựng prefab Unity thực tế, chưa chạy Play Mode/UI regression trong Editor `6000.6.2f1`, chưa kiểm Build/Player và chưa đo contrast ratio thực tế bằng công cụ đo trên màn render (các mục này chỉ áp dụng khi bắt đầu dựng prefab ở `#5`, `#6` và `#19`–`#31`).
-- **Hướng dẫn bàn giao sang N1 (`Trug-Kin`):**
-  1. Review các token, quy tắc modal/focus và màn mẫu `PuppetComparisonPanel` trong `Docs/ArtDirection/UIUXGuide.md`.
-  2. Khi mở `#3` và `#13`, chốt giúp N2 đường dẫn thư mục chứa UI prefab riêng và các contract component còn thiếu ở bảng Mục 5.5 (đặc biệt phần tách HUD/Prompt, Phone, Journal và trường `RepairCardText` optional nếu muốn tách thẻ giấy khỏi `Feedback` trên `PuppetComparison`).
+### 6.3. Giới hạn `NOT RUN`, Ownership Prefab (`#3`) & Hướng dẫn bàn giao N1 (`Trug-Kin`)
+- **Phạm vi file đã sửa:** Chỉ `Docs/ArtDirection/UIUXGuide.md` (đúng phạm vi Issue `#4` của MeDoon33). Không sửa `Assets/`, `.meta`, `Investigation.unity`, script C#, `Packages/` hay `ProjectSettings/`.
+- **Hiện trạng thư mục prefab & ownership (`#3` CLOSED `ecaa8cd`):** Đường dẫn UI prefab thật **`Assets/_Game/UI/Prefabs`** kèm `README.md`, `.meta` và `.github/CODEOWNERS` (`/Assets/_Game/UI/ @MeDoon33`) đã tồn tại trên `main`. Hiện **chưa có prefab UI gameplay mới** nào được dựng trong thư mục này; N2 giữ quyền author view prefab thủ công trong Unity Editor (xin lock từng file `.prefab` + `.meta` trước khi tạo/sửa), controller đặt ở root riêng tách `Panel`, không lưu reference tới `GameplaySystems`/scene object trong prefab asset; N1 (`Trug-Kin`) giữ logic C#, scene `Investigation.unity` và gán scene reference trên instance.
+- **Mục `NOT RUN` / `PLANNED` (tuyệt đối không báo đã triển khai):**
+  - Chưa dựng prefab UI mới trong `Assets/_Game/UI/Prefabs`, chưa chạy Play Mode/UI regression trong Editor `6000.6.2f1`, chưa kiểm Build/Player và chưa đo contrast ratio thực tế trên màn render (`#5`, `#6`, `#19`–`#31`).
+  - `RepairCardText` optional trên `PuppetComparison`, hotkey `R`/`Enter` toàn panel cho `T4` và chuyển `Text` → `TMP` vẫn ở trạng thái **`PLANNED` / `NOT RUN`**.
+- **Hướng dẫn bàn giao sang N1 (`Trug-Kin`) & Các PR kế thừa (`#7`, `#5`, `#6`):**
+  1. Review các token, quy tắc modal/focus, nhãn mockup `T4` (`[Đóng]` / `[Đối chiếu]`, `Esc`) và mapping contract trong `Docs/ArtDirection/UIUXGuide.md` tại HEAD mới sau khi đã đồng bộ `origin/main` (`63a1f148`).
+  2. Kế thừa sang `#7` (`#121`), `#5` (`#121`), `#6` (`#122`): mọi mockup/text kế thừa Mục 1–6 trên các nhánh `#5/#6/#7` cần được nhánh tương ứng đồng bộ bỏ nhãn `Đóng (R)` / `Đối chiếu (Enter)` ở `T4` và dẫn chiếu `Assets/_Game/UI/Prefabs` của `#3` trước khi merge vào `main` (không tự ý chỉnh nhánh `#5/#6/#7` trong PR `#119`).
   3. Không tự đóng `#5`, `#6`, `#7` hoặc các Issue prefab `#19`–`#31` từ tài liệu `#4` này.
