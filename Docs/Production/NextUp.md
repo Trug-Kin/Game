@@ -8,7 +8,7 @@ Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; depend
 
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| FIRST / IN PROGRESS, Draft | P1-006 / [#15](https://github.com/Trug-Kin/Game/issues/15) | Nhận #2/#13/#18. Lát observation sync đã tách khỏi Editor trên [Draft PR133](https://github.com/Trug-Kin/Game/pull/133), source5e71846; không có source15 trên main | Tiếp tục data/composition/view/lookup và reference Inspector thủ công. 14/API/UI/native PASS cho lát sync; Build0errors, Player thật FAIL missing/layout vì classes Editor-only. Giữ Draft/OPEN đến kiểm tích hợp và Player đạt; không dùng YAML để xóa triệu chứng |
+| TẠM DỪNG LƯỢT REVIEW / IN PROGRESS, Draft | P1-006 / [#15](https://github.com/Trug-Kin/Game/issues/15) | Nhận #2/#13/#18. Lát observation sync đã tách khỏi Editor trên [Draft PR133](https://github.com/Trug-Kin/Game/pull/133), source5e71846; không có source15 trên main | Tiếp tục data/composition/view/lookup và reference Inspector thủ công. 14/API/UI/native PASS cho lát sync; Build0errors, Player thật FAIL missing/layout vì classes Editor-only. Giữ Draft/OPEN đến kiểm tích hợp và Player đạt; không dùng YAML để xóa triệu chứng |
 | WAITING setup / PARTIAL | P1-004 / [#14](https://github.com/Trug-Kin/Game/issues/14) | Chỉ còn xác nhận SmartMerge trên máy thành viên; không chặn gameplay | Không cấu hình Git lại;34/35 được nhận artifact workflow đã có khi đến phạm vi kiểm |
 
 ## MeDoon33 — Người 2
@@ -37,7 +37,7 @@ Các PR mới từ main `63a1f148` là các branch độc lập, không kéo l�
 
 #121/#122/#126/#128/#129 không có commit mới so với review trước ở lượt này: giữ Request changes, không gửi review trùng. #121 chứa #4 bản cũ + #7 + #5; #122 kế thừa #121; #129 chứa #126; #128 còn chứa draft #9. Merge main bình thường, nhận bản sửa #119 và giải quyết conflict/section append sau #136; không force/rewrite, không nhập commit chưa nghiệm thu.
 
-N2 nhận folder UI prefab thật `Assets/_Game/UI/Prefabs` (README/meta); đăng ký lock từng file, không lưu scene reference trong prefab asset. N2 chỉ sửa UI/audio/narrative đúng path Issue; không validator hoặc scene Investigation. Tạo branch theo #4/#9/#7, push PR; Trug-Kin review/merge. Báo SHA/field/event cần nhận, không giả prefab chưa tồn tại.
+N2 nhận folder UI prefab thật `Assets/_Game/UI/Prefabs` (README/meta); đăng ký lock từng file, không lưu scene reference trong prefab asset. N2 chỉ sửa UI/audio/narrative đúng path Issue; không validator hoặc scene Investigation. Tiếp tục branch #7/#5/#6 đã có và #9 theo review; công việc mới tạo branch theo Issue, push PR; Trug-Kin review/merge. Báo SHA/field/event cần nhận, không giả prefab chưa tồn tại.
 
 ## anvodangiu — Người 3
 
