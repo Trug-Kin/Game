@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Events;
 using ConRoi.Investigation.V36.R107;
 namespace ConRoi.Core
 {
@@ -23,7 +24,20 @@ namespace ConRoi.Core
         public string LastWorldKey {get;private set;}="";
         public int RayInteractions {get;private set;}
         public Vector2 LastPointer {get;private set;}public int PointerEvents {get;private set;}public int KeyEvents {get;private set;}
+        [Header("Context notifications — Inspector-authored listeners")]
+        public UnityEvent<string> LocationChanged = new UnityEvent<string>();
+        public UnityEvent<bool> PauseChanged = new UnityEvent<bool>();
+        public UnityEvent<FullCaseModal> ModalChanged = new UnityEvent<FullCaseModal>();
+        // Notification only: listeners must not grant observations or replace source validation.
+        public event Action<ConRoi.Interaction.InteractionTarget, FullActionResult> InteractionCompleted;
+        public string LocationId => initialized ? Runtime.Location : "";
+        public FullCaseModal ActiveModal => initialized ? Runtime.Modal : FullCaseModal.None;
+        public bool IsPaused => initialized && Runtime.Paused;
+        public bool WorldInputAvailable => initialized && Runtime.CanMove && (Visible == null || Visible());
         object context;string location="";bool initialized;
+        bool contextPublished, publishedPaused;
+        string publishedLocation;
+        FullCaseModal publishedModal;
         public bool IsConfigured => Movement && Movement.controller && Look && Eye;
         public bool IsInitialized => initialized;
         // Logic-only initialization of existing Inspector-authored objects.
@@ -37,6 +51,7 @@ namespace ConRoi.Core
             Runtime = runtime;
             Runtime.Changed += Refresh;
             initialized = true;
+            contextPublished = false;
             Refresh();
         }
         void Refresh(){if(!initialized)return;bool reset=context!=Runtime.DataContext||location!=Runtime.Location;context=Runtime.DataContext;location=Runtime.Location;
@@ -47,7 +62,24 @@ namespace ConRoi.Core
             foreach(var target in Targets.Values){if(DescribeTarget!=null)target.Label=DescribeTarget(target);if(target.Sign)target.Sign.text=target.Label;}
             OwnInput();
         }
-        void OwnInput(){bool world=Runtime.CanMove&&(Visible==null||Visible());if(cursorWorld!=world){cursorWorld=world;CursorContextChanged?.Invoke(world);}Movement.enabled=world;Look.enabled=world;Cursor.lockState=world?CursorLockMode.Locked:CursorLockMode.None;Cursor.visible=!world;}
+        void OwnInput(){bool world=WorldInputAvailable;if(cursorWorld!=world){cursorWorld=world;CursorContextChanged?.Invoke(world);}Movement.enabled=world;Look.enabled=world;Cursor.lockState=world?CursorLockMode.Locked:CursorLockMode.None;Cursor.visible=!world;PublishContextChanges();}
+        void PublishContextChanges()
+        {
+            // Cache before invoking callbacks; repeated frames/Runtime.Changed are not repeated cues.
+            string nextLocation = Runtime.Location;
+            bool nextPaused = Runtime.Paused;
+            FullCaseModal nextModal = Runtime.Modal;
+            bool locationChanged = !contextPublished || publishedLocation != nextLocation;
+            bool pauseChanged = !contextPublished || publishedPaused != nextPaused;
+            bool modalChanged = !contextPublished || publishedModal != nextModal;
+            contextPublished = true;
+            publishedLocation = nextLocation;
+            publishedPaused = nextPaused;
+            publishedModal = nextModal;
+            if (locationChanged) LocationChanged?.Invoke(nextLocation);
+            if (pauseChanged) PauseChanged?.Invoke(nextPaused);
+            if (modalChanged) ModalChanged?.Invoke(nextModal);
+        }
         void Update(){if(!initialized)return;var k=Keyboard.current;
             if(k!=null&&(Visible==null||Visible())){if(k.escapeKey.wasPressedThisFrame){if(Runtime.Modal!=FullCaseModal.None)Runtime.Cancel();else Runtime.SetPaused(!Runtime.Paused);}
                 bool typing=Runtime.Modal!=FullCaseModal.None&&(TextInputFocused?.Invoke()??false);
@@ -58,7 +90,7 @@ namespace ConRoi.Core
             if(Focused&&k!=null&&k.eKey.wasPressedThisFrame){LastWorldKey=Focused.Key;RayInteractions++;Report(Interact(Focused),Focused);}
             if(Visible==null||Visible())Runtime.Advance(Mathf.Min(.1f,Time.unscaledDeltaTime));
         }
-        void Report(FullActionResult result,ConRoi.Interaction.InteractionTarget target=null){var displayed=PresentResult?.Invoke(target,result)??result;LastFeedback=displayed.Message;Feedback?.Invoke(displayed);}
+        void Report(FullActionResult result,ConRoi.Interaction.InteractionTarget target=null){var displayed=PresentResult?.Invoke(target,result)??result;LastFeedback=displayed.Message;Feedback?.Invoke(displayed);if(target)InteractionCompleted?.Invoke(target,result);}
         public bool KeepZoneGeometryVisible;public bool ExternalUi;public string Profile {get;set;}
         FullActionResult Interact(ConRoi.Interaction.InteractionTarget target){if(target.LocationId!=Runtime.Location)return FullActionResult.Fail("location","chưa nghiệm thu: nguồn không ở khu hiện tại.");
             switch(target.Action){case ConRoi.Interaction.InteractionAction.Evidence:if(Inspect==null)return FullActionResult.Fail("configuration","Thiếu cấu hình trình bày vật chứng; chưa thu vật.");var r=Runtime.TryCollect(target.StableId);return r.Success?Inspect(target.StableId):r;
