@@ -74,22 +74,8 @@ namespace ConRoi.Investigation
             if(Kernel==null||!Session.running||Runtime.Paused||Runtime.Modal!=FullCaseModal.Reconstruction)return;
             Kernel.Advance(dt);Session.mechanism=Kernel.Snapshot;if(Kernel.Done)Session.running=false;
         }
-        void SyncObserved()
-        {
-            // Canonical writers freeze together, including the legacy selected-option bridge.
-            // Viewing a UI after finalization must never change the confirmed grade input.
-            if(Session.dossier.finalized)return;
-            foreach(var r in Runtime.GetRecords().Where(x=>x.viewed&&x.id!="clip"&&x.id!="phone"))
-                foreach(int index in r.observations)
-                {
-                    string id=r.id+".obs."+index;
-                    if(Session.dossier.observations.Any(o=>o.id==id))continue;
-                    var options=Runtime.GetObservationOptions(r.id);
-                    if(index<0||index>=options.Length)continue;
-                    Session.dossier.observations.Add(new ObservationRecord {
-                        id=id,source=r.id,kind="observation",text=options[index]});
-                }
-        }
+        // Logic lives in the runtime library; the Editor adapter only supplies its existing session.
+        void SyncObserved() => ObservationSynchronization.SynchronizeSelected(Runtime, Session);
         public void RecordModel()
         {
             if(Kernel==null||!Kernel.Done||Session.dossier.finalized)return;
