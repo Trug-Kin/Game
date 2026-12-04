@@ -586,111 +586,141 @@ Chỉ lập danh sách các màn hình phục vụ đúng vòng chơi điều tr
 
 # PHẦN III — TYPOGRAPHY & HỆ THỐNG FONT TIẾNG VIỆT (`#5` / `P2-004`)
 
-Cập nhật: 03/12/2026 theo Issue `#5` (`P2-004` — Typography và font tiếng Việt).
-Owner: **MeDoon33**. Phối hợp: **Trug-Kin** (chốt đường dẫn thư mục asset UI `#3`, contract `Text` vs `TMP_Text` `#13`/`#15`, đối chiếu `AssetLicenseManifest.md`).
+Cập nhật: 04/12/2026 theo Issue `#5` (`P2-004`) và xử lý review **PR `#121`** (`CHANGES_REQUESTED`).
+
+Owner: **MeDoon33**. Phối hợp: **Trug-Kin** (nghiệm thu `#7` trên PR `#141`, chốt thư mục font trong `Assets/_Game/UI`, ghi sổ `AssetLicenseManifest.md`, migration `UnityEngine.UI.Text` → `TMP_Text` ở `#13`/`#15`).
 
 ### Kiểm tra hiện trạng project & Artifact đầu vào
-- **Hiện trạng font trong `D:\ConRoi` (`main` `f3399855`):** Trong `Assets/` hiện có `0` file `.ttf`, `.otf` hoặc `TMP_FontAsset`. Toàn bộ `Text` trong `Investigation.unity` đang dùng font mặc định của Unity (`LegacyRuntime.ttf`, fileID `10102`, GUID `0000000000000000e000000000000000`).
-- **Trạng thái package:** `com.unity.ugui: 2.6.0` đã cài sẵn (tích hợp TextMeshPro trong Unity `6000.6.2f1`), nhưng các component thật (`PuppetComparison`, `PhysicalEvidenceComparison`, `MechanismBoardUI`, `HypothesisBoardUI`, `ConclusionPanelUI`) hiện đang khai báo field `UnityEngine.UI.Text`.
-- **Artifact đầu vào đã nhận:**
-  - `#4` UI Style Guide: `docs/4-ui-style-guide` @ `bc24bce1` (`UIUXGuide.md` Mục 1–6).
-  - `#7` Wireframe & UI Flow: `docs/7-wireframe-ui-flow` @ `82b11409` (`UIUXGuide.md` Mục 7–12).
+- **Hiện trạng font trong `D:\ConRoi` (`origin/main` @ `294f59d`):** Trong `Assets/` hiện có `0` file `.ttf`, `.otf` hoặc `TMP_FontAsset`. Toàn bộ `Text` trong `Investigation.unity` đang dùng font mặc định của Unity (`LegacyRuntime.ttf`, fileID `10102`, GUID `0000000000000000e000000000000000`).
+- **Thư mục UI thật & quyền tài nguyên:** `Assets/_Game/UI/Prefabs` (`README.md`) đã có trên `main` cho N2 với `AssetLicenseManifest.md` cấm copy font hệ thống (`EXCLUDED`). Vì vậy `#5` chưa nhập `.ttf` vào `Assets/` trước khi N1/N2 chốt sub-folder `Assets/_Game/UI/Fonts` và bổ sung bản ghi license `SIL OFL 1.1` vào `AssetLicenseManifest.md`.
+- **Trạng thái package & C# (`Packages/manifest.json`):** `"com.unity.ugui": "2.6.0"` đã cài sẵn (tích hợp TextMeshPro trên Unity `6000.6.2f1`, URP `17.6.0`), nhưng `6` script UI/minigame hiện hành (`PuppetComparison.cs`, `PhysicalEvidenceComparison.cs`, `MechanismBoardUI.cs`, `HypothesisBoardUI.cs`, `ConclusionPanelUI.cs`, `InvestigationPresentationAdapter.cs`) đều khai báo `UnityEngine.UI.Text` (chưa có trường `TMP_Text`).
+- **Artifact đầu vào & thứ tự stack:**
+  - `#4` UI Style Guide: đã merge vào `main` qua **PR `#119`** (`8ba0c967` / `a3ccea9`), được đồng bộ đầy đủ vào branch này ở Mục 1–6.
+  - `#7` Wireframe & UI Flow: commit gốc `82b11409` nằm trong tổ tiên của branch; bản sửa review `#7` hiện nằm trên **PR `#141`** (`docs/7-wireframe-ui-flow` @ `53f0fd3`, chưa merge). Theo quy trình, **PR `#121` (`#5`) giữ trạng thái `WAITING #7 / PR #141`** và chỉ merge sau khi `#7` đã vào `main`.
   - GDD v3.7 §9 & §10.4–10.5.
 
 ---
 
 ## 13. Nghiên cứu & So sánh 5 Font Miễn Phí (SIL OFL 1.1) hỗ trợ tiếng Việt
 
-Toàn bộ 5 họ font được kiểm tra nguồn công khai từ kho chính thức **Google Fonts (`ofl/`)** ngày 03/12/2026, sử dụng giấy phép **SIL Open Font License 1.1 (`OFL-1.1`)** — cho phép dùng miễn phí (`$0`), nhúng vào game/repo public và phân phối lại kèm thông báo license (không bán riêng file font).
+Toàn bộ 5 họ font được kiểm tra từ kho chính thức **Google Fonts (`github.com/google/fonts/tree/main/ofl`)** ngày 03–04/12/2026 và xác minh trực tiếp file `OFL.txt` (`SIL Open Font License Version 1.1`) — chi phí `$0`, được phép nhúng vào repo/game khi giữ nguyên `OFL.txt` và ghi nhận vào `AssetLicenseManifest.md` (không dùng font hệ thống OS).
 
-| Font Family | Tác giả & Nguồn chính thức | License | Phong cách & Độ đọc tiếng Việt | Trọng lượng / Dung lượng tĩnh | Khả năng dùng với TextMeshPro (TMP) | Kết luận chọn |
+| Font Family | Tác giả, Nguồn & `OFL.txt` | License | Phong cách & Độ đọc tiếng Việt | Trọng lượng / Dung lượng tĩnh | Khả năng dùng với TextMeshPro (TMP) | Kết luận chọn |
 |---|---|---|---|---|---|---|
-| **Be Vietnam Pro** | Lâm Bảo, Tony Le, ViệtAnh Nguyễn — [GitHub](https://github.com/bettergui/BeVietnamPro) / [Google Fonts](https://fonts.google.com/specimen/Be+Vietnam+Pro) | `SIL OFL 1.1` | Neo-Grotesk thiết kế riêng cho tiếng Việt; dấu thanh/mũ tách bạch rất rõ ở cỡ nhỏ (`16–20 px`) | Có sẵn **static `.ttf` đầy đủ 18 style** trên GitHub (`~133–140 KB`/file) | **Rất tốt** — tạo trực tiếp SDF static atlas từng weight không cần tách file variable | **CHỌN FONT CHÍNH (UI Sans)** |
-| **Lora** | Cyreal (Olga Karpushina, Alexei Vanyashin) — [Google Fonts](https://fonts.google.com/specimen/Lora) | `SIL OFL 1.1` | Serif đương đại nét bút mềm, gợi chất báo giấy/tài liệu hồ sơ Đà Lạt ấm, dễ đọc dài | Bản repo là `Lora[wght].ttf` (`212 KB`); cần tải bộ **static `.ttf`** (`Regular/SemiBold/Bold/Italic`) từ nút *Download family* (`static/`) | **Tốt** khi dùng đúng file từ thư mục `static/` (TMP không tự đọc trục variable làm các weight riêng) | **CHỌN FONT PHỤ (Dossier Serif)** |
-| **Noto Sans** | Google / The Noto Project Authors — [Google Fonts](https://fonts.google.com/specimen/Noto+Sans) | `SIL OFL 1.1` | Sans trung tính chuẩn mực, bộ glyph cực rộng (`3.094` codepoints trên bản variable) | Variable `2.05 MB` (tải bản static khi đưa vào Unity để tiết kiệm dung lượng) | **Tốt** cho vai trò **Fallback** nhờ phủ Unicode và ký hiệu mở rộng | **CHỌN FALLBACK** |
-| **Noto Serif** | Google / The Noto Project Authors — [Google Fonts](https://fonts.google.com/specimen/Noto+Serif) | `SIL OFL 1.1` | Serif trung tính truyền thống, phủ `2.965` codepoints | Variable `1.89 MB` (cần bộ `static/`) | Phù hợp nếu cần Serif dự phòng đa ngôn ngữ, nhưng kém chất văn học/hồ sơ cũ hơn `Lora` | Dự phòng Serif |
-| **Inter** | Rasmus Andersson — [Google Fonts](https://fonts.google.com/specimen/Inter) | `SIL OFL 1.1` | UI Sans tối ưu màn hình, x-height cao, phủ cả `✓` (`U+2713`), nhưng dấu mũ tiếng Việt hơi khít hơn `Be Vietnam Pro` | Variable `876 KB` (cần lấy `static/` từ release chính thức) | Tốt, nhưng không có lợi thế bản địa hóa dấu Việt bằng `Be Vietnam Pro` | Phương án so sánh |
+| **Be Vietnam Pro** (`v1.002`) | Lâm Bảo, Tony Le, ViệtAnh Nguyễn — [GitHub](https://github.com/bettergui/BeVietnamPro) / [Google Fonts](https://fonts.google.com/specimen/Be+Vietnam+Pro) (`OFL.txt`: Copyright 2021) | `SIL OFL 1.1` | Neo-Grotesk thiết kế riêng cho tiếng Việt; dấu thanh/mũ tách bạch rõ ở cỡ nhỏ (`16–20 px`) | Đã tải & hash đủ **static `.ttf`**: `Regular` (`132.948 B`), `Medium` (`135.980 B`), `SemiBold` (`136.736 B`), `Bold` (`140.300 B`), `Italic` (`137.244 B`) | **Rất tốt** — tạo trực tiếp SDF static atlas từng weight | **CHỌN FONT CHÍNH (UI Sans)** |
+| **Lora** (`v3.008`) | Cyreal — [Google Fonts](https://fonts.google.com/specimen/Lora) (`OFL.txt`: Copyright 2011) | `SIL OFL 1.1` | Serif đương đại nét bút mềm, phù hợp hồ sơ giấy/tài liệu Đà Lạt `#E8E0CE` | Bản repo là Variable (`Lora[wght].ttf`, `212.196 B`); khi đưa vào Unity tải bộ **`static/`** (`Regular/SemiBold/Bold/Italic`) | **Tốt** khi dùng file từ `static/` (TMP Static Atlas không tự trích trục `fvar`) | **CHỌN FONT PHỤ (Dossier Serif)** |
+| **Noto Sans** (`v2.015`) | Google / The Noto Project Authors — [Google Fonts](https://fonts.google.com/specimen/Noto+Sans) (`OFL.txt`: Copyright 2022) | `SIL OFL 1.1` | Sans trung tính chuẩn mực, phủ glyph Unicode rộng (`3.094` codepoints trên Variable) | Bản audit Variable (`2.049.096 B`); khi đưa vào Unity chọn `NotoSans-Regular.ttf` static | **Tốt** cho vai trò **Fallback** (không phụ thuộc OS fallback) | **CHỌN FALLBACK** |
+| **Noto Serif** (`v2.015`) | Google / The Noto Project Authors (`OFL.txt`: Copyright 2022) | `SIL OFL 1.1` | Serif trung tính, phủ `2.965` codepoints | Variable (`1.887.192 B`); cần `static/` nếu dùng | Dự phòng Serif đa ngôn ngữ, kém chất hồ sơ cũ hơn `Lora` | Dự phòng Serif |
+| **Inter** (`v4.001`) | Rasmus Andersson (`OFL.txt`: Copyright 2020) | `SIL OFL 1.1` | UI Sans `x-height` cao (`2.849` codepoints, có `✓ U+2713`), dấu mũ Việt hơi khít hơn `Be Vietnam Pro` | Variable (`876.576 B`); cần `static/` nếu dùng | Tốt nhưng thua `Be Vietnam Pro` về dấu Việt | Phương án so sánh |
 
 ### Chốt bộ Font chính thức cho CON RỐI
-1. **Font chính (`Primary.UI`):** **`Be Vietnam Pro`** (`Regular`, `Medium`, `SemiBold`, `Bold`, `Italic`) — dùng cho toàn bộ HUD, Interaction Prompt, Button, Menu, Subtitle, Dialogue, Label thao tác và Feedback Bar.
-2. **Font phụ (`Secondary.Dossier`):** **`Lora`** (`Regular`, `SemiBold`, `Bold`, `Italic`) — dùng cho **Tiêu đề màn hình hồ sơ, Thẻ buổi sửa (`RepairCard`), Nội dung thư/tài liệu vật chứng trên nền giấy `#E8E0CE`**, tách biệt rõ chất "tài liệu hiện trường" với nút điều khiển hệ thống.
-3. **Font Fallback (`Fallback.Unicode`):** **`Noto Sans`** (bản static `Regular`) làm Fallback Font Asset trong TMP cho ký tự ngoài tập cơ bản.
+1. **Font chính (`Primary.UI`):** **`Be Vietnam Pro`** (`Regular`, `Medium`, `SemiBold`, `Bold`, `Italic`) — dùng cho HUD, Interaction Prompt, Button, Menu, Subtitle, Dialogue, Label thao tác và Feedback Bar.
+2. **Font phụ (`Secondary.Dossier`):** **`Lora`** (`Regular`, `SemiBold`, `Bold`, `Italic` từ gói `static/`) — dùng cho **Tiêu đề hồ sơ, Thẻ buổi sửa (`RepairCard`), Nội dung thư/tài liệu vật chứng trên nền giấy `#E8E0CE`**.
+3. **Font Fallback (`Fallback.Unicode`):** **`Noto Sans`** (`NotoSans-Regular.ttf` từ gói `static/`) làm Fallback Font Asset tường minh cho cả UI và Dossier; tuyệt đối **không** dùng `"Symbols"` chưa kiểm chứng hoặc OS font fallback ẩn.
 
 ---
 
 ## 14. Thông số Typography cụ thể cho 7 ngữ cảnh trong game (`1920 x 1080`)
 
-| Ngữ cảnh game | Font & Weight | Cỡ chuẩn (`1080p`) | Cỡ Min | Line Height (tỉ lệ) | Letter Spacing | Căn lề & Giới hạn dòng |
-|---|---|---|---|---|---|---|
-| **1. Tiêu đề màn / Mục lớn** (`Main Menu`, Header modal, Tên hồ sơ) | `Be Vietnam Pro Bold` (Menu/Modal) hoặc `Lora SemiBold` (Hồ sơ) | `32 px` (`Menu`: `36–40 px`) | `28 px` | `1.20` (`38 px`) | `+0.2 em` (`+1%` nhẹ với `UPPERCASE` header) | Căn trái trong modal; căn giữa ở Main Menu |
-| **2. Nội dung hội thoại** (`Dialogue Box`, Phone chat) | `Be Vietnam Pro Regular` (tên người nói: `Bold`) | `22 px` | `20 px` | `1.32` (`29 px`) | `0` | Căn trái; tối đa `60–70` ký tự/dòng (`<= 760 px`), tên người nói tách màu `Accent.LampAmber` |
-| **3. Hồ sơ điều tra** (`Journal`, `Thẻ buổi sửa`, `Thư`, `Kết luận`) | `Lora Regular` (thân bài) + `Be Vietnam Pro SemiBold` (tiêu đề cột/tag nguồn) | `20 px` (`Title.Section`: `24 px`) | `18 px` | `1.35` (`27 px`) | `0` | Căn trái trên nền giấy `#E8E0CE`; chiều rộng cột `<= 680 px`, dài hơn dùng `ScrollRect` |
-| **4. Vật chứng & Chép chữ** (`Evidence Inspection`, `Transcript`) | `Lora Regular` (mô tả vật) + `Be Vietnam Pro Regular` (chi tiết phi màu) | `20 px` (`Meta`: `16 px`) | `18 px` (`16 px` cho meta) | `1.35` (`27 px`) | `0` | Căn trái; bắt buộc hiện đủ cả mô tả hình khối & bản chép chữ không cần nhìn texture |
-| **5. Subtitle** (`Phụ đề thoại` & `[Chú thích âm thanh]`) | `Be Vietnam Pro Regular` (`Speaker`: `Bold`) | `22 px` | `20 px` | `1.30` (`29 px`) | `0` | Căn giữa hoặc trái trong hộp `#121518` @ `82%`; tối đa `2` dòng (`<= 960 px`), `Y = +72 px` |
-| **6. HUD & Interaction Prompt** (`Mục tiêu`, `[E] Động từ`) | `Be Vietnam Pro Medium` (Keycap `[E]`: `Bold`) | `20 px` (`Mục tiêu phụ`: `18 px`) | `18 px` | `1.20` (`24 px`) | `+0.01 em` | Mục tiêu căn trái trên–trái (`<= 420 px`); Prompt căn giữa ở `Y = +112 px`, tự ẩn khi có modal/thoại |
-| **7. Button & Menu** (`Primary`, `Secondary`, `Tab`, `Settings`) | `Be Vietnam Pro SemiBold` (`Primary`) / `Medium` (`Secondary`) | `20 px` | `18 px` | `1.15` (`23 px`) | `+0.01 em` | Căn giữa (nhãn ngắn) hoặc căn trái (ô chọn–đặt dài); padding ngang `>= 20 px`, trên/dưới `>= 10 px` |
+| Ngữ cảnh game | Font & Weight | Cỡ chuẩn (`1080p`) | Cỡ Min | Line Height (tỉ lệ) | Tracking (CSS / `em`) | TMP `characterSpacing` (`1/100 em`) | Căn lề & Giới hạn dòng |
+|---|---|---|---|---|---|---|---|
+| **1. Tiêu đề màn / Mục lớn** (`Main Menu`, Header modal, Tên hồ sơ) | `Be Vietnam Pro Bold` (Menu/Modal) hoặc `Lora SemiBold` (Hồ sơ) | `32 px` (`Menu`: `36–40 px`) | `28 px` | `1.20` (`38 px`) | `+0.015 em` (`+1.5%`) | **`+1.5`** | Căn trái trong modal; căn giữa ở Main Menu |
+| **2. Nội dung hội thoại** (`Dialogue Box`, Phone chat) | `Be Vietnam Pro Regular` (`Speaker`: `Bold`) | `22 px` | `20 px` | `1.32` (`29 px`) | `0 em` (`0%`) | **`0`** | Căn trái; tối đa `60–70` ký tự/dòng (`<= 760 px`), tên người nói màu `Accent.LampAmber` |
+| **3. Hồ sơ điều tra** (`Journal`, `Thẻ buổi sửa`, `Thư`, `Kết luận`) | `Lora Regular` (thân bài) + `Be Vietnam Pro SemiBold` (tiêu đề cột/tag) | `20 px` (`Section`: `24 px`) | `18 px` | `1.35` (`27 px`) | `0 em` (`0%`) | **`0`** | Căn trái trên nền `#E8E0CE`; cột `<= 680 px`, dài hơn dùng `ScrollRect` |
+| **4. Vật chứng & Chép chữ** (`Evidence Inspection`, `Transcript`) | `Lora Regular` (mô tả vật) + `Be Vietnam Pro Regular` (chi tiết phi màu) | `20 px` (`Meta`: `16 px`) | `18 px` (`16 px` meta) | `1.35` (`27 px`) | `0 em` (`0%`) | **`0`** | Căn trái; hiện đủ mô tả hình khối, vết xước, đoạn chỉ, đường dệt và bản chép chữ |
+| **5. Subtitle** (`Phụ đề thoại` & `[Chú thích âm thanh]`) | `Be Vietnam Pro Regular` (`Speaker`: `Bold`) | `22 px` | `20 px` | `1.30` (`29 px`) | `0 em` (`0%`) | **`0`** | Hộp `#121518` @ `82%`; tối đa `2` dòng (`<= 960 px`), `Y = +72 px` |
+| **6. HUD & Interaction Prompt** (`Mục tiêu`, `[E] Động từ`) | `Be Vietnam Pro Medium` (Keycap `[E]`: `Bold`) | `20 px` (`Subgoal`: `18 px`) | `18 px` | `1.20` (`24 px`) | `+0.01 em` (`+1.0%`) | **`+1.0`** | Mục tiêu trên–trái (`<= 420 px`); Prompt căn giữa `Y = +112 px`, ẩn khi mở modal/thoại |
+| **7. Button & Menu** (`Primary`, `Secondary`, `Tab`, `Settings`) | `Be Vietnam Pro SemiBold` (`Primary`) / `Medium` (`Secondary`) | `20 px` | `18 px` | `1.15` (`23 px`) | `+0.01 em` (`+1.0%`) | **`+1.0`** | Căn giữa (nhãn ngắn) hoặc trái (ô chọn dài); padding ngang `>= 20 px`, dọc `>= 10 px` |
+
+### 14.1. Quy đổi đơn vị Tracking & Ranh giới `Design Token` vs `Unity Runtime`
+- **Sửa lỗi đơn vị review PR `#121`:** Phiên bản cũ ghi `+0.2 em (+1%)` là sai quy đổi (`0.2 em = 20%`, quá thưa). Giá trị chuẩn hóa là **`+0.015 em` (`+1.5%`)** cho `UPPERCASE` Header/Menu Title và **`+0.01 em` (`+1.0%`)** cho Prompt/Button.
+- **Quy đổi sang TextMeshPro (`TMP_Text.characterSpacing`):** Trong TextMeshPro (`com.unity.ugui 2.6.0`), `1` đơn vị `characterSpacing` bằng **`1/100 em`** (tương ứng `+1%` cỡ chữ). Do đó `+0.015 em = +1.5` TMP units và `+0.01 em = +1.0` TMP unit.
+- **Tương thích với `UnityEngine.UI.Text` hiện tại (Design Token vs Verified Runtime):** Legacy `UnityEngine.UI.Text` (đang được `6` script C# sử dụng) **không** có thuộc tính letter-spacing/tracking theo ký tự. Thông số tracking ở bảng trên là **Design Token áp dụng khi N1 chuyển component sang `TMP_Text`** (`#13`/`#15`/`#19`–`#31`); trên `UI.Text` hiện hành giữ tracking mặc định (`0`), không giả lập hoặc đếm là đã verify ở runtime (`Unity Runtime: NOT RUN`).
 
 ---
 
-## 15. Kiểm tra đầy đủ bộ ký tự tiếng Việt & Hình minh họa Specimen
+## 15. Kiểm tra đầy đủ bộ ký tự tiếng Việt, NFC/NFD & Hình minh họa Specimen
 
-### 15.1. Kết quả kiểm tra bảng `cmap` trực tiếp từ file `.ttf` (03/12/2026)
+### 15.1. Kết quả kiểm tra tự động trực tiếp từ file `.ttf` (04/12/2026)
 
-Kiểm tra tự động qua bảng `cmap` của các file gốc tải từ kho Google Fonts (`ofl/`) trên 4 nhóm ký tự:
-- **67 nguyên âm có dấu + `đ` chữ thường:** `à á ả ã ạ ă ằ ắ ẳ ẵ ặ â ầ ấ ẩ ẫ ậ đ è é ẻ ẽ ẹ ê ề ế ể ễ ệ ì í ỉ ĩ ị ò ó ỏ õ ọ ô ồ ố ổ ỗ ộ ơ ờ ớ ở ỡ ợ ù ú ủ ũ ụ ư ừ ứ ử ữ ự ỳ ý ỷ ỹ ỵ`
-- **67 nguyên âm có dấu + `Đ` chữ hoa:** `À Á Ả Ã Á ... Ỳ Ý Ỷ Ỹ Ỵ`
-- **62 chữ cái Latin & chữ số:** `a–z`, `A–Z`, `0–9` (bao gồm cụm tiếng Anh `STAND BY` trong GDD v3.7)
-- **37 dấu câu & ký hiệu đặc biệt:** `. , ; : ! ? - – — … ( ) [ ] { } " ' “ ” ‘ ’ / \ + * = _ % @ # & • · ▸ ✓`
+Kiểm tra tái lập bằng script Python đọc trực tiếp bảng SFNT (`name`, `cmap` format 4/12, `GDEF`, `GSUB`, `GPOS`) trên 9 file `.ttf` tải từ kho `google/fonts/main/ofl/`:
+- **NFC dựng sẵn (`134` ký tự):** `67` chữ thường (`à..ỵ`) + `67` chữ hoa (`À..Ỵ`).
+- **NFD tổ hợp (`14` nguyên âm/chữ gốc + `8` dấu tổ hợp Unicode):** `a,e,i,o,u,y,d` (thường/hoa) + `U+0300` (huyền), `U+0301` (sắc), `U+0303` (ngã), `U+0309` (hỏi), `U+0323` (nặng), `U+0302` (mũ), `U+0306` (trăng), `U+031B` (móc).
+- **ASCII + Ký hiệu đặc biệt (`99` ký tự):** `a–z`, `A–Z`, `0–9`, dấu câu & ký hiệu UI (`. , ; : ! ? - – — … ( ) [ ] { } " ' “ ” ‘ ’ / \ + * = _ % @ # & • · ▸ ✓`).
 
-| File font đã kiểm tra | Tổng glyph (`cmap`) | Tiếng Việt (`134`) | Chữ số + Đặc biệt (`99`) | Ký tự thiếu phát hiện & Cách xử lý |
-|---|---|---|---|---|
-| `BeVietnamPro-Regular.ttf` | `459` | **`134 / 134`** | `97 / 99` | Thiếu `▸` (`U+25B8`), `✓` (`U+2713`). Dùng `>` / `[+]` (đã xác minh có glyph) hoặc sprite icon `#6` |
-| `BeVietnamPro-SemiBold.ttf` | `459` | **`134 / 134`** | `97 / 99` | Như trên |
-| `BeVietnamPro-Bold.ttf` | `459` | **`134 / 134`** | `97 / 99` | Như trên |
-| `Lora[wght].ttf` | `778` | **`134 / 134`** | `97 / 99` | Thiếu `▸` (`U+25B8`), `✓` (`U+2713`). Không dùng 2 ký hiệu này trong văn bản hồ sơ Serif |
-| `NotoSans[wdth,wght].ttf` | `3.094` | **`134 / 134`** | `97 / 99` | Thiếu `▸`, `✓` |
-| `NotoSerif[wdth,wght].ttf` | `2.965` | **`134 / 134`** | `97 / 99` | Thiếu `▸`, `✓` |
-| `Inter[opsz,wght].ttf` | `2.849` | **`134 / 134`** | `98 / 99` | Có `✓` (`U+2713`), thiếu `▸` (`U+25B8`) |
+| File `.ttf` đã kiểm tra | Loại & Version (`nameID 5`) | `SHA-256` (16 ký tự đầu + đuôi) | `cmap` | NFC (`134`) | NFD dấu (`8`) | GDEF / GSUB / GPOS | Ký tự thiếu & Cách xử lý |
+|---|---|---|---|---|---|---|---|
+| `BeVietnamPro-Regular.ttf` | Static · `v1.002; ttfautohint (v1.8.3)` | `cd1ef6e9d7db28ad...342b4fe4c3` | `459` | **`134/134`** | **`8/8`** | `GDEF` + `ccmp` + `mark/mkmk/kern` | Thiếu `▸` (`U+25B8`), `✓` (`U+2713`) → dùng `>` / `[+]` hoặc sprite `#6` |
+| `BeVietnamPro-Medium.ttf` | Static · `v1.002; ttfautohint (v1.8.3)` | `b60832bfa0fcd015...36e845268` | `459` | **`134/134`** | **`8/8`** | `GDEF` + `ccmp` + `mark/mkmk/kern` | Như trên |
+| `BeVietnamPro-SemiBold.ttf` | Static · `v1.002; ttfautohint (v1.8.3)` | `bd8e27eb02720b9d...88d3bb71` | `459` | **`134/134`** | **`8/8`** | `GDEF` + `ccmp` + `mark/mkmk/kern` | Như trên |
+| `BeVietnamPro-Bold.ttf` | Static · `v1.002; ttfautohint (v1.8.3)` | `7f738fe5c43c8872...c32c16847` | `459` | **`134/134`** | **`8/8`** | `GDEF` + `ccmp` + `mark/mkmk/kern` | Như trên |
+| `BeVietnamPro-Italic.ttf` | Static · `v1.002; ttfautohint (v1.8.3)` | `a33ebb3f68e0e260...70bce535f` | `459` | **`134/134`** | **`8/8`** | `GDEF` + `ccmp` + `mark/mkmk/kern` | Như trên |
+| `Lora[wght].ttf` | Variable (`fvar`) · `Version 3.008` | `822a6621ccbe8d97...aac6475a7` | `778` | **`134/134`** | **`8/8`** | `GDEF` + `ccmp` + `mark/mkmk/kern` | Thiếu `▸`, `✓`; khi đưa vào Unity chọn gói `static/` |
+| `NotoSans[wdth,wght].ttf` | Variable (`fvar`) · `Version 2.015` | `bfb7bb691513f12e...06fe86b3d` | `3.094` | **`134/134`** | **`8/8`** | `GDEF` + `ccmp` + `mark/mkmk/kern` | Thiếu `▸`, `✓`; vai trò Fallback Unicode, chọn `NotoSans-Regular.ttf` static |
+| `NotoSerif[wdth,wght].ttf` | Variable (`fvar`) · `Version 2.015` | `4d8e676142465686...33f782713` | `2.965` | **`134/134`** | **`8/8`** | `GDEF` + `ccmp` + `mark/mkmk/kern` | Thiếu `▸`, `✓` |
+| `Inter[opsz,wght].ttf` | Variable (`fvar`) · `Version 4.001` | `29160a80ff49ddca...dc559031` | `2.849` | **`134/134`** | **`8/8`** | `GDEF` + `ccmp` + `mark/mkmk/kern` | Có `✓` (`U+2713`), thiếu `▸` (`U+25B8`) |
 
-### 15.2. Bảng minh họa trực quan trong ngữ cảnh game
+### 15.2. Chuẩn hóa NFC vs NFD & Ranh giới kiểm chứng tĩnh vs Unity Runtime
+- **Quy tắc dữ liệu game:** Tuy cả 9 file `.ttf` đều có đủ `8/8` dấu tổ hợp NFD (`cmap`) và bảng OpenType `GSUB/GPOS (ccmp, mark, mkmk)`, khi bake **Static SDF Atlas** trong TextMeshPro hoặc fallback về `UnityEngine.UI.Text`, chuỗi NFD tách dấu có thể lệch vị trí nếu chưa bật HarfBuzz shaping. Vì vậy, toàn bộ text trong dữ liệu JSON/C# của CON RỐI **bắt buộc chuẩn hóa NFC (`NormalizationForm.FormC`)** trước khi build atlas/runtime.
+- **Tách biệt phạm vi bằng chứng:**
+  - **`PASS` (Static Font Audit & Raster Specimen):** Đọc bảng SFNT trực tiếp từ `.ttf`, kiểm `OFL.txt` và render mẫu qua Pillow `ImageFont` ngoài Unity.
+  - **`NOT RUN` (Unity Runtime & Shaping):** Tạo `TMP_FontAsset`, render SDF, kerning/NFD shaping trong Unity `6000.6.2f1` Play Mode và kiểm đọc ở `720p/1080p/1440p`.
+
+### 15.3. Bảng minh họa trực quan trong ngữ cảnh game (`TypographySpecimen.png`)
 
 ![Typography Specimen & Vietnamese Font Audit](TypographySpecimen.png)
 
-*(Hình [TypographySpecimen.png](TypographySpecimen.png) được render trực tiếp bằng các file `.ttf` thật của `Be Vietnam Pro`, `Lora`, `Noto Sans`, `Noto Serif`, `Inter` trên bảng màu `#4`, minh họa đủ 4 ngữ cảnh: Thẻ hồ sơ giấy, Explore HUD + Prompt, Dialogue/Subtitle, và Buttons + Feedback states).*
+- **Thông số tạo ảnh:** Render bằng `Pillow ImageDraw/ImageFont` từ các file `.ttf` thật trên bảng màu `#4`; độ phân giải canvas **`1600 x 1260 px`** (ghi chú tỉ lệ target game **`1920 x 1080 px`**); **không** phải ảnh chụp từ Unity Play Mode.
+- **Ngữ cảnh bao phủ & đồng bộ canon/review:**
+  - Tiêu đề, Menu (`TIẾP TỤC`, `HỒ SƠ [P]`, `CÀI ĐẶT`, `VỀ MENU CHÍNH`), Explore HUD, Interaction Prompt (`[E] Kiểm tra dấu trên sàn`), Dialogue/Subtitle (nội dung Sổ Henri & Kho Sáu từ canon), Hồ sơ điều tra (`Thẻ buổi sửa R-12`), Mô tả vật chứng (`Mảnh mép vải có đường may bị xé`: *đối chiếu hình mép rách, đoạn chỉ và họa tiết dệt* theo canon `#39`), Ghi chú dài nhiều dấu, và Buttons (`[ Đóng ]`, `> Đối chiếu`, `Chốt hồ sơ [Khóa]`, bỏ hoàn toàn phím cứng `R`/`Enter` theo `#4`/`#7`).
+  - Chuỗi Fallback ghi trên ảnh thống nhất 100% với Mục 16: `UI: BeVietnamPro -> NotoSans | Dossier: Lora -> BeVietnamPro -> NotoSans`.
 
 ---
 
-## 16. Đặc tả triển khai TextMeshPro, Font Atlas, Fallback & Scaling trong Unity
+## 16. Ma trận Fallback, Unity TMP Readiness & Mục 3/13 Handoff
 
-> **Lưu ý quy trình:** Trong `#5` **chưa** nhập file `.ttf` vào `Assets/` vì cần chốt thư mục UI riêng với `#3` và ghi vào `AssetLicenseManifest.md`. Khi triển khai ở `#19`–`#31`, thực hiện thủ công qua Unity Editor (`Window → TextMeshPro → Font Asset Creator`):
+### 16.1. Ma trận Fallback thống nhất (tuyệt đối không phụ thuộc OS fallback)
 
-1. **Cấu hình Font Asset (`TMP_FontAsset`) cho từng weight tĩnh:**
-   - **Nguồn nhập:** Chỉ dùng các file **static `.ttf`** (`BeVietnamPro-Regular/Medium/SemiBold/Bold/Italic.ttf`, `Lora-Regular/SemiBold/Bold/Italic.ttf`, `NotoSans-Regular.ttf`). Kèm `OFL.txt` trong thư mục font theo đúng điều kiện phân phối `SIL OFL 1.1`.
-   - **Atlas Resolution:** `1024 x 1024` (đủ chứa gọn bộ Việt–Anh ~`240` ký tự ở độ nét cao mà nhẹ VRAM).
-   - **Sampling Point Size:** `64` (`Custom Size`), **Padding:** `6 px` (tỉ lệ ~`1:10` giúp render mượt viền outline `1–2 px` của subtitle/keycap và không bị lem chữ ở `18–32 px`).
-   - **Packing Method:** `Optimum` | **Render Mode:** `SDFAA` | **Atlas Population Mode:** `Static` cho bản build (hoặc `Dynamic` trong giai đoạn dev rồi `Clear & Bake Static` trước nghiệm thu để không sót glyph).
-   - **Custom Character Range (Hex) khuyến nghị khi Bake Static:**
-     - `20-7E, A0-FF, 102-113, 128-129, 168-169, 1A0-1A1, 1AF-1B0, 1EA0-1EF9, 2013-2014, 2018-201D, 2022, 2026` *(bao phủ toàn bộ ASCII, Latin-1, tiếng Việt dựng sẵn `134` ký tự, dấu gạch ngang `–/—`, ngoặc kép cong `“”/‘’`, bullet `•`, ellipsis `…`)*.
-2. **Chuỗi Fallback (`Fallback Font Assets`):**
-   - Trong `TMP Settings` (`General Fallback Font Assets`) và từng `TMP_FontAsset` chính:
-     - `BeVietnamPro-* SDF` → fallback `NotoSans-Regular SDF`.
-     - `Lora-* SDF` → fallback `BeVietnamPro-Regular SDF` → `NotoSans-Regular SDF`.
-   - Với ký hiệu điều hướng/trạng thái (`>` / `[+]` / `[!]` / `[?]`), dùng ký tự ASCII có sẵn trong `Be Vietnam Pro` hoặc Image Sprite từ `#6`, **không** chèn `U+25B8` / `U+2713` vào TMP text nếu chưa có fallback symbol font.
-3. **Line-Height, Extra Padding & Scaling:**
-   - Giữ `CanvasScaler` chuẩn `1920 x 1080`, `Scale With Screen Size`, `Match = 0.5`.
-   - Trên component `TMP_Text`: `Text Wrapping = Normal`, `Overflow = Overflow` (hoặc `Page`/`ScrollRect` cho văn bản dài), `Extra Padding = On` (tránh cắt phần dấu mũ chữ hoa như `Ấ`, `Ệ`, `Ở` ở dòng đầu), `Line Spacing` tính theo bảng Mục 14 (`line-height 1.15–1.35`).
-   - Tùy chọn phóng to cỡ chữ cho người chơi (planned `#111`): dùng multiplier nhân hệ số `1.0x / 1.15x / 1.25x` trên biến scale UI theo layout group tự giãn, **không** vượt khung safe area.
-4. **Ràng buộc tương thích code hiện tại (`UnityEngine.UI.Text`):**
-   - Các script đang chạy (`PuppetComparison.cs`, `PhysicalEvidenceComparison.cs`, `MechanismBoardUI.cs`, `HypothesisBoardUI.cs`, `ConclusionPanelUI.cs`) hiện giữ reference `UnityEngine.UI.Text`.
-   - Khi chưa có PR migration từ N1 (`#13`/`#15`) đổi sang `TMP_Text`, có thể gán trực tiếp `.ttf` (`BeVietnamPro-Regular.ttf`, `Lora-Regular.ttf`) vào `UnityEngine.UI.Text.Font` với cùng thông số cỡ chữ & `Line Spacing` ở Mục 14; **không** tự ý đổi field code trong `#5`.
+| Ngữ cảnh / Font chính | Fallback Tier 1 | Fallback Tier 2 | Xử lý ký hiệu đặc biệt thiếu (`▸ U+25B8`, `✓ U+2713`) |
+|---|---|---|---|
+| **UI (`BeVietnamPro-* SDF`)** | `NotoSans-Regular SDF` | *Không dùng OS fallback ẩn* | Dùng ASCII `>` / `[+]` (đã verify trong `cmap`) hoặc Image Sprite UI từ `#6` |
+| **Dossier (`Lora-* SDF`)** | `BeVietnamPro-Regular SDF` | `NotoSans-Regular SDF` | Không chèn `U+25B8` / `U+2713` vào text giấy; dùng `•` (`U+2022`), `[+]`, `[!]` |
+
+### 16.2. Unity TextMeshPro Readiness Matrix (chuẩn bị cho `#3` / `#13` / `#19`–`#31`)
+
+| Thành phần / Hạng mục | Quy chuẩn áp dụng từ `#5` | Thực trạng hiện hành (`D:\ConRoi` @ `294f59d`) | Trạng thái |
+|---|---|---|---|
+| **Package TMP** | `TextMeshPro` tích hợp sẵn trong `com.unity.ugui` | `Packages/manifest.json` đã có `"com.unity.ugui": "2.6.0"` (Unity `6000.6.2f1`) | **READY (Package)** |
+| **Thư mục chứa Font & `.ttf`** | Dự kiến `Assets/_Game/UI/Fonts/` (kèm `OFL.txt`, khóa lock qua Project Window + đăng ký `AssetLicenseManifest.md`) | `Assets/_Game/UI/Prefabs` đã tạo qua `#3`; chưa có thư mục `Fonts/` và `0` `.ttf` trong `Assets/` | **NOT RUN (Chờ `#3`/`#13`)** |
+| **Cấu hình `TMP_FontAsset`** | `1024 x 1024`, Sampling `64 pt`, Padding `6 px`, `Optimum`, `SDFAA`, **`Atlas Population Mode = Static`** khi build (`Dynamic` khi dev rồi `Clear & Bake Static`) | Chưa tạo `.asset` bằng *Font Asset Creator* | **NOT RUN (Ngoài scope doc `#5`)** |
+| **Custom Character Range (Hex)** | `20-7E, A0-FF, 102-113, 128-129, 168-169, 1A0-1A1, 1AF-1B0, 1EA0-1EF9, 2013-2014, 2018-201D, 2022, 2026` *(bao phủ ASCII + Latin-1 + `134` NFC Việt + gạch/ngoặc/bullet/ellipsis)* | Áp dụng khi bake Static Atlas cho `BeVietnamPro-*`, `Lora-*`, `NotoSans-Regular` | **PLANNED (`#19`–`#31`)** |
+| **Component & `CanvasScaler`** | `CanvasScaler` `1920 x 1080` (`Scale With Screen Size`, `Match = 0.5`); `TMP_Text` bật `Extra Padding = On`, `Wrapping = Normal`, hỗ trợ scale `1.0x / 1.15x / 1.25x` (`#50`/`#111`) | `6` script đang khai báo `UnityEngine.UI.Text`; chưa migrate `TMP_Text` | **PLANNED (Chờ N1 `#13`/`#15`)** |
 
 ---
 
-## 17. Giới hạn `NOT RUN` & Bàn giao `#5` (`P2-004`)
+## 17. Bảng đối chiếu Review PR `#121`, Tác động chéo & Bàn giao `#5` (`P2-004`)
 
-- **Phạm vi file trong `#5`:** `Docs/ArtDirection/UIUXGuide.md` (bổ sung Phần III Mục 13–17, giữ nguyên `#4` Mục 1–6 và `#7` Mục 7–12) và ảnh minh họa `Docs/ArtDirection/TypographySpecimen.png`. Không chỉnh sửa `Assets/`, `.meta`, script C#, `Investigation.unity` hay GDD v3.7.
-- **Kiểm thử đã chạy (`PASS`):** Đối chiếu nguồn & license `SIL OFL 1.1` từ kho chính thức Google Fonts, kiểm `cmap` codepoints tự động bằng Python cho 5 họ font (`134/134` ký tự Việt đạt, phát hiện `U+25B8`/`U+2713` thiếu), render và kiểm tra thị giác ảnh [TypographySpecimen.png](TypographySpecimen.png).
-- **Kiểm thử Unity (`NOT RUN`):** Chưa nhập file `.ttf` vào `Assets/`, chưa tạo `TMP_FontAsset` trong Unity Editor `6000.6.2f1`, chưa chạy Play Mode kiểm hiển thị ở `720p/1080p/1440p` và chưa đo contrast trên màn render thật (chờ chốt folder UI `#3` và ghi nhận license vào `AssetLicenseManifest.md`).
-- **Bàn giao cho N1 (`Trug-Kin`) & các Issue kế tiếp:**
-  - Tiếp nhận `#6` (`Icon button panel states` — vẽ icon sprite thay thế `U+25B8`/`U+2713`) và `#19`–`#31`.
-  - Khi N1 mở `#3`/`#13`: chốt thư mục đặt static `.ttf` + `OFL.txt` + `TMP_FontAsset` trong `Assets/`, và xác nhận lộ trình giữ `UnityEngine.UI.Text` hay migrate sang `TMP_Text`.
+### 17.1. Checklist xử lý toàn bộ Review Findings (`PR #121`)
+
+| Hạng mục Review của `@Trug-Kin` | Vị trí sửa | Trạng thái xử lý |
+|---|---|---|
+| Lỗi đơn vị tracking (`+0.2 em` mâu thuẫn `+1%`) & thiếu ranh giới `UI.Text` vs `TMP_Text` | Mục 14 & 14.1, [TypographySpecimen.png](TypographySpecimen.png) | **FIXED:** Đổi thành `+0.015 em (+1.5%) = +1.5 TMP characterSpacing (1/100 em)`; ghi rõ `UI.Text` không có letterSpacing |
+| Mâu thuẫn Fallback giữa `UIUXGuide.md` và `TypographySpecimen.png` (`Symbols`, OS fallback) | Mục 16.1 & Footer ảnh Specimen | **FIXED:** Thống nhất `UI: BeVietnamPro -> NotoSans` & `Dossier: Lora -> BeVietnamPro -> NotoSans`; bỏ `"Symbols"`, cấm OS fallback |
+| Chữ mẫu/phím/nội dung cũ trong Specimen (`Đóng (R)`, `Đối chiếu (Enter)`, lời Hà & mô tả vải chưa khớp canon) | [TypographySpecimen.png](TypographySpecimen.png) & Mục 15.3 | **FIXED:** Cập nhật `[ Đóng ]`, `> Đối chiếu`, canon Sổ Henri/Kho Sáu và *mảnh mép vải có đường may bị xé* |
+| Thiếu Font Version, SHA-256, kiểm NFD combining marks và tách biệt static vs Unity runtime | Mục 13, 15.1, 15.2 | **FIXED:** Đầy đủ `nameID 5` Version, SHA-256, `OFL.txt`, NFC `134/134`, NFD `8/8` + `GSUB/GPOS`, tách `PASS` tĩnh vs `NOT RUN` Unity |
+| Thiếu bảng Unity TMP Readiness & đồng bộ `main` (`#4` PR `#119` đã merge, giữ gate sau `#7`) | Kiểm tra hiện trạng, Mục 16.2, Mục 17.2 | **FIXED:** Merge `origin/main` (`294f59d`), giữ branch chỉ sửa file của `#5`, chờ `#7` (`PR #141`) merge trước |
+
+### 17.2. Tác động chéo sang các Issue liên quan (`#4`, `#7`, `#6`, `#19–#31`, `#50`)
+- **`#4` (`PR #119` — Merged):** Bảo toàn 100% Mục 1–6 từ `main`; dùng đúng bảng màu `#1E2328`, `#E8E0CE`, `#C88D3E` và bỏ phím `R`/`Enter` cứng trên mẫu Typography.
+- **`#7` (`PR #141` — Open):** Bảo toàn Mục 7–12 trên nhánh; mọi prompt/button mẫu trong `#5` bám quy tắc `Esc`/`[ Đóng ]`/`> Đối chiếu` và làm đầu vào chữ cho wireframe `#7`. **Cổng merge:** `#121` (`#5`) chờ `#141` (`#7`) được duyệt/merge vào `main` trước.
+- **`#6` (`PR #122` — Icon & Button Panel States):** Cung cấp icon sprite UI thay thế hai glyph thiếu `U+25B8` / `U+2713` và đồng bộ nhãn nút ASCII `>` / `[+]` / `[!]`.
+- **`#19–#31` (Triển khai UI Unity) & `#50` (Text scaling / Accessibility):** Dùng chính bảng cỡ chữ Mục 14, ma trận Fallback Mục 16.1, cấu hình `TMP_FontAsset` Mục 16.2 và chuẩn hóa chuỗi NFC khi author từng panel trên `Assets/_Game/UI/Prefabs`.
+
+### 17.3. Giới hạn kiểm thử & Cổng bàn giao
+- **Phạm vi file do `#5` chỉnh sửa:** Chỉ `Docs/ArtDirection/UIUXGuide.md` (Phần III Mục 13–17) và `Docs/ArtDirection/TypographySpecimen.png`. Không tạo PR mới, không rewrite lịch sử Git, không đụng `Assets/`, script C#, scene hay `Docs/UserGuide/Controls.md`.
+- **Kiểm thử đã chạy (`PASS`):**
+  1. Xác minh `SIL OFL 1.1` (`OFL.txt`) và `SHA-256` cho 9 file `.ttf` từ kho chính thức `google/fonts/main/ofl`.
+  2. Chạy audit Python đọc SFNT (`name`, `cmap`, `GDEF`, `GSUB`, `GPOS`) kiểm `134/134` NFC và `8/8` NFD combining marks + danh sách ký tự đặc biệt.
+  3. Render và kiểm tra thị giác [TypographySpecimen.png](TypographySpecimen.png) (`1600 x 1260`, Pillow `ImageFont` ngoài Unity).
+- **Kiểm thử chưa chạy (`NOT RUN`):** Chưa nhập `.ttf` vào `Assets/`, chưa bake `TMP_FontAsset` trong Unity `6000.6.2f1`, chưa kiểm Play Mode ở `720p/1080p/1440p` và chưa đo contrast render thật trên khung hình Unity.
+- **Trạng thái Issue `#5`:** Giữ **OPEN (`Related to #5`)** cho đến khi `#7` (`PR #141`) merge xong, `#121` vào `main`, và `TMP_FontAsset` được xác nhận runtime ở phase dựng UI Unity.
