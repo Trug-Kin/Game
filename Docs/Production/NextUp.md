@@ -8,7 +8,7 @@ Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; depend
 
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| TẠM DỪNG LƯỢT REVIEW / IN PROGRESS, Draft | P1-006 / [#15](https://github.com/Trug-Kin/Game/issues/15) | Nhận #2/#13/#18. Lát observation sync đã tách khỏi Editor trên [Draft PR133](https://github.com/Trug-Kin/Game/pull/133), source5e71846; không có source15 trên main | Tiếp tục data/composition/view/lookup và reference Inspector thủ công. 14/API/UI/native PASS cho lát sync; Build0errors, Player thật FAIL missing/layout vì classes Editor-only. Giữ Draft/OPEN đến kiểm tích hợp và Player đạt; không dùng YAML để xóa triệu chứng |
+| FIRST / IN PROGRESS, PARTIAL; kiểm native BLOCKED, Draft | P1-006 / [#15](https://github.com/Trug-Kin/Game/issues/15) | Resume f3eb2da: ổ C đã đủ (>5GiB); không chờ PR thành viên. Cần foreground ổn định và xử lý exception Inspector khi chuyển Play | UI16=16; T9/B4/RAM=30/15/4; sync14/model8 mới PASS. Ba startup/restart Player mới thoát0, không thấy missing/layout; không chứng minh crash cũ đã sửa. Còn T5 positive→claims/UI, T9.return/T10/finalized/full native; xem checkpoint mới Handoff. Giữ Draft/OPEN, #16 chưa làm |
 | WAITING setup / PARTIAL | P1-004 / [#14](https://github.com/Trug-Kin/Game/issues/14) | Chỉ còn xác nhận SmartMerge trên máy thành viên; không chặn gameplay | Không cấu hình Git lại;34/35 được nhận artifact workflow đã có khi đến phạm vi kiểm |
 
 ## MeDoon33 — Người 2
@@ -52,7 +52,7 @@ N2 nhận folder UI prefab thật `Assets/_Game/UI/Prefabs` (README/meta); đăn
 
 N3 đọc VisualDirection/EnvironmentGuide/ArtBible/AssetRequirements đã có và NamingConvention; không làm lại guide đã nghiệm thu. Blender Python/procedural/Geometry Nodes/AI được phép; vào Unity phải author scene/prefab/component/reference/collider bằng Editor. Không tự dời vật chứng, đổi ID hoặc sửa Investigation.
 
-#13/#18 đã đóng, không làm lại. Lượt này chỉ review/merge/pull; #15 tạm dừng theo yêu cầu, không sửa thêm runtime. WIP #15 được giữ nguyên byte tại `d79ef5c` trên Draft133; còn thiếu nghiệm thu đầy đủ Editor/regression/Windows Build/Windows Player mới. Không suy Player PASS từ smoke/Actions. Kết thúc lượt này, nhiệm vụ sản xuất tiếp của N1 vẫn là #15 khi tiếp tục được cho phép; chưa sang #16. #113 đã merge trước lượt này tại `f339985` (03/12/2026 13:17 UTC), không còn là Draft; không có thao tác merge #113 trong lượt review.
+#13/#18 đã đóng, không làm lại. Lượt review đã kết thúc; N1 đã được duyệt tiếp tục #15. Ổ C đã đủ dung lượng trong lượt resume; kiểm native hiện BLOCKED vì Player mất foreground, gate Editor còn exception Inspector; xem checkpoint mới nhất trong Handoff. WIP #15 được giữ nguyên byte tại `d79ef5c` trên Draft133; còn thiếu nghiệm thu đầy đủ Editor/regression/Windows Build/Windows Player mới. Không suy Player PASS từ smoke/Actions. N1 tiếp tục phần kiểm native #15 còn thiếu khi có desktop dành riêng và xử lý exception Inspector; chưa sang #16. #113 đã merge trước lượt này tại `f339985` (03/12/2026 13:17 UTC), không còn là Draft; không có thao tác merge #113 trong lượt review.
 
 Đợt2: #119/#121/#122/#126 không có commit mới, giữ Request changes, không review trùng. Không PR thành viên merge/Issue mới đóng. Branch BEHIND cần đồng bộ main sau sửa, không đồng nghĩa conflict.
 

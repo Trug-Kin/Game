@@ -22,10 +22,40 @@ namespace ConRoi.Investigation
         static readonly HashSet<string> stopped=new HashSet<string>();
         static readonly HashSet<string> ackAttempted=new HashSet<string>();
         static InvestigationDiagnostics(){EditorApplication.update+=Poll;}
+        static JObject CheckSynchronizationCore()
+        {
+            if(Application.isPlaying)throw new InvalidOperationException("Isolated runtime sync checks require Edit Mode.");
+            var binding=UnityEngine.Object.FindObjectsByType<InvestigationSessionBinding>(FindObjectsInactive.Include)
+                .Single(b=>b.gameObject.scene.IsValid() && b.Configuration && b.Configuration.Data);
+            // Constructor copies the catalog. This local runtime/session is never bound to the scene.
+            var runtime=new ConRoi.Investigation.V36.R107.FullInvestigationRuntime(binding.Configuration.Data.Catalog);
+            var session=new InvestigationSession();var checks=new JArray();
+            Action<string,bool> check=(id,ok)=>{checks.Add(new JObject{["id"]=id,["pass"]=ok});if(!ok)throw new InvalidOperationException(id);};
+            check("fresh_no_grant",ObservationSynchronization.SynchronizeSelected(runtime,session)==0);
+            check("travel_uses_existing_rule",runtime.TryTravel("workshop").Success);
+            check("uncollected_cannot_record",!runtime.TryRecordObservation("r03",0).Success);
+            check("collect_only_no_grant",runtime.TryCollect("r03").Success && ObservationSynchronization.SynchronizeSelected(runtime,session)==0);
+            check("inspect_only_no_grant",runtime.TryInspect("r03").Success && ObservationSynchronization.SynchronizeSelected(runtime,session)==0);
+            check("invalid_option_no_grant",!runtime.TryRecordObservation("r03",-1).Success && ObservationSynchronization.SynchronizeSelected(runtime,session)==0);
+            check("explicit_option_adds_once",runtime.TryRecordObservation("r03",0).Success && ObservationSynchronization.SynchronizeSelected(runtime,session)==1);
+            var record=session.dossier.observations.Single();
+            check("identity_source_kind_text",record.id=="r03.obs.0" && record.source=="r03" && record.kind=="observation" && record.text==runtime.GetObservationOptions("r03")[0]);
+            check("repeat_deduplicates",runtime.TryRecordObservation("r03",0).Success && ObservationSynchronization.SynchronizeSelected(runtime,session)==0 && session.dossier.observations.Count==1);
+            record.source="existing-provenance";
+            check("existing_not_overwritten",ObservationSynchronization.SynchronizeSelected(runtime,session)==0 && record.source=="existing-provenance");
+            runtime.Cancel();runtime.TryCollect("phone");runtime.TryInspect("phone");runtime.TryRecordObservation("phone",0);
+            check("phone_excluded",ObservationSynchronization.SynchronizeSelected(runtime,session)==0 && session.dossier.observations.Count==1);
+            runtime.Cancel();check("clip_retired",!runtime.TryCollect("clip").Success && ObservationSynchronization.SynchronizeSelected(runtime,session)==0);
+            runtime.TryInspect("r03");string signature=session.dossier.ClaimSignature();session.dossier.finalized=true;
+            check("new_legacy_option_after_freeze",runtime.TryRecordObservation("r03",1).Success);
+            check("finalized_freezes_canonical",ObservationSynchronization.SynchronizeSelected(runtime,session)==0 && signature==session.dossier.ClaimSignature());
+            return new JObject { ["status"]="PASS",["checks"]=checks,
+                ["scope"]="Isolated runtime-library synchronization, no live session/source grants or content acceptance" };
+        }
         static InvestigationSessionBinding DataBinding()
         {
             if(!Application.isPlaying)throw new InvalidOperationException("Data contract reads require a live session.");
-            return UnityEngine.Object.FindObjectsByType<InvestigationSessionBinding>(FindObjectsInactive.Exclude,FindObjectsSortMode.None)
+            return UnityEngine.Object.FindObjectsByType<InvestigationSessionBinding>(FindObjectsInactive.Exclude)
                 .Single(b=>b.IsBound);
         }
         static JObject CaptureDataContract()
@@ -59,7 +89,7 @@ namespace ConRoi.Investigation
         static JObject CheckModelContract()
         {
             if(Application.isPlaying) throw new InvalidOperationException("Isolated model checks run in Edit Mode only.");
-            var binding=UnityEngine.Object.FindObjectsByType<InvestigationSessionBinding>(FindObjectsInactive.Include,FindObjectsSortMode.None)
+            var binding=UnityEngine.Object.FindObjectsByType<InvestigationSessionBinding>(FindObjectsInactive.Include)
                 .Single(b=>b.gameObject.scene.IsValid() && b.Parameters);
             var results=new JArray();
             foreach(var scenario in MechanismScenarioCatalog.Load().scenarios)
@@ -112,7 +142,7 @@ namespace ConRoi.Investigation
         {
             if(!Application.isPlaying) throw new InvalidOperationException("Start passive contract observation only after entering Play Mode.");
             if(watchedHost) throw new InvalidOperationException("A contract observer is already attached; preserve its record.");
-            watchedHost=UnityEngine.Object.FindObjectsByType<ConRoi.Core.GameplaySessionHost>(FindObjectsInactive.Exclude,FindObjectsSortMode.None)
+            watchedHost=UnityEngine.Object.FindObjectsByType<ConRoi.Core.GameplaySessionHost>(FindObjectsInactive.Exclude)
                 .Single(h=>h.IsInitialized);
             watchedHost.LocationChanged.AddListener(SawLocation);
             watchedHost.PauseChanged.AddListener(SawPause);
@@ -123,7 +153,7 @@ namespace ConRoi.Investigation
         static JObject CaptureContracts()
         {
             var hosts=new JArray();
-            foreach(var h in UnityEngine.Object.FindObjectsByType<ConRoi.Core.GameplaySessionHost>(FindObjectsInactive.Include,FindObjectsSortMode.None)
+            foreach(var h in UnityEngine.Object.FindObjectsByType<ConRoi.Core.GameplaySessionHost>(FindObjectsInactive.Include)
                 .Where(h=>h.gameObject.scene.IsValid()))
                 hosts.Add(new JObject { ["path"]=ObjectPath(h.transform), ["configured"]=h.IsConfigured,
                     ["initialized"]=h.IsInitialized, ["location"]=h.LocationId, ["modal"]=h.ActiveModal.ToString(),
@@ -132,7 +162,7 @@ namespace ConRoi.Investigation
                     ["pauseListeners"]=h.PauseChanged.GetPersistentEventCount(),
                     ["modalListeners"]=h.ModalChanged.GetPersistentEventCount() });
             var targets=new JArray();
-            foreach(var target in UnityEngine.Object.FindObjectsByType<ConRoi.Interaction.InteractionTarget>(FindObjectsInactive.Include,FindObjectsSortMode.None)
+            foreach(var target in UnityEngine.Object.FindObjectsByType<ConRoi.Interaction.InteractionTarget>(FindObjectsInactive.Include)
                 .Where(t=>t.gameObject.scene.IsValid() && (t.InspectionAnchor || t.InteractionPoint)))
             {
                 Pose pose;bool hasPose=target.TryGetInspectionPose(out pose);
@@ -198,11 +228,12 @@ namespace ConRoi.Investigation
                     bool historical=File.Exists(LegacyRoot+nonce+".json")||
                         SessionState.GetString("Prototype37.Followup.Nonce","")==nonce;
                     if((string)c["nonce"]!=nonce||historical||
-                        !new[]{"inventory","console","ui-check","ui-snapshot","world-snapshot","authoring-snapshot","baseline-audit","contract-watch","contract-snapshot","contract-model-check","contract-data-snapshot","contract-data-reader-check"}.Contains(phase))
+                        !new[]{"inventory","console","ui-check","ui-snapshot","world-snapshot","authoring-snapshot","baseline-audit","contract-watch","contract-snapshot","contract-model-check","contract-data-snapshot","contract-data-reader-check","contract-sync-check"}.Contains(phase))
                     { Finish(nonce,"REJECTED","Invalid/mismatched/historical nonce or unsupported phase; no checks executed."); continue; }
                     var before=InvestigationValidationChecks.ConsoleSnapshot();
                     JObject data;
-                    if(phase=="contract-data-reader-check")data=CheckDataReaders();
+                    if(phase=="contract-sync-check")data=CheckSynchronizationCore();
+                    else if(phase=="contract-data-reader-check")data=CheckDataReaders();
                     else if(phase=="contract-data-snapshot")data=CaptureDataContract();
                     else if(phase=="contract-model-check")data=CheckModelContract();
                     else if(phase=="contract-watch")data=WatchContracts();

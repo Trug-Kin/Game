@@ -1,4 +1,3 @@
-#if UNITY_EDITOR
 using UnityEngine;
 using ConRoi.Core;
 using ConRoi.Interaction;
@@ -25,4 +24,3 @@ public sealed class ActorPresentation:MonoBehaviour {
  void LateUpdate(){if(!ready||!Head||!Host||Host.Runtime==null||Host.Runtime.Paused)return;var d=Host.Eye.transform.position-Head.position;if(d.magnitude>5)return;var local=transform.InverseTransformDirection(d);float yaw=Mathf.Clamp(Mathf.Atan2(local.x,local.z)*Mathf.Rad2Deg,-25,25);Head.localRotation*=Quaternion.Euler(0,yaw*.35f,0);}
 }
 }
-#endif
