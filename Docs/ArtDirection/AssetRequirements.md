@@ -109,3 +109,33 @@ Kiểm kê trực tiếp trên các file prefab/FBX và sổ quyền hiện hàn
   - **Đã kiểm tĩnh trên repo:** Đã kiểm GUID `.meta`, số `MonoBehaviour` (`0` null `m_Script`), loại collider/layer/trigger/RB và dung lượng FBX trên `9` prefab (`Feedback07`, `TraceCrossing`, `Areas03`) cùng `185` dòng ledger `AssetLicenseFiles.csv`.
   - **`NOT RUN`:** Tạo/chỉnh prefab tay trong Unity Editor, gắn `InteractionTarget`/collider/layer cho `Mau_*_TEST_ONLY` và kiểm Edit/Play Mode trên Unity (thuộc các Issue sản xuất `#54`–`#69` và `#86`–`#93`).
   - **`WAITING #13/#18`:** Chờ `@Trug-Kin` chốt contract các module còn lại ngoài T4/T5 (`T6`–`T9` hiện trường, `InspectionAnchor`/`InteractionPoint` đang `PLANNED`) và nghiệm thu prefab bàn giao trước khi đóng `#33`.
+
+---
+
+## 6. Chuẩn bị PBR Material & Texture (`#98` / `P3-031` — `READY` chuẩn bị)
+
+> **Phạm vi bước chuẩn bị (theo `NextUp.md` & `#17` commit `5275595`):** Hoàn thiện kiểm kê vật liệu/texture hiện có trong `Assets/Art/`, bảng `texel-density`, quy tắc kiểm `sRGB`/`Linear` và đề xuất mẫu tối ưu. **Chưa chỉnh sửa trực tiếp `.mat`/`.png`/`Investigation.unity` và chưa tuyên bố tối ưu** khi chưa có số đo baseline `#95`.
+
+### 6.1. Kết quả kiểm kê thực tế trên `Assets/Art/` (`792` `.mat`, `78` `.png`)
+
+- **Phân bố shader & kênh PBR trên `792` material (`.mat`):**
+  - `577 / 792` dùng `Universal Render Pipeline/Lit` (`guid: 933532a4fcc9baf4fa0491de14d08ed7`); phần còn lại dùng shader `ConRoi/*` hoặc URP variants đã `CLEARED` trong [AssetLicenseManifest.md](../Production/AssetLicenseManifest.md).
+  - Tỷ lệ gắn texture thực tế: `_BaseMap = 107`, `_MainTex = 108`, `_BumpMap = 104`, `_MetallicGlossMap = 0`, `_OcclusionMap = 0`. Phần lớn material hiện tại là vật liệu màu phẳng theo tham số, chưa có đủ bộ `BaseColor / Normal / Mask` cho bề mặt hero.
+- **Kiểm kê `78` file `.png` trong `Assets/Art/`:**
+  - **Nhóm trùng lặp lớn (`SlopeR25` / `SlopeR26` / `SlopeR27`):** `13 + 18 + 18 = 49` file PNG `512x512` nhưng chỉ có **`17` SHA-256 duy nhất (`15` nhóm trùng byte hoàn toàn)** — tương đương `32` file sao chép trùng lặp. Không xóa mù quáng để tránh vỡ reference/GUID; ghi nhận để rà caller và hợp nhất material về bộ texture dùng chung sau `#95`.
+  - **Nhóm đúng chuẩn kênh:** `MarketEntryR54/BrickColor.png` (`1024x1024`, `sRGB=1`, `mip=1`) và `BrickNormal.png` (`1024x1024`, `textureType=1`, `sRGB=0`, `mip=1`) đã đúng thiết lập `Linear` cho Normal Map.
+  - **Nhóm kích thước nhỏ / thử nghiệm:** `JourneyV40` (`ConcretePavers.png`, `DampPlaster.png`, `TimberGrain.png` `256x256`), `BoundaryFinishR21/Cypress_Needles.png` (`128x128`), `PlaytestR21/After_2_BaseColorSmoothness.png` & `After_Yellow_BaseColorSmoothness.png` (`512x512`, `sRGB=1`), `RoadMaterialsR65/Asphalt_4m_R65.png` (`1024x1024`), `LakeGateMarketV33/GateWayfinding.png` (`2048x640`), `Class203R32` (`768x1024`), `InvestigationV36/R104/Poses` (`15` ảnh bảng tư thế).
+
+### 6.2. Tiêu chuẩn `Texel Density`, `sRGB/Linear` & Chống vẽ sáng giả
+
+| Tầng Asset (`Art Bible` `#17`) | Texel Density mục tiêu | Quy chuẩn Map PBR & Kênh màu | Kiểm tra chống vẽ sáng giả |
+|---|---|---|---|
+| **Tier 1 — Hero (`0.2–2.0m`)** | `512 – 1024 px/m` | `BaseColor` (`sRGB=1`), `Normal` (`textureType=1`, `sRGB=0`), `Metallic/Smoothness` (`sRGB=0`), `AO` (`sRGB=0`), `MipMap=1` | Không bake bóng đổ cứng, highlight specular hay màu gợi ý đáp án vào `BaseColor`; chữ/vết mòn giữ nét khi xem cận |
+| **Tier 2 — Secondary (`2.0–15.0m`)** | `256 – 512 px/m` | Tái sử dụng tile/trim material giữa tường vữa, gỗ, bê tông, mặt đường; giữ `MipMap=1` | Tránh lặp hoa văn quá lộ (`tile repeat`) và không tăng normal quá gắt gây nhiễu |
+| **Tier 3 — Background (`>15.0m`)** | `64 – 128 px/m` | Material đơn giản hoặc `BaseColor` + roughness nhẹ; giới hạn `maxTextureSize` theo số đo bộ nhớ `#95` | Không dùng map `2K/4K` cho nhà/đồi xa; giữ độ tương phản dịu hòa vào `WorldMist` |
+
+### 6.3. Đề xuất mẫu & Lộ trình thực thi sau `#95` (`NOT RUN` trước baseline)
+
+1. **Gộp trùng lặp texture cụm `SlopeR25/R26/R27`:** Rà reference trong `Assets/Art/Environment/JourneyV48/` và scene, trỏ material về 1 bộ `17` texture gốc duy nhất trước khi xóa bản dư qua Unity Project Window (chỉ thực hiện sau khi có số đo `#95`).
+2. **Mẫu kiểm chứng đầu tiên (Xưởng & 1 cặp vật chứng `T5`):** Chốt cặp material gỗ/sắt/vữa cho xưởng và vải/giày cho `T5` trên nền trung tính; chụp ảnh trước/sau **cùng góc camera, exposure, resolution URP** và đo lại texture memory với N1.
+3. **Chuẩn hóa tên trong phạm vi chuẩn bị `#98`:** Tài liệu `Docs/ArtDirection/AssetRequirements.md` giữ nguyên tên chức năng, **không phát hiện tên cần sửa**; các tên thử trong `Assets/Art` (`PlaytestR21/After_*`, bản trùng `SlopeR25/R26/R27`, `Class203R32/Model.png`) giữ nguyên trên disk ở bước chuẩn bị này và sẽ xử lý có kiểm reference khi thực thi `#98` sau `#95`.
