@@ -1,4 +1,75 @@
+## Chốt sản phẩm #13/#18 — 04/12/2026
+
+**COMPLETED/CLOSED:** #13 qua PR131 (source94af268, merge5addd571d33efc1102b7b2d8d1ac912746b9c353); #18 qua PR132 (source071a27e, merge18e80681a857d36bef772926bf7ff983907d19fc). Hai PR self-merge bằng merge commit sau exact-HEAD Lightweight checks app15368 SUCCESS, main ancestor, không conflict/conversation chưa giải quyết; API bình thường, không bypass Quality Gate. Đóng thủ công sau hậu kiểm main; không dùng closing keyword cho partial. Không giao lại #2/#3/#12/#11/#17/#105; #14 vẫn OPEN/PARTIAL setup máy thành viên, không chặn sản xuất.
+
+Contract trên main: Player/Input/Look/host session/modal/cursor/interaction, optional InspectionAnchor/InteractionPoint, model FrameAdvanced/ReadCurrentFrame; giữ T4/T5 đã bàn giao và art/export/phiếu9prefab PR118/124. Source→component→registry→claims→UI đã map35catalog entry+receipt.channel, typed read-copy API (cả nested grounds), selected-option sync chặn finalized, lời kể và T10 notes tách dữ liệu chấm. Canonical producers P1/P2/T7/T8/T9field chưa có vẫn PLANNED theo #76–79/#84, không tự cấp hoặc đổi rubric/schema/ID/đáp án. [IntegrationGuide](../Technical/IntegrationGuide.md) chứa API/serialized refs/Inspector/owner/điều kiện test, không giả AudioSource/sink hoặc Player/3D renderer đã xong.
+
+PASS mới đúng phạm vi: compile; T9/B4/RAM/UI30/15/4/16 cho13 và18 (API/UI biệt lập tách native); native T4 thiếu/sai/đúng/lặp/reopen, T5 thiếu nguồn/quyền/đúng fabric+shoe, ba ID→cảhai claims/T10; reader copies3obs/2claims/3notes không đổi canonical; notes không đổi grade signature; Phương locked/ask/heard/explicit recorded/repeat không observation grant; legacy selected0/dedup rồi finalized selected1 không đổi registry/grade, claims/notes/model bị khóa; T9.return/pause/Esc/P và phone/modal/W/Esc. Windows build13/18 lần lượt5770d949 (0errors/31warnings),4e106474 (0errors/30warnings). Hậu kiểm main5addd571 và18e80681 bằng Play mới T4→claims/notes/read-copy/freeze đạt; Edit sạch/missing0/broken0. Console hậu kiểm18 có1error từ probe DataBinding gọi trước live Play, đã copy stack GUI, đầu/cuối lượt đúng Play cùng1; không thêm lỗi gameplay, không Clear để che. Giữ receipt assertion ID/text và input R ban đầu chưa đạt điều kiện; R focused lượt mới PASS, không dùng receipt cũ làm kết quả mới.
+
+Unity authoring thủ công: evidence.fabric được gán hai Transform refs bằng Object Picker rồi Save Edit. Read-only strip fields/events mới để so scene cũ trùng toàn nội dung; giữ GUID/meta/fileID/serialized data/UnityEvent. Tên bổ sung là chức năng, không phát hiện tên cần sửa trong lát này; mapping/MovedFrom/FormerlySerializedAs đã có giữ nguyên, không rename UI/model ngoài owner. Source125/1097/23/73/GDD hash giữ nguyên; feature/2-runtime-contract ecaa8cd và backup WIP giữ nguyên. Không YAML/builder/reflection authoring, schema/grader/flags/gate/disk profiles/Packages/ProjectSettings changes. Build tự serialize GraphicsSettings được lưu bản generated rồi phục hồi byte gốc đã hash; final diff Settings/Packages=0, LFS Budget$0, không tải payload LFS. Backup/hash/diff/receipt/cách hoàn tác ở LocalPreviewEvidence/ProductionContracts_20261204_112330 (ignored): before/model-before/data-before/runtime15-before và manifests. Hoàn tác qua PR source từ parent/backup; scene qua Inspector, không reset/force/rewrite.
+
+**#15 OPEN/PARTIAL — tiếp tục đúng NEXT UP:** đã làm lát đầu, source5e7184600896d142550325aefa87271b0e945704, [Draft PR133](https://github.com/Trug-Kin/Game/pull/133). ObservationSynchronization.SynchronizeSelected tách khỏi UNITY_EDITOR adapter, không tạo component/registry mới;14 kiểm thư viện biệt lập + native T4→claims/T10→legacy sync/finalized và T9/B4/RAM/UI30/15/4/16 mới PASS. Sáu diagnostic searches vừa thêm dùng overload Unity6, compile/14check lại PASS. Build09b72af9 PASS0errors/60warnings; đã đối chiếu Console:30cảnh báo compiler legacy lặp2, không từ runtime script mới. Source15 chưa merge; class này chưa được bàn giao như API main, không tự đóng15.
+
+**Player FAIL thực tế, gamepad NOT RUN:** đã chạy executable main18/build4e106474 và build nhánh15/09b72af9, hai lần đều báo missing scripts/serialized layout ở InvestigationData, GameplayConfiguration, ActorPresentation, MechanismView và các T9/T10/claims views còn UNITY_EDITOR. Không phải Windows Application Control chặn executable (đã khởi chạy), không suy Build/Editor PASS thành Player PASS. Log/screenshot mới ở PlayerAttempt18/PlayerAttempt15; đã đóng đúng các cửa sổ test. #15 phải tiếp tục data/composition/view/lookup theo module + Inspector thủ công và kiểm Player; giữ Draft133 tới khi đủ kiểm tích hợp. Không tẩy component bằng YAML. Các field/path legacy chưa chuyển vẫn có giới hạn, không audit rộng hoặc nhận cả project hoàn chỉnh. D/ending INCONCLUSIVE, reviewed/fallChainReviewed không bật, IO-OPEN-01 OPEN, audio nghe/gamepad phần cứng NOT RUN.
+
+Bàn giao trên Issue13/18/33: N2 nhận read-copy/provenance/callback/modal/cursor/Inspector để phát triển UI/audio scope riêng và sửa PR theo finding đã có; không ghi dossier trực tiếp. N3 nhận T4/T5 component/ID/layer/spatial refs và9phiếu; có thể hoàn thiện prefab/metadata theo từng lock, giữ scale/pivot/orientation/feature art guide. #33 chưa đóng vì prefab/metadata/Unity receipt sản phẩm chưa đủ; module canonical chưa có giữ PLANNED. #54 chờ artifact33, #117/#125 Draft chờ95. Không review/merge PR thành viên hoặc cấu hình Git trong lượt này.
+
+Các mục phía dưới giữ lịch sử theo phiên; trạng thái hiện hành ở receipt trên.
+
+## #18 data contract — kiểm trước merge 04/12/2026
+
+#13 COMPLETED/CLOSED qua PR131/5addd571 sau hậu kiểm main. #18 trên branch feature/18-observation-contract nhận cùng source; không làm lại T4/T5 hoặc phiếu9prefab PR118/124. Sản phẩm thật: InvestigationSessionBinding.ReadObservations/ReadClaims/ReadNotes trả bản sao (cả grounds); SyncObserved không nhập thêm observation sau dossier finalized. Diagnostic chỉ đọc nguồn/copy checker không inject dữ liệu, schema/grader/rubric/IDs giữ nguyên. IntegrationGuide map35catalog entry + receipt.channel, writers/permissions/UI/claims/notes và các producer canonical còn PLANNED theo Issue cụ thể.
+
+PASS mới #18: compile0errors; T9/B4/RAM30/15/4 (e00c495a); UI16 mới riêng EngineChecks (không gameplay tự nhiên); native T4 thiếu/đúng/lặp, T5 thiếu nguồn/quyền→shoe/fabric thật→registry→cảhai claims/T10; copies trên3observations/2claims/3notes không đổi canonical, notes không đổi grade signature. Native Phương: topic khóa không nghe; hỏi hợp lệ chỉ heard, ghi riêng/repeat mới recorded, không canonical grant kể cả UI claims. Native legacy r03: viewed chưa có record; chọn0/lặp chỉ một r03.obs.0 khi sync; confirm/finalize RAM A-treo rồi chọn1 không đổi canonical/grade signature, claims/notes/model Record cũng không ghi. Không mở gate nội dung/ending.
+
+Build Windows4e106474 PASS0errors/30warnings, Player/gamepad hardware/audio nghe NOT RUN; D/ending INCONCLUSIVE; IO-OPEN-01 OPEN. R-close một lượt input chưa đóng khiến walking check dừng, giữ receipt INCONCLUSIVE và tiếp tục bằng Esc; lượt focused mới R trước/sau Tab-Z-F đều PASS. Assertion từng kiểm nhầm ID thay text UI cũng đã giữ receipt và kiểm canonical text mới. Không che lỗi/clear Console hoặc suy toàn game PASS; build/test lifecycle có thể đổi số Console, ghi snapshot thực. Cảnh báo legacy CS0618/Burst Code Integrity/DIAG reload giữ nguyên, không bypass WDAC.
+
+Không đổi scene/Inspector/serialized field trong #18; module metas/scene/UnityEvent/ref giữ nguyên so main5addd571. Hash nguồn125/1097/23/73 và GDD giữ nguyên từ receipt kiểm hash cùng lượt, không viết source gốc. Build tự serialize GraphicsSettings được lưu bản generated rồi phục hồi byte gốc đã hash; final Packages/ProjectSettings diff0. Branch feature/2-runtime-contract ecaa8cd giữ nguyên.
+
+Evidence local ignored ProductionContracts_20261204_112330: data-before-manifest/data-before, native receipts mới contract18-*, frozen selected0/selected1/grade signatures, regression/UI/build/reader-copy receipts, data-source-review và diff. Không commit cache/backup/profile. Hoàn tác bằng branch/PR mới phục hồi source parent/backup đã hash; không reset/rewrite/force hoặc ghi đè local. Naming phần mới không phát hiện tên cần sửa, không đổi ID dữ liệu hoặc asset owner khác.
+
+Bàn giao: N2 read-copy API, modal/callback/Inspector theo module13, không ghi list hoặc dùng lời kể/notes làm evidence chấm. N3 nhận T4/T5 IDs/source/layer/spatial fields và phiếu9prefab; #33 vẫn OPEN đến khi prefab/metadata/test sản phẩm đủ. Các source P1/P2/T7/T8/T9field chưa có live canonical producer ghi PLANNED, không tự cấp để đủ grader. #18 chờ PR/hậu kiểm main rồi đóng; tiếp theo N1 đọc #15 theo dependency, không tiếp tục cấu hình Git hoặc review PR thành viên. #14 OPEN/PARTIAL không chặn gameplay.
+
+## Sản xuất component contract 04/12/2026 — #13
+
+Branch feature/13-gameplay-module-contracts từ main5632ebf. Tận dụng contract T4/T5 PR118 và phiếu9prefab/metadata PR124; không làm lại #2/#3 hoặc art guide đã nghiệm thu. Host có state getter/UnityEvent context và InteractionCompleted; InteractionTarget có optional authored pose/point; MechanismSimulation có FrameAdvanced/ReadCurrentFrame trả bản sao. IntegrationGuide chứa module Player/Input/Interaction/Inspection/Anchor/Audio/session với API thật, field/reference, owner, Inspector và điều kiện kiểm. Player composition/3D inspection/audio sink còn ở Issue chuyên biệt, không nhận đã triển khai.
+
+PASS mới: compile0errors; T9/B4/RAM30/15/4, UI16 (kiểm EngineChecks biệt lập); callback/copy8scenario biệt lập; native T4 thiếu/sai/đúng/lặp/reopen, T5 quyền/nguồn/vải/giày, cả3observation→cả2claims và T10 (note không đổi grade signature); native T9.return Done+Record/dedup/pause/Esc/P; phone E/modal/W/Esc/no grant. Windows build Investigation5770d949:0errors/31warnings, không chạy Player. Player/gamepad phần cứng NOT RUN; D/ending INCONCLUSIVE; IO-OPEN-01 OPEN. Console không Clear; warning legacy CS0618/Burst Code Integrity/reload DIAG được giữ, không bypass WDAC.
+
+Unity thủ công: evidence.fabric gán hai Transform field qua Object Picker và Save. Không tạo scene/prefab bằng code/YAML. Kiểm read-only scene: bỏ riêng fields/events mới để so với bản nền thì toàn bộ nội dung cũ trùng, GUID/meta/fileID/caller/UnityEvent cũ giữ nguyên. Không rename ngoài owner; tên API bổ sung mô tả chức năng. Source125/1097/23/73 và GDD hash giữ nguyên; feature/2-runtime-contract ecaa8cd không đổi. Build tự serialize GraphicsSettings: lưu bản generated ở evidence rồi phục hồi byte gốc đã hash; diff Packages/ProjectSettings=0.
+
+Evidence mới: LocalPreviewEvidence/ProductionContracts_20261204_112330 (ignored), before-manifest/model-before/settings-before-build/source-locks-current, receipt native/compile/regression/model-copy/WindowsBuild, scene-reference-invariant. Không commit cache/backup/log. Hoàn tác: branch/PR mới khôi phục logic từ source backup hoặc parent, bỏ fields/ref mới qua Inspector; không reset/rewrite hay ghi đè WIP.
+
+#13 chờ PR/hậu kiểm main trước đóng; #18 tiếp theo theo module đã đủ dependency. N2 nhận getter/event/Inspector để làm view/cue riêng; N3 nhận optional anchor/point và phiếu9prefab, không đổi layer29/30 hoặc tự đặt evidence ID. #33 giữ OPEN: prefab/metadata sản phẩm chưa nghiệm thu; không giao N3 làm lại art/export. #14 PARTIAL không chặn sản xuất. Không review/merge PR thành viên trong lượt này.
+
 # Bàn giao nghiệm thu tổng hợp — 03/12/2026
+
+## Review PR đợt2 — 03/12/2026 (mới nhất)
+
+Gameplay13/18 tạm dừng. Main đầu lượt9947e1e, tree sạch. Không PR thành viên merge, không Issue mới đóng:112Issue/105OPEN/7CLOSED.
+
+| PR | HEAD đã kiểm | Kết quả | Bước tiếp |
+|---|---|---|---|
+|119|bc24bce|Không commit mới, giữ REQUEST_CHANGES|Sửa finding #4 trước, không review trùng|
+|121|90409a6|Không commit mới, giữ REQUEST_CHANGES|Nhận riêng #7/#5 sau #4, không nhập stack chưa đạt|
+|122|3cab4a4|Không commit mới, giữ REQUEST_CHANGES|Sửa finding và stack #4/#7/#5|
+|126|2862d9a|Không commit mới, giữ REQUEST_CHANGES|Sửa Issue14/GDD§14, proposal ngày hẹn và D INCONCLUSIVE|
+|128|0e97e0e|REQUEST_CHANGES mới;9/32 OPEN/PARTIAL|Đã đọc cả draft9 b39446b +cue sheet; sửa Phone/Media, API thật/PLANNED, draft chưa nghiệm thu, source/license và merge owner|
+|129|2617840|REQUEST_CHANGES mới;36 OPEN/PARTIAL|Chứa parent126 chưa đạt; sửa T5 OR nhưng nói cả2, samples_need nhắc nguồn chưa khám, giới hạn T4, canon/proposal và QA/path|
+|117|a34e282|Giữ DRAFT chờ95|Không tối ưu material/texture/xóa asset|
+|125|a29df4c|Giữ DRAFT chờ95|Đã bổ sung tài liệu5null/TestVolume, pipeline và mục7; không nghiệm thu asset/hiệu năng|
+
+Review mới: [128](https://github.com/Trug-Kin/Game/pull/128#pullrequestreview-6173526341), [129](https://github.com/Trug-Kin/Game/pull/129#pullrequestreview-6173527095). Issue32/36 có comment receipt, giữ Related to, không Closes. Không bắt đóng toàn bộ soft dependency: #36 không có hard; trở ngại stack là chính các commit parent chưa được nghiệm thu nằm trong diff. Sửa parent hoặc tách PR sạch, không force/rewrite.
+
+Kiểm dữ liệu mới:46cue/19cột/IDduy nhất;13WAV tracked đúng2file48kHz/11file22.05kHz;5WAV local EXCLUDED không thuộc public và giữ nguyên, không tái nhập bằng đổi tên. Kenney Interface/UI Audio/Impact công bốCC0; Foley chưa có link pack/file xác minh, yêu cầu PENDING. Không tải audio bundle/LFS. Nghe/audio binding/dialogue runtime/compile lại/gameplay/Build/Player NOT RUN.
+
+Snapshot GitHub:8PR mergeable=true, không conflict xác nhận; nhiều branch BEHIND main, conversation0unresolved. PR128/129 checks success đúng HEAD nhưng không thay acceptance; REQUEST_CHANGES chưa được sửa. N1 dừng sau review; N2 sửa119 trước rồi stack7/5/6, có thể sửa126/128/129 độc lập trên tài liệu; N3 tiếp tục33 theo artifact/lock,117/125 giữ Draft chờ95. Không gameplay/Rulesets/Packages/ProjectSettings đổi, giữ naming/Unity thủ công/ngoại lệ Blender.
+
+Kiểm mới: Unity Edit Mode, Investigation sạch, missing0/broken0, Console0errors/212warnings trước/sau, không Clear. Hash10file gameplay/meta và nguồn125/1097/23/73/GDD khớp. Đây không phải compile/gameplay/audio PASS.
+
+Backup/hash/diff: LocalPreviewEvidence/PRReviewRound2_20261203_225607 (không commit). Giữ5file gameplay+5meta, branch feature/2-runtime-contract và nguồn125/1097/23/73/GDD. Hoàn tác bằng commit/PR mới sau đối chiếu backup, không reset/clean/force/rewrite. Không mở đợt audit mới.
+
+## Checkpoint trước review đợt2 (giữ lịch sử)
 
 ## Xử lý PR thành viên — 03/12/2026 (kết quả mới nhất)
 
