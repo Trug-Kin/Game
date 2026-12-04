@@ -181,7 +181,7 @@ Naming: không phát hiện tên cần sửa trong InvestigationSessionBinding/I
 
 ### Receipt #18 mới
 
-04/12: compile0errors; T9/B4/RAM/UI30/15/4/16 mới (API/UI checks biệt lập tách native); native ba nguồn T4/T5→hai claims/T10, deep reader copies, Phương heard/recorded không grant, selected legacy option dedup và finalized freeze PASS. R focused mới PASS sau lượt input INCONCLUSIVE được giữ. Windows build4e106474 PASS0errors/30warnings; Player/gamepad/audio nghe NOT RUN. Không đổi scene/meta/ref/schema/IDs/grader/settings/packages; D/ending INCONCLUSIVE. Handoff có evidence/backup/rollback; hậu kiểm main trước đóng18.
+04/12: compile0errors; T9/B4/RAM/UI30/15/4/16 mới (API/UI checks biệt lập tách native); native ba nguồn T4/T5→hai claims/T10, deep reader copies, Phương heard/recorded không grant, selected legacy option dedup và finalized freeze PASS. R focused mới PASS sau lượt input INCONCLUSIVE được giữ. Windows build4e106474 PASS0errors/30warnings; Player/gamepad/audio nghe NOT RUN. Không đổi scene/meta/ref/schema/IDs/grader/settings/packages; D/ending INCONCLUSIVE. Handoff có evidence/backup/rollback; hậu kiểm main18e80681 đã PASS, #18 COMPLETED/CLOSED sau PR132. Console còn1lỗi probe gọi trước live Play được giữ; lượt native đúng Play không tăng lỗi. Player main18/build4e106474 thật FAIL missing Editor-only data/view/layout (scope15), không suy Build/Editor thành Player-ready. Draft133 mới tách runtime sync, chưa merge; main vẫn dùng SyncObserved trong adapter.
 
 ## QUY TRÌNH PHÁT TRIỂN BẮT BUỘC
 

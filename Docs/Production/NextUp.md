@@ -4,11 +4,11 @@ Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; depend
 
 ## Trug-Kin — Người 1
 
-#13 COMPLETED/CLOSED: PR131, merge5addd571; module contract/API và hậu kiểm main đã đạt, không giao lại #13. Player composition/audio sink/view3D còn thuộc Issue chuyên biệt.
+#13 và #18 COMPLETED/CLOSED: PR131/5addd571 và PR132/18e80681, đã hậu kiểm main; không giao lại. Contract thật trong IntegrationGuide. Player/audio sink/view3D còn Issue chuyên biệt, không nhận Player-ready.
 
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| FIRST / IN PROGRESS | P1-005 / [#18](https://github.com/Trug-Kin/Game/issues/18) | Module T4/T5 đã có contract trên branch; UI notes chọn từng observation ID đã PASS; cảhai claims/T10 đã có kiểm native mới; source map35entry+receipt.channel, read-copy API và finalized guard đang kiểm trên branch18, chờ PR/hậu kiểm | Source→validator→registry→UI, IDs và không cấp sớm/trùng, không đổi schema/rubric |
+| FIRST / IN PROGRESS, Draft | P1-006 / [#15](https://github.com/Trug-Kin/Game/issues/15) | Nhận #2/#13/#18. Lát observation sync đã tách khỏi Editor trên [Draft PR133](https://github.com/Trug-Kin/Game/pull/133), source5e71846; không có source15 trên main | Tiếp tục data/composition/view/lookup và reference Inspector thủ công. 14/API/UI/native PASS cho lát sync; Build0errors, Player thật FAIL missing/layout vì classes Editor-only. Giữ Draft/OPEN đến kiểm tích hợp và Player đạt; không dùng YAML để xóa triệu chứng |
 | WAITING setup / PARTIAL | P1-004 / [#14](https://github.com/Trug-Kin/Game/issues/14) | Chỉ còn xác nhận SmartMerge trên máy thành viên; không chặn gameplay | Không cấu hình Git lại;34/35 được nhận artifact workflow đã có khi đến phạm vi kiểm |
 
 ## MeDoon33 — Người 2
@@ -32,7 +32,7 @@ N2 nhận folder UI prefab thật `Assets/_Game/UI/Prefabs` (README/meta); đăn
 
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| FIRST / PARTIAL, WAITING DEPENDENCY | P3-004 / [#33](https://github.com/Trug-Kin/Game/issues/33) | PR118/b494cc0 nhận contract T4/T5, [PR124](https://github.com/Trug-Kin/Game/pull/124)/e119dbc bổ sung phiếu9prefab/185ledger đã kiểm tĩnh; giữ art/export ca31f58 | Phần module khác #13/#18 và prefab/metadata dựng tay chưa nghiệm thu; nhận artifact/lock từng file, không đóng #33 |
+| FIRST / IN PROGRESS, PARTIAL | P3-004 / [#33](https://github.com/Trug-Kin/Game/issues/33) | PR118/b494cc0 nhận contract T4/T5, [PR124](https://github.com/Trug-Kin/Game/pull/124)/e119dbc bổ sung phiếu9prefab/185ledger đã kiểm tĩnh; giữ art/export ca31f58 | Nhận module13/18 đã merge18e80681: T4/T5 component/IDs/layer/spatial fields +phiếu9prefab. Hoàn thiện prefab/metadata bằng Editor theo từng lock; canonical producers khác PLANNED theo76–79/84, không đợi mọi module mới làm phần độc lập; #33 vẫn OPEN |
 | PARALLEL chuẩn bị / DRAFT, WAITING #95 | P3-031 / [#98](https://github.com/Trug-Kin/Game/issues/98) | [PR117](https://github.com/Trug-Kin/Game/pull/117) giữ Draft; đã đọc inventory PBR/texel-density/duplicate/kế hoạch, chưa tái đo toàn asset | Chờ baseline #95 trước tối ưu; không sửa material/texture/xóa bản trùng; khi đồng bộ main giữ contract mới từ #118 |
 | PARALLEL chuẩn bị / DRAFT, WAITING #95 | P3-032–036 / [#99](https://github.com/Trug-Kin/Game/issues/99)–[#103](https://github.com/Trug-Kin/Game/issues/103) | PR125/a29df4c bổ sung5null/TestVolume, pipeline và mục7 tránh #117; giữ Draft | Chỉ tài liệu chuẩn bị, không nghiệm thu asset/hiệu năng hoặc tối ưu trước #95 |
 | WAITING DEPENDENCY | P3-006 / [#54](https://github.com/Trug-Kin/Game/issues/54) | Contract #33 chưa nghiệm thu | Chỉ nhận dựng greybox sau artifact gate, không coi READY chuẩn bị là READY tích hợp |
