@@ -22,6 +22,40 @@ namespace ConRoi.Investigation
         static readonly HashSet<string> stopped=new HashSet<string>();
         static readonly HashSet<string> ackAttempted=new HashSet<string>();
         static InvestigationDiagnostics(){EditorApplication.update+=Poll;}
+        static InvestigationSessionBinding DataBinding()
+        {
+            if(!Application.isPlaying)throw new InvalidOperationException("Data contract reads require a live session.");
+            return UnityEngine.Object.FindObjectsByType<InvestigationSessionBinding>(FindObjectsInactive.Exclude,FindObjectsSortMode.None)
+                .Single(b=>b.IsBound);
+        }
+        static JObject CaptureDataContract()
+        {
+            var b=DataBinding();var runtime=b.GameplayHost.Runtime;
+            return new JObject { ["bound"]=b.IsBound,["finalized"]=b.Session.dossier.finalized,
+                ["sourceCatalog"]=JArray.FromObject(b.Configuration.Data.Catalog.evidence),
+                ["evidence"]=JArray.FromObject(runtime.GetRecords()),
+                ["heardStatements"]=JArray.FromObject(runtime.GetHeardStatements()),
+                ["recordedStatements"]=JArray.FromObject(runtime.GetRecordedStatements()),
+                ["readings"]=JArray.FromObject(runtime.GetRecordedReadings()),
+                ["observations"]=JArray.FromObject(b.ReadObservations()),
+                ["claims"]=JArray.FromObject(b.ReadClaims()),["notes"]=JArray.FromObject(b.ReadNotes()),
+                ["gradeInputSignature"]=b.Session.dossier.ClaimSignature() };
+        }
+        static JObject CheckDataReaders()
+        {
+            var b=DataBinding();var before=JsonUtility.ToJson(b.Session.dossier);
+            var observations=b.ReadObservations();var claims=b.ReadClaims();var notes=b.ReadNotes();
+            if(observations.Length==0 || notes.Length==0 || !claims.Any(c=>c.grounds.Count>0))
+                throw new InvalidOperationException("First create observations, a claim ground and a note through native gameplay; this check grants none.");
+            foreach(var o in observations) { o.id="copy-only";o.source="copy-only";o.kind="copy-only";o.text="copy-only"; }
+            foreach(var c in claims) { c.id="copy-only";c.claim="copy-only";c.grounds.Clear();c.grounds.Add("copy-only"); }
+            foreach(var n in notes) { n.hypothesis="copy-only";n.observation="copy-only";n.mark="copy-only"; }
+            bool unchanged=before==JsonUtility.ToJson(b.Session.dossier);
+            if(!unchanged)throw new InvalidOperationException("Read-copy API changed the canonical dossier.");
+            var result=CaptureDataContract();result["status"]="PASS";result["canonicalUnchanged"]=unchanged;
+            result["scope"]="Mutate detached reader values only; no observation/claim/note is injected into gameplay.";
+            return result;
+        }
         static JObject CheckModelContract()
         {
             if(Application.isPlaying) throw new InvalidOperationException("Isolated model checks run in Edit Mode only.");
@@ -164,11 +198,13 @@ namespace ConRoi.Investigation
                     bool historical=File.Exists(LegacyRoot+nonce+".json")||
                         SessionState.GetString("Prototype37.Followup.Nonce","")==nonce;
                     if((string)c["nonce"]!=nonce||historical||
-                        !new[]{"inventory","console","ui-check","ui-snapshot","world-snapshot","authoring-snapshot","baseline-audit","contract-watch","contract-snapshot","contract-model-check"}.Contains(phase))
+                        !new[]{"inventory","console","ui-check","ui-snapshot","world-snapshot","authoring-snapshot","baseline-audit","contract-watch","contract-snapshot","contract-model-check","contract-data-snapshot","contract-data-reader-check"}.Contains(phase))
                     { Finish(nonce,"REJECTED","Invalid/mismatched/historical nonce or unsupported phase; no checks executed."); continue; }
                     var before=InvestigationValidationChecks.ConsoleSnapshot();
                     JObject data;
-                    if(phase=="contract-model-check")data=CheckModelContract();
+                    if(phase=="contract-data-reader-check")data=CheckDataReaders();
+                    else if(phase=="contract-data-snapshot")data=CaptureDataContract();
+                    else if(phase=="contract-model-check")data=CheckModelContract();
                     else if(phase=="contract-watch")data=WatchContracts();
                     else if(phase=="contract-snapshot")data=CaptureContracts();
                     else if(phase=="inventory")data=Inventory();
