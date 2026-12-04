@@ -75,7 +75,7 @@ Giữ scale/pivot/axes/UV/PBR/LOD và đặc điểm evidence trong AssetRequire
 - Map: Investigation chỉ N1 sửa. N3 giao prefab môi trường riêng có scale/collision/lighting proposal; không thay spawn/lối vào-ra/điểm chứng cứ trong scene. Prefab môi trường thật: `Assets/PreviewLocal/Areas03/Khu_homestay.prefab`, Khu_garden/Khu_station/Khu_theatre; nhận lock từng file + meta, không cả gói mixed.
 - Animation: không có animation-event callback gameplay mới trong lát này. Giữ rig/Animator/clip đã có, event mới phải phối hợp N1/N2 trước; không tự phát observation từ clip.
 
-#18 đang PARTIAL: `R03R12` (T4), `T5.fabric` (fabric+coat), `T5.shoe` (shoeprint+shoe); giữ provenance hiện hành. N3 có thể chuẩn bị art/metadata, tích hợp prefab #33 còn chờ receipt component/data theo module; không đóng #33 chỉ vì thêm tài liệu này.
+Lát #18 trước phiên04/12: `R03R12` (T4), `T5.fabric` (fabric+coat), `T5.shoe` (shoeprint+shoe); giữ provenance hiện hành. N3 có thể chuẩn bị art/metadata, tích hợp prefab #33 còn chờ receipt component/data theo module; không đóng #33 chỉ vì thêm tài liệu này.
 
 ### Data/Observation contract #18 — lát T4/T5 đã kiểm
 
@@ -90,7 +90,7 @@ Không có component mang tên ObservationRegistry mới. Registry thật là `I
 
 UI thật đọc cùng session từ binding: HypothesisBoardUI chọn observation để ghi notes, ConclusionPanelUI chọn ground; adapter quản lý selection/display, không cấp bằng chứng từ Text/Button. `SyncObserved` chỉ chuyển observation-option đã chọn từ runtime, không auto coi collect/viewed là kết quả so khớp. Phân biệt `kind=observation`, lời kể nguồn hội thoại, và `dossier.notes` giả thuyết; không lấy lời kể/notes thành chứng cứ chấm. T10 dùng Reconstruction/page T10, chỉ notes; native đã kiểm grade signature không đổi sau mark.
 
-Native phiên này ghi đủ R03R12/T5.fabric/T5.shoe từ hồ sơ rỗng, thiếu/sai/quyền/lặp và nguồn thực; T9.return chỉ sau bấm record. **Source→validator→registry→UI T10 T4/T5 PASS**: lượt Play mới hồ sơ rỗng, UI chọn/hiển thị đúng canonical text của cả ba ID và note tham chiếu đúng ID, grade signature/flags không đổi. UI ground kết luận và các source khác chưa có receipt mới, #18 còn PARTIAL theo phạm vi đó. Không dùng UI16 (test biệt lập) thay nghiệm thu luồng này. Các source/contract khác giữ nguyên, không thay schema/grader hoặc mở gate23/108.
+Native phiên này ghi đủ R03R12/T5.fabric/T5.shoe từ hồ sơ rỗng, thiếu/sai/quyền/lặp và nguồn thực; T9.return chỉ sau bấm record. **Source→validator→registry→UI T10 T4/T5 PASS**: lượt Play mới hồ sơ rỗng, UI chọn/hiển thị đúng canonical text của cả ba ID và note tham chiếu đúng ID, grade signature/flags không đổi. Tại receipt03/12 UI ground kết luận và các source khác chưa có kiểm mới; receipt/contract04/12 phía dưới cập nhật phạm vi tiếp theo. Không dùng UI16 (test biệt lập) thay nghiệm thu luồng này. Các source/contract khác giữ nguyên, không thay schema/grader hoặc mở gate23/108.
 
 ## Component contract — module runtime 04/12/2026 (#13)
 
@@ -120,7 +120,68 @@ Naming trong lát bổ sung: GameplaySessionHost, InteractionTarget, MechanismSi
 
 ### Receipt mới #13
 
-04/12/2026: compile0errors; T9/B4/RAM/UI30/15/4/16; native T4/T5→cảhai claims/T10, T9.return/pause/Esc/P, phone/input; model event/copy8scenario kiểm biệt lập. Windows build5770d949 PASS0errors/31warnings; Player/gamepad hardware NOT RUN, D/ending INCONCLUSIVE. Console warning legacy không Clear/bypass. Hash/meta/reference cũ giữ nguyên, scene mới chỉ optional fields/events và hai refs fabric gán tay. Evidence/backup/rollback trong Handoff. Chờ hậu kiểm main trước đóng Issue.
+04/12/2026: compile0errors; T9/B4/RAM/UI30/15/4/16; native T4/T5→cảhai claims/T10, T9.return/pause/Esc/P, phone/input; model event/copy8scenario kiểm biệt lập. Windows build5770d949 PASS0errors/31warnings; Player/gamepad hardware NOT RUN, D/ending INCONCLUSIVE. Console warning legacy không Clear/bypass. Hash/meta/reference cũ giữ nguyên, scene mới chỉ optional fields/events và hai refs fabric gán tay. Evidence/backup/rollback trong Handoff. Hậu kiểm main5addd571 đã PASS T4→claims/T10/callback; #13 COMPLETED/CLOSED (receipt04/12).
+
+## Data/Observation contract — nguồn, quyền ghi và UI (#18, 04/12/2026)
+
+Nhận module #13 tại main5addd571/PR131; không tạo registry/schema mới. **Registry canonical:** `InvestigationSession.dossier.observations`; mỗi `ObservationRecord {id,source,kind,text}`. **Kho nguồn legacy:** `FullInvestigationRuntime.GetRecords()` trả bản sao FullEvidenceRecord (id/viewed/observations là index đã chọn), không phải observation canonical. Thu vật và xem vật không cấp kết quả so khớp. ID/catalog hiện có là ranh giới kỹ thuật, không chứng nhận text prototype thành nội dung sản phẩm GDD.
+
+### Writer / reader thực
+
+| Luồng / trạng thái | Component, quyền ghi và thất bại | Dữ liệu UI được đọc / cách kiểm |
+|---|---|---|
+| T4 IMPLEMENTED | InteractionTarget nguồn r03/r12 + PuppetComparison + InvestigationSessionBinding.TryRecordPuppetComparison; canonical `R03R12`, source `T4_REPAIR_MATCH_TEST_ONLY`, kind observation. Ba lựa chọn đúng, source Inspector, cùng host/binding, component active/configured, workshop, Comparison, không pause, dossier chưa finalized. Sai/thiếu nguồn/state không ghi; lặp không nhân bản hoặc ghi đè provenance khác | Binding.ReadObservations; T10/claims qua adapter chung session. Native thiếu/sai/đúng/lặp/reopen và canonical text/ground/notes; không đổi T4/T5 đã bàn giao |
+| T5 IMPLEMENTED | Fabric pair `fabric`+`coat` → `T5.fabric`; shoe pair `shoeprint`+`shoe` → `T5.shoe`; source `T5_PHYSICAL_MATCH_TEST_ONLY`. PhysicalEvidenceComparison tích lũy verifiedSources chỉ từ E đúng nguồn/location; đủ viewed+test.samples+ghép/soi/hướng/đặt/feature, cùng host/binding active/configured, Comparison không pause, dossier mở. `shoecontrol` không thay shoe. RecordOnce giữ một ID/provenance | Mẫu art không được mã hóa đáp án bằng màu. UI chỉ hiển thị ID/text/provenance đã ghi, Completed UI không đủ. Native thiếu nguồn/quyền/đúng/lặp, ba canonical ID→hai claims/T10 đã có receipt; giữ phần feature validator hiện hành |
+| T9 IMPLEMENTED model | MechanismSimulation → adapter.RecordModel chỉ sau Done + nút Record, không finalized; `model.T9-01`…`model.T9-08`, source TEST_ONLY_MODEL. Thay bản ghi cùng model ID bằng snapshot mới, không nhân đôi. `T9.return` chỉ completed T9-04 startOpen/pull/release, không lean/hook/wedge/personAtP, t0<t1<t2<=t3 hữu hạn, angle0/latched/rope=false/fallen=false và frames chuyển động thật | Model provenance phải ghi rõ: không phải quan sát hiện trường hoặc chứng minh ai giữ D. FrameAdvanced chỉ presentation/audio, không quyền cấp observation. Native trước/sau Record, repeat/pause; UI16/8scenario kiểm biệt lập được báo riêng |
+| Observation-option legacy IMPLEMENTED / nội dung PARTIAL | `TryCollect` → `TryInspect` → người chơi bấm `TryRecordObservation(evidenceId,index)` khi Inspect, viewed và index hợp lệ; điều kiện runtime.Ready/location/permission vẫn áp dụng. `SyncObserved` chỉ nhập viewed+selected options, ID **`<evidenceId>.obs.<index>`** theo cơ chế đã có, source evidenceId, kind observation, text option gốc. Bỏ phone/clip; index sai bỏ qua; duplicate ID bỏ qua; **finalized thì không đồng bộ thêm** | N2 không đổi `.obs` thành grader IDs. Có thể hiển thị lựa chọn ghi nhận, source và giới hạn; không trình bày text TEST ONLY/Unclassified thành canon đã duyệt. Native r03: viewed chưa có `.obs`; chọn0/lặp, claims sync một r03.obs.0; chọn1 sau finalized vẫn không đổi canonical/grade input |
+| Lời kể IMPLEMENTED bounded topics / kịch bản khác PLANNED | `FullInvestigationProducers.cs`: TryBeginConversation/TryAskTopic, điều kiện topic/location/permission, snapshot nghe lần đầu; GetHeardStatements khác GetRecordedStatements. Chỉ TryRecordStatement đã nghe mới ghi recordedStatements, lặp không trùng. Chưa nghe/khóa/ngoài context thất bại. Không nhập lời kể vào dossier.observations | Đọc copies `GetHeardStatements/GetRecordedStatements`, giữ participant/topic/question/answer/version; UI gọi “lời kể”, không khẳng định đúng. Không tự cấp canonical evidence hoặc ground từ dialogue. Nội dung/speaker/timeline khác thuộc #8/#36/#37/#82 |
+| Thư / quyền / quan hệ IMPLEMENTED legacy, tích hợp canonical PLANNED | TryAssign/TryDecode/recorded readings; permission test.samples do hội thoại hợp lệ; quan hệ người chơi là hypothesis trong runtime. GetRecordedReadings/GetSourcedNotes phân loại nguồn, không tự chuyển thành ID chấm canonical. Quyền không tự thu mẫu; decoded là bản đọc dẫn xuất, không world collect; clip retired | Hiển thị bản đọc có provenance/giới hạn; không coi thư/động cơ chứng minh gây ngã. Giữ #80/#81/#82 và nội dung GDD; không đổi rubric hoặc producer ngoại lệ |
+| Claims IMPLEMENTED prototype | ConclusionPanelUI → adapter.MoveDraft/MoveDraftObservation/SetDraftClaim/ToggleDraftGround/ConfirmDraft/FinalizeDraft. Chỉ Conclusions, không pause, chưa finalized; ground phải là observation đã tồn tại; confirm theo ClaimSignature hiện tại, đổi claim/ground phải confirm lại. Canonical chỉ hai claim presence/fall, không đồng nhất bốn kết luận GDD | Binding.ReadClaims sao chép cả nested grounds; adapter DraftSelectionText/DraftStatusText là UI thật. Chỉ thao tác xác nhận trong RAM; evaluator/rubric/answer giữ nguyên, contentGate INCONCLUSIVE, reviewed/fallChainReviewed false. Không trình bày kết quả kỹ thuật A-treo/C là ending sản phẩm đã nghiệm thu |
+| T10 IMPLEMENTED notes-only | HypothesisBoardUI → MoveNoteHypothesis/MoveNoteObservation/MarkNote; phải observation đã tồn tại, mark hợp lệ, chưa finalized. Ghi dossier.notes; không ghi observations/claims hoặc ConclusionEvaluationInput | Binding.ReadNotes trả bản sao; canonical text cùng session. Note/đổi mark không đổi grade signature; finalized không ghi. “Phù hợp/mâu thuẫn/chưa phân biệt” là ý kiến người chơi, không mở gate |
+
+`InvestigationSessionBinding.ReadObservations()/ReadClaims()/ReadNotes()` trả mảng bản sao; claim grounds cũng detached. Unbound trả mảng rỗng, không tự bind/tìm/tạo component. Reader không cấp quyền ghi canonical; không sửa trực tiếp `Session`/dossier list. `Session` legacy mutable vẫn tồn tại cho adapter, chưa phải security boundary hoàn chỉnh; di chuyển composition/consumer Player theo #15, không tuyên bố đã khóa mọi code caller. Provider luôn lấy session hiện tại sau RAM restore; không giữ reference bản sao làm registry.
+
+### Inventory nguồn catalog hiện tại và giới hạn triển khai
+
+Inventory đọc trực tiếp trong Play từ Configuration.Data.Catalog (35 entry), không tự phát minh evidence ID. Với các hàng dùng observation-option, ID canonical luôn theo công thức `.obs.<index>` ở trên; số option/placement/lời văn dùng catalog/Runtime.GetObservationOptions thực, không hardcode UI. Điều kiện chung: nguồn tiếp cận được ở location, quyền catalog, xem rồi chủ động chọn; gate travel cũng phải đạt. Đây là map contract, **không phải đã chơi nghiệm thu toàn bộ 35 nguồn**.
+
+| Evidence ID / location | Producer hiện tại / giới hạn |
+|---|---|
+| slide, shoeprint, r03, r12, mechanism, hook, fabric / workshop | InteractionTarget→runtime collect/inspect→selected option bridge; shoeprint/r03/r12/fabric còn làm source T4/T5 ở bảng trên. Generic observations không thay các grader ID thiếu |
+| phone / workshop | Phone Inspect, liên lạc/việc trước mắt; UI không có option ghi, SyncObserved loại trừ; không có clip sự cố |
+| clip / workshop | Catalog legacy còn entry nhưng TryCollect/TryInspect từ chối retired-media, SyncObserved loại trừ; không producer gameplay hiện hành |
+| khai, shoecontrol / workshop | Legacy evidence-source options; không đồng nhất npc actor Khải/lời kể đã nghe. shoecontrol chỉ mẫu đối chứng, không đáp ứng pair shoeprint+shoe |
+| samples, coat, shoe / homestay | Catalog yêu cầu permission test.samples; không tự cấp permission/collect/viewed. coat/shoe chỉ thành T5 kết quả khi validator cảhai nguồn đạt |
+| ha, letter, receipt, draft / market | Legacy source options; “ha” evidence không đồng nhất conversation npc.ha; receipt không chứng minh hàng trong gói. Thư có recorded-reading riêng, không tự canonical grader evidence |
+| decoded / market | Bản đọc dẫn xuất, TryCollect từ chối derived-reading; không dựng world target để grant |
+| henri, M1 / theatre | Source options/tài liệu; theatre travel cần heard mai.direction.theatre, không dùng fixture mở lối. Henri lookup không tự điền/chấm bài |
+| letter.bao / lake; letter.mai, lead.theatre, M3, M5, test.antique.labels / school; letter.tung, lead.homestay / slope | Source/option IDs catalog hiện có; điều kiện travel/source/runtime phải kiểm. test.antique.labels là ID test hợp lệ hiện có, không đổi ID để làm sạch tên; không nhận là bằng chứng canon. Hai legacy lead không thay heard-statement gate |
+| letter.lan, M4 / garden | Garden cần bản đọc letter.bao/điều kiện hiện hành; chưa coi lời Lan/hồ sơ prototype là thoại canon đã nghiệm thu |
+| M2 / market; M6, paper.khai, log.homestay / homestay | Source options/recorded readings có provenance, không tự chứng minh động cơ/thời điểm/gây ngã; homestay travel cần heard phuong.direction.homestay ngoài quyền nguồn tương ứng |
+| receipt.channel / market (producer bổ sung ngoài 35 entry) | FullInvestigationProducers.ChannelReceipt sau heard ha.channel.paper; liên kết đọc tới M2, không tự xác nhận gói; không tự biến thành canonical grading ID |
+
+Bounded heard-statement IDs thật: `ha.receipt.facts` (đã inspect receipt), `ha.channel.paper`, `mai.direction.theatre`, `phuong.direction.homestay`, `phuong.samples.origin` (đã collect samples), `bao.direction.lan` (đã decode letter.bao). Topic IDs/participant/location lấy FullApprovedStatements, không đặt ID mới; ask hợp lệ mới nghe, bấm ghi riêng mới recorded, không nhập dossier observation. Native receipt chỉ khẳng định topic đã kiểm; các topic khác chưa chạy route mới phải ghi NOT RUN, không suy toàn narrative PASS.
+
+### Canonical producer chưa triển khai — không tự cấp để đủ grader
+
+| Observation ID đã có trong evaluator | Trạng thái / Issue nhận tiếp |
+|---|---|
+| P1.open, P2.order, P2.staged | PLANNED producer quan sát/lớp dấu vết #76 + catalog mapping #84; `.obs` hiện tại không thay thế |
+| T7.box | PLANNED source/validator hộp đinh #77 và asset #60, UI #28 |
+| T8.busy, T8.reach | PLANNED trình tự/tầm với #78 và asset #61/#62, UI #28 |
+| T9.Mdust, T9.Dmark, T9.nowedge | PLANNED quan sát hiện trường cơ cấu #79 và asset #63, UI #29; không cấp từ model T9 hoặc notes |
+
+Giữ nguyên rubric/required IDs/đáp án. Những producer này không phải yêu cầu viết toàn T6–T8 trong contract #18; bàn giao API/nguồn chờ đúng owner/Issue, không giả dữ liệu đã tồn tại và không mở gate23/108. #33 nhận T4/T5 ID/component/spatial field và phiếu9prefab; nguồn còn PLANNED không ghi vào prefab metadata như đã IMPLEMENTED.
+
+### Hướng dẫn tích hợp UI / prefab
+
+N2 kéo InvestigationSessionBinding thật vào consumer qua Inspector khi consumer được author thủ công; dùng read-copy API cho danh sách, giữ id/source/kind/text và claim grounds; nút gọi action adapter/validator thật theo module Editor hiện hành, không ghi list. Chưa có view/component Player thì PLANNED #15/#24/#27–31, không tự dựng bootstrap. N3 giữ scale/pivot/axes/feature của AssetRequirements và GUID/meta phiếu9prefab, collider layer đúng nguồn, optional anchor nội bộ; scene integration/ID validation do N1. API data không yêu cầu UI/model hoàn thành mới chuẩn bị asset độc lập; prefab tích hợp vẫn có gate nghiệm thu riêng.
+
+Naming: không phát hiện tên cần sửa trong InvestigationSessionBinding/InvestigationPresentationAdapter/reader API/guard mới. Không đổi namespace/file/serialized field/ID/schema trong #18; không ép rename dữ liệu test hợp lệ hoặc sửa asset owner khác. Không cấu hình GameObject/UnityEvent mới ở lát data logic; Inspector refs đã kiểm giữ nguyên. Backup/data-before/meta và receipt ở Handoff; rollback bằng PR source logic, không reset/rewrite hoặc chỉnh YAML.
+
+### Receipt #18 mới
+
+04/12: compile0errors; T9/B4/RAM/UI30/15/4/16 mới (API/UI checks biệt lập tách native); native ba nguồn T4/T5→hai claims/T10, deep reader copies, Phương heard/recorded không grant, selected legacy option dedup và finalized freeze PASS. R focused mới PASS sau lượt input INCONCLUSIVE được giữ. Windows build4e106474 PASS0errors/30warnings; Player/gamepad/audio nghe NOT RUN. Không đổi scene/meta/ref/schema/IDs/grader/settings/packages; D/ending INCONCLUSIVE. Handoff có evidence/backup/rollback; hậu kiểm main trước đóng18.
 
 ## QUY TRÌNH PHÁT TRIỂN BẮT BUỘC
 

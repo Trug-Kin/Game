@@ -4,10 +4,11 @@ Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; depend
 
 ## Trug-Kin — Người 1
 
+#13 COMPLETED/CLOSED: PR131, merge5addd571; module contract/API và hậu kiểm main đã đạt, không giao lại #13. Player composition/audio sink/view3D còn thuộc Issue chuyên biệt.
+
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| IN PROGRESS / chờ hậu kiểm main | P1-003 / [#13](https://github.com/Trug-Kin/Game/issues/13) | Đã nhận kiến trúc2/ownership3 và T4/T5 main f339985; module Player/Input/Interaction/Inspection/Anchor/Audio/session đã có contract và implementation phù hợp; chờ PR/hậu kiểm, không chờ mọi technical debt | T4/T5 có field/action/UnityEvent và native PASS trên branch; nhận draft #33; các module chưa có vẫn PARTIAL/PLANNED, không giả Player-ready |
-| NEXT / PARTIAL | P1-005 / [#18](https://github.com/Trug-Kin/Game/issues/18) | Module T4/T5 đã có contract trên branch; UI notes chọn từng observation ID đã PASS; cảhai claims/T10 đã có kiểm native mới; tiếp tục source map/permission và read API theo version đã merge | Source→validator→registry→UI, IDs và không cấp sớm/trùng, không đổi schema/rubric |
+| FIRST / IN PROGRESS | P1-005 / [#18](https://github.com/Trug-Kin/Game/issues/18) | Module T4/T5 đã có contract trên branch; UI notes chọn từng observation ID đã PASS; cảhai claims/T10 đã có kiểm native mới; source map35entry+receipt.channel, read-copy API và finalized guard đang kiểm trên branch18, chờ PR/hậu kiểm | Source→validator→registry→UI, IDs và không cấp sớm/trùng, không đổi schema/rubric |
 | WAITING setup / PARTIAL | P1-004 / [#14](https://github.com/Trug-Kin/Game/issues/14) | Chỉ còn xác nhận SmartMerge trên máy thành viên; không chặn gameplay | Không cấu hình Git lại;34/35 được nhận artifact workflow đã có khi đến phạm vi kiểm |
 
 ## MeDoon33 — Người 2
