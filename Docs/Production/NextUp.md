@@ -1,4 +1,4 @@
-# NEXT UP — Người 1 sản xuất contract, 04/12/2026
+# NEXT UP — Bàn giao sau review PR thành viên, 04/12/2026
 
 Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; dependency đã hoàn thành chỉ được dẫn làm đầu vào, không giao lại. [TaskBreakdown](TaskBreakdown.md) chứa đủ 112 Issue và kết quả rà; [GitWorkflow](GitWorkflow.md) là quy trình chung. PR113 đã merge f339985; #2 đã đóng, #3 đóng qua PR receipt ownership và giữ lịch sử/mã tại TaskBreakdown; xem receipt Production02 trong Handoff và contract IntegrationGuide. Không thêm đợt chuẩn bị.
 
@@ -13,16 +13,29 @@ Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; depend
 
 ## MeDoon33 — Người 2
 
+#4 COMPLETED/CLOSED: [PR119](https://github.com/Trug-Kin/Game/pull/119), head `8ba0c967`, merge `a3ccea9`. Nhận style tokens, typography/spacing/states, mockup và quy chuẩn uGUI thủ công; không giao lại #4. Prefab production, font/glyph và Play/Player chưa được nghiệm thu từ tài liệu này.
+
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| FIRST / REQUEST CHANGES | P2-001 / [#4](https://github.com/Trug-Kin/Game/issues/4) | [PR119 review](https://github.com/Trug-Kin/Game/pull/119#pullrequestreview-6172508026): sửa shortcut T4 R/Enter và folder/ownership #3 đã chốt; giữ token/màu/spacing/state/màn mẫu hợp lệ | Đồng bộ main an toàn, docs/mockup khớp runtime, checks HEAD mới; chưa merge/nghiệm thu #4 |
 | PARALLEL tài liệu / PARTIAL, REQUEST CHANGES PR128 | P2-002 / [#9](https://github.com/Trug-Kin/Game/issues/9) | Draft b39446b nằm trong PR128, đã đọc cùng cue sheet; chưa merge/nghiệm thu | Sửa mapping/API và trạng thái draft theo review128; giữ direction hợp lệ, nghe/Unity NOT RUN |
-| NEXT / PARTIAL, REQUEST CHANGES | P2-003 / [#7](https://github.com/Trug-Kin/Game/issues/7) | Commit82b1140 nằm trong stack [PR121](https://github.com/Trug-Kin/Game/pull/121#pullrequestreview-6172508679); sửa Media/Phone, prototype hai claim vs canon bốn kết luận, shortcut và placeholder | Review riêng #7 trước nhập main; tách PR an toàn hoặc nghiệm thu tuần tự #4→#7→#5→#6, không force/rewrite |
-| NEXT sau #7 / PARTIAL, REQUEST CHANGES | P2-004 / [#5](https://github.com/Trug-Kin/Game/issues/5) | PR121: sửa đơn vị tracking, fallback specimen/docs và bằng chứng glyph; không nhập stack trước #4/#7 | Font/OFL/specimen là phần đã làm; font asset/TMP/rendering Unity NOT RUN |
+| FIRST / PARTIAL, REQUEST CHANGES | P2-003 / [#7](https://github.com/Trug-Kin/Game/issues/7) | Commit82b1140 nằm trong stack [PR121](https://github.com/Trug-Kin/Game/pull/121#pullrequestreview-6172508679); sửa Media/Phone, prototype hai claim vs canon bốn kết luận, shortcut và placeholder | Review riêng #7 trước nhập main; tách PR an toàn hoặc nhận bản sửa #4 đã merge rồi nghiệm thu tuần tự #7→#5→#6, không force/rewrite |
+| NEXT sau #7 / PARTIAL, REQUEST CHANGES | P2-004 / [#5](https://github.com/Trug-Kin/Game/issues/5) | PR121: sửa đơn vị tracking, fallback specimen/docs và bằng chứng glyph; #4 đã nhận; không nhập stack trước nghiệm thu #7 | Font/OFL/specimen là phần đã làm; font asset/TMP/rendering Unity NOT RUN |
 | NEXT sau #5 / PARTIAL, REQUEST CHANGES | P2-005 / [#6](https://github.com/Trug-Kin/Game/issues/6) | PR122: 14 cặp SVG/PNG và hai frame đã kiểm asset-prep; sửa caption folder/shortcut/merge owner và dependencies | Có thể nhận partial sau gate; Sprite Editor/9-slice/prefab/TMP/Play NOT RUN, giữ OPEN |
 | PARALLEL tài liệu / PARTIAL, REQUEST CHANGES | P2-006 / [#8](https://github.com/Trug-Kin/Game/issues/8) | [PR126 review](https://github.com/Trug-Kin/Game/pull/126#pullrequestreview-6172802615): sửa nhầm Issue14/GDD§14, diễn giải ngày hẹn và trạng thái chuỗi D | Giữ ma trận/timeline/handoff hợp lệ; proposal tách canon, gate INCONCLUSIVE chưa được gọi đủ; chưa merge |
 | PARALLEL tài liệu / PARTIAL, REQUEST CHANGES | P2-007 / [#32](https://github.com/Trug-Kin/Game/issues/32) | [PR128 review](https://github.com/Trug-Kin/Game/pull/128#pullrequestreview-6173526341):46cue/19trường; sửa Phone/Media, API thật vs PLANNED, scope draft9 và source/license | Whole diff gồm #9 cần nghiệm thu; nghe/audio binding Unity NOT RUN, Related to32/9 |
 | CHỜ SỬA PARENT / PARTIAL, REQUEST CHANGES | P2-017 / [#36](https://github.com/Trug-Kin/Game/issues/36) | [PR129 review](https://github.com/Trug-Kin/Game/pull/129#pullrequestreview-6173527095):parent126 chưa sửa; sửa thoại T5 OR nhưng nói cả2, nguồn chưa khám, giới hạn T4, canon/proposal và QA/path | Sửa/nhận parent hoặc tách PR sạch an toàn. #8/#18 là soft, không tự đổi hard dependency; runtime NOT RUN |
+
+Các PR mới từ main `63a1f148` là các branch độc lập, không kéo lịch sử #126/#129. Tham chiếu nội dung chưa được review vẫn phải sửa theo GDD; không coi soft dependency là hard gate.
+
+| Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
+|---|---|---|---|
+| PARTIAL đã nhận tài liệu | P2-026 / [#38](https://github.com/Trug-Kin/Game/issues/38) | [PR136](https://github.com/Trug-Kin/Game/pull/136) merge `83d5f12`; không viết lại 5 bản rõ/glossary/hints đã khớp GDD/source | Nhận inventory/fairness/UI handoff; readability/render/tích hợp T1–T3 chưa nghiệm thu; Related to, giữ OPEN |
+| PARALLEL sửa tài liệu | P2-028 / [#37](https://github.com/Trug-Kin/Game/issues/37) | [PR135 review](https://github.com/Trug-Kin/Game/pull/135#pullrequestreview-6188486897): lời Hà cần nguồn receipt/M2 thật; bỏ hướng dẫn load save đang khóa | Giữ 6 topic bounded, sửa 2 finding còn áp dụng; review đã đính chính không có lỗi khoảng cách trong #135; topic mới Play NOT RUN |
+| PARALLEL sửa tài liệu | P2-018 / [#39](https://github.com/Trug-Kin/Game/issues/39) | [PR137 review](https://github.com/Trug-Kin/Game/pull/137#pullrequestreview-6188487370): sửa 4 transcript, Đ1/Đ3/Đ4/Đ5, P–ĐK khoảng6m, không nâng copy thành observation thật | Chờ model/material tương ứng #56–#58 khi tích hợp, không làm lại phần non-color/limits hợp lệ |
+| PARALLEL sửa tài liệu | P2-019 / [#40](https://github.com/Trug-Kin/Game/issues/40) | [PR138 review](https://github.com/Trug-Kin/Game/pull/138#pullrequestreview-6188487848): tách copy ban đầu/cập nhật, khóa từng đoạn theo đúng Inspected/Decoded/Recorded; không gộp lời khai chưa nghe | T10 chỉ ghi chú, không đổi claims/grader; Journal #26 Play NOT RUN, giữ OPEN |
+| PARALLEL sửa tài liệu | P2-023 / [#41](https://github.com/Trug-Kin/Game/issues/41) | [PR139 review](https://github.com/Trug-Kin/Game/pull/139#pullrequestreview-6188488312): phân biệt R riêng T5, focus/modal/settings/phone layout đã có vs PLANNED | Giữ spoiler-safe/glossary; human onboarding/hiểu sai/sửa wording chưa chạy, giữ OPEN/PARTIAL |
+
+#121/#122/#126/#128/#129 không có commit mới so với review trước ở lượt này: giữ Request changes, không gửi review trùng. #121 chứa #4 bản cũ + #7 + #5; #122 kế thừa #121; #129 chứa #126; #128 còn chứa draft #9. Merge main bình thường, nhận bản sửa #119 và giải quyết conflict/section append sau #136; không force/rewrite, không nhập commit chưa nghiệm thu.
 
 N2 nhận folder UI prefab thật `Assets/_Game/UI/Prefabs` (README/meta); đăng ký lock từng file, không lưu scene reference trong prefab asset. N2 chỉ sửa UI/audio/narrative đúng path Issue; không validator hoặc scene Investigation. Tạo branch theo #4/#9/#7, push PR; Trug-Kin review/merge. Báo SHA/field/event cần nhận, không giả prefab chưa tồn tại.
 
@@ -39,7 +52,7 @@ N2 nhận folder UI prefab thật `Assets/_Game/UI/Prefabs` (README/meta); đăn
 
 N3 đọc VisualDirection/EnvironmentGuide/ArtBible/AssetRequirements đã có và NamingConvention; không làm lại guide đã nghiệm thu. Blender Python/procedural/Geometry Nodes/AI được phép; vào Unity phải author scene/prefab/component/reference/collider bằng Editor. Không tự dời vật chứng, đổi ID hoặc sửa Investigation.
 
-N1 đã được duyệt tiếp tục #13/#18; không review/merge PR thành viên trong lượt sản xuất này. #113 đã merge trước lượt này tại `f339985` (03/12/2026 13:17 UTC), không còn là Draft; không có thao tác merge #113 trong lượt review.
+#13/#18 đã đóng, không làm lại. Lượt này chỉ review/merge/pull; #15 tạm dừng theo yêu cầu, không sửa thêm runtime. WIP #15 được giữ nguyên byte tại `d79ef5c` trên Draft133; còn thiếu nghiệm thu đầy đủ Editor/regression/Windows Build/Windows Player mới. Không suy Player PASS từ smoke/Actions. Kết thúc lượt này, nhiệm vụ sản xuất tiếp của N1 vẫn là #15 khi tiếp tục được cho phép; chưa sang #16. #113 đã merge trước lượt này tại `f339985` (03/12/2026 13:17 UTC), không còn là Draft; không có thao tác merge #113 trong lượt review.
 
 Đợt2: #119/#121/#122/#126 không có commit mới, giữ Request changes, không review trùng. Không PR thành viên merge/Issue mới đóng. Branch BEHIND cần đồng bộ main sau sửa, không đồng nghĩa conflict.
 
