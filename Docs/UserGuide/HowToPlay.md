@@ -1,6 +1,6 @@
 # Hướng dẫn chơi không tiết lộ đáp án
 
-Căn cứ: GDD v3.7; cập nhật sản xuất 04/12/2026. Tài liệu hướng dẫn chỉ mô tả cơ chế chính thức và các quyền thao tác đã có căn cứ; một số màn hình và bản dựng hoàn chỉnh vẫn đang tiếp tục tích hợp (xem [Controls.md](Controls.md)).
+Căn cứ: GDD v3.7; cập nhật sản xuất 04/12/2026. Tài liệu hướng dẫn mô tả nguyên tắc chơi, điều khiển đã kiểm và lộ trình màn hình của CON RỐI; **một số giao diện chuyên biệt (Cài đặt chi tiết, Điện thoại 3 mục, Kho vật chứng và Hồ sơ 4 ngăn) vẫn đang ở giai đoạn hoàn thiện tích hợp**, các mục đó được ghi chú rõ bên dưới (xem thêm [Controls.md](Controls.md)).
 
 ---
 
@@ -20,10 +20,10 @@ Ba ranh giới quan trọng trong suốt quá trình điều tra:
 - **Di chuyển & Quan sát:** Dùng `W / A / S / D` để đi lại và `Chuột` để xoay góc nhìn. Khi bạn mở bất kỳ bảng tài liệu, đối thoại hoặc màn hình tạm dừng nào, di chuyển nhân vật sẽ tự khóa để bạn tập trung đọc.
 - **Tương tác trong tầm với (`[E]`):** Tới gần đồ vật, tài liệu hoặc nhân vật và hướng tâm nhìn vào vật thể ở khoảng cách gần (~`3,2 m`). Khi thấy gợi ý hành động xuất hiện cùng phím `[E]`, bấm `E` để kiểm tra hoặc trò chuyện.
 - **Mở Hồ sơ điều tra (`[P]`):** Khi đang đi lại tự do (không ở màn hình tạm dừng hay đang nhập chữ), bấm `P` để mở nhanh Hồ sơ kiểm tra lại những gì đã thu thập.
-- **Đóng bảng & Tạm dừng (`[Esc]`):** Bấm `Esc` (hoặc nút `Đóng`) để thoát khỏi màn hình đang mở; khi không còn bảng nào mở trên màn hình, `Esc` dùng để mở hoặc tắt màn hình Tạm dừng & Cài đặt.
-- **Trở lại bước trước (`[R]`):** Trong màn hình soi cận vật chứng hoặc đối chiếu mẫu vật đã kiểm ở bản thử, bấm `R` (hoặc nút `Cất` / `Quay lại`) để thu vật và trở về khung nhìn trước đó.
+- **Đóng bảng & Tạm dừng (`[Esc]`):** Bấm `Esc` (hoặc nút `Đóng`) để thoát khỏi màn hình đang mở; khi không còn bảng nào mở trên màn hình, `Esc` dùng để mở hoặc tắt màn hình **Tạm dừng**. *(Màn hình **Cài đặt** chỉnh âm lượng chi tiết và cỡ chữ là tính năng dự kiến đang hoàn thiện tích hợp, chưa mở dùng đầy đủ ở bản thử hiện tại).*
+- **Đóng màn đối chiếu mẫu vật lý (`[R]` — chỉ áp dụng trong màn so mẫu vải/giày):** Riêng tại **màn hình đối chiếu mẫu vật lý** (so sánh từng cặp vải hoặc giày với dấu hiện trường), bạn có thể dùng nút bấm hoặc các phím tắt `1/2`, `Tab`, `Q`, `Z`, `F` để thao tác và bấm `R` (hoặc nút `Cất`) để đóng màn này. Các màn soi vật chứng khác và **màn đối chiếu rối sửa** không dùng phím `R` — hãy dùng nút `Đóng` hoặc bấm `Esc`.
 
-> *Lưu ý phím lưu/tải hồ sơ:* Hệ thống lưu tiến trình ra ổ đĩa hiện **đang khóa** ở phiên bản thử nghiệm này; mọi thay đổi khi mở/đóng bảng được giữ trong bộ nhớ tạm (RAM) của phiên chơi hiện tại. Hỗ trợ tay cầm chưa được kiểm nghiệm đầy đủ trên phần cứng thật.
+> *Lưu ý lưu tiến trình & thiết bị:* Hệ thống lưu tiến trình ra ổ đĩa hiện **đang khóa** ở phiên bản thử nghiệm này; mọi thay đổi khi mở/đóng bảng được giữ trong bộ nhớ tạm (RAM) của phiên chơi hiện tại. Hỗ trợ tay cầm chưa được kiểm nghiệm đầy đủ trên phần cứng thật.
 
 ---
 
@@ -41,12 +41,14 @@ Ba ranh giới quan trọng trong suốt quá trình điều tra:
 ### Bước 3 — Soi cận & Đối chiếu vật chứng
 - Khi kiểm tra một vật chứng, hãy **xoay góc nhìn và phóng to** để đọc chữ trên giấy hoặc quan sát hình thái thật (vết rách, sợi chỉ, đường dệt, vết mòn, rãnh gót, bụi bám).
 - Khi đặt hai mẫu gần giống nhau lên bàn đối chiếu:
-  - Dùng các nút chọn–đặt trên màn hình (hoặc phím `1/2`, `Tab`, `Q`, `Z`, `F`, `R` tại màn đối chiếu vật lý — không bắt buộc kéo thả chuột).
+  - Ở **bàn đối chiếu rối sửa**: sử dụng các nút chọn và bấm đối chiếu trên màn hình (`Esc` để đóng; màn này không dùng nhóm phím `1/2`, `Tab`, `Q`, `Z`, `F`, `R`).
+  - Ở **bàn đối chiếu mẫu vật lý** (soi khớp dấu vải/giày): dùng các nút trên màn hình hoặc phím `1/2`, `Tab`, `Q`, `Z`, `F`, `R` (không bắt buộc kéo thả chuột).
   - Đánh giá **nhiều đặc điểm hình thái độc lập thay vì nhìn màu sắc giống nhau**.
   - Thông báo chỉ trả kết quả xác nhận việc *ghép được hay chưa khớp*, không có chuông báo sai mang tính trừng phạt.
 
-### Bước 4 — Sử dụng Điện thoại
-- **Điện thoại** gồm 3 chức năng: **Liên lạc** (gọi trao đổi khi cần), **Việc trước mắt** (xem lại đầu mối đang mở) và **Hồ sơ** (tra cứu nhanh thông tin đã có).
+### Bước 4 — Sử dụng Điện thoại *(Giao diện chuyên biệt đang tích hợp)*
+- Theo thiết kế giao diện chính thức, **Điện thoại** gồm 3 mục: **Liên lạc** (gọi trao đổi khi cần), **Việc trước mắt** (xem lại đầu mối đang mở) và **Hồ sơ** (tra cứu nhanh thông tin đã có).
+- **Lưu ý phiên bản hiện tại:** Giao diện Điện thoại 3 mục riêng biệt hiện đang ở bước hoàn thiện tích hợp; trong bản thử hiện hành, bạn trao đổi với nhân vật qua tương tác `[E]` và xem thông tin tổng hợp bằng phím `[P]`.
 - Điện thoại là công cụ ghi nhận và liên hệ thực địa — **không** có tính năng quay lại sự kiện trong quá khứ và **không** tự đưa ra đáp án thay bạn.
 
 ### Bước 5 — Đọc mật thư bằng ký hiệu tư thế
@@ -54,13 +56,14 @@ Ba ranh giới quan trọng trong suốt quá trình điều tra:
 - Nếu bạn tìm được tài liệu tham chiếu bảng ký tự ở các khu vực điều tra về sau, bạn có thể mở bảng tra ngay bên cạnh để tự gán chữ. Tra cứu bảng tham chiếu **không bị trừ điểm**.
 - Sau khi gán chữ thành câu hoàn chỉnh, hãy bấm nút **Ghi bản đọc** để lưu lại kết quả xác nhận của riêng bạn; bản đọc đã ghi sẽ được giữ nguyên ngay cả khi bạn tiếp tục thử nghiệm chữ cái khác.
 
-### Bước 6 — Sử dụng Kho vật chứng & Hồ sơ điều tra
+### Bước 6 — Sử dụng Kho vật chứng & Hồ sơ điều tra *(Bố cục đầy đủ đang tích hợp)*
 - **Kho vật chứng** chỉ hiển thị những đồ vật, tài liệu bạn đã thực sự chạm tới hoặc tiếp nhận — giúp bạn xem lại chi tiết vật lý mà không lộ trước vật chưa khám.
-- **Hồ sơ điều tra** tách riêng từng loại thông tin để bạn kiểm soát luồng suy luận:
+- Theo bố cục đầy đủ đang tích hợp cho bản hoàn chỉnh, **Hồ sơ điều tra** phân tách thành 4 phần rõ ràng:
   1. **Quan sát đã xác nhận:** Những chi tiết hiện trường và kết quả đối chiếu bạn đã tự tay kiểm chứng.
   2. **Lời kể:** Điều các nhân vật đã nói với bạn (kèm nhắc nhở chưa phải bằng chứng vật lý độc lập).
   3. **Mật thư & Tài liệu:** Các bản chép, bản đọc đã ghi và chứng từ liên quan.
   4. **Câu hỏi chưa giải & Ghi chú cá nhân:** Nhắc những mảnh ghép còn thiếu.
+- **Lưu ý phiên bản hiện tại:** Màn hình Kho vật chứng và Hồ sơ 4 phần tách riêng đang trong lộ trình tích hợp giao diện mới; ở bản thử hiện hành, phím `[P]` mở khung hồ sơ thử nghiệm với đầy đủ nguyên tắc không lộ vật chưa xem và tách riêng *Quan sát* với *Ghi chú giả thuyết*.
 
 ### Bước 7 — Thử bàn cơ cấu mô hình & Ghi chú giả thuyết
 - **Bàn cơ cấu mô hình** là bản sao rút gọn giúp bạn thử các tổ hợp vận hành (*giữ dây, thả dây, dùng móc giữ, vật chèn, lực tác động...*) để hiểu **quy luật cơ khí của hệ thống**.
@@ -81,8 +84,8 @@ Ba ranh giới quan trọng trong suốt quá trình điều tra:
 | Tên trên màn hình | Ý nghĩa thao tác cho người chơi |
 |---|---|
 | **Khám xét / Kiểm tra** (`[E]`) | Tiếp cận, mở xem vật chứng hoặc cơ cấu trong tầm nhìn gần (`3,2 m`). |
-| **Kho vật chứng** | Danh sách các vật phẩm, tài liệu bạn đã thu hoặc đã xem để mở lại chi tiết. |
-| **Hồ sơ điều tra** (`[P]`) | Nơi tổng hợp có phân loại giữa *Quan sát*, *Lời kể*, *Tài liệu* và *Ghi chú giả thuyết*. |
+| **Kho vật chứng** | Danh sách các vật phẩm, tài liệu đã thu/đã xem *(màn hình thẻ chuyên biệt đang tích hợp; bản thử dùng khung `[P]`)*. |
+| **Hồ sơ điều tra** (`[P]`) | Nơi tổng hợp có phân loại giữa *Quan sát*, *Lời kể*, *Tài liệu* và *Ghi chú giả thuyết* *(bản thử mở khung hồ sơ hiện có; bố cục 4 phần đang tích hợp)*. |
 | **Quan sát** | Sự kiện vật lý hoặc kết quả đối chiếu đã được xác nhận qua kiểm tra thực tế. |
 | **Lời kể / Lời khai** | Thông tin do nhân vật cung cấp trong đối thoại — cần tự đối chiếu với vật chứng. |
 | **Đối chiếu** | Đặt hai mẫu vật hoặc giấy tờ cạnh nhau để kiểm tra tính khớp về hình dạng/thông tin. |
