@@ -76,6 +76,9 @@ namespace ConRoi.Investigation
         }
         void SyncObserved()
         {
+            // Canonical writers freeze together, including the legacy selected-option bridge.
+            // Viewing a UI after finalization must never change the confirmed grade input.
+            if(Session.dossier.finalized)return;
             foreach(var r in Runtime.GetRecords().Where(x=>x.viewed&&x.id!="clip"&&x.id!="phone"))
                 foreach(int index in r.observations)
                 {
