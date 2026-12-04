@@ -6,6 +6,9 @@ namespace ConRoi.PreviewLocal {
  static PreviewLocalPlay(){EditorApplication.playModeStateChanged+=OnState;AssemblyReloadEvents.beforeAssemblyReload+=Shutdown;EditorApplication.update+=Tick;}
  static void OnState(PlayModeStateChange s){if(s==PlayModeStateChange.EnteredPlayMode)Boot();if(s==PlayModeStateChange.ExitingPlayMode)Shutdown();}
  static void Boot(){if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().path!=PreviewLocalEditor.ScenePath)return;Config=UnityEngine.Object.FindAnyObjectByType<ConRoi.Core.GameplayConfiguration>();if(!Config||!Config.Data||Config.Data.Catalog==null||!Config.Data.Catalog.testOnly)throw new Exception("Preview scene needs explicit chưa nghiệm thu configuration");
+ if(Config.UseRuntimeComposition){
+ Host.Visible=()=>EditorWindow.focusedWindow!=null && EditorWindow.focusedWindow.GetType().Name=="GameView";
+ return;}
  string key=SessionState.GetString("PreviewLocal.RouteProfile",Config.ProfileKey);string profile=Path.GetFullPath(Path.Combine(Application.dataPath,"../PreviewProfiles",key));Panel=new FullCaseSandboxPanel(null,profile,Config.Data.Catalog);Panel.PreviewConfig=Config;
  var adapter=Panel.ControllerForChecks;var h=Host;h.Profile=profile;h.Zones.Clear();h.Spawns.Clear();h.Targets.Clear();for(int i=0;i<Config.LocationIds.Length;i++){h.Zones.Add(Config.LocationIds[i],Config.Zones[i].gameObject);h.Spawns.Add(Config.LocationIds[i],Config.Spawns[i].position);}foreach(var t in Config.Targets)h.Targets.Add(t.Key,t);
  h.Guide=()=>PreviewGoal(adapter.Runtime);h.DescribeTarget=t=>FullCasePlayGuide.Target(adapter.Runtime,t);h.PresentResult=(t,r)=>FullCasePlayGuide.Present(adapter.Runtime,r,t);h.DebugIds=()=>Panel.DebugIds;h.TextInputFocused=()=>Panel.TextInputFocused;h.DrawPanel=Panel.DrawPlayUI;h.Inspect=Panel.InspectFromWorld;h.Talk=Panel.TalkFromWorld;h.Feedback=Panel.ResultFromWorld;h.Visible=()=>EditorWindow.focusedWindow!=null&&EditorWindow.focusedWindow.GetType().Name=="GameView";

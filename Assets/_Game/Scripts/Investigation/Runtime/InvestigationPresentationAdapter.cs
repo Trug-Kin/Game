@@ -1,10 +1,8 @@
-#if UNITY_EDITOR
 using System;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using Newtonsoft.Json.Linq;
-using ConRoi.PreviewLocal;
 using ConRoi.PreviewLocal.MechTest;
 using ConRoi.Investigation.V36.R107;
 
@@ -49,17 +47,6 @@ namespace ConRoi.Investigation
             Runtime.EnableInvestigationModel();cfg.Host.DrawPanel=Draw;cfg.Command=Command;
             if(cfg.TrialView)cfg.TrialView.enabled=false;
             if(cfg.ClipView)cfg.ClipView.enabled=false;
-            foreach(var b in (cfg.Canvas?cfg.Canvas.GetComponentsInChildren<Button>(true):cfg.GetComponentsInChildren<Button>(true)))
-                for(int i=0;i<b.onClick.GetPersistentEventCount();i++)
-                    if(b.onClick.GetPersistentTarget(i)==cfg)
-                    {
-                        string method=b.onClick.GetPersistentMethodName(i);
-                        var text=b.GetComponentInChildren<Text>(true);
-                        if(text&&method=="Media")text.text="Ghi chú giả thuyết";
-                        if(text&&method=="Reconstruction")text.text="Bàn cơ cấu";
-                        if(text&&method=="Save")text.text="Chụp RAM";
-                        if(text&&method=="Load")text.text="Khôi phục RAM";
-                    }
             Current=this;
         }
         public void Start(string id)
@@ -311,6 +298,7 @@ namespace ConRoi.Investigation
             ["legacyTrialEnabled"]=config.TrialView&&config.TrialView.enabled,
             ["reviewedFlags"]=config.Data.Catalog.conclusions.Count(x=>x.reviewed),
             ["fallChainReviewed"]=config.Data.Catalog.fallChainReviewed};
+#if UNITY_EDITOR
         public JObject EngineChecks()
         {
             if(!Application.isPlaying)throw new InvalidOperationException("PlayMode required");
@@ -338,6 +326,6 @@ namespace ConRoi.Investigation
             check("two_conclusions_only",Session.dossier.claims.Count==2);
             var result=SnapshotForChecks();result["status"]="PASS";result["checks"]=checks;return result;
         }
+#endif
     }
 }
-#endif

@@ -4,9 +4,7 @@ using UnityEngine;
 using ConRoi.Core;
 using ConRoi.Minigames;
 using ConRoi.Investigation.V36.R107;
-#if UNITY_EDITOR
 using ConRoi.PreviewLocal.MechTest;
-#endif
 
 namespace ConRoi.Investigation
 {
@@ -82,8 +80,7 @@ namespace ConRoi.Investigation
             return true;
         }
 
-#if UNITY_EDITOR
-        // Transitional Editor presentation adapter. Production composition remains tracked in #15.
+        // Runtime presentation and Inspector-authored configuration are shared by Editor and Player.
         public GameplayConfiguration Configuration;
         public MechTestConfig Parameters;
         public ConRoi.UI.HypothesisBoardUI NotesView;
@@ -110,7 +107,6 @@ namespace ConRoi.Investigation
             return true;
         }
         void Update() { if (TryBind()) Adapter.Tick(Time.unscaledDeltaTime); }
-#endif
         void OnDestroy() { bound = null; sessionProvider = null; }
     }
 }
