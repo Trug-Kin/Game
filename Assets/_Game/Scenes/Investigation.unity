@@ -6798,6 +6798,8 @@ MonoBehaviour:
   StableId: theatre
   LocationId: homestay
   Label: "\u0110i t\u1EDBi Nh\xE0 h\xE1t"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1360748605}
   Action: 2
   Page: 0
@@ -12887,6 +12889,8 @@ MonoBehaviour:
   StableId: theatre
   LocationId: station
   Label: "\u0110i t\u1EDBi Nh\xE0 h\xE1t"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 75211384}
   Action: 2
   Page: 0
@@ -29035,6 +29039,8 @@ MonoBehaviour:
   StableId: homestay
   LocationId: station
   Label: "\u0110i t\u1EDBi Homestay"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1444709275}
   Action: 2
   Page: 0
@@ -32440,6 +32446,8 @@ MonoBehaviour:
   StableId: homestay
   LocationId: lake
   Label: "\u0110i t\u1EDBi Homestay"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 418438598}
   Action: 2
   Page: 0
@@ -33356,6 +33364,8 @@ MonoBehaviour:
   StableId: fabric
   LocationId: workshop
   Label: "M\u1EA3nh m\xE9p v\u1EA3i"
+  InspectionAnchor: {fileID: 58418008}
+  InteractionPoint: {fileID: 58418008}
   Sign: {fileID: 1635373525}
   Action: 0
   Page: 0
@@ -37907,6 +37917,8 @@ MonoBehaviour:
   StableId: workshop
   LocationId: theatre
   Label: "\u0110i t\u1EDBi X\u01B0\u1EDFng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1612553642}
   Action: 2
   Page: 0
@@ -42264,6 +42276,8 @@ MonoBehaviour:
   StableId: draft
   LocationId: market
   Label: "Gi\u1EA5y m\u1EABu v\xE0 b\u1EA3n nh\xE1p"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 489309240}
   Action: 0
   Page: 0
@@ -44301,6 +44315,8 @@ MonoBehaviour:
   StableId: office
   LocationId: slope
   Label: "\u0110i t\u1EDBi V\u0103n ph\xF2ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 37276702}
   Action: 2
   Page: 0
@@ -47162,6 +47178,8 @@ MonoBehaviour:
   StableId: M5
   LocationId: school
   Label: "B\u1EA3n th\u1ECFa thu\u1EADn"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 126182946}
   Action: 0
   Page: 0
@@ -47816,6 +47834,8 @@ MonoBehaviour:
   StableId: garden
   LocationId: homestay
   Label: "\u0110i t\u1EDBi Khu v\u01B0\u1EDDn"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1473060350}
   Action: 2
   Page: 0
@@ -49313,6 +49333,8 @@ MonoBehaviour:
   StableId: market
   LocationId: station
   Label: "\u0110i t\u1EDBi Ch\u1EE3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 900694428}
   Action: 2
   Page: 0
@@ -56264,6 +56286,8 @@ MonoBehaviour:
   StableId: receipt
   LocationId: market
   Label: "Phi\u1EBFu v\u1EADn chuy\u1EC3n ba g\xF3i"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1408172599}
   Action: 0
   Page: 0
@@ -61221,6 +61245,8 @@ MonoBehaviour:
   StableId: "B\xE0n d\u1EF1ng"
   LocationId: office
   Label: "B\xE0n d\u1EF1ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1996654717}
   Action: 3
   Page: 5
@@ -64910,6 +64936,8 @@ MonoBehaviour:
   StableId: workshop
   LocationId: slope
   Label: "\u0110i t\u1EDBi X\u01B0\u1EDFng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 4363992}
   Action: 2
   Page: 0
@@ -91494,6 +91522,8 @@ MonoBehaviour:
   StableId: slope
   LocationId: market
   Label: "\u0110i t\u1EDBi D\u1ED1c"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 543312205}
   Action: 2
   Page: 0
@@ -102441,6 +102471,8 @@ MonoBehaviour:
   StableId: market
   LocationId: lake
   Label: "\u0110i t\u1EDBi Ch\u1EE3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 518443727}
   Action: 2
   Page: 0
@@ -107149,6 +107181,8 @@ MonoBehaviour:
   StableId: homestay
   LocationId: workshop
   Label: "\u0110i t\u1EDBi Homestay"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 610780091}
   Action: 2
   Page: 0
@@ -128645,6 +128679,8 @@ MonoBehaviour:
   StableId: npc.ha
   LocationId: market
   Label: "H\xE0"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1647900969}
   Action: 1
   Page: 0
@@ -136447,6 +136483,8 @@ MonoBehaviour:
   StableId: workshop
   LocationId: office
   Label: "\u0110i t\u1EDBi X\u01B0\u1EDFng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1314610795}
   Action: 2
   Page: 0
@@ -141987,6 +142025,8 @@ MonoBehaviour:
   StableId: lead.homestay
   LocationId: slope
   Label: "T\xE0i li\u1EC7u th\u1EED (ID trong debug)"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 682908059}
   Action: 0
   Page: 0
@@ -142123,6 +142163,8 @@ MonoBehaviour:
   StableId: clip
   LocationId: workshop
   Label: "Quan s\xE1t \u0111o\u1EA1n quay"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1604925499}
   Action: 0
   Page: 0
@@ -143082,6 +143124,8 @@ MonoBehaviour:
   StableId: station
   LocationId: garden
   Label: "\u0110i t\u1EDBi Ga"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 53647599}
   Action: 2
   Page: 0
@@ -158253,6 +158297,8 @@ MonoBehaviour:
   StableId: slide
   LocationId: workshop
   Label: "V\u1EC7t tr\u01B0\u1EE3t tr\xEAn g\xE1c"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 273462035}
   Action: 0
   Page: 0
@@ -165714,6 +165760,8 @@ MonoBehaviour:
   StableId: garden
   LocationId: market
   Label: "\u0110i t\u1EDBi Khu v\u01B0\u1EDDn"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 963780808}
   Action: 2
   Page: 0
@@ -169185,6 +169233,8 @@ MonoBehaviour:
   StableId: theatre
   LocationId: theatre
   Label: "\u0110i t\u1EDBi Nh\xE0 h\xE1t"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1770864880}
   Action: 2
   Page: 0
@@ -176970,6 +177020,8 @@ MonoBehaviour:
   StableId: garden
   LocationId: lake
   Label: "\u0110i t\u1EDBi Khu v\u01B0\u1EDDn"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1613339215}
   Action: 2
   Page: 0
@@ -184556,6 +184608,8 @@ MonoBehaviour:
   StableId: slope
   LocationId: theatre
   Label: "\u0110i t\u1EDBi D\u1ED1c"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 15544389}
   Action: 2
   Page: 0
@@ -191826,6 +191880,8 @@ MonoBehaviour:
   StableId: office
   LocationId: lake
   Label: "\u0110i t\u1EDBi V\u0103n ph\xF2ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 813492495}
   Action: 2
   Page: 0
@@ -195207,6 +195263,8 @@ MonoBehaviour:
   StableId: test.antique.labels
   LocationId: school
   Label: "T\xE0i li\u1EC7u th\u1EED (ID trong debug)"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 128932039}
   Action: 0
   Page: 0
@@ -204426,6 +204484,8 @@ MonoBehaviour:
   StableId: shoe
   LocationId: homestay
   Label: "Gi\xE0y Kh\u1EA3i \u2022 m\u1EB7t \u0111\u1EBF"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 43099551}
   Action: 0
   Page: 0
@@ -206196,6 +206256,8 @@ MonoBehaviour:
   StableId: hook
   LocationId: workshop
   Label: "M\xF3c M"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1239634004}
   Action: 0
   Page: 0
@@ -209192,6 +209254,8 @@ MonoBehaviour:
   StableId: npc.bao
   LocationId: lake
   Label: "B\u1EA3o"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1552718833}
   Action: 1
   Page: 0
@@ -217366,6 +217430,8 @@ MonoBehaviour:
   StableId: station
   LocationId: lake
   Label: "\u0110i t\u1EDBi Ga"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 593415237}
   Action: 2
   Page: 0
@@ -226690,6 +226756,8 @@ MonoBehaviour:
   StableId: lake
   LocationId: homestay
   Label: "\u0110i t\u1EDBi H\u1ED3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1066126498}
   Action: 2
   Page: 0
@@ -235659,6 +235727,8 @@ MonoBehaviour:
   StableId: homestay
   LocationId: garden
   Label: "\u0110i t\u1EDBi Homestay"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 519474433}
   Action: 2
   Page: 0
@@ -259440,6 +259510,8 @@ MonoBehaviour:
   StableId: market
   LocationId: garden
   Label: "\u0110i t\u1EDBi Ch\u1EE3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 354627438}
   Action: 2
   Page: 0
@@ -284420,6 +284492,8 @@ MonoBehaviour:
   StableId: station
   LocationId: office
   Label: "\u0110i t\u1EDBi Ga"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1444250975}
   Action: 2
   Page: 0
@@ -289058,6 +289132,8 @@ MonoBehaviour:
   StableId: workshop
   LocationId: garden
   Label: "\u0110i t\u1EDBi X\u01B0\u1EDFng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 838504040}
   Action: 2
   Page: 0
@@ -292740,6 +292816,8 @@ MonoBehaviour:
   StableId: station
   LocationId: school
   Label: "\u0110i t\u1EDBi Ga"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 55804126}
   Action: 2
   Page: 0
@@ -298654,6 +298732,8 @@ MonoBehaviour:
   StableId: "B\xE0n d\u1EF1ng"
   LocationId: garden
   Label: "B\xE0n d\u1EF1ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 446189785}
   Action: 3
   Page: 5
@@ -300968,6 +301048,8 @@ MonoBehaviour:
   StableId: station
   LocationId: workshop
   Label: "\u0110i t\u1EDBi Ga"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 2101785169}
   Action: 2
   Page: 0
@@ -303850,6 +303932,8 @@ MonoBehaviour:
   StableId: khai
   LocationId: workshop
   Label: "G\u1EB7p Kh\u1EA3i"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1796875366}
   Action: 0
   Page: 0
@@ -340938,6 +341022,8 @@ MonoBehaviour:
   StableId: office
   LocationId: market
   Label: "\u0110i t\u1EDBi V\u0103n ph\xF2ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 327919142}
   Action: 2
   Page: 0
@@ -358136,6 +358222,8 @@ MonoBehaviour:
   StableId: school
   LocationId: garden
   Label: "\u0110i t\u1EDBi Tr\u01B0\u1EDDng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1427289856}
   Action: 2
   Page: 0
@@ -362451,6 +362539,8 @@ MonoBehaviour:
   StableId: lake
   LocationId: market
   Label: "\u0110i t\u1EDBi H\u1ED3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1261741104}
   Action: 2
   Page: 0
@@ -364618,6 +364708,8 @@ MonoBehaviour:
   StableId: mechanism
   LocationId: workshop
   Label: "C\xE1nh, ch\u1ED1t v\xE0 d\xE2y nh\u1EA3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1312026572}
   Action: 0
   Page: 0
@@ -373496,6 +373588,8 @@ MonoBehaviour:
   StableId: office
   LocationId: homestay
   Label: "\u0110i t\u1EDBi V\u0103n ph\xF2ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1055160990}
   Action: 2
   Page: 0
@@ -374076,6 +374170,8 @@ MonoBehaviour:
   StableId: M4
   LocationId: garden
   Label: "Ngu\u1ED3n l\u1EDDi k\u1EC3 t\u1EA1i v\u01B0\u1EDDn"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1280068793}
   Action: 0
   Page: 0
@@ -374505,6 +374601,8 @@ MonoBehaviour:
   StableId: market
   LocationId: theatre
   Label: "\u0110i t\u1EDBi Ch\u1EE3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 2095500592}
   Action: 2
   Page: 0
@@ -378620,6 +378718,8 @@ MonoBehaviour:
   StableId: r12
   LocationId: workshop
   Label: "R\u1ED1i s\xE2n kh\u1EA5u R-12"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1632523125}
   Action: 0
   Page: 0
@@ -382283,6 +382383,8 @@ MonoBehaviour:
   StableId: workshop
   LocationId: school
   Label: "\u0110i t\u1EDBi X\u01B0\u1EDFng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1755523219}
   Action: 2
   Page: 0
@@ -382728,6 +382830,7 @@ RectTransform:
   m_Children:
   - {fileID: 1921296017}
   - {fileID: 133564549}
+  - {fileID: 1012201971}
   m_Father: {fileID: 2047106471}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -400838,6 +400941,8 @@ MonoBehaviour:
   StableId: station
   LocationId: slope
   Label: "\u0110i t\u1EDBi Ga"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1840419350}
   Action: 2
   Page: 0
@@ -411023,6 +411128,8 @@ MonoBehaviour:
   StableId: lake
   LocationId: office
   Label: "\u0110i t\u1EDBi H\u1ED3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1758543411}
   Action: 2
   Page: 0
@@ -420311,6 +420418,8 @@ MonoBehaviour:
   StableId: lake
   LocationId: theatre
   Label: "\u0110i t\u1EDBi H\u1ED3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 315901204}
   Action: 2
   Page: 0
@@ -431820,6 +431929,8 @@ MonoBehaviour:
   StableId: homestay
   LocationId: market
   Label: "\u0110i t\u1EDBi Homestay"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1710530322}
   Action: 2
   Page: 0
@@ -453862,6 +453973,8 @@ MonoBehaviour:
   StableId: receipt.channel
   LocationId: market
   Label: "Phi\u1EBFu nh\u1EADn/tr\u1EA3 gi\u1EA5y"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1253808013}
   Action: 0
   Page: 0
@@ -460997,6 +461110,8 @@ MonoBehaviour:
   StableId: school
   LocationId: workshop
   Label: "\u0110i t\u1EDBi Tr\u01B0\u1EDDng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1043161000}
   Action: 2
   Page: 0
@@ -472612,6 +472727,8 @@ MonoBehaviour:
   StableId: market
   LocationId: market
   Label: "\u0110i t\u1EDBi Ch\u1EE3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1379116465}
   Action: 2
   Page: 0
@@ -474277,6 +474394,8 @@ MonoBehaviour:
   StableId: letter.lan
   LocationId: garden
   Label: "Th\u01B0 t\u1EA1i \u0111\u1EA7u m\u1ED1i"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1560171512}
   Action: 0
   Page: 0
@@ -479310,6 +479429,8 @@ MonoBehaviour:
   StableId: garden
   LocationId: school
   Label: "\u0110i t\u1EDBi Khu v\u01B0\u1EDDn"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 2091014759}
   Action: 2
   Page: 0
@@ -487769,6 +487890,8 @@ MonoBehaviour:
   StableId: station
   LocationId: homestay
   Label: "\u0110i t\u1EDBi Ga"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 556274209}
   Action: 2
   Page: 0
@@ -499543,6 +499666,8 @@ MonoBehaviour:
   StableId: office
   LocationId: theatre
   Label: "\u0110i t\u1EDBi V\u0103n ph\xF2ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1658360678}
   Action: 2
   Page: 0
@@ -508334,6 +508459,8 @@ MonoBehaviour:
   StableId: "B\xE0n d\u1EF1ng"
   LocationId: theatre
   Label: "B\xE0n d\u1EF1ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1505656000}
   Action: 3
   Page: 5
@@ -510316,6 +510443,8 @@ MonoBehaviour:
   StableId: lake
   LocationId: station
   Label: "\u0110i t\u1EDBi H\u1ED3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1818970101}
   Action: 2
   Page: 0
@@ -517234,6 +517363,8 @@ MonoBehaviour:
   StableId: slope
   LocationId: workshop
   Label: "\u0110i t\u1EDBi D\u1ED1c"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 752751115}
   Action: 2
   Page: 0
@@ -518578,6 +518709,8 @@ MonoBehaviour:
   StableId: school
   LocationId: market
   Label: "\u0110i t\u1EDBi Tr\u01B0\u1EDDng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 66116369}
   Action: 2
   Page: 0
@@ -522255,6 +522388,8 @@ MonoBehaviour:
   StableId: slope
   LocationId: office
   Label: "\u0110i t\u1EDBi D\u1ED1c"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 2070966005}
   Action: 2
   Page: 0
@@ -554853,6 +554988,8 @@ MonoBehaviour:
   StableId: market
   LocationId: slope
   Label: "\u0110i t\u1EDBi Ch\u1EE3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1612286993}
   Action: 2
   Page: 0
@@ -557328,6 +557465,8 @@ MonoBehaviour:
   StableId: garden
   LocationId: garden
   Label: "\u0110i t\u1EDBi Khu v\u01B0\u1EDDn"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1576913875}
   Action: 2
   Page: 0
@@ -558048,6 +558187,8 @@ MonoBehaviour:
   StableId: station
   LocationId: market
   Label: "\u0110i t\u1EDBi Ga"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1559336030}
   Action: 2
   Page: 0
@@ -562800,6 +562941,8 @@ MonoBehaviour:
   StableId: M6
   LocationId: homestay
   Label: "S\u1ED5 ph\xE1c t\u1EA1i homestay"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1351620124}
   Action: 0
   Page: 0
@@ -572991,6 +573134,8 @@ MonoBehaviour:
   StableId: letter.mai
   LocationId: school
   Label: "Th\u01B0 t\u1EA1i \u0111\u1EA7u m\u1ED1i"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1805895613}
   Action: 0
   Page: 0
@@ -581560,6 +581705,8 @@ MonoBehaviour:
   StableId: phone
   LocationId: workshop
   Label: "\u0110i\u1EC7n tho\u1EA1i quay s\u1EEDa R-12"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 407503383}
   Action: 0
   Page: 0
@@ -585882,6 +586029,8 @@ MonoBehaviour:
   StableId: M2
   LocationId: market
   Label: "Phi\u1EBFu ba g\xF3i"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1003510942}
   Action: 0
   Page: 0
@@ -588918,6 +589067,85 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1012029469}
   m_Mesh: {fileID: 4300000, guid: 273bab6fc27576740b34c0381f09d403, type: 2}
+--- !u!1 &1012201970
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1012201971}
+  - component: {fileID: 1012201973}
+  - component: {fileID: 1012201972}
+  m_Layer: 0
+  m_Name: CaseContent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1012201971
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1012201970}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 664197997}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 190, y: 0}
+  m_SizeDelta: {x: -460, y: -56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1012201972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1012201970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.7, g: 0.8, b: 0.82, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 24
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 2
+    m_MaxSize: 40
+    m_Alignment: 3
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "H\u1ED3 s\u01A1 \u0111i\u1EC1u tra"
+--- !u!222 &1012201973
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1012201970}
+  m_CullTransparentMesh: 1
 --- !u!1 &1012635178
 GameObject:
   m_ObjectHideFlags: 0
@@ -601318,6 +601546,8 @@ MonoBehaviour:
   StableId: npc.mai
   LocationId: school
   Label: Mai
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 249482533}
   Action: 1
   Page: 0
@@ -607027,6 +607257,8 @@ MonoBehaviour:
   StableId: garden
   LocationId: workshop
   Label: "\u0110i t\u1EDBi Khu v\u01B0\u1EDDn"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 263042503}
   Action: 2
   Page: 0
@@ -610004,6 +610236,8 @@ MonoBehaviour:
   StableId: letter
   LocationId: market
   Label: "D\u1EA3i t\u01B0 th\u1EBF g\u1EEDi H\xE0"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1447987658}
   Action: 0
   Page: 0
@@ -625193,6 +625427,8 @@ MonoBehaviour:
   StableId: office
   LocationId: school
   Label: "\u0110i t\u1EDBi V\u0103n ph\xF2ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 93375656}
   Action: 2
   Page: 0
@@ -637853,6 +638089,8 @@ MonoBehaviour:
   StableId: market
   LocationId: workshop
   Label: "\u0110i t\u1EDBi Ch\u1EE3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 226372072}
   Action: 2
   Page: 0
@@ -641510,6 +641748,8 @@ MonoBehaviour:
   StableId: lake
   LocationId: lake
   Label: "\u0110i t\u1EDBi H\u1ED3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 845328060}
   Action: 2
   Page: 0
@@ -644711,6 +644951,8 @@ MonoBehaviour:
   StableId: theatre
   LocationId: slope
   Label: "\u0110i t\u1EDBi Nh\xE0 h\xE1t"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1139270485}
   Action: 2
   Page: 0
@@ -653839,6 +654081,10 @@ MonoBehaviour:
   EndingStage: {fileID: 682199262}
   PlayerCamera: {fileID: 375867055}
   EventSystem: {fileID: 984072142}
+  UseRuntimeComposition: 1
+  InvestigationBinding: {fileID: 1127010869}
+  CaseContent: {fileID: 1012201972}
+  InteractionReticle: {fileID: 1265408567}
 --- !u!114 &1127010867
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -653854,6 +654100,15 @@ MonoBehaviour:
   Movement: {fileID: 1809359924}
   Look: {fileID: 1809359923}
   Eye: {fileID: 375867055}
+  LocationChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  PauseChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  ModalChanged:
+    m_PersistentCalls:
+      m_Calls: []
   KeepZoneGeometryVisible: 1
   ExternalUi: 1
 --- !u!4 &1127010868
@@ -654495,6 +654750,8 @@ MonoBehaviour:
   StableId: lake
   LocationId: school
   Label: "\u0110i t\u1EDBi H\u1ED3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1855500852}
   Action: 2
   Page: 0
@@ -658237,6 +658494,8 @@ MonoBehaviour:
   StableId: shoeprint
   LocationId: workshop
   Label: "D\u1EA5u \u0111\u1EBF t\u1EA1i m\xE9p g\xE1c"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 855547726}
   Action: 0
   Page: 0
@@ -669427,6 +669686,8 @@ MonoBehaviour:
   StableId: market
   LocationId: school
   Label: "\u0110i t\u1EDBi Ch\u1EE3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 395433543}
   Action: 2
   Page: 0
@@ -678914,6 +679175,8 @@ MonoBehaviour:
   StableId: school
   LocationId: office
   Label: "\u0110i t\u1EDBi Tr\u01B0\u1EDDng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1025963181}
   Action: 2
   Page: 0
@@ -686583,6 +686846,8 @@ MonoBehaviour:
   StableId: market
   LocationId: office
   Label: "\u0110i t\u1EDBi Ch\u1EE3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1076493312}
   Action: 2
   Page: 0
@@ -693275,6 +693540,8 @@ MonoBehaviour:
   StableId: school
   LocationId: slope
   Label: "\u0110i t\u1EDBi Tr\u01B0\u1EDDng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 912525214}
   Action: 2
   Page: 0
@@ -693523,6 +693790,8 @@ MonoBehaviour:
   StableId: "Cu\u1ED9c h\u1EB9n"
   LocationId: station
   Label: "Cu\u1ED9c h\u1EB9n \u2022 xem t\xF3m t\u1EAFt"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 902074575}
   Action: 4
   Page: 0
@@ -707603,6 +707872,8 @@ MonoBehaviour:
   StableId: workshop
   LocationId: market
   Label: "\u0110i t\u1EDBi X\u01B0\u1EDFng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 237092608}
   Action: 2
   Page: 0
@@ -716477,6 +716748,8 @@ MonoBehaviour:
   StableId: workshop
   LocationId: workshop
   Label: "\u0110i t\u1EDBi X\u01B0\u1EDFng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1547715030}
   Action: 2
   Page: 0
@@ -717462,6 +717735,8 @@ MonoBehaviour:
   StableId: "B\xE0n d\u1EF1ng"
   LocationId: station
   Label: "B\xE0n d\u1EF1ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 968491075}
   Action: 3
   Page: 5
@@ -725080,6 +725355,8 @@ MonoBehaviour:
   StableId: "B\xE0n d\u1EF1ng"
   LocationId: market
   Label: "B\xE0n d\u1EF1ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1704830231}
   Action: 3
   Page: 5
@@ -731976,6 +732253,8 @@ MonoBehaviour:
   StableId: theatre
   LocationId: lake
   Label: "\u0110i t\u1EDBi Nh\xE0 h\xE1t"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1606905954}
   Action: 2
   Page: 0
@@ -746969,6 +747248,8 @@ MonoBehaviour:
   StableId: garden
   LocationId: station
   Label: "\u0110i t\u1EDBi Khu v\u01B0\u1EDDn"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 849386519}
   Action: 2
   Page: 0
@@ -773241,6 +773522,8 @@ MonoBehaviour:
   StableId: office
   LocationId: workshop
   Label: "\u0110i t\u1EDBi V\u0103n ph\xF2ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1491795420}
   Action: 2
   Page: 0
@@ -773851,6 +774134,8 @@ MonoBehaviour:
   StableId: school
   LocationId: lake
   Label: "\u0110i t\u1EDBi Tr\u01B0\u1EDDng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 706497642}
   Action: 2
   Page: 0
@@ -774948,6 +775233,8 @@ MonoBehaviour:
   StableId: M3
   LocationId: school
   Label: "Bi\xEAn b\u1EA3n t\u1EA1i tr\u01B0\u1EDDng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 313180136}
   Action: 0
   Page: 0
@@ -783493,6 +783780,8 @@ MonoBehaviour:
   StableId: slope
   LocationId: school
   Label: "\u0110i t\u1EDBi D\u1ED1c"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 983305467}
   Action: 2
   Page: 0
@@ -790249,6 +790538,8 @@ MonoBehaviour:
   StableId: M1
   LocationId: theatre
   Label: "S\u1ED5 t\u1EA1i nh\xE0 h\xE1t"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1477066575}
   Action: 0
   Page: 0
@@ -800547,6 +800838,8 @@ MonoBehaviour:
   StableId: npc.phuong
   LocationId: office
   Label: "Ph\u01B0\u01A1ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1821309170}
   Action: 1
   Page: 0
@@ -818975,6 +819268,8 @@ MonoBehaviour:
   StableId: office
   LocationId: office
   Label: "\u0110i t\u1EDBi V\u0103n ph\xF2ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 967902768}
   Action: 2
   Page: 0
@@ -819112,6 +819407,8 @@ MonoBehaviour:
   StableId: slope
   LocationId: homestay
   Label: "\u0110i t\u1EDBi D\u1ED1c"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 306813834}
   Action: 2
   Page: 0
@@ -819248,6 +819545,8 @@ MonoBehaviour:
   StableId: r03
   LocationId: workshop
   Label: "R\u1ED1i t\u1EADp R-03 v\xE0 d\xE2y qu\u1EA5n"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1655858265}
   Action: 0
   Page: 0
@@ -822285,6 +822584,8 @@ MonoBehaviour:
   StableId: shoecontrol
   LocationId: workshop
   Label: "Gi\xE0y m\u1EABu B"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 57369156}
   Action: 0
   Page: 0
@@ -823404,6 +823705,8 @@ MonoBehaviour:
   StableId: homestay
   LocationId: school
   Label: "\u0110i t\u1EDBi Homestay"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 464892161}
   Action: 2
   Page: 0
@@ -842546,6 +842849,8 @@ MonoBehaviour:
   StableId: "B\xE0n d\u1EF1ng"
   LocationId: slope
   Label: "B\xE0n d\u1EF1ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1145236959}
   Action: 3
   Page: 5
@@ -854696,6 +855001,8 @@ MonoBehaviour:
   StableId: letter.tung
   LocationId: slope
   Label: "Th\u01B0 t\u1EA1i \u0111\u1EA7u m\u1ED1i"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1919194663}
   Action: 0
   Page: 0
@@ -882334,6 +882641,8 @@ MonoBehaviour:
   StableId: theatre
   LocationId: garden
   Label: "\u0110i t\u1EDBi Nh\xE0 h\xE1t"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1850753523}
   Action: 2
   Page: 0
@@ -893470,6 +893779,8 @@ MonoBehaviour:
   StableId: homestay
   LocationId: theatre
   Label: "\u0110i t\u1EDBi Homestay"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 722515254}
   Action: 2
   Page: 0
@@ -906738,6 +907049,8 @@ MonoBehaviour:
   StableId: workshop
   LocationId: station
   Label: "\u0110i t\u1EDBi X\u01B0\u1EDFng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1136630057}
   Action: 2
   Page: 0
@@ -911133,6 +911446,8 @@ MonoBehaviour:
   StableId: school
   LocationId: school
   Label: "\u0110i t\u1EDBi Tr\u01B0\u1EDDng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 397541346}
   Action: 2
   Page: 0
@@ -915484,6 +915799,8 @@ MonoBehaviour:
   StableId: garden
   LocationId: theatre
   Label: "\u0110i t\u1EDBi Khu v\u01B0\u1EDDn"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1382505909}
   Action: 2
   Page: 0
@@ -918541,6 +918858,8 @@ MonoBehaviour:
   StableId: slope
   LocationId: slope
   Label: "\u0110i t\u1EDBi D\u1ED1c"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1506528497}
   Action: 2
   Page: 0
@@ -922820,6 +923139,8 @@ MonoBehaviour:
   StableId: slope
   LocationId: station
   Label: "\u0110i t\u1EDBi D\u1ED1c"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 2133548936}
   Action: 2
   Page: 0
@@ -923653,6 +923974,8 @@ MonoBehaviour:
   StableId: station
   LocationId: theatre
   Label: "\u0110i t\u1EDBi Ga"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1737546865}
   Action: 2
   Page: 0
@@ -926403,6 +926726,8 @@ MonoBehaviour:
   StableId: homestay
   LocationId: homestay
   Label: "\u0110i t\u1EDBi Homestay"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 2072747547}
   Action: 2
   Page: 0
@@ -929310,6 +929635,8 @@ MonoBehaviour:
   StableId: station
   LocationId: station
   Label: "\u0110i t\u1EDBi Ga"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 824605647}
   Action: 2
   Page: 0
@@ -937590,6 +937917,8 @@ MonoBehaviour:
   StableId: "B\xE0n d\u1EF1ng"
   LocationId: workshop
   Label: "B\xE0n d\u1EF1ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1000444377}
   Action: 3
   Page: 5
@@ -963638,6 +963967,8 @@ MonoBehaviour:
   StableId: ha
   LocationId: market
   Label: "L\u1EDDi H\xE0 v\xE0 \u0111i\u1EC3m nh\u1EADn gi\u1EA5y"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1664415962}
   Action: 0
   Page: 0
@@ -964319,6 +964650,8 @@ MonoBehaviour:
   StableId: office
   LocationId: station
   Label: "\u0110i t\u1EDBi V\u0103n ph\xF2ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1098463697}
   Action: 2
   Page: 0
@@ -971892,6 +972225,8 @@ MonoBehaviour:
   StableId: school
   LocationId: theatre
   Label: "\u0110i t\u1EDBi Tr\u01B0\u1EDDng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 771429626}
   Action: 2
   Page: 0
@@ -994117,6 +994452,8 @@ MonoBehaviour:
   StableId: homestay
   LocationId: office
   Label: "\u0110i t\u1EDBi Homestay"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 913227665}
   Action: 2
   Page: 0
@@ -997130,6 +997467,8 @@ MonoBehaviour:
   StableId: theatre
   LocationId: workshop
   Label: "\u0110i t\u1EDBi Nh\xE0 h\xE1t"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 149174595}
   Action: 2
   Page: 0
@@ -1004922,6 +1005261,8 @@ MonoBehaviour:
   StableId: office
   LocationId: garden
   Label: "\u0110i t\u1EDBi V\u0103n ph\xF2ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1922883793}
   Action: 2
   Page: 0
@@ -1016752,6 +1017093,8 @@ MonoBehaviour:
   StableId: lake
   LocationId: garden
   Label: "\u0110i t\u1EDBi H\u1ED3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 123897901}
   Action: 2
   Page: 0
@@ -1018829,6 +1019172,8 @@ MonoBehaviour:
   StableId: workshop
   LocationId: homestay
   Label: "\u0110i t\u1EDBi X\u01B0\u1EDFng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 2062851298}
   Action: 2
   Page: 0
@@ -1038034,6 +1038379,8 @@ MonoBehaviour:
   StableId: market
   LocationId: homestay
   Label: "\u0110i t\u1EDBi Ch\u1EE3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1862091630}
   Action: 2
   Page: 0
@@ -1047373,6 +1047720,8 @@ MonoBehaviour:
   StableId: coat
   LocationId: homestay
   Label: "\xC1o Kh\u1EA3i \u2022 c\u1ED5 tay r\xE1ch"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1007529024}
   Action: 0
   Page: 0
@@ -1053420,6 +1053769,8 @@ MonoBehaviour:
   StableId: workshop
   LocationId: lake
   Label: "\u0110i t\u1EDBi X\u01B0\u1EDFng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 43765854}
   Action: 2
   Page: 0
@@ -1063525,6 +1063876,8 @@ MonoBehaviour:
   StableId: theatre
   LocationId: school
   Label: "\u0110i t\u1EDBi Nh\xE0 h\xE1t"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 2068824173}
   Action: 2
   Page: 0
@@ -1070107,6 +1070460,8 @@ MonoBehaviour:
   StableId: "B\xE0n d\u1EF1ng"
   LocationId: lake
   Label: "B\xE0n d\u1EF1ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 464362076}
   Action: 3
   Page: 5
@@ -1077537,6 +1077892,8 @@ MonoBehaviour:
   StableId: slope
   LocationId: lake
   Label: "\u0110i t\u1EDBi D\u1ED1c"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 2001231678}
   Action: 2
   Page: 0
@@ -1077965,6 +1078322,8 @@ MonoBehaviour:
   StableId: lead.theatre
   LocationId: school
   Label: "T\xE0i li\u1EC7u th\u1EED (ID trong debug)"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 72599751}
   Action: 0
   Page: 0
@@ -1112153,6 +1112512,8 @@ MonoBehaviour:
   StableId: "B\xE0n d\u1EF1ng"
   LocationId: homestay
   Label: "B\xE0n d\u1EF1ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1086667314}
   Action: 3
   Page: 5
@@ -1123606,6 +1123967,8 @@ MonoBehaviour:
   StableId: lake
   LocationId: slope
   Label: "\u0110i t\u1EDBi H\u1ED3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 270072998}
   Action: 2
   Page: 0
@@ -1124444,6 +1124807,8 @@ MonoBehaviour:
   StableId: henri
   LocationId: theatre
   Label: "B\u1EA3ng t\u1EADp Henri \u2022 ph\u1EA7n th\u01B0 H\xE0"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1467683293}
   Action: 0
   Page: 0
@@ -1146917,6 +1147282,8 @@ MonoBehaviour:
   StableId: log.homestay
   LocationId: homestay
   Label: "S\u1ED5 ra v\xE0o homestay"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 96867099}
   Action: 0
   Page: 0
@@ -1151561,6 +1151928,8 @@ MonoBehaviour:
   StableId: school
   LocationId: station
   Label: "\u0110i t\u1EDBi Tr\u01B0\u1EDDng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 607951854}
   Action: 2
   Page: 0
@@ -1164193,6 +1164562,8 @@ MonoBehaviour:
   StableId: "B\xE0n d\u1EF1ng"
   LocationId: school
   Label: "B\xE0n d\u1EF1ng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 885022297}
   Action: 3
   Page: 5
@@ -1165543,6 +1165914,8 @@ MonoBehaviour:
   StableId: homestay
   LocationId: slope
   Label: "\u0110i t\u1EDBi Homestay"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1449576770}
   Action: 2
   Page: 0
@@ -1171001,6 +1171374,8 @@ MonoBehaviour:
   StableId: theatre
   LocationId: market
   Label: "\u0110i t\u1EDBi Nh\xE0 h\xE1t"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 857369626}
   Action: 2
   Page: 0
@@ -1176575,6 +1176950,8 @@ MonoBehaviour:
   StableId: theatre
   LocationId: office
   Label: "\u0110i t\u1EDBi Nh\xE0 h\xE1t"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1685258749}
   Action: 2
   Page: 0
@@ -1183673,6 +1184050,8 @@ MonoBehaviour:
   StableId: garden
   LocationId: office
   Label: "\u0110i t\u1EDBi Khu v\u01B0\u1EDDn"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 916537153}
   Action: 2
   Page: 0
@@ -1187115,6 +1187494,8 @@ MonoBehaviour:
   StableId: lake
   LocationId: workshop
   Label: "\u0110i t\u1EDBi H\u1ED3"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 137061920}
   Action: 2
   Page: 0
@@ -1203024,6 +1203405,8 @@ MonoBehaviour:
   StableId: paper.khai
   LocationId: homestay
   Label: "Gi\u1EA5y m\u1EABu t\u1EA1i homestay"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 2125504238}
   Action: 0
   Page: 0
@@ -1210192,6 +1210575,8 @@ MonoBehaviour:
   StableId: samples
   LocationId: homestay
   Label: "B\xE0n giao m\u1EABu \u0111\u1ED1i chi\u1EBFu"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1677603825}
   Action: 0
   Page: 0
@@ -1234005,6 +1234390,8 @@ MonoBehaviour:
   StableId: slope
   LocationId: garden
   Label: "\u0110i t\u1EDBi D\u1ED1c"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1999981131}
   Action: 2
   Page: 0
@@ -1243020,6 +1243407,8 @@ MonoBehaviour:
   StableId: letter.bao
   LocationId: lake
   Label: "Th\u01B0 t\u1EA1i \u0111\u1EA7u m\u1ED1i"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1223106533}
   Action: 0
   Page: 0
@@ -1247661,6 +1248050,8 @@ MonoBehaviour:
   StableId: garden
   LocationId: slope
   Label: "\u0110i t\u1EDBi Khu v\u01B0\u1EDDn"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 536875157}
   Action: 2
   Page: 0
@@ -1249240,6 +1249631,8 @@ MonoBehaviour:
   StableId: school
   LocationId: homestay
   Label: "\u0110i t\u1EDBi Tr\u01B0\u1EDDng"
+  InspectionAnchor: {fileID: 0}
+  InteractionPoint: {fileID: 0}
   Sign: {fileID: 1900817243}
   Action: 2
   Page: 0

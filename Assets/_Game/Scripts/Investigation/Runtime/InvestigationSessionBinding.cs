@@ -4,9 +4,7 @@ using UnityEngine;
 using ConRoi.Core;
 using ConRoi.Minigames;
 using ConRoi.Investigation.V36.R107;
-#if UNITY_EDITOR
 using ConRoi.PreviewLocal.MechTest;
-#endif
 
 namespace ConRoi.Investigation
 {
@@ -21,6 +19,21 @@ namespace ConRoi.Investigation
         public InvestigationSession Session => sessionProvider?.Invoke();
         public bool IsBound => isActiveAndEnabled && GameplayHost && bound != null &&
             GameplayHost.Runtime == bound && bound.InvestigationModelActive && Session != null;
+
+        // UI readers receive detached records. Existing legacy Session consumers remain transitional.
+        // Mutating returned records or nested grounds never writes to the canonical dossier.
+        public ObservationRecord[] ReadObservations() => !IsBound ? Array.Empty<ObservationRecord>() :
+            Session.dossier.observations.Select(o => new ObservationRecord {
+                id=o.id, source=o.source, kind=o.kind, text=o.text
+            }).ToArray();
+        public ConclusionClaim[] ReadClaims() => !IsBound ? Array.Empty<ConclusionClaim>() :
+            Session.dossier.claims.Select(c => new ConclusionClaim {
+                id=c.id, claim=c.claim, grounds=c.grounds.ToList()
+            }).ToArray();
+        public HypothesisNote[] ReadNotes() => !IsBound ? Array.Empty<HypothesisNote>() :
+            Session.dossier.notes.Select(n => new HypothesisNote {
+                hypothesis=n.hypothesis, observation=n.observation, mark=n.mark
+            }).ToArray();
 
         // A provider keeps RAM restore/replacement on the same canonical session; no disk IO.
         public void Bind(FullInvestigationRuntime runtime, Func<InvestigationSession> currentSession)
@@ -67,8 +80,7 @@ namespace ConRoi.Investigation
             return true;
         }
 
-#if UNITY_EDITOR
-        // Transitional Editor presentation adapter. Production composition remains tracked in #15.
+        // Runtime presentation and Inspector-authored configuration are shared by Editor and Player.
         public GameplayConfiguration Configuration;
         public MechTestConfig Parameters;
         public ConRoi.UI.HypothesisBoardUI NotesView;
@@ -95,7 +107,6 @@ namespace ConRoi.Investigation
             return true;
         }
         void Update() { if (TryBind()) Adapter.Tick(Time.unscaledDeltaTime); }
-#endif
         void OnDestroy() { bound = null; sessionProvider = null; }
     }
 }
