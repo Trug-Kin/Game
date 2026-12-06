@@ -44,7 +44,9 @@ class API:
                 limited = exc.code == 429 or (exc.code == 403 and
                     (exc.headers.get('X-RateLimit-Remaining') == '0' or exc.headers.get('Retry-After')))
                 if not (limited or exc.code >= 500) or attempt == 2:
-                    raise APIError('GitHub HTTP ' + str(exc.code) + ' at ' + path.split('?')[0]) from None
+                    required = exc.headers.get('X-Accepted-GitHub-Permissions', '')
+                    detail = '; endpoint permissions: ' + required if re.fullmatch(r'[\w=;,: -]{1,400}', required) else ''
+                    raise APIError('GitHub HTTP ' + str(exc.code) + ' at ' + path.split('?')[0] + detail) from None
                 delay = max(2 ** attempt, int(exc.headers.get('Retry-After', '0')))
                 if delay > 30:
                     raise APIError('Rate limited; defer to next reconciliation') from None
@@ -425,7 +427,7 @@ def main():
             print(json.dumps(report, ensure_ascii=False))
         except (APIError, KeyError, TypeError, ValueError) as exc:
             errors.append({'number': pr['number'], 'error': str(exc)})
-            print('Metadata unavailable for #' + str(pr['number']) + '; no readiness asserted')
+            print('PR reconciliation incomplete for #' + str(pr['number']) + '; no readiness asserted')
             print('Metadata diagnostic: ' + type(exc).__name__ + ': ' + str(exc), flush=True)
             if args.apply:
                 try:
