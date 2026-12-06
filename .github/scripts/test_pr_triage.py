@@ -4,7 +4,8 @@ import io
 import json
 import unittest
 import urllib.error
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
+from contextlib import redirect_stdout
 
 import pr_triage as t
 
@@ -243,6 +244,17 @@ class CheckAndDependency(unittest.TestCase):
 
 
 class Transport(unittest.TestCase):
+    def test_39_metadata_failure_has_safe_diagnostic(self):
+        api = Mock(); api.pages.return_value = [fixture()['pr']]
+        collector = Mock(); collector.snapshot.side_effect = t.APIError('GitHub HTTP 403 at /rules/branches/main')
+        output = io.StringIO()
+        with patch.object(t, 'API', return_value=api), patch.object(t, 'Collector', return_value=collector), \
+             patch('sys.argv', ['test']), patch.dict(t.os.environ, {'GITHUB_TOKEN': 'TOKEN_MUST_NOT_LOG',
+                 'GITHUB_EVENT_NAME': 'workflow_dispatch', 'GITHUB_STEP_SUMMARY': ''}), redirect_stdout(output):
+            self.assertEqual(t.main(), 1)
+        self.assertIn('APIError: GitHub HTTP 403 at /rules/branches/main', output.getvalue())
+        self.assertNotIn('TOKEN_MUST_NOT_LOG', output.getvalue())
+
     def test_22_api_error_rate_limit_no_infinite_retry(self):
         opener = Mock(side_effect=urllib.error.HTTPError('https://api.github.com', 429, 'rate', {'Retry-After': '120'}, None))
         sleep = Mock(); api = t.API('Trug-Kin/Game', 'fake', sleep, opener)

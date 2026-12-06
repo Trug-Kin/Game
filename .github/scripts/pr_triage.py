@@ -426,6 +426,7 @@ def main():
         except (APIError, KeyError, TypeError, ValueError) as exc:
             errors.append({'number': pr['number'], 'error': str(exc)})
             print('Metadata unavailable for #' + str(pr['number']) + '; no readiness asserted')
+            print('Metadata diagnostic: ' + type(exc).__name__ + ': ' + str(exc), flush=True)
             if args.apply:
                 try:
                     invalidate_ready(api, pr)
@@ -444,6 +445,9 @@ def main():
                 file.write('#' + str(row['number']) + ' | ' + str(row['state']) + ' | ' +
                            '; '.join(row['reasons']).replace('|', '/') + '\n')
             file.write('\nMetadata errors: ' + str(len(errors)) + '. No automatic approvals/merges/Issue closures.\n')
+            for error in errors:
+                file.write('\n- #' + str(error['number']) + ': ' +
+                           error['error'].replace('\n', ' ').replace('|', '/') + '\n')
     return 1 if errors else 0
 
 
