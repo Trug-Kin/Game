@@ -1,3 +1,13 @@
+## #16 — Menu/caller và bàn giao naming theo nhóm
+
+Nhóm Editor menu đã nghiệm thu trước merge trên nền c6a011d (#15 CLOSED/Completed). 13 đường dẫn N1 hợp nhất CON RỐI/{Development,Validation,Diagnostics}; InvestigationEditorMenus làm contract chung, sửa năm dispatch cũ không còn registration; thêm EditorMenuContractChecks chỉ đọc registry14. Không đổi runtime namespace/type/field; namespace EditorChecks/Development.Testing hiện hành hợp chức năng, nhóm runtime92 chốt riêng trong72. [NamingFindings](../Technical/NamingFindings.md) và [NamingMigration](../Technical/NamingMigration.md) có mapping target/caller/boundary/owner và rollback. Legacy builder chỉ đổi đường dẫn nhận diện, không chạy/không được nhận authoring hợp lệ.
+
+Mới: compile0errors; registry14 PASS qua GUI; baseline30/15/4 và UI16 PASS; Play/exit/Edit sạch, missing/broken0/0,14.485 object/reference/UnityEvent stable khớp baseline. Console0errors/148warnings;133 dòng compiler warning source khớp baseline, giữ log; không Clear. Assertion entityId thô sau reload là lỗi phép so kiểm thử, đã đối chiếu stable fields/fileID/GUID, không sửa serialized data. Runtime/scene/prefab/Packages/Settings bytes không đổi nên Windows Player mới NOT RUN/N/A scope; Build kiểm thêm PASS0errors/0warnings artifact7921e92d; không dùng Player15 làm PASS mới. Source125/1097/23/73/GDD và .meta cũ khớp. Hai script Editor mới Unity importer tạo meta, không author cấu trúc.
+
+Trug-Kin nhận code/menu contract; mapping N2 UI/audio trong27/29/32/44, N3 art trong57/58; bổ sung comment phiên bản tại Issue, không sửa thay asset/PR. #16 là điều phối nhóm, không nghiệm thu namespace92/UI/art toàn project. Gate nội dung/IO-OPEN-01 giữ nguyên, gamepad NOT RUN. Evidence `LocalPreviewEvidence/Naming16_20261206_174259`: menu-results, baseline-results, play-regression, static-preservation, snapshot-compare, before/GUI/log; PR/Issue ghi merge SHA và hậu kiểm cuối. Chỉ đóng16 sau required checks/gate/merge/main postcheck; dừng lượt này sau16.
+
+---
+
 ## #15 — Nghiệm thu runtime/Editor separation, 06/12/2026
 
 Sản phẩm #15 đã đạt gates A/B/C/D trước merge trên source `8b2b64777f66de6748088f8ec32dc3154448899a`, tích hợp main `74ffef8128d14bd246504896226aa414b69fb1d4`. PR [#133](https://github.com/Trug-Kin/Game/pull/133) dùng **Related to #15**: chỉ đóng Completed sau Quality Gate, merge và hậu kiểm main. Đây là trạng thái hiện hành, các receipt PARTIAL bên dưới là lịch sử. Không triển khai #16.
@@ -236,3 +246,6 @@ Gameplay branch feature/2-runtime-contract, Draft PR #113 giữ nguyên. Năm fi
 ## Tin nhắn gửi nhóm
 
 Mọi người mở NEXT UP trên main rồi nhận đúng Issue còn mở. N3 không làm lại ledger12/guide11/ArtBible17 đã đạt: bổ sung ảnh đối chiếu10, giữ draft #33 chờ contract13 và chuẩn bị scope98 khi đúng gate95. N2 bắt đầu4, song song9, rồi7 sau draft #4; chưa cần chờ toàn bộ gameplay để thiết kế. N1 tiếp tục2, song song3, bàn giao13/18 theo module ở lượt phát triển tiếp. Mỗi việc dùng branch theo Issue và PR; Trug-Kin review/merge khi Quality Gate đạt. Làm xong phải nghiệm thu và đóng Issue: đủ toàn bộ trước merge dùng Closes, còn dở dùng Related to. Naming/ownership/Unity thủ công bắt buộc, Blender Python/procedural/GeometryNodes/AI được phép.
+
+
+Ghi bổ sung kiểm cuối: registry14 + helpTargetsRegisteredMenu PASS tại `EditorMenuContract/c97d00c93eea4c43ac5d727499ba190f`. Hướng dẫn Play và assertion bootstrap cùng dùng LegacyPlay constant. Có Windows Code Integrity3077/3033 chặn BurstCache/JIT lúc compile; giữ log/notification, không tắt Burst/WDAC hoặc đổi Settings. Compile managed/registry sau đó PASS nên không chặn acceptance nhóm Editor-menu; không tuyên bố mọi tính năng Burst/Player đã kiểm. Lượt GUI chọn nhầm Build do submenu thứ tự thay đổi sau reload có receipt riêng; GraphicsSettings chỉ bị Unity rewrite line endings, đã giữ bản tự sinh và khôi phục nguyên bytes backup #15 (không đổi giá trị). Các lượt chọn nhầm/timeout không tính PASS.

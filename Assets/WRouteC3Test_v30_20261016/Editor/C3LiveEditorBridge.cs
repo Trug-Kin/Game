@@ -282,7 +282,7 @@ public static class C3LiveEditorBridge
         }
         catch (Exception e) { var state = State(); state["status"] = "ERROR"; state["error"] = e.ToString(); state["nonce"] = nonce; Write("ack.json", state); }
     }
-    [MenuItem("C3 v30/Prepare manual W1 spawn")]
+    [MenuItem(ConRoi.Gameplay.EditorChecks.InvestigationEditorMenus.LegacyPrepare)]
     public static void PrepareManual()
     {
         if(EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("Stop Play before manual preparation");
@@ -356,7 +356,7 @@ public static class C3LiveEditorBridge
         }
         catch(Exception e) { Write("launch_error.json",new JObject{["error"]=e.ToString()});EditorApplication.isPlaying=false; }
     }
-    [MenuItem("C3 v30/Inspect exact scene")]
+    [MenuItem(ConRoi.Gameplay.EditorChecks.InvestigationEditorMenus.LegacyInspect)]
     public static void Inspect()
     {
         var state = State();
