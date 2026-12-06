@@ -6,9 +6,11 @@ Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; depend
 
 #13 và #18 COMPLETED/CLOSED: PR131/5addd571 và PR132/18e80681, đã hậu kiểm main; không giao lại. Contract thật trong IntegrationGuide. Player/audio sink/view3D còn Issue chuyên biệt, không nhận Player-ready.
 
+#15: sản phẩm runtime/Editor separation đã nghiệm thu gates A–D ngày06/12 qua PR133; xem Handoff mới nhất. Chỉ đóng GitHub sau merge/hậu kiểm; không giao lại runtime đã đạt. #16 chưa triển khai, lượt này dừng sau #15.
+
+
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| FIRST / IN PROGRESS, PARTIAL, Draft | P1-006 / [#15](https://github.com/Trug-Kin/Game/issues/15) | Tiếp tục checkpoint `3e817efabfaffa241f339059a2246481ce684a69`, tích hợp main `74ffef8`; không review PR thành viên hoặc sửa automation. Xác minh Inspector và full Windows Player | Bằng chứng UI16/T9/B4/RAM/sync/model cũ giữ làm checkpoint, không thay kết quả mới. Còn T5 positive→claims/UI, T9.return/T10/finalized/full native và restart; giữ Draft/OPEN đến đủ gate, chưa làm #16 |
 | WAITING setup / PARTIAL | P1-004 / [#14](https://github.com/Trug-Kin/Game/issues/14) | Chỉ còn xác nhận SmartMerge trên máy thành viên; không chặn gameplay | Không cấu hình Git lại;34/35 được nhận artifact workflow đã có khi đến phạm vi kiểm |
 
 ## MeDoon33 — Người 2
@@ -51,7 +53,7 @@ N2 nhận folder UI prefab thật `Assets/_Game/UI/Prefabs` (README/meta); đăn
 
 N3 đọc VisualDirection/EnvironmentGuide/ArtBible/AssetRequirements đã có và NamingConvention; không làm lại guide đã nghiệm thu. Blender Python/procedural/Geometry Nodes/AI được phép; vào Unity phải author scene/prefab/component/reference/collider bằng Editor. Không tự dời vật chứng, đổi ID hoặc sửa Investigation.
 
-#13/#18 đã đóng, không làm lại. N1 được tiếp tục #15 từ checkpoint `3e817efabfaffa241f339059a2246481ce684a69`; tích hợp main và bảo toàn runtime/scene/meta/Player.log/receipt trước khi kiểm mới. Snapshot đầu lượt 06/12: Edit Mode, Console0error/14warning, missing/broken0/0; chưa thay nghiệm thu chuyển Play hoặc Windows Player. Không suy crash cũ đã sửa. #16 chưa triển khai; các nhiệm vụ thành viên giữ đúng bảng bàn giao trên.
+#13/#18 đã đóng; #15 dùng receipt nghiệm thu06/12 trong Handoff, thay checkpoint PARTIAL cũ. N2/N3 giữ bàn giao riêng ở trên; không suy nghiệm thu prefab/audio từ Player runtime. N1 dừng sau hậu kiểm/đóng15, chưa triển khai16.
 
 
 ## Một vòng làm việc duy nhất
