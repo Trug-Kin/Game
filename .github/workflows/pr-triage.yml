@@ -1,0 +1,58 @@
+name: PR Triage Automation
+
+on:
+  workflow_run:
+    workflows: [PR hygiene, PR Triage Signals]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview only (no label changes)
+        type: boolean
+        default: false
+  issue_comment:
+    types: [created, edited, deleted]
+  schedule:
+    - cron: '17 * * * *'
+
+# No contents:write, admin/PAT, approval capability or ruleset bypass.
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+  checks: read
+  statuses: read
+concurrency:
+  group: pr-triage-reconciliation
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    if: >-
+      github.repository == 'Trug-Kin/Game' && github.event.repository.private == false &&
+      (github.event_name != 'issue_comment' ||
+       (github.event.issue.pull_request && github.actor != 'github-actions[bot]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - name: Load trusted default-branch logic only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Run isolated triage tests
+        run: python3 -B .github/scripts/test_pr_triage.py
+      - name: Reconcile latest PR metadata
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 -B .github/scripts/pr_triage.py
+          else
+            python3 -B .github/scripts/pr_triage.py --apply --notify
+          fi
