@@ -6,9 +6,11 @@ Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; depend
 
 #13 và #18 COMPLETED/CLOSED: PR131/5addd571 và PR132/18e80681, đã hậu kiểm main; không giao lại. Contract thật trong IntegrationGuide. Player/audio sink/view3D còn Issue chuyên biệt, không nhận Player-ready.
 
+#15: sản phẩm runtime/Editor separation đã nghiệm thu gates A–D ngày06/12 qua PR133; xem Handoff mới nhất. Chỉ đóng GitHub sau merge/hậu kiểm; không giao lại runtime đã đạt. #16 chưa triển khai, lượt này dừng sau #15.
+
+
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| PAUSED trong lượt review PR / PARTIAL, Draft | P1-006 / [#15](https://github.com/Trug-Kin/Game/issues/15) | Giữ checkpoint `3e817efabfaffa241f339059a2246481ce684a69`, Draft133; chưa tiếp tục gameplay trong lượt này. Khi được tiếp tục: xử lý Inspector và full native Player từ receipt/Handoff hiện có | Bằng chứng cũ UI16/T9/B4/RAM/sync/model giữ nguyên, không coi là kiểm mới. Còn T5 positive→claims/UI, T9.return/T10/finalized/full native và restart theo checkpoint; giữ Draft/OPEN, #16 chưa làm |
 | WAITING setup / PARTIAL | P1-004 / [#14](https://github.com/Trug-Kin/Game/issues/14) | Chỉ còn xác nhận SmartMerge trên máy thành viên; không chặn gameplay | Không cấu hình Git lại;34/35 được nhận artifact workflow đã có khi đến phạm vi kiểm |
 
 ## MeDoon33 — Người 2
@@ -51,7 +53,7 @@ N2 nhận folder UI prefab thật `Assets/_Game/UI/Prefabs` (README/meta); đăn
 
 N3 đọc VisualDirection/EnvironmentGuide/ArtBible/AssetRequirements đã có và NamingConvention; không làm lại guide đã nghiệm thu. Blender Python/procedural/Geometry Nodes/AI được phép; vào Unity phải author scene/prefab/component/reference/collider bằng Editor. Không tự dời vật chứng, đổi ID hoặc sửa Investigation.
 
-#13/#18 đã đóng, không làm lại. Lượt này chỉ review/merge/pull; #15 tạm dừng theo yêu cầu, không sửa thêm runtime. WIP #15 giữ checkpoint `3e817efabfaffa241f339059a2246481ce684a69` trên Draft133; receipt Player.log và bằng chứng kiểm trước được bảo toàn. Không suy Player PASS từ smoke/Actions. Nhiệm vụ sản xuất tiếp của N1 vẫn là #15 khi được tiếp tục; chưa sang #16. #113 đã merge từ trước, không tái sử dụng PR cũ.
+#13/#18 đã đóng; #15 dùng receipt nghiệm thu06/12 trong Handoff, thay checkpoint PARTIAL cũ. N2/N3 giữ bàn giao riêng ở trên; không suy nghiệm thu prefab/audio từ Player runtime. N1 dừng sau hậu kiểm/đóng15, chưa triển khai16.
 
 
 ## Một vòng làm việc duy nhất
