@@ -6,7 +6,7 @@ Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; depend
 
 #13 và #18 COMPLETED/CLOSED: PR131/5addd571 và PR132/18e80681, đã hậu kiểm main; không giao lại. Contract thật trong IntegrationGuide. Player/audio sink/view3D còn Issue chuyên biệt, không nhận Player-ready.
 
-#15: sản phẩm runtime/Editor separation đã nghiệm thu gates A–D ngày06/12 qua PR133; xem Handoff mới nhất. Chỉ đóng GitHub sau merge/hậu kiểm; không giao lại runtime đã đạt. #16 chưa triển khai, lượt này dừng sau #15.
+#15 CLOSED/Completed sau PR133/merge c6a011d và hậu kiểm main PASS; không giao lại. #16: nhóm menu/caller và phân công naming đã nghiệm thu sản phẩm, xem Handoff/NamingFindings; chỉ đóng GitHub sau PR/gate/hậu kiểm. Không giao lại code menu đã đạt; lượt này dừng sau16, không tự nhận Issue tiếp theo.
 
 
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
@@ -53,7 +53,7 @@ N2 nhận folder UI prefab thật `Assets/_Game/UI/Prefabs` (README/meta); đăn
 
 N3 đọc VisualDirection/EnvironmentGuide/ArtBible/AssetRequirements đã có và NamingConvention; không làm lại guide đã nghiệm thu. Blender Python/procedural/Geometry Nodes/AI được phép; vào Unity phải author scene/prefab/component/reference/collider bằng Editor. Không tự dời vật chứng, đổi ID hoặc sửa Investigation.
 
-#13/#18 đã đóng; #15 dùng receipt nghiệm thu06/12 trong Handoff, thay checkpoint PARTIAL cũ. N2/N3 giữ bàn giao riêng ở trên; không suy nghiệm thu prefab/audio từ Player runtime. N1 dừng sau hậu kiểm/đóng15, chưa triển khai16.
+#13/#18 đã đóng; #15 dùng receipt nghiệm thu06/12 trong Handoff, thay checkpoint PARTIAL cũ. N2/N3 giữ bàn giao riêng ở trên; không suy nghiệm thu prefab/audio từ Player runtime. N1 hoàn tất PR/hậu kiểm/đóng16 rồi dừng; không triển khai công việc runtime72 hoặc nhiệm vụ owner khác.
 
 
 ## Một vòng làm việc duy nhất
