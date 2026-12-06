@@ -1,10 +1,8 @@
-#if UNITY_EDITOR
 using System;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using Newtonsoft.Json.Linq;
-using ConRoi.PreviewLocal;
 using ConRoi.PreviewLocal.MechTest;
 using ConRoi.Investigation.V36.R107;
 
@@ -49,17 +47,6 @@ namespace ConRoi.Investigation
             Runtime.EnableInvestigationModel();cfg.Host.DrawPanel=Draw;cfg.Command=Command;
             if(cfg.TrialView)cfg.TrialView.enabled=false;
             if(cfg.ClipView)cfg.ClipView.enabled=false;
-            foreach(var b in (cfg.Canvas?cfg.Canvas.GetComponentsInChildren<Button>(true):cfg.GetComponentsInChildren<Button>(true)))
-                for(int i=0;i<b.onClick.GetPersistentEventCount();i++)
-                    if(b.onClick.GetPersistentTarget(i)==cfg)
-                    {
-                        string method=b.onClick.GetPersistentMethodName(i);
-                        var text=b.GetComponentInChildren<Text>(true);
-                        if(text&&method=="Media")text.text="Ghi chú giả thuyết";
-                        if(text&&method=="Reconstruction")text.text="Bàn cơ cấu";
-                        if(text&&method=="Save")text.text="Chụp RAM";
-                        if(text&&method=="Load")text.text="Khôi phục RAM";
-                    }
             Current=this;
         }
         public void Start(string id)
@@ -74,19 +61,8 @@ namespace ConRoi.Investigation
             if(Kernel==null||!Session.running||Runtime.Paused||Runtime.Modal!=FullCaseModal.Reconstruction)return;
             Kernel.Advance(dt);Session.mechanism=Kernel.Snapshot;if(Kernel.Done)Session.running=false;
         }
-        void SyncObserved()
-        {
-            foreach(var r in Runtime.GetRecords().Where(x=>x.viewed&&x.id!="clip"&&x.id!="phone"))
-                foreach(int index in r.observations)
-                {
-                    string id=r.id+".obs."+index;
-                    if(Session.dossier.observations.Any(o=>o.id==id))continue;
-                    var options=Runtime.GetObservationOptions(r.id);
-                    if(index<0||index>=options.Length)continue;
-                    Session.dossier.observations.Add(new ObservationRecord {
-                        id=id,source=r.id,kind="observation",text=options[index]});
-                }
-        }
+        // Logic lives in the runtime library; the Editor adapter only supplies its existing session.
+        void SyncObserved() => ObservationSynchronization.SynchronizeSelected(Runtime, Session);
         public void RecordModel()
         {
             if(Kernel==null||!Kernel.Done||Session.dossier.finalized)return;
@@ -322,6 +298,7 @@ namespace ConRoi.Investigation
             ["legacyTrialEnabled"]=config.TrialView&&config.TrialView.enabled,
             ["reviewedFlags"]=config.Data.Catalog.conclusions.Count(x=>x.reviewed),
             ["fallChainReviewed"]=config.Data.Catalog.fallChainReviewed};
+#if UNITY_EDITOR
         public JObject EngineChecks()
         {
             if(!Application.isPlaying)throw new InvalidOperationException("PlayMode required");
@@ -349,6 +326,6 @@ namespace ConRoi.Investigation
             check("two_conclusions_only",Session.dossier.claims.Count==2);
             var result=SnapshotForChecks();result["status"]="PASS";result["checks"]=checks;return result;
         }
+#endif
     }
 }
-#endif

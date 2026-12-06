@@ -46,6 +46,18 @@ namespace ConRoi.Investigation
         public T9Snapshot Snapshot {get;private set;}
         public MechTestModel Model {get;private set;}
         public bool Done=>Model.State.tick>=Snapshot.endTick;
+        // Presentation/audio notification only. Payloads never alias saved simulation frames.
+        public event Action<T9Frame> FrameAdvanced;
+        public T9Frame ReadCurrentFrame()
+        {
+            if (Snapshot.frames.Count == 0) return null;
+            return CopyFrame(Snapshot.frames[Snapshot.frames.Count - 1]);
+        }
+        static T9Frame CopyFrame(T9Frame frame) => new T9Frame {
+            time=frame.time, angle=frame.angle, clearance=frame.clearance, latched=frame.latched,
+            rope=frame.rope, hook=frame.hook, contact=frame.contact, markerAcross=frame.markerAcross,
+            tu=frame.tu, operatorPosition=frame.operatorPosition, dHolder=frame.dHolder
+        };
         public MechanismSimulation(T9Scenario scenario,MechParameters parameters)
         {
             var s=new MechTestState {tu=parameters.p,operatorPosition=scenario.personAtP?parameters.p:parameters.dk};
@@ -110,6 +122,7 @@ namespace ConRoi.Investigation
                 if(v.t3<0&&s.latched){v.t3=Model.Time;}
             }
             Record();
+            if (FrameAdvanced != null) FrameAdvanced(ReadCurrentFrame());
         }
         void Record()
         {
