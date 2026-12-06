@@ -134,3 +134,83 @@ Trug-Kin kiểm closing keyword và artifact gate trước merge. PR vào defaul
 Sau merge kiểm main đúng phạm vi, xác minh state CLOSED và reason Completed, cập nhật NEXT UP/TaskBreakdown. Nếu còn cần nghiệm thu sau tích hợp: dùng Related to, chỉ đóng thủ công sau khi kiểm đạt. Nếu có hồi quy: mở lại Issue hoặc tạo bug phù hợp, giữ lịch sử và bằng chứng FAIL. #1 luôn OPEN; #105 giữ CLOSED nếu không hồi quy; #14 PARTIAL khi setup máy thành viên chưa xác nhận; #2/#13 và Draft #113 không tự đóng/merge.
 
 Giữ owner, mã P1/P2/P3, milestone, dependency, naming và ownership. Tài nguyên trong Issue vẫn phải chuẩn hóa tên đúng phạm vi; Unity cấu trúc cố định dựng thủ công, script chỉ logic; Blender Python/procedural/Geometry Nodes/AI được phép. Issue hoàn thành không giao lại; ledger/guide đã đạt tiếp tục được dùng làm đầu vào, cập nhật gói mới trong Issue sản xuất tương ứng.
+
+## PR Triage Automation — hàng đợi metadata
+
+Automation chỉ phân loại, không review nội dung bằng AI, không Approve, merge, dismiss review, chuyển Draft/Ready hoặc đóng Issue. Trug-Kin vẫn kiểm diff, acceptance criteria, Unity khi áp dụng và Quality Gate trước khi tự quyết định merge. Label không phải giấy phép merge. Không thay Rulesets, Lightweight checks, quyền thành viên hoặc naming.
+
+### Bộ lọc cho cả nhóm
+
+Trug-Kin mở A/B/G mỗi phiên; G không bỏ sót PR mới khi bot chưa chạy. Thành viên mở C/E để xem phần cần sửa, D để xem trạng thái Draft/dependency.
+
+| Bộ lọc | Link |
+|---|---|
+| A — cần review | [PR needs-review](https://github.com/Trug-Kin/Game/pulls?q=is%3Apr+is%3Aopen+label%3Apr%3Aneeds-review) |
+| B — đủ bằng chứng để Lead xem xét merge | [PR ready-for-merge](https://github.com/Trug-Kin/Game/pulls?q=is%3Apr+is%3Aopen+label%3Apr%3Aready-for-merge) |
+| C — chờ sửa tại HEAD đã review | [PR changes-requested](https://github.com/Trug-Kin/Game/pulls?q=is%3Apr+is%3Aopen+label%3Apr%3Achanges-requested) |
+| D — Draft/chờ dependency | [PR waiting-dependency](https://github.com/Trug-Kin/Game/pulls?q=is%3Apr+is%3Aopen+label%3Apr%3Awaiting-dependency) |
+| E — blocker kỹ thuật | [PR blocked](https://github.com/Trug-Kin/Game/pulls?q=is%3Apr+is%3Aopen+label%3Apr%3Ablocked) |
+| F — đã merge | [Merged PRs](https://github.com/Trug-Kin/Game/pulls?q=is%3Apr+is%3Amerged) |
+| G — mới/chưa được phân loại | [Unclassified PRs](https://github.com/Trug-Kin/Game/pulls?q=is%3Apr+is%3Aopen+-label%3Apr%3Aneeds-review+-label%3Apr%3Achanges-requested+-label%3Apr%3Aready-for-merge+-label%3Apr%3Awaiting-dependency+-label%3Apr%3Ablocked) |
+
+Mỗi PR mở có một label chính trong năm label `pr:*` sau khi đối soát thành công; các label nghiệp vụ khác giữ nguyên. Draft đang phát triển cũng dùng D, với lý do “still in development”, không vào A. D không tự biến soft dependency thành hard dependency. `blocked` dành cho conflict hoặc required checks FAIL thật; pending/unknown/cancelled không được coi là FAIL hay READY. Lý do chi tiết nằm trong Actions job summary và một comment bot được cập nhật tại chỗ.
+
+### Cách dùng hằng ngày
+
+1. Thành viên push bản sửa vào branch cũ qua commit thường, giữ review thật và phản hồi từng finding. Push chỉ merge main cũng được đánh dấu cần review lại, không chứng minh finding đã sửa.
+2. Trug-Kin xem A/G, kiểm diff mới với HEAD đã review. Request changes còn nguyên HEAD đi vào C; HEAD mới đi vào A. Không cần gửi review trùng nếu chưa sửa.
+3. Khi nghiệm thu đủ toàn bộ phạm vi của PR, Trug-Kin ghi marker dưới đây trong **review hoặc comment do chính tài khoản Trug-Kin gửi**, dùng SHA đầy đủ thực tế. Không chép vào PR body để tự nhận nghiệm thu.
+4. PR thành viên chỉ vào B khi có approval Trug-Kin còn hiệu lực đúng HEAD, marker nghiệm thu đúng HEAD, review decision APPROVED, các conversation đã giải quyết, dependency được nghiệm thu, không conflict, required checks đúng HEAD PASS và main mới nhất được tích hợp khi rule strict yêu cầu.
+5. PR của chính Trug-Kin vẫn theo Technical Lead Merge Control: GitHub không cho tự Approve; bot giữ A khi không có approval hợp lệ. Lead có thể tự merge thủ công khi đã tự kiểm/nghiệm thu và Quality Gate cho phép. Không tạo approval giả để lấy label B.
+
+```text
+<!-- pr-triage:accepted sha=<FULL_40_CHARACTER_HEAD_SHA> -->
+```
+
+Marker chỉ được gửi sau nghiệm thu thật; không phải lệnh chạy test. Nếu cần rút xác nhận ở cùng HEAD, Trug-Kin ghi marker sau trong comment mới (review bị dismiss cũng không còn là bằng chứng approval):
+
+```text
+<!-- pr-triage:acceptance-revoked sha=<FULL_40_CHARACTER_HEAD_SHA> -->
+```
+
+Push mới làm approval/marker cũ không đủ điều kiện B. Nội dung Unity/gameplay chưa chạy phải ghi NOT RUN; Actions success hoặc tài liệu draft không thay nghiệm thu. Với PR partial vẫn `Related to`; bot không thay closing keyword hoặc đóng Issue.
+
+### Khai báo dependency rõ ràng
+
+Nguồn là PR description và Issue được liên kết bằng `Related to #n`/closing keyword. Bot đọc dòng hard dependency được khai báo rõ trong PR/Issue; không suy từ title, commit ancestry hoặc một tài liệu đã có. Với khai báo khó phân tích, dùng block JSON sau trong PR body (không chứa lệnh, URL ngoài repo hoặc dữ liệu bí mật):
+
+```text
+<!-- pr-triage {"dependencies":[{"kind":"issue","number":95}]} -->
+```
+
+`kind` nhận `issue` hoặc `pr`, `number` là số trong cùng repository. `dependencies: []` chỉ tuyên bố PR không thêm dependency; hard dependency từ Issue chính thức vẫn được đọc. Không sửa dependency/assignment/order chỉ để đổi label. Khai báo không hợp lệ giữ D và ghi lý do.
+
+Issue dependency chỉ được coi đã nhận khi CLOSED/Completed và chính Trug-Kin đóng theo quy trình nghiệm thu của nhóm. PR dependency cần đã merge **và** có marker nghiệm thu Trug-Kin đúng HEAD. Chỉ có commit/tài liệu/merge chưa đủ. Draft có dòng soft dependency “còn chờ” được ghi nhận riêng; khi gate đạt, bot chỉ đổi lý do, owner vẫn quyết định khi nào chuyển Ready. #117/#125 giữ Draft trước baseline #95; #133 là WIP #15, không được bot merge/đóng.
+
+### Events, quyền và ranh giới tin cậy
+
+`PR Triage Signals` nhận opened/reopened/synchronize/ready_for_review/converted_to_draft/edited và review submitted/dismissed. Job này `permissions: {}`, không checkout và không chạy mã PR; chỉ phát tín hiệu hoàn tất.
+
+`PR Triage Automation` nhận `workflow_run` khi Signals hoặc `PR hygiene` hoàn tất, `issue_comment` cho comment nghiệm thu của người dùng (bỏ qua comment bot), `workflow_dispatch` và cron mỗi giờ phút 17. Workflow ghi luôn checkout **default branch**, không dùng `workflow_run.head_sha`, PR HEAD, artifact hoặc cache từ PR. Không dùng `pull_request_target` và không nới event/security policy. Nếu event bị chặn hoặc không đến, chạy thủ công/cron và dùng G; không tuyên bố event đã thử thật chỉ vì fixture PASS.
+
+Writer dùng `GITHUB_TOKEN`: `contents: read`, `issues: read`, `pull-requests: write`, `checks: read`, `statuses: read`; các quyền khác không được cấp. Quyền ghi chỉ phục vụ label PR và một comment quản lý. Issues chỉ đọc, không cấp quyền sửa/đóng Issue. Dispatch đầu với issues:write/pull-requests:read bị HTTP403 tại label của PR; đã chuyển quyền ghi sang Pull requests, không cộng thêm quyền ghi Issues. REST docs cho phép một trong hai permission sets cho label, còn kết quả runtime trên repo này phải kiểm riêng. Thiết lập repository `can_approve_pull_request_reviews=false` giữ nguyên; code không gọi API tạo/Approve/merge/dismiss review hoặc đóng Issue. Không PAT/admin token, contents:write, bypass, self-hosted runner hoặc AI service. Checkout pin full SHA; Python chỉ standard library. Chỉ chạy GitHub-hosted `ubuntu-latest` trên repo Public này, không runner trả phí; LFS false/skip smudge. Nếu repo chuyển Private, writer tự bỏ qua và cần đánh giá lại chi phí trước bật.
+
+Code phân trang, retry lỗi API có giới hạn, đọc lại HEAD/review/checks/dependency trước và sau ghi. Global concurrency tuần tự hóa writer; event chỉ định PR bằng metadata số, event thiếu mapping được đối soát toàn bộ. Các cập nhật label chỉ add/delete năm label chính, không PUT đè danh sách nghiệp vụ. Có thể có khoảng chuyển tiếp hai label giữa hai API call; kết quả cuối được xác minh. API không cung cấp transaction chung cho review/checks/labels: đảm bảo là hội tụ sau retry/event/cron, không bảo đảm snapshot nguyên tử. Nếu dữ liệu không đủ, không cấp B; B cũ được hạ về A/D khi API còn cho phép. Nếu API hoàn toàn mất kết nối, job FAIL và có thể còn label cũ — Lead phải kiểm trực tiếp trước merge.
+
+Không tạo commit/PR báo cáo mỗi lần chạy. Một comment bot có marker `conroi-pr-triage:v1` được tạo/cập nhật khi HEAD/trạng thái/lý do đổi; cùng trạng thái không ghi lại, không @tag. Dùng notification/subscription PR/review sẵn có của GitHub; không cam kết email từ một label/comment edit. Người cần theo dõi bật Watch phù hợp hoặc Subscribe PR; không Discord/Telegram/email riêng.
+
+### Chạy thủ công, kiểm tra và rollback
+
+Actions → **PR Triage Automation** → Run workflow → branch main. Bật `dry_run` để chỉ xem; bỏ bật để phân loại. Với CLI:
+
+```shell
+gh workflow run pr-triage.yml --repo Trug-Kin/Game --ref main -f dry_run=true
+gh workflow run pr-triage.yml --repo Trug-Kin/Game --ref main -f dry_run=false
+python -B .github/scripts/test_pr_triage.py
+```
+
+Trước triển khai: unit fixtures + syntax + read-only dry-run PR thật; sau merge chạy dispatch thật rồi đối chiếu labels/comment/run summary từng PR. Không tạo PR rác để test. Chỉ ghi PASS thực tế cho event đã quan sát được Actions run; event khác ghi fixture-only/NOT RUN.
+
+Nếu phân loại sai: Actions → workflow → Disable workflow, hoặc `gh workflow disable pr-triage.yml --repo Trug-Kin/Game`. Giữ reviews, Issues và lịch sử; sửa code qua branch/PR, merge sau Quality Gate rồi enable workflow và dispatch đối soát lại. Nếu cần hoàn tác toàn bộ, dùng PR hoàn tác các file automation/hướng dẫn; không reset/force/rewrite hoặc sửa Issue để che lỗi bot. Label tồn tại sau disable không phải xác nhận còn hiệu lực.
+
+Tài liệu chính thức đã đối chiếu: [Events và workflow_run](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows), [GITHUB_TOKEN permissions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication), [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
