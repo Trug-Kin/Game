@@ -244,6 +244,15 @@ class CheckAndDependency(unittest.TestCase):
 
 
 class Transport(unittest.TestCase):
+    def test_40_permission_failure_identifies_endpoint_scope_without_token(self):
+        opener = Mock(side_effect=urllib.error.HTTPError('url', 403, 'denied',
+            {'X-Accepted-GitHub-Permissions': 'pull_requests=write; issues=write'}, None))
+        api = t.API('Trug-Kin/Game', 'TOKEN_MUST_NOT_LOG', opener=opener)
+        with self.assertRaises(t.APIError) as error:
+            api.call('POST', '/issues/143/labels', {'labels': ['pr:needs-review']})
+        self.assertIn('endpoint permissions: pull_requests=write', str(error.exception))
+        self.assertNotIn('TOKEN_MUST_NOT_LOG', str(error.exception))
+
     def test_39_metadata_failure_has_safe_diagnostic(self):
         api = Mock(); api.pages.return_value = [fixture()['pr']]
         collector = Mock(); collector.snapshot.side_effect = t.APIError('GitHub HTTP 403 at /rules/branches/main')

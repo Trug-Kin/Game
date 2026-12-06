@@ -18,8 +18,8 @@ on:
 # No contents:write, admin/PAT, approval capability or ruleset bypass.
 permissions:
   contents: read
-  issues: write
-  pull-requests: read
+  issues: read
+  pull-requests: write
   checks: read
   statuses: read
 concurrency:
