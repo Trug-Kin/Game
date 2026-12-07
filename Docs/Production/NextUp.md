@@ -1,4 +1,4 @@
-# NEXT UP — Bàn giao sau review PR thành viên, 06/12/2026
+# NEXT UP — Bàn giao regression #34, 07/12/2026
 
 Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; dependency đã hoàn thành chỉ được dẫn làm đầu vào, không giao lại. [TaskBreakdown](TaskBreakdown.md) chứa đủ 112 Issue và kết quả rà; [GitWorkflow](GitWorkflow.md) là quy trình chung. PR113 đã merge f339985; #2 đã đóng, #3 đóng qua PR receipt ownership và giữ lịch sử/mã tại TaskBreakdown; xem receipt Production02 trong Handoff và contract IntegrationGuide. Không thêm đợt chuẩn bị.
 
@@ -6,11 +6,13 @@ Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; depend
 
 #13 và #18 COMPLETED/CLOSED: PR131/5addd571 và PR132/18e80681, đã hậu kiểm main; không giao lại. Contract thật trong IntegrationGuide. Player/audio sink/view3D còn Issue chuyên biệt, không nhận Player-ready.
 
-#15 CLOSED/Completed sau PR133/merge c6a011d và hậu kiểm main PASS; không giao lại. #16: nhóm menu/caller và phân công naming đã nghiệm thu sản phẩm, xem Handoff/NamingFindings; chỉ đóng GitHub sau PR/gate/hậu kiểm. Không giao lại code menu đã đạt; lượt này dừng sau16, không tự nhận Issue tiếp theo.
+#15/#16 CLOSED/Completed qua PR133/149, hậu kiểm7fef169 PASS; không giao lại. #34 nhận P1-008: package source-bound đã kiểm30/15/4/16 và15unit, native evidence/giới hạn được bàn giao trong Handoff/TestingGuide; chờ PR/gate/hậu kiểm trước đóng. Không nhận unrestricted Player PASS: Burst policy BLOCKED, gamepad NOT RUN. N1 tiếp theo **P1-009/#35**, nhận artifact workflow14 theo execution order; chưa triển khai trong lượt34. Không mặc định17 là tiếp theo.
+
 
 
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
+| NEXT sau nghiệm thu34 | P1-009 / [#35](https://github.com/Trug-Kin/Game/issues/35) | Nhận artifact workflow14; kiểm bridge/T10 đúng source và dependency mới trước khi bắt đầu | Dừng lượt này sau34; không nhận35 Completed từ native case của34 |
 | WAITING setup / PARTIAL | P1-004 / [#14](https://github.com/Trug-Kin/Game/issues/14) | Chỉ còn xác nhận SmartMerge trên máy thành viên; không chặn gameplay | Không cấu hình Git lại;34/35 được nhận artifact workflow đã có khi đến phạm vi kiểm |
 
 ## MeDoon33 — Người 2
@@ -46,14 +48,14 @@ N2 nhận folder UI prefab thật `Assets/_Game/UI/Prefabs` (README/meta); đăn
 
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| FIRST / IN PROGRESS, PARTIAL | P3-004 / [#33](https://github.com/Trug-Kin/Game/issues/33) | [PR142](https://github.com/Trug-Kin/Game/pull/142) merge `19a4cb6`: nhận AssetRequirements field/anchor/T5 mapping. [PR143 review](https://github.com/Trug-Kin/Game/pull/143#pullrequestreview-6208927074): resave prefab thủ công, không trim YAML; đính kèm Inspector/log đã báo | Giữ collider/anchor hợp lệ, GUID/meta; checker Unity whitespace còn WIP #133 thì báo blocker Lead, không sửa asset né check. Chưa nghiệm thu Unity prefab mới; #33 OPEN; producer khác PLANNED |
+| FIRST / IN PROGRESS, PARTIAL | P3-004 / [#33](https://github.com/Trug-Kin/Game/issues/33) | PR142 contract + PR143 merge0ec6a4b: bốn prefab asset-prep đã nhận bằng ảnh/Inspector mới, Collider/anchor/GUID/meta/fileID giữ nguyên | Không redo phần đạt; còn scene-instance integration/metadata/Areas03 và gameplay đúng artifact;33 OPEN/PARTIAL, không nhận toàn asset từ Inspector |
 | PARALLEL chuẩn bị / DRAFT, WAITING #95 | P3-031 / [#98](https://github.com/Trug-Kin/Game/issues/98) | [PR117](https://github.com/Trug-Kin/Game/pull/117) giữ Draft; đã đọc inventory PBR/texel-density/duplicate/kế hoạch, chưa tái đo toàn asset | Chờ baseline #95 trước tối ưu; không sửa material/texture/xóa bản trùng; khi đồng bộ main giữ contract mới từ #118 |
 | PARALLEL chuẩn bị / DRAFT, WAITING #95 | P3-032–036 / [#99](https://github.com/Trug-Kin/Game/issues/99)–[#103](https://github.com/Trug-Kin/Game/issues/103) | PR125/a29df4c bổ sung5null/TestVolume, pipeline và mục7 tránh #117; giữ Draft | Chỉ tài liệu chuẩn bị, không nghiệm thu asset/hiệu năng hoặc tối ưu trước #95 |
 | WAITING DEPENDENCY | P3-006 / [#54](https://github.com/Trug-Kin/Game/issues/54) | Contract #33 chưa nghiệm thu | Chỉ nhận dựng greybox sau artifact gate, không coi READY chuẩn bị là READY tích hợp |
 
 N3 đọc VisualDirection/EnvironmentGuide/ArtBible/AssetRequirements đã có và NamingConvention; không làm lại guide đã nghiệm thu. Blender Python/procedural/Geometry Nodes/AI được phép; vào Unity phải author scene/prefab/component/reference/collider bằng Editor. Không tự dời vật chứng, đổi ID hoặc sửa Investigation.
 
-#13/#18 đã đóng; #15 dùng receipt nghiệm thu06/12 trong Handoff, thay checkpoint PARTIAL cũ. N2/N3 giữ bàn giao riêng ở trên; không suy nghiệm thu prefab/audio từ Player runtime. N1 hoàn tất PR/hậu kiểm/đóng16 rồi dừng; không triển khai công việc runtime72 hoặc nhiệm vụ owner khác.
+#13/#18 đã đóng; #15 dùng receipt nghiệm thu06/12 trong Handoff, thay checkpoint PARTIAL cũ. N2/N3 giữ bàn giao riêng ở trên; không suy nghiệm thu prefab/audio từ Player runtime. N1 hoàn tất PR/gate/hậu kiểm34 rồi dừng; không triển khai công việc runtime72 hoặc nhiệm vụ owner khác.
 
 
 ## Một vòng làm việc duy nhất
