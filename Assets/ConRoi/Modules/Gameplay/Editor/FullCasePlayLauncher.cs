@@ -26,7 +26,7 @@ namespace ConRoi.Gameplay.EditorChecks
         static void Shutdown(){if(Active){Active.enabled=false;Active.DrawPanel=null;Active.Talk=null;Active.Inspect=null;Active.Feedback=null;Active.Guide=null;Active.DebugIds=null;Active.TextInputFocused=null;
                 if(Active.Movement)Active.Movement.enabled=false;if(Active.Look)Active.Look.enabled=false;}
             panel?.Dispose();panel=null;Active=null;cursorView=null;Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
-        [MenuItem("Con Roi/Gameplay/Choi the gioi TEST ONLY (Play Mode)")]
+        [MenuItem(ConRoi.Gameplay.EditorChecks.InvestigationEditorMenus.LegacyPlay)]
         public static void Open(){if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Dừng Play trước khi tạo phiên thử sạch.");if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().path!=Scene||UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Mở scene Gameplay_ThuNghiem sạch trước; menu không ghi/đổi scene đang làm.");FullCasePlayLaunchHelp.CloseIfOpen();SessionState.SetBool(Armed,true);EditorApplication.EnterPlaymode();}
         static void OnState(PlayModeStateChange state){if(state==PlayModeStateChange.EnteredPlayMode){
                 if(SessionState.GetBool(Armed,false)){SessionState.SetBool(Armed,false);Build();}
@@ -71,7 +71,7 @@ namespace ConRoi.Gameplay.EditorChecks
     // Editor UI for an intentionally empty template; never adds a fallback camera.
     internal sealed class FullCasePlayLaunchHelp : EditorWindow
     {
-        internal const string Instructions="TEST ONLY: Gameplay_ThuNghiem là template rỗng. Play trực tiếp không khởi tạo world/player/camera; No cameras rendering chưa phải lỗi camera. Dừng Play, rồi chọn Con Roi > Gameplay > Choi the gioi TEST ONLY (Play Mode). Menu tạo toàn bộ môi trường và profile thử riêng.";
+        internal const string Instructions="TEST ONLY: Gameplay_ThuNghiem là template rỗng. Play trực tiếp không khởi tạo world/player/camera; No cameras rendering chưa phải lỗi camera. Dừng Play, rồi chọn "+InvestigationEditorMenus.LegacyPlay+". Menu tạo toàn bộ môi trường và profile thử riêng.";
         internal static void ShowDirectPlayHelp(){var w=GetWindow<FullCasePlayLaunchHelp>(true,"Cách mở Gameplay TEST ONLY");w.minSize=new Vector2(480,240);w.ShowUtility();}
         internal static void CloseIfOpen(){foreach(var w in Resources.FindObjectsOfTypeAll<FullCasePlayLaunchHelp>())w.Close();}
         void OnGUI(){
@@ -82,7 +82,7 @@ namespace ConRoi.Gameplay.EditorChecks
             if(EditorApplication.isPlayingOrWillChangePlaymode){if(GUILayout.Button("Dừng Play"))EditorApplication.ExitPlaymode();}
             else {
                 bool ready=UnityEngine.SceneManagement.SceneManager.GetActiveScene().path==FullCasePlayLauncher.Scene&&!UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty;
-                using(new EditorGUI.DisabledScope(!ready)){if(GUILayout.Button("Khởi chạy qua menu TEST ONLY"))EditorApplication.ExecuteMenuItem("Con Roi/Gameplay/Choi the gioi TEST ONLY (Play Mode)");}
+                using(new EditorGUI.DisabledScope(!ready)){if(GUILayout.Button("Khởi chạy qua menu TEST ONLY"))EditorApplication.ExecuteMenuItem(ConRoi.Gameplay.EditorChecks.InvestigationEditorMenus.LegacyPlay);}
                 if(!ready)EditorGUILayout.HelpBox("Mở Gameplay_ThuNghiem sạch trước. Công cụ không lưu hoặc đổi scene đang làm.",MessageType.Info);
             }
         }

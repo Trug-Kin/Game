@@ -1,3 +1,53 @@
+## #16 — Nhóm menu Editor/caller đã triển khai
+
+Nền `c6a011d51fc35ab3bf9f086ef018d10897128925`, branch `feature/16-editor-menu-migration`; #2/#3/#15 đã CLOSED/Completed, dependency được xác minh trực tiếp GitHub. Phạm vi hiện hành của #16 là **điều phối mapping N1 theo nhóm dependency nhỏ và giao naming cho đúng Issue sản xuất**, không phải đổi tên mọi asset/UI/art hoặc toàn bộ namespace92. Đây là sản phẩm code thực: 13 đường dẫn menu hợp nhất dưới CON RỐI/Development, Validation, Diagnostics; một entry kiểm hợp đồng mới; sửa năm dispatch caller để dùng đúng registration. Không xóa review/log/lịch sử hoặc đổi permission của tooling.
+
+`Assets/ConRoi/Modules/Gameplay/Editor/InvestigationEditorMenus.cs` là nguồn hằng số của các caller trong Assembly-CSharp-Editor. Entry RAM tests thuộc asmdef Editor độc lập nên giữ literal đúng đường dẫn, được contract test đối chiếu; không thêm assembly reference ngược hoặc sửa asmdef. `Assets/Tests/Editor/EditorMenuContractChecks.cs` kiểm registry đã compile: 14 action duy nhất, method/type/signature/Editor assembly đúng, không còn root cũ; chỉ đọc metadata, không gọi builder/profile IO.
+
+| Đường dẫn cũ | Đường dẫn mới thực tế | Target giữ nguyên |
+|---|---|---|
+| `Tools/CON ROI/Run baseline API and RAM` | `CON RỐI/Validation/Run baseline API and RAM` | `ConRoi.Development.Testing.ProductionBaselineChecks.Run` |
+| `Tools/CON ROI/Build Windows verification` | `CON RỐI/Validation/Build Windows verification` | `ConRoi.Development.Testing.WindowsPlayerBuildCheck.Run` |
+| `CON ROI/v3.7/Run RAM tests` | `CON RỐI/Validation/Investigation/Run RAM tests` | `ConRoi.Tests.InvestigationRam.Editor.RamRun.RunRequested` |
+| `Con Roi/Gameplay/Toan tuyen chưa nghiệm thu` | `CON RỐI/Development/Investigation sandbox (unaccepted)` | `ConRoi.Gameplay.EditorChecks.FullCaseSandboxWindow.Open` |
+| `Con Roi/Gameplay/Choi the gioi TEST ONLY (Play Mode)` | `CON RỐI/Development/Legacy gameplay Play session (unaccepted)` | `ConRoi.Gameplay.EditorChecks.FullCasePlayLauncher.Open` |
+| `C3 v30/Prepare manual W1 spawn` | `CON RỐI/Development/Legacy route/Prepare fixture (automated authoring)` | `C3LiveEditorBridge.PrepareManual` |
+| `C3 v30/Inspect exact scene` | `CON RỐI/Diagnostics/Legacy route/Inspect scene` | `C3LiveEditorBridge.Inspect` |
+| `CON ROI/v3.7/Run instrumented sweep 108` | `CON RỐI/Diagnostics/Investigation/Run instrumented sweep` | `ConRoi.Investigation.MechanismConfigurationSweep.Run` |
+| `CON ROI/v3.7/RAM diagnostic original` | `CON RỐI/Diagnostics/Investigation/RAM round-trip original` | `ConRoi.Investigation.InvestigationRamDiagnostics.Original` |
+| `CON ROI/v3.7/RAM diagnostic corrected` | `CON RỐI/Diagnostics/Investigation/RAM round-trip corrected` | `ConRoi.Investigation.InvestigationRamDiagnostics.Corrected` |
+| `CON RỐI/Preview Local/Workshop/Chụp bộ góc đã cấu hình` | `CON RỐI/Diagnostics/Workshop/Capture configured views` | `ConRoi.PreviewLocal.PreviewLocalWorkshopVisualChecks.CaptureSet` |
+| `CON RỐI/Preview Local/Workshop/Đo FPS tại góc đã cấu hình` | `CON RỐI/Diagnostics/Workshop/Measure configured FPS` | `ConRoi.PreviewLocal.PreviewLocalWorkshopVisualChecks.MeasureFps` |
+| `CON ROI/Assemble playable journey` | `CON RỐI/Development/Legacy journey assembly (automated authoring)` | `ConRoiSceneAssembly.Assemble` |
+| `(mới)` | `CON RỐI/Validation/Check Editor menu contract` | `ConRoi.Development.Testing.EditorMenuContractChecks.Run` |
+
+**Caller đã sửa:** ApprovedProducerChecks, FullCaseBootstrapChecks, FullCaseDeliveryChecks, PlayableSandboxChecks, ReadingProducerChecks từng gọi `Con Roi/Gameplay/Toan tuyen TEST ONLY` không còn registration; nay dùng InvestigationEditorMenus.Sandbox. FullCasePlayLauncher cũng dùng hằng số cho đường dẫn Play và hướng dẫn menu mới. Đây là sửa tính nhất quán entry/caller; không báo các route legacy đã chạy PASS.
+
+**Nhóm type/namespace/GUID:** nhóm EditorChecks đã có namespace chức năng `ConRoi.Gameplay.EditorChecks`; các check mới thuộc `ConRoi.Development.Testing`. Không phát hiện namespace cần đổi trong hai nhóm Editor này. Type FullCaseSandboxWindow/Panel/PlayLauncher là tooling kiểm legacy, không component production mới; giữ tên type/SessionState keys và API để không phá diagnostic callers hoặc EditorWindow state. Không đổi serialized field, không cần FormerlySerializedAs/MovedFrom mới. Tên runtime GameplayConfiguration, InvestigationData, ActorPresentation, MechanismView và binding đã được #15 chuyển đúng path/namespace chức năng, tiếp tục dùng mapping đã nghiệm thu; không làm lại. Gói `ConRoi.Investigation.V36.R107`/folder World không được thực hiện trong nhóm menu: là nhóm compatibility riêng của N1 trong #72, phải chốt caller/type/Resources và serializer round-trip trước migration; không gọi namespace92 PASS hoặc thay schema để xóa tên. UI/audio/art đổi trong Issue owner dưới đây, không chuyển việc của thành viên sang N1.
+
+**Legacy authoring:** các entry Prepare fixture, Legacy gameplay Play session và Legacy journey assembly vẫn giữ handler cũ để nhận diện/tương thích; chúng có thao tác dựng tự động không phù hợp authoring hiện hành. Đổi menu không cấp phép chạy; lượt16 không gọi các handler này, không nghiệm thu chúng là workflow authoring hợp lệ. Dùng scene Investigation đã author thủ công; cấu trúc/ref luôn chỉnh bằng GUI. Các action capture/FPS/sweep/legacy routes chỉ được kiểm registration/signature, execution NOT RUN. Không tạo cảnh/phần tử để thử menu.
+
+**Kiểm mới:** compiled registry14 PASS qua GUI; menu baseline mới chạy T9/B4/RAM30/15/4 PASS; Play/UI16/exit PASS, scene sạch/runtimeConfigured/missing0/broken0. So 14.485 object bằng path/Transform/component/reference và UnityEvent giữ nguyên (bỏ entityId process-local thay đổi sau reload, không phải GUID/fileID). Console trước Build0errors/148warnings; cuối0errors/0warnings; 133 dòng compiler warning quan sát khớp nguyên dòng source baseline, không lỗi compiler mới; guard filename diagnostic cũ vẫn giữ log, không Clear. Assertion so entityId thô ban đầu không hợp lệ được giữ receipt và sửa phép so ổn định, không sửa scene để khớp test. Windows Player mới **NOT RUN, không bắt buộc trong nhóm Editor-only**; Windows Build kiểm thêm đã PASS0errors/0warnings, artifact7921e92d (incremental; không thay Player): mọi runtime file/scene/prefab/Packages/ProjectSettings giữ byte, không lấy Player15 làm kết quả mới. Gamepad NOT RUN; IO-OPEN-01 OPEN, Save/Load đĩa khóa, D/ending chưa nghiệm thu.
+
+**Bảo toàn và rollback:** tất cả .meta cũ khớp hash; hai script mới có GUID do Unity importer tạo, không sửa .meta/YAML. Không đổi file/class component production hoặc persistent callback. GDD và nguồn125/1097/23/73 (+72/30) khớp. Không sửa checker/automation/Rulesets. Hoàn tác bằng commit/PR mới đổi menu và caller cùng nhau; giữ GUID/meta đã phát hành, không reset/force/clean. Các script/tools runtime authoring cũ không bị xóa hoặc chạy để vượt quy định.
+
+Evidence local ignored: `LocalPreviewEvidence/Naming16_20261206_174259/` gồm before-manifest/before backup, menu-mapping/menu-results, baseline-results, r16_ui16/play-regression, static-preservation, snapshot-compare, Console/GUI screenshots và owner-issue backups. Registry run `EditorMenuContract/98a4896199f248c2a0cdebf522746bc5`, baseline `ProductionBaseline/3b50397e532f42e385a9265069df71f9`. Trug-Kin là owner/người nhận nhóm code menu; PR và Issue16 ghi SHA/review/gate/hậu kiểm cuối. Chỉ đóng16 sau merge và hậu kiểm main; không suy nghiệm thu naming toàn project.
+
+### Phân công trong Issue sản xuất (giữ nguyên owner/trạng thái)
+
+| Issue | Owner / phạm vi thật | Mapping và điều kiện bàn giao |
+|---|---|---|
+| #27 | MeDoon33; prefab UI độc lập dưới Assets/_Game/UI/Prefabs; scene Investigation chỉ N1 tích hợp | T5_Panel/Help/Result/Mode/Pick/Turn/Zoom/Place/Close → PhysicalEvidenceComparisonPanel/InstructionText/ComparisonResultText và Button theo chức năng; prefab author GUI, giữ callback contract13/18, IDs và một persistent listener/nút |
+| #29 | MeDoon33; T9/T10 UI prefab; N1 giữ binding/validator | T9_MechanismBoard/Selection/Report và T10_ → MechanismBoardPanel/ScenarioSelectionText/SimulationReportText/HypothesisBoardPanel; T9.return và notes-only không đổi |
+| #32/#44 | MeDoon33; cue sheet/Assets/ConRoiGame/Audio sau license gate | V39_Step/Wire là tên lịch sử local chưa có quyền phát hành; FootstepWood/MechanismWireTension chỉ là đề xuất sau kiểm source/surface/license. Không nhập WAV hoặc giả audio binding PASS |
+| #57 | anvodangiu; Feedback07 prefab vải/áo, từng file lock | Mau_fabric_TEST_ONLY/Mau_coat_TEST_ONLY → FabricFragment/CoatCuff là đề xuất; giữ GUID/feature/pivot/reference, N1 giữ T5.fabric/validator; chưa rename thay owner |
+| #58 | anvodangiu; Feedback07 prefab giày/mẫu đối chứng, từng file lock | Mau_shoe_TEST_ONLY/Mau_shoecontrol_TEST_ONLY → WornShoe/ReferenceShoe chỉ chốt sau xác minh vai trò mẫu; giữ T5.shoe và GUID |
+| #72 | Trug-Kin; nhóm runtime Session/registry/legacy domain | Namespace V36.R107 → namespace chức năng là group riêng cần caller/type/Resources/schema-preserving migration evidence; chưa triển khai trong16. Không dồn92file hoặc đổi API13/18 vào menu group |
+
+Các trách nhiệm đã có trong body từng Issue được tận dụng; comment bàn giao16 bổ sung version/link/output hiện hành, không yêu cầu làm lại phần đã đạt hoặc đóng Issue chưa nghiệm thu. Không cần N2/N3 duyệt PR N1; không nhận thay sản phẩm của họ.
+
+---
+
 # Phân công xử lý tên từ đợt tổ chức Issue
 
 Quy chuẩn duy nhất: [NamingConvention](NamingConvention.md). #16 chỉ điều phối tên kỹ thuật/menu và migration cross-module của N1; N2 chuẩn hóa UI/audio trong Issue của mình, N3 chuẩn hóa art/model/map. Ví dụ cụ thể #27(T5 UI), #29(T9/T10 UI), #57/#58(vải/giày), #32/#44(audio legacy), #15(binding), #86–93(gói map). 24 Issue có ví dụ tên hiện hữu đã xác minh; mọi Issue có nhiệm vụ rà/chuẩn hóa riêng hoặc phải ghi không phát hiện tên cần sửa. Không chạy lại inventory tài nguyên trong lượt này.
@@ -837,3 +887,6 @@ Quét Assets+Docs trước cập nhật tài liệu: 1524path hits, 2425dòng n�
 | Assets/Art/Environment/JourneyV48/TerrainR107/TerrainColliderJoin_R90_IntegratedR101_WindingR107_FinalWindingR107.asset | 9 |   m_Name: TerrainColliderJoin_R90_IntegratedR101_WindingR107_FinalWindingR107 |
 
 Hierarchy/scene path và full corpus nằm naming-current.json nội bộ. Issue#16 chia theo caller/GUID/dependency; không thay ID schema/observation để xóa chữ TEST_ONLY.
+
+
+Ghi bổ sung kiểm cuối: registry14 + helpTargetsRegisteredMenu PASS tại `EditorMenuContract/c97d00c93eea4c43ac5d727499ba190f`. Hướng dẫn Play và assertion bootstrap cùng dùng LegacyPlay constant. Có Windows Code Integrity3077/3033 chặn BurstCache/JIT lúc compile; giữ log/notification, không tắt Burst/WDAC hoặc đổi Settings. Compile managed/registry sau đó PASS nên không chặn acceptance nhóm Editor-menu; không tuyên bố mọi tính năng Burst/Player đã kiểm. Lượt GUI chọn nhầm Build do submenu thứ tự thay đổi sau reload có receipt riêng; GraphicsSettings chỉ bị Unity rewrite line endings, đã giữ bản tự sinh và khôi phục nguyên bytes backup #15 (không đổi giá trị). Các lượt chọn nhầm/timeout không tính PASS.

@@ -14,7 +14,7 @@ namespace ConRoi.Development.Testing
     {
         static TestRunnerApi api;
         static string output;
-        [MenuItem("Tools/CON ROI/Run baseline API and RAM")]
+        [MenuItem(ConRoi.Gameplay.EditorChecks.InvestigationEditorMenus.Baseline)]
         static void Run()
         {
             if (Application.isPlaying || EditorApplication.isCompiling) return;
