@@ -1,21 +1,28 @@
-# NEXT UP — Bàn giao session/registry #72, 09/12/2026
+# NEXT UP — UNITY EDITOR FIRST / gate71, 09/12/2026
 
 Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; dependency đã hoàn thành chỉ được dẫn làm đầu vào, không giao lại. [TaskBreakdown](TaskBreakdown.md) chứa đủ 112 Issue và kết quả rà; [GitWorkflow](GitWorkflow.md) là quy trình chung. PR113 đã merge f339985; #2 đã đóng, #3 đóng qua PR receipt ownership và giữ lịch sử/mã tại TaskBreakdown; xem receipt Production02 trong Handoff và contract IntegrationGuide. Không thêm đợt chuẩn bị.
+
+## Quy định chung cả ba thành viên
+
+**UNITY EDITOR FIRST / SCRIPT LOGIC ONLY**, gồm Transform purpose/minimality, cấm fixed startup/OnValidate setup/auto-wire, giữ runtime movement/look/animation/minigame/restore hợp lệ; [canonical](../Technical/IntegrationGuide.md#unity-editor-first--script-logic-only--quy-định-hiện-hành-09122026). Mapping28finding/owner/Issue ở [ManualAuthoringAudit](../Technical/ManualAuthoringAudit.md); chưa manual toàn sản phẩm,0finding migration mới đã xử lý. Không dựng GUI bằng code hoặc thay owner. Giữ phần verified, UNVERIFIED/NOT IMPLEMENTED không nâng PASS; Quality Gate không thay manual/native evidence.
 
 ## Trug-Kin — Người 1
 
 #13 và #18 COMPLETED/CLOSED: PR131/5addd571 và PR132/18e80681, đã hậu kiểm main; không giao lại. Contract thật trong IntegrationGuide. Player/audio sink/view3D còn Issue chuyên biệt, không nhận Player-ready.
 
-#15/#16/#34/#35 đã CLOSED/Completed;35 qua151/maina1f7e3f/hậu kiểm PASS, không giao lại.70 CLOSED/Completed qua PR153/main9d9f081, không giao lại.72 có canonical session/registry/adapter lifecycle và kiểm mới trong Handoff/TestingGuide; trạng thái merge/hậu kiểm cuối tại [Issue72](https://github.com/Trug-Kin/Game/issues/72). Giữ Player overall PARTIAL/Burst policy block, gamepad NOT RUN. Dừng sau72, chưa triển khai71/83.
+#15/#16/#34/#35 đã CLOSED/Completed;35 qua151/maina1f7e3f/hậu kiểm PASS, không giao lại.70 CLOSED/Completed qua PR153/main9d9f081, không giao lại.72 CLOSED/Completed qua PR154/main e3f6482, không giao lại. Giữ Player overall PARTIAL/Burst policy block, gamepad NOT RUN. Lượt này policy/mapping đã chuẩn bị; migration71 BLOCKED tại artifact gate24/25, chưa author cấu trúc hoặc sửa runtime; chưa triển khai83.
 
 
 
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| NEXT sau nghiệm thu72 | P1-012 / [#71](https://github.com/Trug-Kin/Game/issues/71) | Đã đọc Issue trực tiếp; không hard dependency, soft13/18/24/25 cần nhận artifact đúng phần; không suy24/25 Completed | Evidence System/inspection, source→validator→UI→observation và Inspector binding; chưa triển khai71 |
+| FIRST / BLOCKED integration | P1-012 / [#71](https://github.com/Trug-Kin/Game/issues/71) | Không hard dependency;13/18 đã nhận.24/25 chưa handoff module/version; main style4 không thay spec inspection/inventory,7/PR141 còn Request changes đúng HEAD. Không đòi đóng toàn24/25 | Nhận artifact owner→N1 rồi mới logic+GUI camera/light/UI/refs/events; không nối legacy viewer fallback. Policy/mapping độc lập không là migration PASS; xem IntegrationGuide/Handoff |
 | WAITING setup / PARTIAL | P1-004 / [#14](https://github.com/Trug-Kin/Game/issues/14) | Chỉ còn xác nhận SmartMerge trên máy thành viên; không chặn gameplay | Không cấu hình Git lại;34/35 được nhận artifact workflow đã có khi đến phạm vi kiểm |
 
 ## MeDoon33 — Người 2
+
+Gate bàn giao71 cần artifact module24/25 đúng scope/version/SHA và giới hạn được N1 nhận; không yêu cầu đóng toàn Issue hoặc đổi execution order P2. Không nhận style4/PR141 chưa đạt làm inspection/inventory production. Giữ ownership UI, N1 không sửa thay.
+
 
 #8 COMPLETED/CLOSED qua [PR126](https://github.com/Trug-Kin/Game/pull/126), merge `353168c`; #9 COMPLETED/CLOSED qua [PR128](https://github.com/Trug-Kin/Game/pull/128), merge `08d9d15`. Đã hậu kiểm sản phẩm tài liệu trên main; không giao lại audit narrative hoặc audio direction. Gate D/ending vẫn INCONCLUSIVE; mixer/audio playback chưa nghiệm thu.
 
