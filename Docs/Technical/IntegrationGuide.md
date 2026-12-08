@@ -1,3 +1,11 @@
+## Player input/reference lifecycle — #70, 08/12/2026
+
+Nhận contract13/18 và runtime15 đã nghiệm thu; source70 `0983dd4f2ed4dd6bb4a833be3d4a8945b9b37fcf`. Các serialized fields/callback signatures/ID không đổi, không migration Inspector. Điều kiện cấu hình được kiểm chặt hơn: `DieuKhienDiChuyen.IsConfigured` yêu cầu CharacterController trên cùng Player; `DieuKhienGocNhin.IsConfigured`/`IsConfiguredFor(expectedPlayer, expectedEye)` đọc hai ref Player/Eye đã gán; `GameplaySessionHost.IsConfigured` yêu cầu đúng cặp Movement/Look/Eye. `GameplayConfiguration.RuntimeConfigured` kiểm PlayerCamera == Host.Eye. Reference thiếu/sai phải sửa bằng Inspector, không tìm/tạo hoặc gán bù bằng script. Scene hiện hành đã kiểm đúng, không cần đổi wiring.
+
+`Host.WorldInputAvailable` là điều kiện tiêu thụ world input: initialized + host active + app focused + đúng refs/controller enabled + Runtime.CanMove + Visible delegate. `Runtime.CanMove` giữ nghĩa permission canonical, không tự bao gồm host/focus. Host thu hồi Movement/Look/action map/cursor khi disable hoặc mất focus; enable/focus trả lại theo modal/pause hiện tại. Không tự đổi trạng thái pause/business khi mất focus. Callback `CursorContextChanged(bool world)` giữ signature, chỉ phát khi giá trị đổi và sau khi controls/cursor khớp; không cấp observation. `LocationChanged/PauseChanged/ModalChanged` giữ hợp đồng, UnityEvent/serialized listeners không đổi. E chỉ raycast khi world input hợp lệ; mask/range3.2m/nguồn/StableId/LocationId và validator giữ nguyên. P/Esc/modal/pause vẫn do host sở hữu.
+
+N2 nhận predicate world input/callback và các ref Inspector, không suy UI/audio production đã hoàn thành. N3 nhận yêu cầu controller/camera/source ref cố định; prefab asset không gán scene reference để né. PR143/152 chỉ nhận asset-prep/metadata;33 vẫn OPEN/PARTIAL. Tham khảo TestingGuide #70 cho kiểm mới và giới hạn; không nhận Namespace92 hoặc owner assets từ16.
+
 # Quy trình tích hợp và đổi tên theo owner
 
 Contract hiện hành theo module ở phần bên dưới; phần chưa có implementation vẫn PARTIAL/PLANNED. Đọc [ownership](../Production/TeamRoles.md), [NamingConvention](NamingConvention.md), [dependency](../Production/TaskDependencies.md).
