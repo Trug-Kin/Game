@@ -1,3 +1,13 @@
+## P1-011/#72 — bàn giao session registry, 09/12/2026
+
+Sản phẩm runtime code `fe4761adcc15426712d33d22babc5f72dd5fdb7f` từ main9d9f081, branch feature/72-canonical-session-lifecycle: InvestigationSessionState (+meta importer), InvestigationPresentationAdapter và InvestigationSessionBinding; test SessionRegistryContractChecks (+meta). Canonical owner/detached snapshots, fixed runtime adapter lease/suspend/resume/dispose, không callback chain/stale writer, RAM replacement/generation/selection reconciliation. Contract13/18 và schema/IDs/grader không đổi; legacy mutable Session là compatibility, không security boundary. Naming functional, không migration namespace92/caller serialization hoặc sản phẩm owner khác. Inspector/scene/reference/UnityEvent không đổi; không Unity authoring script.
+
+Fresh15Edit/24liveAPI +input70(9) PASS; package `614f1646b0244076b8fb2727cede20bd`30/15/4/16 PASS; Build3ae610091efc4bfbb369ee9e40492a63 PASS. Native sources→registry→claims/UI/T9.return/T10, two RAM replacements/current owner/finalized guards +restart PASS trong scope managed. Verifier35 17+5 PASS/clone90. Windows Player overall PARTIAL/Burst policy, hardware gamepad NOT RUN, old crash NOT REPRODUCED/root cause INCONCLUSIVE; không bypass hoặc nâng gate. Evidence `SessionRegistry72_20261208_232138`/378nativefiles, source/nonce/compiledhash/ack; xem TestingGuide. Scene/GUID/meta/ref/UnityEvent/GDD125/1097/23/73 giữ nguyên. IO-OPEN-01 OPEN. Trạng thái nghiệm thu/merge/hậu kiểm cuối tại Issue72/PR liên kết; không đóng khi gate chưa đủ.
+
+N2 nhận reader snapshots/session generation/callback lifetime, N3 giữ source/wiring; #33 OPEN/PARTIAL sau143/152, không nhận blanket assets. Artifact72 phục vụ proposal106/107, không triển khai hoặc nghiệm thu proposal. NEXT N1 P1-012/#71 theo TaskBreakdown, đã đọc Issue trực tiếp: Evidence System/inspection/source→UI→observation, soft13/18/24/25 cần nhận phần đúng trước tích hợp, không hard dependency. Chưa triển khai71; dừng sau72. Chín PR thành viên giữ nguyên HEAD đầu lượt, không review lặp; hàng đợi cuối theo receipt. #70 CLOSED/PR153/main9d9 authoritative, các receipt pending bên dưới là lịch sử.
+
+---
+
 ## #70 — P1-010 Player/input lifecycle, 08/12/2026
 
 N1 đã nhận13/18/15/34/35 theo execution order, nền02d5199 sau review/Approve/merge PR152 của anvodangiu (docs Asset Contract, đã xem5 ảnh và kiểm số liệu Areas03;33 OPEN/PARTIAL). Chín PR cũ không đổi HEAD nên không review lặp. Branch feature/70-player-input-lifecycle, code `0983dd4f2ed4dd6bb4a833be3d4a8945b9b37fcf`.

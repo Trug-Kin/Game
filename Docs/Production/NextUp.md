@@ -1,4 +1,4 @@
-# NEXT UP — Bàn giao Player/input #70, 08/12/2026
+# NEXT UP — Bàn giao session/registry #72, 09/12/2026
 
 Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; dependency đã hoàn thành chỉ được dẫn làm đầu vào, không giao lại. [TaskBreakdown](TaskBreakdown.md) chứa đủ 112 Issue và kết quả rà; [GitWorkflow](GitWorkflow.md) là quy trình chung. PR113 đã merge f339985; #2 đã đóng, #3 đóng qua PR receipt ownership và giữ lịch sử/mã tại TaskBreakdown; xem receipt Production02 trong Handoff và contract IntegrationGuide. Không thêm đợt chuẩn bị.
 
@@ -6,13 +6,13 @@ Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; depend
 
 #13 và #18 COMPLETED/CLOSED: PR131/5addd571 và PR132/18e80681, đã hậu kiểm main; không giao lại. Contract thật trong IntegrationGuide. Player/audio sink/view3D còn Issue chuyên biệt, không nhận Player-ready.
 
-#15/#16/#34/#35 đã CLOSED/Completed;35 qua151/maina1f7e3f/hậu kiểm PASS, không giao lại.70 có sản phẩm runtime/input lifecycle và kiểm mới trong Handoff/TestingGuide, trạng thái merge/hậu kiểm cuối tại [Issue70](https://github.com/Trug-Kin/Game/issues/70). Giữ native overall PARTIAL/Burst policy block, gamepad NOT RUN. Dừng sau70, chưa triển khai72/83.
+#15/#16/#34/#35 đã CLOSED/Completed;35 qua151/maina1f7e3f/hậu kiểm PASS, không giao lại.70 CLOSED/Completed qua PR153/main9d9f081, không giao lại.72 có canonical session/registry/adapter lifecycle và kiểm mới trong Handoff/TestingGuide; trạng thái merge/hậu kiểm cuối tại [Issue72](https://github.com/Trug-Kin/Game/issues/72). Giữ Player overall PARTIAL/Burst policy block, gamepad NOT RUN. Dừng sau72, chưa triển khai71/83.
 
 
 
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| NEXT sau nghiệm thu70 | P1-011 / [#72](https://github.com/Trug-Kin/Game/issues/72) | Issue trực tiếp: hard dependency không có, soft13/18/15 đã đóng; nhận đúng artifact trước làm | Chốt session/registry/adapter boundary, viewed/matched/recorded và lifecycle; chưa triển khai72 từ test70 |
+| NEXT sau nghiệm thu72 | P1-012 / [#71](https://github.com/Trug-Kin/Game/issues/71) | Đã đọc Issue trực tiếp; không hard dependency, soft13/18/24/25 cần nhận artifact đúng phần; không suy24/25 Completed | Evidence System/inspection, source→validator→UI→observation và Inspector binding; chưa triển khai71 |
 | WAITING setup / PARTIAL | P1-004 / [#14](https://github.com/Trug-Kin/Game/issues/14) | Chỉ còn xác nhận SmartMerge trên máy thành viên; không chặn gameplay | Không cấu hình Git lại;34/35 được nhận artifact workflow đã có khi đến phạm vi kiểm |
 
 ## MeDoon33 — Người 2
