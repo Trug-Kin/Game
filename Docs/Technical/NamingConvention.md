@@ -1,3 +1,7 @@
+## UNITY EDITOR FIRST / SCRIPT LOGIC ONLY — 09/12/2026
+
+Quy định chung cho cả ba owner tại [IntegrationGuide](IntegrationGuide.md#unity-editor-first--script-logic-only--quy-định-hiện-hành-09122026). Tên Transform/Anchor phải nói rõ chức năng thật; không tạo Empty/Transform mirror/pivot vô ích chỉ để đạt naming hoặc né Inspector. Chỉ dùng Transform khi runtime cần; pose/layout/placement ban đầu cố định author bằng GUI, không Awake/Start/OnEnable/OnValidate tự cấu hình. Giữ Transform bắt buộc, Anchor hữu ích, field identity/contract13/18 và dữ liệu đã nghiệm thu; không xóa serialized fields hoặc đổi namespace để che builder. Tên đẹp, scene tồn tại hoặc resave không thành manual proof. Mapping rename đi kèm caller/GUID/meta/fileID/ref/UnityEvent và GUI evidence khi đổi cấu trúc; logic-only không phải chụp ảnh authoring giả.
+
 # Quy chuẩn đặt tên CON RỐI
 
 Nguồn chung cho cả ba thành viên từ đợt tổ chức Issue 03/12/2026. Chỉ quy định công việc tương lai; lượt này không đổi tên asset, script, Hierarchy hoặc reference thực tế. Quy chuẩn mới không hồi tố #105 thành naming/manual-authoring toàn diện PASS.

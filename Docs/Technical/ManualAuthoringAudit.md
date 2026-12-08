@@ -1,3 +1,63 @@
+## UNITY EDITOR FIRST / SCRIPT LOGIC ONLY — ledger 28 finding, 09/12/2026
+
+Nguồn audit trực tiếp: main `e3f64826be48bf8e7414bc53134c055605e6fc54`, local `.tmp/ManualAuthoringAudit_20261209_011909/REPORT.md` và `findings.csv`; hash nguyên bản trong receipt EditorFirst71. Audit gốc giữ nguyên, bảng này là mapping thực thi chung theo quyết định mới, không tạo bản audit trùng. **Chưa tuân thủ toàn sản phẩm; 0 finding migration đã được xử lý trong lượt policy này.** Các MANUAL VERIFIED chỉ đúng scope và được giữ nguyên. UNVERIFIED phải kiểm thêm hoặc author lại qua GUI, không resave rồi gọi PASS. NOT IMPLEMENTED tách khỏi compliance sản phẩm đã có. Áp dụng [canonical policy](IntegrationGuide.md#unity-editor-first--script-logic-only--quy-định-hiện-hành-09122026) cho cả ba thành viên.
+
+| Finding | Phần sản phẩm | Phân loại audit gốc | Issue nhận đúng phạm vi | Owner / phối hợp | Trạng thái xử lý hiện tại |
+|---|---|---|---|---|---|
+| A1 | Player; Player/Camera_Display1 | LOGIC ONLY | #71 nhận70; không mở lại70 | Trug-Kin | Giữ LOGIC ONLY; movement/look/input/lifecycle |
+| A2 | Look.Player/Eye và controller refs | MANUAL VERIFIED | #71 chỉ wiring inspection mới | Trug-Kin | Giữ MANUAL VERIFIED scoped camera wiring |
+| A3 | Player/Camera baseline gốc | VIOLATION | #71 chỉ camera inspection; #1 ghi đề xuất Player/core scaffold riêng | Trug-Kin | VIOLATION gốc; full Player không kéo vào71 |
+| B1 | World/Map_r107_reused_LOCAL; các zone; Preview fill light; đường thao tác | VIOLATION | #33/#54/#55 và Issue vùng | anvodangiu asset; Trug-Kin integration | VIOLATION; chờ đợt D, không migrate71 |
+| B2 | Chi tiết map/lighting/material/prefab gốc ngoài phần lineage đã chứng minh | UNVERIFIED | #33/#54–#69 đúng vùng | anvodangiu; Trug-Kin nhận | UNVERIFIED; cần provenance/GUI theo lock |
+| C1 | World/.../actor.* và NhanVat_* | LOGIC ONLY | #71 nhận logic; #36/#69 giữ owner riêng | Trug-Kin logic; MeDoon33 narrative; anvodangiu asset | LOGIC ONLY; không sửa thoại/placement |
+| C2 | NPC placement/rig integration gốc; actor.office/market/lake/school | UNVERIFIED | #33/#69; #36 chỉ nội dung | anvodangiu placement; Trug-Kin integration | UNVERIFIED; đợt E |
+| D1 | 150 InteractionTarget; evidence.fabric spatial refs | LOGIC ONLY | #71 nhận13/18/72 | Trug-Kin | LOGIC ONLY;150targets, spatial optional giữ compatibility |
+| D2 | Evidence placement và target collider baseline | VIOLATION | #33/#54/#56–#62; #75–#78 theo module | anvodangiu assets; Trug-Kin integration | VIOLATION; fixed placement không dựng lại ở71 |
+| E1 | UI/GameCanvas; ModalRoot; sidebar; Header/Footer/CaseContent | VIOLATION | #19/#22/#24/#25/#30/#31; #71 chỉ phần inspection/inventory | MeDoon33 view; Trug-Kin integration | VIOLATION scaffold gốc; migration từng module |
+| E2 | Phone/pause/travel/inspection text presentation | LOGIC ONLY | #71/#24/#25; #30 phone riêng | Trug-Kin logic; MeDoon33 view | LOGIC ONLY; chưa full3D/phone production |
+| F1 | T4_Panel/T5_Panel persistent buttons; PuppetComparison/PhysicalEvidenceComparison | MANUAL VERIFIED | #27/#75;13/18 đã Completed | Trug-Kin baseline; MeDoon33 UI | Giữ MANUAL VERIFIED scoped events/ref |
+| F2 | Mau_fabric/coat/shoe/shoecontrol_TEST_ONLY.prefab: collider/InteractionTarget/InspectionAnchor | MANUAL VERIFIED | #33/#57/#58; #75 nhận integration | anvodangiu author; Trug-Kin nhận | Giữ MANUAL VERIFIED collider/target/anchor;33 OPEN/PARTIAL |
+| F3 | Bốn prefab T5: root/geometry/placement nguyên thủy | VIOLATION | #33/#57/#58/#75 | anvodangiu migration asset; Trug-Kin integration/historical output | VIOLATION root/geometry Unity integration gốc; không gộp F2 |
+| F4 | T4/T5 layout gốc và chi tiết artwork ngoài provenance đã đối chiếu | UNVERIFIED | #27/#56/#57/#58/#75 | MeDoon33 UI; anvodangiu assets; Trug-Kin integration | UNVERIFIED; đợt C |
+| G1 | Minigame production tương ứng | UNVERIFIED | #76/#77/#78; #28/#59–#62 | Trug-Kin logic; MeDoon33 UI; anvodangiu assets | NOT IMPLEMENTED đầy đủ; audit gốc UNVERIFIED, không nâng PASS |
+| H1 | MechanismBoard + T9_MechanismBoard; HypothesisBoard + T10_HypothesisBoard | MANUAL VERIFIED | #29/#26 nâng cấp theo scope;72 không mở lại | Trug-Kin baseline; MeDoon33 view | Giữ MANUAL VERIFIED T9/T10; không author lại |
+| I1 | ConclusionDossier; UI/GameCanvas/Claims_Dossier | MANUAL VERIFIED | #23/#108 giữ gate;72 không mở lại | Trug-Kin baseline; MeDoon33 view | Giữ MANUAL VERIFIED Claims; không nghiệm thu ending |
+| I2 | Ending; EndingStage/Open_Journal/Composition_*; cinematic production | UNVERIFIED | #23/#108 và Issue ending hiện có | Trug-Kin logic; MeDoon33 UI/narrative; anvodangiu staging | UNVERIFIED stage / NOT IMPLEMENTED cinematic đầy đủ; đợt G |
+| J1 | Preview fill light; serialized lights/cameras/materials; primary scene audio | UNVERIFIED | #32/#42–#48; #33/Issue lighting từng vùng | MeDoon33 audio; anvodangiu lighting; Trug-Kin wiring | UNVERIFIED; không audio playback PASS |
+| J2 | Camera_Display1 additional URP data (audit incident) | DYNAMIC ALLOWED | #1 nếu tái hiện tooling; chưa cần Issue mới | Unity URP tooling; Trug-Kin bảo toàn | DYNAMIC ALLOWED trong audit là package side effect đã discard; không production authoring exemption |
+| K1 | FullCasePreviewPanel.cs / DrawPreviewUI / Visual | LEGACY ISOLATED | #71/#24/#25 nếu cần thay | Trug-Kin logic; MeDoon33 spec | LEGACY ISOLATED; không nối FullCasePreviewPanel.Visual |
+| K2 | PreviewLocalPlay.Boot | LOGIC ONLY | #15 Completed; #71 nhận boundary | Trug-Kin | LOGIC ONLY hiện hành; không bật false legacy branch |
+| K3 | Legacy inspection/comparison runtime cameras | VIOLATION | #71/#24/#25; #27 comparison; #1 legacy tracking | Trug-Kin logic; MeDoon33 view | VIOLATION fixed viewer;71 tích hợp BLOCKED thiếu artifact |
+| K4 | Inspection/comparison model snapshots, cleanup | DYNAMIC ALLOWED | #71 | Trug-Kin | DYNAMIC ALLOWED có điều kiện manual template/lifecycle; source chưa rõ giữ UNVERIFIED, không legacy exemption |
+| K5 | PreviewLocalEditor.Assemble/BindViews/Feedback*/ConRoiSceneAssembly | LEGACY ISOLATED | #1 + Issue sở hữu output; không mở lại Completed | Trug-Kin tools; asset owners theo output | LEGACY ISOLATED tools; generated outputs còn VIOLATION riêng |
+| K6 | FullCasePlayLauncher/GrayboxPrototypeBootstrap và bootstrap/probe cũ | LEGACY ISOLATED | #1; Issue module nếu tái dùng | Trug-Kin | LEGACY ISOLATED; không dùng bootstrap làm sản phẩm71 |
+| K7 | Tests/diagnostics dùng SerializedObject/Reflection/GetComponent/AddListener | LOGIC ONLY | #34/#35/#70/#72 tools đã có | Trug-Kin | LOGIC ONLY read-only/isolated; không dùng test authoring cho production |
+
+### Transform đã đánh giá trong boundary71
+
+| Path/caller | Mục đích thực tế | Quyết định trong lượt này |
+|---|---|---|
+| GameplaySessionHost.Refresh:63, Movement/Look/Eye | Dùng spawn authored khi runtime location/context travel/restore; input70 đã nghiệm thu | Giữ; không gọi đây là quyền setup fixed NPC/UI ở startup |
+| InteractionTarget.cs:12–20 InspectionAnchor/InteractionPoint | Optional pose/point theo13/18; fabric hiện trỏ own Transform, các prefab33 có anchor riêng | Giữ field/identity; không tạo Empty/Anchor mới, không xóa theo số lượng; chỉ thêm anchor nếu pose chức năng cần và author GUI |
+| InvestigationCasePresenter | Managed lựa chọn/text/collected/viewed; không cần Transform reference mới | Không thêm Transform mirror/pivot hoặc author UI bằng code |
+| InvestigationSession.cs:169–186 legacy CreateViewer/UpdateViewer | Clone visual và runtime inspection rotation có mục đích; camera/light/position stage cố định được dựng trong code | K3 còn VIOLATION; tách logic khỏi fixed infrastructure trong71 sau artifact gate. Không nối lại fallback hoặc xóa cả legacy tool |
+| InvestigationComparisonViews.cs:30–104 | Fixed viewer root/camera/light/recursive hierarchy; pose update cho item động | Không nhận cả builder là dynamic; chỉ logic pose/lifecycle có thể giữ với manual template. Fixed camera/light/ref phải GUI |
+| PhysicalEvidenceComparison.cs:24,185–187; MechanismBoardUI | RectTransform mẫu/diagram thay đổi theo zoom/rotation/model runtime | Giữ logic đã đạt; không dùng nó cấu hình layout/scale ban đầu cố định |
+
+**Đã loại bỏ Transform dư: 0. Cấu trúc đã author GUI mới: 0.** Không có serialized field/Anchor nào được xóa vì chưa có migration artifact/ref verification; đây không phải xác nhận không còn redundancy toàn project. Transform bản thân Unity, movement/look, minigame và runtime restore còn cần được giữ. Inspection view mới ưu tiên typed Camera/Renderer/component đã đủ dữ liệu, không thêm Transform mirror hoặc Empty trung gian vô ích.
+
+### Artifact gate và thứ tự migration
+
+#71 integration **BLOCKED**: #24/#25 chưa giao module spec/prefab/handoff đúng version/SHA; UIUXGuide main chỉ style4 và view3D PLANNED; #7/PR141 còn Request changes trên HEAD53f0fd315c1f4527219a062307f13ef659debcd2. Không bắt đóng24/25 toàn bộ, nhưng cần nhận đúng artifact theo IntegrationGuide trước tích hợp. Không sửa sản phẩm N2 hoặc tự chốt thay owner. Không tạo scene/camera/UI chỉ để vượt gate.
+
+Thứ tự đã duyệt: A71 inspection/inventory → B33/57/58/75 → C T4/T5 thiếu provenance → D World/Player/UI scaffold → E NPC/placement/material/lighting → F T6/T7/T8 theo scope mới → G Ending khi đủ gate. Mỗi đợt đúng Issue/lock/owner; không reset baseline hoặc migrate hàng loạt.
+
+Phần Player/core scaffold A3 ngoài camera inspection71 chưa có Issue sản xuất riêng phù hợp; **đề xuất, chưa tạo**: “Manual authoring Player/core scaffold”, owner Trug-Kin, scope chỉ cấu trúc Player/Eye và composition core đã kế thừa, giữ nguyên logic/input/focus/lifecycle70/72, không gồm toàn World/UI/art/ending, chốt mapping identity/ref/UnityEvent trước thay. Không mở lại70/15/16/72 hoặc tự đưa đề xuất vào execution order. Các phần còn lại tận dụng Issue trong bảng, không tạo trùng.
+
+Historical evidence và những giới hạn/cảnh báo cũ bên dưới là lịch sử, không kết quả kiểm mới của policy71. Chỉ cập nhật disposition finding khi migration đúng scope thực sự đạt chức năng+manual và hậu kiểm; không nâng toàn audit PASS vì rule/template đã merge.
+
+---
+
 ## Biên nhận kiểm cuối — 03/12/2026
 
 - API mới T9/B4/RAM30/15/4 PASS: `94ad95407acd4ddfa2c59679d611b1f8`.

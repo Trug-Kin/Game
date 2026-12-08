@@ -1,3 +1,13 @@
+## UNITY EDITOR FIRST / SCRIPT LOGIC ONLY — policy và gate71, 09/12/2026
+
+Nhận quyết định chung cả3owner sau audit28finding trên maine3f6482. Quy định canonical tại IntegrationGuide, Transform purpose/minimality và evidence/gate mới được dẫn từ NamingConvention/DoD/GitWorkflow/5Issue templates/PRtemplate; không tạo nhiều policy document. Mapping đủ28finding→Issue→owner/disposition tại ManualAuthoringAudit;0finding migration mới được nhận, phần MANUAL VERIFIED giữ, G1 NOT IMPLEMENTED đầy đủ.
+
+N1 #71:13/18/15/70/72 đã nhận; #24/#25 OPEN chưa artifact/handoff module/version/SHA, UIUXGuide main chỉ style4, view3D PLANNED. #7/PR141 Request changes đúng HEAD53f0fd315c1f4527219a062307f13ef659debcd2. Không review lặp hoặc sửa N2; #71 không hard dependency nhưng integration BLOCKED theo artifact gate, không đòi đóng toàn24/25. N2 giao spec/prefab inspection/inventory đúng scope khi đến execution order; N1 nhận rồi mới author camera/light/UI/ref/events bằng GUI, giữ state/input/session contract. Các yêu cầu cụ thể ở IntegrationGuide. N3 giữ33/57/58 asset-prep scope và provenance, chưa tích hợp thay75.
+
+Transform boundary71 đã đọc caller/purpose: giữ movement/look/travel/restore, optionalAnchor/Point13/18 và T4/T5/T9 runtime pose; legacy fixed viewer root/camera/light là K3 cần thay. Không xóa field/Transform/Anchor máy móc, không thêm Empty/reference mirror.0Transform xóa,0cấu trúcGUI mới,0runtime/script/scene/prefab thay; Editor/Build/Player regression mới NOT RUN cho docs-only, không dùng baseline72 làm PASS mới. Trạng thái merge/checks/hậu kiểm policy cuối tại PR liên kết71, không đóng71 hoặc audit vì docs đạt. GDD/hash125/1097/23/73/GUID/meta/fileID/ref/UnityEvent/contract giữ; IO-OPEN-01 OPEN, không gate/fee/security bypass.
+
+---
+
 ## P1-011/#72 — bàn giao session registry, 09/12/2026
 
 Sản phẩm runtime code `fe4761adcc15426712d33d22babc5f72dd5fdb7f` từ main9d9f081, branch feature/72-canonical-session-lifecycle: InvestigationSessionState (+meta importer), InvestigationPresentationAdapter và InvestigationSessionBinding; test SessionRegistryContractChecks (+meta). Canonical owner/detached snapshots, fixed runtime adapter lease/suspend/resume/dispose, không callback chain/stale writer, RAM replacement/generation/selection reconciliation. Contract13/18 và schema/IDs/grader không đổi; legacy mutable Session là compatibility, không security boundary. Naming functional, không migration namespace92/caller serialization hoặc sản phẩm owner khác. Inspector/scene/reference/UnityEvent không đổi; không Unity authoring script.
