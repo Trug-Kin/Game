@@ -1,3 +1,17 @@
+## #70 — P1-010 Player/input lifecycle, 08/12/2026
+
+N1 đã nhận13/18/15/34/35 theo execution order, nền02d5199 sau review/Approve/merge PR152 của anvodangiu (docs Asset Contract, đã xem5 ảnh và kiểm số liệu Areas03;33 OPEN/PARTIAL). Chín PR cũ không đổi HEAD nên không review lặp. Branch feature/70-player-input-lifecycle, code `0983dd4f2ed4dd6bb4a833be3d4a8945b9b37fcf`.
+
+Sản phẩm thực: controller reference identity, Look Player/Eye identity, Host.IsConfigured/WorldInputAvailable chặt hơn; enable/disable/focus thu hồi và trả Movement/Look/action map/cursor theo context; callback world thông báo sau trạng thái controls khớp. Configuration kiểm PlayerCamera == Eye, acceptance-log thêm inputContext; không đổi schema/data/public serialized fields, UnityEvent hoặc IDs. PlayerInputContractChecks đọc Inspector/source, không tạo hierarchy/assign refs; xem IntegrationGuide/TestingGuide. Không đổi tên chức năng Việt chỉ để Anh hóa, không nhận namespace92/owner UI/art/audio từ16.
+
+Fresh regression `5a00bbe023b54138b2c610e0621acbb6`30/15/4/16 PASS;9 Edit/11 live disabled contract PASS; GUI disable0m/reenable1.60m. Baseline chuyển động khi disable INCONCLUSIVE và được giữ, không giả tái hiện lỗi. Build86cdc4d2cedd46a084dd63993df35716 PASS0errors31warnings, không warning ở file70 mới. NativeWASD/camera/E/P/modal/pause/Esc/cursor/focus restore + T4/T5 nguồn→registry→Claims/T9.return/T10 PASS managed keyboard/mouse; verifier35 mới17+5/clone90 PASS. Full flow+1restart exit0, RAM/control đúng, không missing/layout/exception/crash. Native overall PARTIAL do Burst DLL bị CodeIntegrity chặn; gamepad/background-tick/performance/contentD/ending NOT RUN, crash cũ NOT REPRODUCED/root cause INCONCLUSIVE. Không bypass hoặc mở gate/reviewed/profile IO; IO-OPEN-01 OPEN.
+
+Editor cuối Edit sạch0errors32warnings/missing0broken0. Một foreground-stop đã nhả input và resume checkpoint hợp lệ; các lần GUI Stop chưa thoát Play giữ riêng, chỉ nhận trạng thái đã snapshot. Evidence `PlayerInteraction70_20261208_213346`, RegressionRuns/5a00bbe023b54138b2c610e0621acbb6: source/assembly/nonce/ack/hash và351nativefiles, source/scene/meta/GDD125/1097/23/73 giữ nguyên. Chỉ đóng70 sau gate/merge/hậu kiểm, trạng thái cuối tại Issue70/PR liên kết. N2 nhận API/world predicate/ref/callback, N3 giữ metadata33/scene-instance gate; không làm thay owner.
+
+NEXT N1 **P1-011/#72** (đã đọc Issue): chốt session/registry canonical, adapter boundary, viewed/matched/recorded và lifecycle, nhận soft13/18/15 đã đóng. #83 nhận đầu vào controller70 khi70 Completed, không tự coi83 đã làm. Chưa triển khai72/83. N2 tiếp tục141→121→122 cùng các finding/conflict hiện hành; N3 tiếp tục33,117/125 Draft chờ95. #35 đã CLOSED sau151/maina1f7e3f/hậu kiểm PASS; các receipt chờ phía dưới là lịch sử. Dừng sau70.
+
+---
+
 ## #35 — P1-009: kiểm bridge và cách ly ghi chú, 07/12/2026
 
 Nhận đúng execution order sau34 CLOSED/PR150/maincc164fdd. Artifact gate14 đã nhận workflow114/115/main/pull ff-only/lock theo GitWorkflow/NEXT UP; setup máy thành viên còn PARTIAL, không đóng14. Sản phẩm mới ObservationBridgeChecks.cs +meta Unity importer, ConRoi.Tests.Editor, menu CON RỐI/Validation/Investigation; đọc23 checkpoint native có hash/compiled-source/freshness,17 nhóm assertion và5 fixture âm tính. Ma trận90 tổ hợp chỉ trên clone dossier từ observation thật, so claims/signature/evaluator/ending; không sửa runtime/bridge/API13/18/validator/schema/ID, không author scene hoặc grant observation. Không phát hiện tên cần sửa trong file mới; migration serialized fields N/A.
