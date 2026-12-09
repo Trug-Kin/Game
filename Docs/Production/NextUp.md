@@ -1,8 +1,8 @@
-## #95 — công việc hiện hành sau phép đo 09/12/2026
+## #95 — checkpoint Player10/12/2026, OPEN/PARTIAL
 
-**SHARED-002/#95 OPEN/PARTIAL.** Đã có ba lượt đo Editor và raw evidence tại [PerformanceBudget](../ArtDirection/PerformanceBudget.md); không suy Player/1080p60 PASS. Thiếu viewer 3D của #71; Build bị guard chặn khi C còn 3,948 GiB (<5 GiB), Player mới NOT RUN. N1 tiếp tục phần thiếu của #95 khi đủ dung lượng và coverage; chưa triển khai #83 trong lượt này.
+Build Windows mới PASS0errors/32warnings; Player source `6bdce5b13dbe3f3a1d789eaaedd843ae62717b54` đã đo3endpoint1280×720/PC/vsync0/DX11,30s warmup+60s đo. Cơ cấu335.150FPS/1%low184.544; sàn138.187/100.954; UIInspect137.598/99.911. Raw/source/compiled assemblies/nonce/ack/hash và giới hạn tại [PerformanceBudget](../ArtDirection/PerformanceBudget.md), ZIP hiện có. Editor số cũ giữ riêng. GC Editor2.9MB được Profiler quy vào InvestigationDiagnostics.Poll (chưa tối ưu), không suy GC hoặc CPU bottleneck Player. Một số counter Player unavailable.
 
-#71 vẫn BLOCKED do thiếu artifact #24/#25. N3 có thể tái kiểm/tham khảo số đo; chưa giải phóng gate #97–#103 hoặc chuyển Ready/merge #117/#125. N2 tiếp tục #141 → #121 → #122. Owner, dependency và execution order không đổi.
+C sau Player7.73GiB/D19.58GiB; không xóa dữ liệu. Viewer3D71/artifact24/25 còn thiếu: **#95OPEN/PARTIAL, #156Draft**, gate97–103/117/125 không giải phóng. N3 chỉ nhận số đo tham khảo. #71BLOCKED artifact, không làm thay owner. Đề xuất dự phòng#83 (hard3/70,soft13/18Completed) ở phạm vi độc lập sau khi nhận artifact/lock; chưa triển khai83, chưa đổi order/dependency. Player exit0, không tuyên bố crash/Burst lịch sử đã sửa. UnityEdit sạch/errors0/missing0/broken0.
 
 ---
 

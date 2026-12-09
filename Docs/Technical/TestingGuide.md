@@ -1,3 +1,15 @@
+## #95 — tái kiểm Player bổ sung10/12
+
+Báo cáo hiện hành ở PerformanceBudget; phần Editor phía dưới là lịch sử. Giải nén PerformanceBaseline95.zip ngoài Assets. Chạy `python -B Tools/Regression/PerformanceEvidence.py <root>/resume-player/Player/Captures/<nonce>` cho3nonce trong resume-player/player-summaries.json. Không đổi byte CSV/metadata trước verify. Player format không có editor_active; captureKind=WindowsPlayer buộc kiểm protocol720p/PC/vsync0/DX11. Missing counters=-1, mean=null; không điền0. 9unit tests kiểm FPS/tail/focus/tamper/missing/Player-vsEditor.
+
+Để đo lượt mới: build source commit sạch qua menu CON RỐI/Validation/Build Windows verification; giữ Settings. Launch đúng executable/assembly hash, `-force-d3d11 -screen-width 1280 -screen-height 720 -screen-fullscreen 0 -conroi-acceptance-log -conroi-performance-root <output-D> -conroi-performance-source <full40SHA>`. Observer chỉ bật opt-in. Giữ cùng telemetry/background/Editor condition và camera route nêu trong PerformanceBudget. Ghi capture.command.json mới với nonce32hex/sourceSha/region/warmupSeconds30/durationSeconds60. Không replay; giữ mỗi thư mục nonce bất biến. Kiểm foreground trước/during, không spawn shell trong phép đo; stop input ngay khi mấtfocus. Đọc OS ledger cùng verifier, exit/log và metadata assemblyhash. Không dùng UIInspect thay viewer3D. Chưa đủ coverage nên95PARTIAL.
+
+Profiler GC thực hiện GUI, GC.Alloc call stacks, DeepProfileoff, EditMode capture97frames; Poll2.9MB inclusive ởframe97. Import `resume-profiler/Con Roi_2026-12-09_23-54-57.data` bằng ProfilerGUI để đối chiếu; thời gian Editinstrumented không phải Playtiming. Không ClearConsole/disable diagnostics để né lỗi hoặc tối ưu trong lượt đo.
+
+---
+
+## Lịch sử protocol Editor09/12
+
 ## #95 — công cụ đo và raw evidence
 
 Kết quả hiện hành: **OPEN/PARTIAL**. [PerformanceBudget](../ArtDirection/PerformanceBudget.md) ghi điều kiện, route, số đo và coverage; [raw ZIP](PerformanceBaseline95.zip) chứa CSV, metadata, ack, ảnh và input. Ba lượt cuối có telemetry hợp lệ tại source `fc1cca3a2ba092497324c8e65b2018fcb09f4e7c` (dùng SHA đầy đủ trong metadata), nhưng UI Inspect hiện có không thay viewer 3D của #71. Build chưa được gọi vì ổ C còn 3,948 GiB, dưới guard 5 GiB; Player mới NOT RUN. Không suy 1080p60 hoặc Player PASS từ Editor.
