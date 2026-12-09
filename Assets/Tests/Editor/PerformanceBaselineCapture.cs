@@ -68,7 +68,8 @@ namespace ConRoi.Development.Testing
                     var counters = new JArray();
                     foreach (string name in names)
                     {
-                        var matches = handles.Where(h => ProfilerRecorderHandle.GetDescription(h).Name == name).ToArray();
+                        var matches = handles.Where(h => ProfilerRecorderHandle.GetDescription(h).Name == name)
+                            .Where(h => name != "Batches Count" || ProfilerRecorderHandle.GetDescription(h).Category.Name == "Render").ToArray();
                         if (matches.Length == 0) { counters.Add(new JObject { ["name"] = name, ["available"] = false }); continue; }
                         var description = ProfilerRecorderHandle.GetDescription(matches[0]);
                         var recorder = ProfilerRecorder.StartNew(description.Category, name, 1);
