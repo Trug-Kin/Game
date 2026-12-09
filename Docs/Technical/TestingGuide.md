@@ -1,3 +1,13 @@
+## #83 — fresh transition/session evidence10/12/2026
+
+Source thực đo8586c7a8a8b4d08744659764571d364e8bee9ebe. Menu CON RỐI/Validation/Check Scene transition contract:28Edit/31Play PASS; Input9/11, Session15/24, #3430/15/4/16, #3517+5 PASS. Fixture private không grant live source hoặc thay gameplay. ZIP [SceneTransitionEvidence83.zip](SceneTransitionEvidence83.zip) có REPORT.md/index hash và bản sao package34; verify bằng `python -B Tools/Regression/RegressionEvidence.py verify --project <project> --run <extracted-package>`, cần đúng source/assemblies. Source khác phải báo quan hệ hoặc chạy lại, không replay nonce hoặc đổi byte raw.
+
+Player Build00d130e7c9954ddd8f577f30c6dd5589,720p/DX11, raw NativePlayer/Full và Restart. Kiểm natural valid office/workshop/homestay, same-location không pose reset, denied theatre/homestay giữpause, permission thiếu/đủ, viewed/evidence/observations/claims/notes/generation continuity, input/cursor/modal/pause/focus. #70/#72/T4/T5/phone/T9/T10/RAM/finalized cases PASS theo scope keyboard/mouse. Full+restart exit0 và log sạch exception/crash **không thành Windows Player tổng thể PASS**: policy-events.json có3033/3077 chặn lib_burst_generated.dll đúngBuild ở cảhai lần. Native overallPARTIAL/BLOCKED; gamepad hardware NOT RUN; crash cũ root causeINCONCLUSIVE. Không bypass; cần môi trường/policy hợp lệ để kiểm lại trước merge83.
+
+Receipt FAIL đầu của fixture phone sai vùng và Editor-before-restart.log được giữ local. Fixture đã sửa dùng r03 đúngnguồn, sau đó28/31PASS. #34 đã chặn UI khi Consolecũ còn1error; không sửa guard/ClearConsole. Phiên Editor83 mới sau khi bảo toàn log có0errors; UI nonce mới và compiled hashes khớp. Test này không Save/Load profile đĩa, không mở gate nội dung. ZIP public không chứa full-desktop PNG/continuous Editor logs; raw gốc giữ nguyên local và có hash/pointer.
+
+---
+
 ## #72 — Session registry acceptance, 09/12/2026
 
 Code `fe4761adcc15426712d33d22babc5f72dd5fdb7f`, fresh package34 `614f1646b0244076b8fb2727cede20bd`: T9/B4/RAM/UI **30/15/4/16 PASS**, source/compiled assemblies/nonce/ack/hash đúng. Menu **CON RỐI → Validation → Check Session registry contract**:15 isolated Edit checks và24 Play API checks PASS. Private DTO/runtime fixture không bind vào scene hoặc cấp live observation; temporary adapter là plain logic object, không tạo/cấu hình Unity object. Menu input70 có9 Edit checks PASS. Không dùng API fixture làm natural gameplay.

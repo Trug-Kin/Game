@@ -1,3 +1,13 @@
+## #83 — Transition contract, bản triển khai PARTIAL10/12/2026
+
+SceneTransitionContract.Check/TryTransition nhận runtime hiện tại, destination ID, binding hợp lệ và cờ explicit fromPauseMenu; trả FullActionResult, không owns/replace session hoặc cấp quyền/viewed. GameplaySessionHost.CanTransition/TryTransition là entry production cho pause menu và InteractionAction.Travel, có host/controller/focus/binding/reentry guard. Destination khóa/thiếu/sai/modal/pause không hợp lệ không đổi dữ liệu, pose hoặc bỏ pause; menu hợp lệ mới resume. Same-location không reset pose. Chỉ location/DataContext RAM thay đổi mới di chuyển Player qua cơ chế đã có. Initialize đọc context, không đặt vị trí thiết kế lúc startup. Khi transaction đang chạy, world controls/cursor theo lease host; finally trả input đúng context.
+
+GameplayConfiguration giữ10LocationIds/Zones/Spawns Inspector hiện có, xác minh catalog coverage/reference cùng scene; không auto-wire, component/GO mới, SceneManager hoặc Build Scenes changes. Transform hiện hữu chỉ đọc spawn data và ghi Player/camera tại travel/restore runtime. Không thêm field/Anchor dư. Fixed structure/reference nếu sửa sau này bắt buộc GUI. Source files: Gameplay/SceneTransitionContract.cs,GameplaySessionHost.cs,GameplayConfiguration.cs và UI/InvestigationCasePresenter.cs. Serialized field identity/UnityEvent/GUID/meta không đổi; không rename compatibility namespace hoặc ID.
+
+Functional checks và native keyboard/mouse cases đã có bằng chứng ở [TestingGuide](TestingGuide.md), raw [SceneTransitionEvidence83.zip](SceneTransitionEvidence83.zip). **#83OPEN/PARTIAL, Windows native BLOCKED**: đúng Build có CodeIntegrity3077/3033 chặn Burst cả full run/restart. Required checks không thay native acceptance. Không nhận toàn audit28finding/manualWorld hoặc nguồn#95;95/156và117/125giữ gate.
+
+---
+
 ## UNITY EDITOR FIRST / SCRIPT LOGIC ONLY — quy định hiện hành 09/12/2026
 
 Áp dụng chung cho **Trug-Kin, MeDoon33, anvodangiu** và mọi sản phẩm mới/migration. Phần này là nguồn quy định authoring chung; NamingConvention, DefinitionOfDone, GitWorkflow và template dẫn về đây. Nội dung lịch sử bên dưới giữ nguyên giá trị nghiệm thu theo scope, không tự trở thành manual-authoring toàn project PASS. GDD v3.7 và contract13/18 vẫn là canon/contract, không bị sửa bởi quy định kỹ thuật này.

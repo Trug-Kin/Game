@@ -1,3 +1,11 @@
+## P1-013/#83 — OPEN/PARTIAL, native BLOCKED10/12/2026
+
+Source `8586c7a8a8b4d08744659764571d364e8bee9ebe`: transition contract chung menu/interaction, giữ pause khi từ chối, no-op cùng vùng, session/viewed/permission/dossier continuity; không đặt pose startup hoặc author cấu trúc bằng code. Edit28/Play31, input9/11, session15/24, #3430/15/4/16 và #3517+5 PASS. Windows BuildPASS0errors/31warnings; natural Player+restart functionalcasesPASS/exit0 nhưng CodeIntegrity3077/3033 chặn Burst đúngBuild cảhai lần: **Player tổng thểPARTIAL,83chưađủnghiệmthu/khôngmerge**. [Contract](../Technical/IntegrationGuide.md), [test/raw](../Technical/TestingGuide.md), SceneTransitionEvidence83.zip có source/compiled/nonce/ack/hash.
+
+Hard3/70 và soft13/18 đã nhận;83không còn chờ các dependency đó, hiện chờ môi trường native hợp lệ để kiểm lại, không bypass. Scene/prefab/refs/meta/GDD/nguồn125/1097/23/73 giữ nguyên; scopeLOGICONLY, không nâng28findingmanualPASS. #95 giữ0691d5d/#156Draft/OPEN/PARTIAL, raw/sourcePlayerđãbảotoàn; khôngnhậpWIP95. #71 vẫn ngoài phạm vi khi thiếuartifact24/25; #117/#125giữDraft. KhôngtiếptụcIssuekháctronglượtnày, IO-OPEN-01OPEN.
+
+---
+
 # NEXT UP — UNITY EDITOR FIRST / gate71, 09/12/2026
 
 Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; dependency đã hoàn thành chỉ được dẫn làm đầu vào, không giao lại. [TaskBreakdown](TaskBreakdown.md) chứa đủ 112 Issue và kết quả rà; [GitWorkflow](GitWorkflow.md) là quy trình chung. PR113 đã merge f339985; #2 đã đóng, #3 đóng qua PR receipt ownership và giữ lịch sử/mã tại TaskBreakdown; xem receipt Production02 trong Handoff và contract IntegrationGuide. Không thêm đợt chuẩn bị.
