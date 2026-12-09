@@ -10,10 +10,21 @@ namespace ConRoi.Investigation
 {
     // UI-only overlay on the existing host; all legacy assets remain authored.
     // No ProfileStore, File, Directory or disk Save/Load calls.
-    public sealed class InvestigationPresentationAdapter
+    public sealed class InvestigationPresentationAdapter : IDisposable
     {
-        public static InvestigationPresentationAdapter Current {get;private set;}
-        public InvestigationSession Session {get;private set;}=new InvestigationSession();
+        static InvestigationPresentationAdapter current;
+        public static InvestigationPresentationAdapter Current { get => current != null && current.IsActive ? current : null; private set => current = value; }
+        readonly InvestigationSessionState state = new InvestigationSessionState();
+        readonly FullInvestigationRuntime ownedRuntime;
+        bool active, disposed;
+        public bool IsActive => active && !disposed && config && config.Host && config.Host.Runtime == ownedRuntime;
+        public bool IsDisposed => disposed;
+        public int SessionGeneration => state.Generation;
+        // Compatibility for existing commands/views. New readers should use detached snapshots.
+        public InvestigationSession Session => state.Current;
+        public InvestigationSession ReadSessionSnapshot() => state.ReadSnapshot();
+        internal bool RecordComparison(string id, string source, string text) =>
+            IsActive && state.RecordComparison(id, source, text);
         public MechanismSimulation Kernel {get;private set;}
         readonly ConRoi.Core.GameplayConfiguration config;
         readonly MechParameters parameters;
@@ -23,8 +34,8 @@ namespace ConRoi.Investigation
         readonly ConRoi.UI.ConclusionPanelUI claimsView;
         int selectedDraft;
         string selectedDraftObservation="";
-        readonly Action<Rect> legacyDraw;
-        readonly Action<string> legacyCommand;
+        Action<Rect> legacyDraw;
+        Action<string> legacyCommand;
         string ram="",notice="",selectedObservation="";
         int selectedHypothesis;
         bool notesConfigurationErrorReported;
@@ -35,37 +46,59 @@ namespace ConRoi.Investigation
             "Tư tự mở L không cần D","Mở sẵn rồi buông dây, rời đi",
             "Khải giữ D mở trước, Tư ngã sau","Người chỉ tới sau ngã",
             "Khải giữ D khi Tư dựa rồi dàn dựng","Vật chèn, điểm giữ khác hoặc đồng phạm"};
-        public FullInvestigationRuntime Runtime=>config.Host.Runtime;
+        public FullInvestigationRuntime Runtime=>ownedRuntime;
         public string PresentationNotice=>notice;
         public InvestigationPresentationAdapter(ConRoi.Core.GameplayConfiguration cfg,MechParameters p,ConRoi.UI.HypothesisBoardUI notesView=null,ConRoi.UI.MechanismBoardUI mechanismView=null,ConRoi.UI.ConclusionPanelUI claimsView=null)
         {
-            config=cfg;parameters=p.Copy();definition=MechanismScenarioCatalog.Load();
+            if (!cfg || !cfg.Host || cfg.Host.Runtime == null) throw new InvalidOperationException("Initialize the authored gameplay host before the investigation adapter.");
+            config=cfg;ownedRuntime=cfg.Host.Runtime;parameters=p.Copy();definition=MechanismScenarioCatalog.Load();
             this.notesView=notesView;
             this.mechanismView=mechanismView;
             this.claimsView=claimsView;
-            legacyDraw=cfg.Host.DrawPanel;legacyCommand=cfg.Command;
-            Runtime.EnableInvestigationModel();cfg.Host.DrawPanel=Draw;cfg.Command=Command;
+            Runtime.EnableInvestigationModel();
             if(cfg.TrialView)cfg.TrialView.enabled=false;
             if(cfg.ClipView)cfg.ClipView.enabled=false;
-            Current=this;
+            Activate();
         }
+        public void Activate()
+        {
+            if (disposed) throw new ObjectDisposedException(nameof(InvestigationPresentationAdapter));
+            if (IsActive) return;
+            if (!config || !config.Host || config.Host.Runtime != ownedRuntime)
+                throw new InvalidOperationException("Adapter belongs to a different gameplay runtime; rebind the owner.");
+            if (current != null && current != this && current.IsActive && current.config == config)
+                throw new InvalidOperationException("Suspend the existing presentation owner before attaching another adapter.");
+            legacyDraw = config.Host.DrawPanel; legacyCommand = config.Command;
+            config.Host.DrawPanel = Draw; config.Command = Command;
+            active = true; Current = this;
+        }
+        public void Suspend()
+        {
+            // Never overwrite delegates installed by a subsequent owner.
+            if (config && config.Host && config.Host.DrawPanel == Draw) config.Host.DrawPanel = legacyDraw;
+            if (config && config.Command == Command) config.Command = legacyCommand;
+            active = false;
+            if (current == this) current = null;
+        }
+        public void Dispose() { if (disposed) return; Suspend(); disposed = true; }
         public void Start(string id)
         {
-            if(Runtime.Paused)return;
+            if(!IsActive||Runtime.Paused)return;
             Kernel=new MechanismSimulation(definition.scenarios.Single(s=>s.id==id),parameters);
             Session.mechanism=Kernel.Snapshot;Session.running=true;Session.page="T9";
         }
         public void Tick(float dt)
         {
+            if(!IsActive)return;
             if(config.Footer)config.Footer.text="Lưu hồ sơ chưa khả dụng. Nội dung kết thúc chưa được nghiệm thu.";
             if(Kernel==null||!Session.running||Runtime.Paused||Runtime.Modal!=FullCaseModal.Reconstruction)return;
             Kernel.Advance(dt);Session.mechanism=Kernel.Snapshot;if(Kernel.Done)Session.running=false;
         }
-        // Logic lives in the runtime library; the Editor adapter only supplies its existing session.
-        void SyncObserved() => ObservationSynchronization.SynchronizeSelected(Runtime, Session);
+        // Selected legacy options enter the current canonical registry; collect/view/match are distinct.
+        void SyncObserved() { if (IsActive) state.SynchronizeSelected(Runtime); }
         public void RecordModel()
         {
-            if(Kernel==null||!Kernel.Done||Session.dossier.finalized)return;
+            if(!IsActive||Kernel==null||!Kernel.Done||Session.dossier.finalized)return;
             string id="model."+Kernel.Snapshot.scenario.id;
             Session.dossier.observations.RemoveAll(o=>o.id==id);
             Session.dossier.observations.Add(new ObservationRecord {
@@ -93,23 +126,31 @@ namespace ConRoi.Investigation
         }
         public void CaptureRam()
         {
+            if(!IsActive)return;
             SyncObserved();Session.baseState=Runtime.ExportStateJson();Session.mechanism=Kernel?.Snapshot;
             ram=InvestigationSerializer.Encode(Session);notice="Đã chụp vào RAM; không có tệp lưu.";
         }
         public void RestoreRam()
         {
+            if(!IsActive)return;
             if(string.IsNullOrEmpty(ram)){notice="Chưa có bản chụp RAM.";return;}
             var incoming=InvestigationSerializer.DecodeSession(ram);
             if(incoming.version!=37||incoming.namespaceId!="conroi.preview.prototype37")
                 throw new InvalidOperationException("Wrong RAM namespace");
             var next=incoming.mechanism==null?null:new MechanismSimulation(incoming.mechanism);
             Runtime.RestoreInvestigationBaseState(incoming.baseState);
-            Session=incoming;Kernel=next;
+            state.RestoreSnapshot(incoming);Kernel=next;
+            if (!Session.dossier.observations.Any(o => o.id == selectedObservation))
+                selectedObservation = Session.dossier.observations.FirstOrDefault()?.id ?? "";
+            if (!Session.dossier.observations.Any(o => o.id == selectedDraftObservation))
+                selectedDraftObservation = Session.dossier.observations.FirstOrDefault()?.id ?? "";
+            selectedDraft = Mathf.Clamp(selectedDraft, 0, Session.dossier.claims.Count - 1);
             Runtime.SetModal(Session.page=="claims"?FullCaseModal.Conclusions:FullCaseModal.Reconstruction);
             notice="Đã tái lập RAM, kể cả đồng hồ và ghi chú. Không đọc đĩa.";
         }
         void Command(string id)
         {
+            if(!IsActive)return;
             if(id=="save"){CaptureRam();return;}if(id=="load"){RestoreRam();return;}
             if(id=="Media"){Session.page="T10";Runtime.SetModal(FullCaseModal.Reconstruction);return;}
             if(id=="debug"){notice="Debug legacy không thuộc phiên v3.7.";return;}
@@ -119,6 +160,7 @@ namespace ConRoi.Investigation
         }
         void Draw(Rect area)
         {
+            if(!IsActive)return;
             if(ClaimsOpen)
             {
                 bool configured=claimsView&&claimsView.IsPresenting(this);
@@ -157,7 +199,7 @@ namespace ConRoi.Investigation
             return "Thử mô hình: "+(scenario==null?"Chưa xác định tình huống":scenario.label)+"; không phải vật chứng hiện trường";
         }
         // uGUI uses the same selection and dossier operations as the retained renderer.
-        public bool MechanismOpen => !Runtime.Paused && Runtime.Modal==FullCaseModal.Reconstruction && Session.page=="T9";
+        public bool MechanismOpen => IsActive && !Runtime.Paused && Runtime.Modal==FullCaseModal.Reconstruction && Session.page=="T9";
         public int BoardScenarioCount => definition.scenarios.Length;
         public string BoardSelectionText(int index)
         {
@@ -176,8 +218,8 @@ namespace ConRoi.Investigation
             if(!MechanismOpen||Kernel==null)return;
             Kernel.Advance(parameters.runDurationSeconds+1);Session.running=false;
         }
-        public bool NotesOpen => !Runtime.Paused && Runtime.Modal==FullCaseModal.Reconstruction && Session.page=="T10";
-        public bool CanMarkNote => !Session.dossier.finalized && Session.dossier.observations.Any(o=>o.id==selectedObservation);
+        public bool NotesOpen => IsActive && !Runtime.Paused && Runtime.Modal==FullCaseModal.Reconstruction && Session.page=="T10";
+        public bool CanMarkNote => NotesOpen && !Session.dossier.finalized && Session.dossier.observations.Any(o=>o.id==selectedObservation);
         public string NotesSelectionText()
         {
             SyncObserved();
@@ -220,7 +262,7 @@ namespace ConRoi.Investigation
             return text+"\nMở trước rồi ngã sau: chưa phân biệt. Đánh dấu là ghi chú của bạn; không xác nhận hoặc loại giả thuyết."+"\n"+notice;
         }
 
-        public bool ClaimsOpen => !Runtime.Paused && Runtime.Modal==FullCaseModal.Conclusions;
+        public bool ClaimsOpen => IsActive && !Runtime.Paused && Runtime.Modal==FullCaseModal.Conclusions;
         public bool CanEditClaims => ClaimsOpen && !Session.dossier.finalized;
         public bool CanToggleDraftGround => CanEditClaims && Session.dossier.observations.Any(o=>o.id==selectedDraftObservation);
         public bool CanFinalizeDraft => CanEditClaims && Session.dossier.confirmation==Session.dossier.ClaimSignature();
@@ -286,6 +328,8 @@ namespace ConRoi.Investigation
 
         public JObject SnapshotForChecks()=>new JObject {
             ["prototype37Active"]=Runtime.InvestigationModelActive,["modal"]=Runtime.Modal.ToString(),["paused"]=Runtime.Paused,
+            ["adapterActive"]=IsActive,["sessionGeneration"]=SessionGeneration,
+            ["selectedObservation"]=selectedObservation,["selectedDraftObservation"]=selectedDraftObservation,
             ["page"]=Session.page,["trial"]=Kernel?.Snapshot.scenario.id,["tick"]=Kernel?.Model.State.tick,
             ["angle"]=Kernel?.Model.State.angle,["notes"]=JArray.FromObject(Session.dossier.notes),
             ["observations"]=Session.dossier.observations.Count,["ramCaptured"]=!string.IsNullOrEmpty(ram),

@@ -44,6 +44,17 @@ public class DieuKhienDiChuyen : MonoBehaviour
     void OnDisable() { gameplay?.Disable(); DisableTestInputHook(); }
     void OnDestroy() { gameplay?.Dispose(); }
     public CharacterController controller;
+    // The Inspector reference must belong to this player, never a different capsule.
+    public bool IsConfigured => controller && controller.gameObject == gameObject;
+    bool configurationErrorReported;
+    bool ValidateConfiguration()
+    {
+        if (IsConfigured) { configurationErrorReported = false; return true; }
+        if (!configurationErrorReported)
+            Debug.LogError("Movement requires the CharacterController on this Player assigned in the Inspector.", this);
+        configurationErrorReported = true;
+        return false;
+    }
  
     public float speed = 12f;
     public float gravity = -9.81f * 2;
@@ -88,6 +99,7 @@ public class DieuKhienDiChuyen : MonoBehaviour
 
     void OnControllerColliderHit(ControllerColliderHit hit)
     {
+        if (!IsConfigured) return;
         float minimumY = Mathf.Cos(controller.slopeLimit * Mathf.Deg2Rad);
         if (hit.normal.y >= minimumY && hit.point.y <= controller.bounds.min.y + controller.radius + controller.skinWidth
             && (!sweepHasSupport || hit.normal.y > sweepNormal.y))
@@ -100,6 +112,7 @@ public class DieuKhienDiChuyen : MonoBehaviour
     void Update(){using(taskMarkerV46.Auto()) UpdateMeasuredV46();}
     void UpdateMeasuredV46()
     {
+        if (!ValidateConfiguration() || !controller.enabled || !Application.isFocused) return;
         // Dung han khi da vao ending (truoc day nguoi choi van di lai duoc sau ending).
         if (QuanLyTrangThaiGame.Instance != null && QuanLyTrangThaiGame.Instance.DaKetThuc) return;
 

@@ -1,3 +1,13 @@
+## UNITY EDITOR FIRST / SCRIPT LOGIC ONLY — gate hiện hành 09/12/2026
+
+Áp dụng Trug-Kin/MeDoon33/anvodangiu theo [quy định canonical](../Technical/IntegrationGuide.md#unity-editor-first--script-logic-only--quy-định-hiện-hành-09122026). Các ghi chú tạm dừng/lượt tổ chức lịch sử phía dưới không thay quyết định sản xuất mới của người dùng.
+
+- [ ] Fixed hierarchy/component/pose/layout/camera/light/material/placement/ref/UnityEvent author qua GUI Unity; không script/YAML/auto-wire/reflection/SerializedObject thay Inspector hoặc generate rồi save.
+- [ ] Transform được đánh giá theo chức năng: không Empty/pivot/Anchor/reference dư; fixed startup setup không nằm trong script. Movement/look/animation/minigame/dynamic/restore hợp lệ và field contract còn cần được giữ, không cắt máy móc.
+- [ ] Cấu trúc thay có Hierarchy/Inspector/GUI/component/ref/event/linkage/diff trước-sau và startup/interaction/post-Play evidence; logic-only ghi N/A authoring ảnh với lý do. Dynamic prefab/template có manual provenance/lifecycle.
+- [ ] Finding giữ đúng MANUAL VERIFIED/LOGIC ONLY/DYNAMIC ALLOWED/LEGACY ISOLATED/VIOLATION/UNVERIFIED/NOT IMPLEMENTED theo scope; đóng một module không đổi toàn audit PASS. UNVERIFIED được kiểm thêm hoặc author lại thủ công.
+- [ ] AC chức năng và manual authoring đều đạt; source/compiledhash/nonce/ack đúng, Editor/Build/Player theo phạm vi; required checks PASS không thay manual/native nghiệm thu. IO-OPEN-01 OPEN; không fee/Clear Console/security bypass/content unlock.
+
 # Definition of Done
 
 ## Technical Lead merge control — quy định hiện hành

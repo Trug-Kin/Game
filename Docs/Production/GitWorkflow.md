@@ -1,3 +1,11 @@
+## UNITY EDITOR FIRST / SCRIPT LOGIC ONLY — handoff/PR, 09/12/2026
+
+Áp dụng cả ba thành viên, [canonical authoring/Transform policy](../Technical/IntegrationGuide.md#unity-editor-first--script-logic-only--quy-định-hiện-hành-09122026). Trước migration: nhận artifact đúng module/version/owner, lock file/scene/prefab và backup/hash. Soft dependency cho phép phần độc lập, không cho phép tự nghiệm thu artifact chưa được bàn giao. #71 giữ OPEN/BLOCKED tại gate24/25, không chờ đóng toàn Issue và không sửa UI owner thay người giao.
+
+PR phải nêu Transform đọc/ghi/caller/mục đích; không Empty/Anchor/ref dư, không fixed pose/layout/NPC/evidence setup trong startup/OnValidate. Fixed cấu trúc/ref/UnityEvent author GUI, có evidence before/after/linkage/diff; Instantiate động có manual template và lifecycle. Không generate rồi save hoặc resave để báo manual. Giữ identity/contract; không xóa field/Transform cần thiết để làm sạch số lượng.
+
+Required checks và review metadata không chứng nhận manual authoring. Chỉ đóng Issue đủ AC chức năng+manual; partial policy/contract dùng Related to, giữ finding/Issue chưa đạt. Không mở lại Completed hàng loạt, không tự tạo Issue trùng; phần ngoài Issue hiện có chỉ đề xuất scope/owner trước. Gate/Roles/Rulesets/Lightweight checks/permissions không đổi. Chuyển đổi tiếp theo làm từng lát theo [ledger28finding](../Technical/ManualAuthoringAudit.md), không migrate toàn dự án.
+
 # Git workflow: main ổn định, branch theo Issue và Pull Request
 
 Quyết định chủ dự án ngày 03/12/2026 thay quy trình main-only. Repository: https://github.com/Trug-Kin/Game; project chính thức `D:/ConRoi_Game`; Unity **6000.6.2f1 / URP**. Không cần clone lại, không có develop/release. [Issue #14 / P1-004](https://github.com/Trug-Kin/Game/issues/14) theo dõi chuyển đổi; #105 giữ CLOSED, #1 giữ OPEN.

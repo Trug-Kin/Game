@@ -52,9 +52,9 @@ namespace ConRoi.PreviewLocal
             };
         }
 
-        [MenuItem("CON RỐI/Preview Local/Workshop/Chụp bộ góc đã cấu hình")]
+        [MenuItem(ConRoi.Gameplay.EditorChecks.InvestigationEditorMenus.WorkshopCapture)]
         public static void CaptureSet() { Queue("capture"); }
-        [MenuItem("CON RỐI/Preview Local/Workshop/Đo FPS tại góc đã cấu hình")]
+        [MenuItem(ConRoi.Gameplay.EditorChecks.InvestigationEditorMenus.WorkshopFps)]
         public static void MeasureFps() { Queue("fps"); }
         // Retained API shell for historical callers; no active A1/clip gate.
         public static void CaptureLiveClip() { Debug.Log("NOT RUN: A1/clip retired by GDD v3.7; historical evidence retained."); }

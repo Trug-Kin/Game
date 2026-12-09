@@ -117,9 +117,9 @@ namespace ConRoi.Investigation
             Debug.Log("RAM37_NOTES PASS all three marks + confirmation preserved; grade unchanged; diskCalls=0");
             return true;
         }
-        [MenuItem("CON ROI/v3.7/RAM diagnostic original")]
+        [MenuItem(ConRoi.Gameplay.EditorChecks.InvestigationEditorMenus.RamOriginal)]
         static void Original()=>Execute(false);
-        [MenuItem("CON ROI/v3.7/RAM diagnostic corrected")]
+        [MenuItem(ConRoi.Gameplay.EditorChecks.InvestigationEditorMenus.RamCorrected)]
         static void Corrected()=>Execute(true);
     }
 }

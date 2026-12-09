@@ -25,7 +25,7 @@ namespace ConRoi.Gameplay.EditorChecks
         {
             output=Arg("--reading-output");if(!Application.isBatchMode||!Path.IsPathRooted(output)||Directory.Exists(output))throw new Exception("Fresh isolated output required");Directory.CreateDirectory(output);
             EditorSceneManager.OpenScene("Assets/ConRoi/Modules/Gameplay/Scenes/Gameplay_ThuNghiem.unity");
-            if(!EditorApplication.ExecuteMenuItem("Con Roi/Gameplay/Toan tuyen TEST ONLY"))throw new Exception("Menu missing");
+            if(!EditorApplication.ExecuteMenuItem(ConRoi.Gameplay.EditorChecks.InvestigationEditorMenus.Sandbox))throw new Exception("Menu missing");
             window=Resources.FindObjectsOfTypeAll<FullCaseSandboxWindow>().Single();a=window.ControllerForChecks;window.Repaint();start=EditorApplication.timeSinceStartup;EditorApplication.update+=Tick;
         }
         static void Tick()
