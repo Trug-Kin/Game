@@ -1,3 +1,11 @@
+## #95 — công việc hiện hành sau phép đo 09/12/2026
+
+**SHARED-002/#95 OPEN/PARTIAL.** Đã có ba lượt đo Editor và raw evidence tại [PerformanceBudget](../ArtDirection/PerformanceBudget.md); không suy Player/1080p60 PASS. Thiếu viewer 3D của #71; Build bị guard chặn khi C còn 3,948 GiB (<5 GiB), Player mới NOT RUN. N1 tiếp tục phần thiếu của #95 khi đủ dung lượng và coverage; chưa triển khai #83 trong lượt này.
+
+#71 vẫn BLOCKED do thiếu artifact #24/#25. N3 có thể tái kiểm/tham khảo số đo; chưa giải phóng gate #97–#103 hoặc chuyển Ready/merge #117/#125. N2 tiếp tục #141 → #121 → #122. Owner, dependency và execution order không đổi.
+
+---
+
 # NEXT UP — UNITY EDITOR FIRST / gate71, 09/12/2026
 
 Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; dependency đã hoàn thành chỉ được dẫn làm đầu vào, không giao lại. [TaskBreakdown](TaskBreakdown.md) chứa đủ 112 Issue và kết quả rà; [GitWorkflow](GitWorkflow.md) là quy trình chung. PR113 đã merge f339985; #2 đã đóng, #3 đóng qua PR receipt ownership và giữ lịch sử/mã tại TaskBreakdown; xem receipt Production02 trong Handoff và contract IntegrationGuide. Không thêm đợt chuẩn bị.

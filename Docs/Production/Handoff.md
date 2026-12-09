@@ -1,3 +1,13 @@
+## SHARED-002/#95 — bàn giao tham chiếu Editor, OPEN/PARTIAL
+
+Đã đo ba endpoint hiện hành với warm-up 30 giây và capture 60 giây: cơ cấu 31,557 FPS / 1% low 18,700; dấu sàn 30,375 / 18,539; UI Inspect 30,164 / 18,018. Cùng phiên Editor 6000.6.2f1, 1280×720, quality PC, vsync 0, DX11/RTX 2050/Ryzen 7535HS. Metadata ghi SHA source và compiled assemblies; các lượt cuối không mất focus hoặc thiếu frame. Đây là số đo Editor có instrumentation, không phải Player hoặc chứng nhận 1080p60.
+
+[PerformanceBudget](../ArtDirection/PerformanceBudget.md) là báo cáo chính; [raw ZIP](../Technical/PerformanceBaseline95.zip) có dữ liệu, nonce/ack/hash và route/ảnh để N3 tái kiểm. **#95 chưa Completed; gate #97–#103 và Draft #117/#125 chưa được giải phóng.** Thiếu viewer 3D theo #71/artifact #24/#25. Trước Build, C chỉ còn 3,948 GiB (< guard 5 GiB), D còn 20,972 GiB; guard dừng trước BuildPipeline, Player mới NOT RUN. Burst/crash lịch sử chưa được tái xác minh trong Player lượt này; không bypass hoặc tuyên bố đã sửa.
+
+Runtime, scene/prefab, serialized reference/UnityEvent, GDD và nguồn khóa được giữ nguyên; kiểm preservation và Edit cuối có receipt riêng. Không review lại 9 PR cũ, không triển khai #83 hoặc tối ưu đồ họa/gameplay. N3 nhận số đo để tham khảo/tái lập, tiếp tục giữ các gate thực tế.
+
+---
+
 ## UNITY EDITOR FIRST / SCRIPT LOGIC ONLY — policy và gate71, 09/12/2026
 
 Nhận quyết định chung cả3owner sau audit28finding trên maine3f6482. Quy định canonical tại IntegrationGuide, Transform purpose/minimality và evidence/gate mới được dẫn từ NamingConvention/DoD/GitWorkflow/5Issue templates/PRtemplate; không tạo nhiều policy document. Mapping đủ28finding→Issue→owner/disposition tại ManualAuthoringAudit;0finding migration mới được nhận, phần MANUAL VERIFIED giữ, G1 NOT IMPLEMENTED đầy đủ.

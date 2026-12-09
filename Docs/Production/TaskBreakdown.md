@@ -1,3 +1,9 @@
+## #95 — nghiệm thu từng phần, 09/12/2026
+
+SHARED-002 giữ nguyên owner và execution order. Đã đo ba endpoint Editor hiện hành, có raw CSV/source/compiled assemblies/nonce/ack/hash; xem PerformanceBudget và TestingGuide. Viewer 3D theo #71 chưa có; Build bị guard chặn vì C dưới 5 GiB, Player mới NOT RUN. **#95 OPEN/PARTIAL**, chưa giải phóng gate #97–#103/#117/#125 và chưa triển khai #83. Những dòng READY/chưa đo thuộc checkpoint cũ cần đọc theo receipt mới, không dùng làm nghiệm thu.
+
+---
+
 ## UNITY EDITOR FIRST / SCRIPT LOGIC ONLY — trạng thái thi hành 09/12/2026
 
 Quy định chung cả3owner tại IntegrationGuide; Transform chỉ dùng khi chức năng runtime thực sự cần, fixed pose/layout author GUI, không Empty/Anchor/reference dư hoặc cắt field contract máy móc; mapping đủ28finding/Issue/owner và thứ tự migration trong ManualAuthoringAudit.0finding migration mới resolved, không đổi owner/order/IDs hoặc mở lại Completed. #72 CLOSED/Completed/PR154/main e3f6482. P1-012/#71 BLOCKED phần tích hợp do thiếu artifact module24/25; không hard dependency, không yêu cầu đóng toàn24/25, không sửa thay N2. Các snapshot tổng số Issue/trạng thái tổ chức phía dưới là lịch sử; GitHub và receipt mới nhất là nguồn trạng thái cuối. Policy docs riêng không chứng minh chức năng/manual product đạt.
@@ -143,7 +149,7 @@ PARTIAL có sản phẩm một phần; WAITING DEPENDENCY ghi đầu ra cần nh
 |---|---|---|---|---|---|
 | ROADMAP | [#1 CON RỐI — sản xuất theo GDD v3.7, nhóm ba người](https://github.com/Trug-Kin/Game/issues/1) | Không có | Không có | PARTIAL; READY | Roadmap điều phối liên tục; không đóng sau đợt nghiệm thu. Đầu ra: Roadmap điều phối |
 | SHARED-001 | [#105 Baseline Unity đã nghiệm thu trong Editor](https://github.com/Trug-Kin/Game/issues/105) | Không có | Không có | COMPLETED; COMPLETED | Baseline584ba8a đã nghiệm thu trước; giữ CLOSED, không hồi tố naming/manual toàn production. Đầu ra: Roadmap điều phối |
-| SHARED-002 | [#95 Performance baseline greybox bước0](https://github.com/Trug-Kin/Game/issues/95) | Không có | [#14](https://github.com/Trug-Kin/Game/issues/14), [#85](https://github.com/Trug-Kin/Game/issues/85) | PARTIAL; READY | Có protocol PerformanceBudget; thiếu số đo greybox/hardware/frame time/bộ nhớ cùng điều kiện,1080p60 chưa nghiệm thu. Đầu ra: Engine/native/build/performance report có nonce/sourceSHA cho Performance baseline greybox bước0 |
+| SHARED-002 | [#95 Performance baseline greybox bước0](https://github.com/Trug-Kin/Game/issues/95) | Không có | [#14](https://github.com/Trug-Kin/Game/issues/14), [#85](https://github.com/Trug-Kin/Game/issues/85) | PARTIAL; BLOCKED full coverage/Build | Đã đo 3 endpoint Editor hiện hành, raw nonce/source/compiled/ack/hash có trong PerformanceBaseline95.zip. Thiếu viewer 3D #71; Build bị guard C3.948GiB<5GiB chặn trước thực thi, Player mới NOT RUN. 1080p60 chưa nghiệm thu; gate #97–#103/#117/#125 chưa giải phóng. |
 | SHARED-003 | [#96 Kiểm tự nhiên toàn vòng xưởng](https://github.com/Trug-Kin/Game/issues/96) | [#85](https://github.com/Trug-Kin/Game/issues/85) | Không có | WAITING DEPENDENCY; WAITING DEPENDENCY | Chưa có sản phẩm/PR đủ nghiệm thu; chờ artifact của #85 Đầu ra: Engine/native/build/performance report có nonce/sourceSHA cho Kiểm tự nhiên toàn vòng xưởng |
 | SHARED-004 | [#104 Tích hợp cuối và release candidate](https://github.com/Trug-Kin/Game/issues/104) | [#96](https://github.com/Trug-Kin/Game/issues/96), [#74](https://github.com/Trug-Kin/Game/issues/74), [#94](https://github.com/Trug-Kin/Game/issues/94) | Không có | WAITING DEPENDENCY; WAITING DEPENDENCY | Chưa có sản phẩm/PR đủ nghiệm thu; chờ artifact của #96, #74, #94 Đầu ra: Engine/native/build/performance report có nonce/sourceSHA cho Tích hợp cuối và release candidate |
 
