@@ -70,7 +70,7 @@ namespace ConRoi.Development.Testing
                     {
                         if (name == "Batches Count")
                         {
-                            counters.Add(new JObject { ["name"] = name, ["available"] = true, ["unit"] = "Count", ["source"] = "UnityEditor.UnityStats.batches (Editor rendering statistics, not UI Toolkit recorder)" });
+                            counters.Add(new JObject { ["name"] = name, ["available"] = true, ["unit"] = "Count", ["source"] = "UnityEditor.UnityStats.drawCalls (rendering draw calls; compare Game View Stats Batches label, not UI Toolkit recorder)" });
                             continue;
                         }
                         var matches = handles.Where(h => ProfilerRecorderHandle.GetDescription(h).Name == name)
@@ -138,7 +138,7 @@ namespace ConRoi.Development.Testing
             if (elapsed >= warmup + duration) { Finish("CAPTURED; coverage/foreground/statistical validation required"); return; }
             if (previous > 0) rows.Add(new Row { frame = Time.frameCount, elapsed = elapsed - warmup, wall = (now - previous) * 1000, unity = Time.unscaledDeltaTime * 1000,
                 width = Screen.width, height = Screen.height, focused = Application.isFocused, editorActive = UnityEditorInternal.InternalEditorUtility.isApplicationActive,
-                cpu = Counter(names[0]), render = Counter(names[1]), gpu = Counter(names[2]), batches = UnityEditor.UnityStats.batches, setPass = Counter(names[4]), gc = Counter(names[5]), gfx = Counter(names[6]),
+                cpu = Counter(names[0]), render = Counter(names[1]), gpu = Counter(names[2]), batches = UnityEditor.UnityStats.drawCalls, setPass = Counter(names[4]), gc = Counter(names[5]), gfx = Counter(names[6]),
                 allocated = Profiler.GetTotalAllocatedMemoryLong(), reserved = Profiler.GetTotalReservedMemoryLong(), mono = Profiler.GetMonoUsedSizeLong() });
             previous = now;
         }
