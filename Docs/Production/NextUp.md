@@ -1,19 +1,28 @@
-# NEXT UP — Bàn giao sau review PR thành viên, 06/12/2026
+# NEXT UP — UNITY EDITOR FIRST / gate71, 09/12/2026
 
 Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; dependency đã hoàn thành chỉ được dẫn làm đầu vào, không giao lại. [TaskBreakdown](TaskBreakdown.md) chứa đủ 112 Issue và kết quả rà; [GitWorkflow](GitWorkflow.md) là quy trình chung. PR113 đã merge f339985; #2 đã đóng, #3 đóng qua PR receipt ownership và giữ lịch sử/mã tại TaskBreakdown; xem receipt Production02 trong Handoff và contract IntegrationGuide. Không thêm đợt chuẩn bị.
+
+## Quy định chung cả ba thành viên
+
+**UNITY EDITOR FIRST / SCRIPT LOGIC ONLY**, gồm Transform purpose/minimality, cấm fixed startup/OnValidate setup/auto-wire, giữ runtime movement/look/animation/minigame/restore hợp lệ; [canonical](../Technical/IntegrationGuide.md#unity-editor-first--script-logic-only--quy-định-hiện-hành-09122026). Mapping28finding/owner/Issue ở [ManualAuthoringAudit](../Technical/ManualAuthoringAudit.md); chưa manual toàn sản phẩm,0finding migration mới đã xử lý. Không dựng GUI bằng code hoặc thay owner. Giữ phần verified, UNVERIFIED/NOT IMPLEMENTED không nâng PASS; Quality Gate không thay manual/native evidence.
 
 ## Trug-Kin — Người 1
 
 #13 và #18 COMPLETED/CLOSED: PR131/5addd571 và PR132/18e80681, đã hậu kiểm main; không giao lại. Contract thật trong IntegrationGuide. Player/audio sink/view3D còn Issue chuyên biệt, không nhận Player-ready.
 
-#15: sản phẩm runtime/Editor separation đã nghiệm thu gates A–D ngày06/12 qua PR133; xem Handoff mới nhất. Chỉ đóng GitHub sau merge/hậu kiểm; không giao lại runtime đã đạt. #16 chưa triển khai, lượt này dừng sau #15.
+#15/#16/#34/#35 đã CLOSED/Completed;35 qua151/maina1f7e3f/hậu kiểm PASS, không giao lại.70 CLOSED/Completed qua PR153/main9d9f081, không giao lại.72 CLOSED/Completed qua PR154/main e3f6482, không giao lại. Giữ Player overall PARTIAL/Burst policy block, gamepad NOT RUN. Lượt này policy/mapping đã chuẩn bị; migration71 BLOCKED tại artifact gate24/25, chưa author cấu trúc hoặc sửa runtime; chưa triển khai83.
+
 
 
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
+| FIRST / BLOCKED integration | P1-012 / [#71](https://github.com/Trug-Kin/Game/issues/71) | Không hard dependency;13/18 đã nhận.24/25 chưa handoff module/version; main style4 không thay spec inspection/inventory,7/PR141 còn Request changes đúng HEAD. Không đòi đóng toàn24/25 | Nhận artifact owner→N1 rồi mới logic+GUI camera/light/UI/refs/events; không nối legacy viewer fallback. Policy/mapping độc lập không là migration PASS; xem IntegrationGuide/Handoff |
 | WAITING setup / PARTIAL | P1-004 / [#14](https://github.com/Trug-Kin/Game/issues/14) | Chỉ còn xác nhận SmartMerge trên máy thành viên; không chặn gameplay | Không cấu hình Git lại;34/35 được nhận artifact workflow đã có khi đến phạm vi kiểm |
 
 ## MeDoon33 — Người 2
+
+Gate bàn giao71 cần artifact module24/25 đúng scope/version/SHA và giới hạn được N1 nhận; không yêu cầu đóng toàn Issue hoặc đổi execution order P2. Không nhận style4/PR141 chưa đạt làm inspection/inventory production. Giữ ownership UI, N1 không sửa thay.
+
 
 #8 COMPLETED/CLOSED qua [PR126](https://github.com/Trug-Kin/Game/pull/126), merge `353168c`; #9 COMPLETED/CLOSED qua [PR128](https://github.com/Trug-Kin/Game/pull/128), merge `08d9d15`. Đã hậu kiểm sản phẩm tài liệu trên main; không giao lại audit narrative hoặc audio direction. Gate D/ending vẫn INCONCLUSIVE; mixer/audio playback chưa nghiệm thu.
 
@@ -46,14 +55,14 @@ N2 nhận folder UI prefab thật `Assets/_Game/UI/Prefabs` (README/meta); đăn
 
 | Vai trò | Thứ tự / Issue | Dependency và việc cần làm | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| FIRST / IN PROGRESS, PARTIAL | P3-004 / [#33](https://github.com/Trug-Kin/Game/issues/33) | [PR142](https://github.com/Trug-Kin/Game/pull/142) merge `19a4cb6`: nhận AssetRequirements field/anchor/T5 mapping. [PR143 review](https://github.com/Trug-Kin/Game/pull/143#pullrequestreview-6208927074): resave prefab thủ công, không trim YAML; đính kèm Inspector/log đã báo | Giữ collider/anchor hợp lệ, GUID/meta; checker Unity whitespace còn WIP #133 thì báo blocker Lead, không sửa asset né check. Chưa nghiệm thu Unity prefab mới; #33 OPEN; producer khác PLANNED |
+| FIRST / IN PROGRESS, PARTIAL | P3-004 / [#33](https://github.com/Trug-Kin/Game/issues/33) | PR142 contract + PR143 merge0ec6a4b + PR152 metadata/ảnh Areas03: bốn prefab asset-prep đã nhận bằng ảnh/Inspector mới, Collider/anchor/GUID/meta/fileID giữ nguyên | Không redo phần đạt; còn scene-instance integration/metadata/Areas03 và gameplay đúng artifact;33 OPEN/PARTIAL, không nhận toàn asset từ Inspector |
 | PARALLEL chuẩn bị / DRAFT, WAITING #95 | P3-031 / [#98](https://github.com/Trug-Kin/Game/issues/98) | [PR117](https://github.com/Trug-Kin/Game/pull/117) giữ Draft; đã đọc inventory PBR/texel-density/duplicate/kế hoạch, chưa tái đo toàn asset | Chờ baseline #95 trước tối ưu; không sửa material/texture/xóa bản trùng; khi đồng bộ main giữ contract mới từ #118 |
 | PARALLEL chuẩn bị / DRAFT, WAITING #95 | P3-032–036 / [#99](https://github.com/Trug-Kin/Game/issues/99)–[#103](https://github.com/Trug-Kin/Game/issues/103) | PR125/a29df4c bổ sung5null/TestVolume, pipeline và mục7 tránh #117; giữ Draft | Chỉ tài liệu chuẩn bị, không nghiệm thu asset/hiệu năng hoặc tối ưu trước #95 |
 | WAITING DEPENDENCY | P3-006 / [#54](https://github.com/Trug-Kin/Game/issues/54) | Contract #33 chưa nghiệm thu | Chỉ nhận dựng greybox sau artifact gate, không coi READY chuẩn bị là READY tích hợp |
 
 N3 đọc VisualDirection/EnvironmentGuide/ArtBible/AssetRequirements đã có và NamingConvention; không làm lại guide đã nghiệm thu. Blender Python/procedural/Geometry Nodes/AI được phép; vào Unity phải author scene/prefab/component/reference/collider bằng Editor. Không tự dời vật chứng, đổi ID hoặc sửa Investigation.
 
-#13/#18 đã đóng; #15 dùng receipt nghiệm thu06/12 trong Handoff, thay checkpoint PARTIAL cũ. N2/N3 giữ bàn giao riêng ở trên; không suy nghiệm thu prefab/audio từ Player runtime. N1 dừng sau hậu kiểm/đóng15, chưa triển khai16.
+#13/#18 đã đóng; #15 dùng receipt nghiệm thu06/12 trong Handoff, thay checkpoint PARTIAL cũ. N2/N3 giữ bàn giao riêng ở trên; không suy nghiệm thu prefab/audio từ Player runtime. N1 hoàn tất PR/gate/hậu kiểm70 rồi dừng; không triển khai công việc runtime72 hoặc nhiệm vụ owner khác.
 
 
 ## Một vòng làm việc duy nhất

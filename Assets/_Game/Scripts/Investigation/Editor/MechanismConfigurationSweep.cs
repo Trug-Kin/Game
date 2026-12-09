@@ -16,7 +16,7 @@ namespace ConRoi.Investigation
         static readonly CultureInfo C=CultureInfo.InvariantCulture;
         static string N(double v)=>v.ToString("R",C);
         static string N(float v)=>v.ToString("R",C);
-        [MenuItem("CON ROI/v3.7/Run instrumented sweep 108")]
+        [MenuItem(ConRoi.Gameplay.EditorChecks.InvestigationEditorMenus.Sweep)]
         public static void Run()
         {
             if(Application.isPlaying)throw new InvalidOperationException("EditMode only");

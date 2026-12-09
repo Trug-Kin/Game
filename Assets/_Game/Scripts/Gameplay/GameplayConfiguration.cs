@@ -40,7 +40,7 @@ namespace ConRoi.Core
         string lastReceipt;
         public bool RuntimeConfigured => Data && Data.Catalog!=null && Host && Host.IsConfigured && InvestigationBinding &&
             InvestigationBinding.Configuration==this && InvestigationBinding.GameplayHost==Host &&
-            Canvas && ModalRoot && Header && Goal && Prompt && Footer && EndingText && PlayerCamera && EventSystem &&
+            Canvas && ModalRoot && Header && Goal && Prompt && Footer && EndingText && PlayerCamera && PlayerCamera==Host.Eye && EventSystem &&
             CaseContent && InteractionReticle && LocationIds!=null && Zones!=null && Spawns!=null &&
             LocationIds.Length==Zones.Length && Zones.Length==Spawns.Length &&
             LocationIds.Distinct().Count()==LocationIds.Length && Zones.All(z=>z) && Spawns.All(s=>s) &&
@@ -87,6 +87,13 @@ namespace ConRoi.Core
                 nextReceipt=Time.unscaledTime+1;
                 var state=InvestigationBinding.Adapter.SnapshotForChecks();
                 state["location"]=runtime.Location;state["canMove"]=runtime.CanMove;
+                state["inputContext"]=new Newtonsoft.Json.Linq.JObject {
+                    ["hostActive"]=Host.isActiveAndEnabled, ["configured"]=Host.IsConfigured,
+                    ["focused"]=Application.isFocused, ["worldInput"]=Host.WorldInputAvailable,
+                    ["movementEnabled"]=Host.Movement.enabled, ["actionsEnabled"]=Host.Movement.GameplayActionsEnabled,
+                    ["lookEnabled"]=Host.Look.enabled, ["cursorLocked"]=Cursor.lockState==CursorLockMode.Locked,
+                    ["cursorVisible"]=Cursor.visible
+                };
                 state["eyePosition"]=Host.Eye.transform.position.ToString("F3");state["eyeForward"]=Host.Eye.transform.forward.ToString("F3");
                 state["lastWorldKey"]=Host.LastWorldKey;state["evidence"]=Newtonsoft.Json.Linq.JArray.FromObject(runtime.GetRecords());
                 state["heard"]=Newtonsoft.Json.Linq.JArray.FromObject(runtime.GetHeardStatements());

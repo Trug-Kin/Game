@@ -14,11 +14,14 @@ public class DieuKhienGocNhin : MonoBehaviour
     [SerializeField] DieuKhienDiChuyen player;
     [SerializeField] Transform eye;
     [SerializeField] DieuPhoiHanhTrinh journey;
+    public bool IsConfigured => player && player.IsConfigured && eye;
+    public bool IsConfiguredFor(DieuKhienDiChuyen expectedPlayer, Transform expectedEye) =>
+        IsConfigured && player == expectedPlayer && eye == expectedEye;
     public void RestorePitch(float pitch){xRotation=Mathf.Clamp(Mathf.DeltaAngle(0,pitch),-90,90);}
  
     void Start()
     {
-      if (!player || !eye)
+      if (!IsConfigured)
       {
         Debug.LogError("Look controller is not configured. Assign Player and Eye in the Inspector before Play Mode.", this);
         enabled = false;
@@ -26,8 +29,7 @@ public class DieuKhienGocNhin : MonoBehaviour
       }
       xRotation = Mathf.DeltaAngle(0, eye.localEulerAngles.x);
       //Locking the cursor to the middle of the screen and making it invisible
-      Cursor.lockState = CursorLockMode.Locked;
-      Cursor.visible = false;
+      if (Application.isFocused) { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
     }
  
     void Update()
@@ -35,7 +37,7 @@ public class DieuKhienGocNhin : MonoBehaviour
        // Dung han khi da vao ending.
        if (QuanLyTrangThaiGame.Instance != null && QuanLyTrangThaiGame.Instance.DaKetThuc) return;
 
-       if (!player || !eye) return;
+       if (!IsConfigured || !Application.isFocused) return;
        // Journey owns Esc pause/resume and cursor capture together. Unlocking
        // again here after its resume left live movement with an unlocked mouse.
        if (!journey && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)

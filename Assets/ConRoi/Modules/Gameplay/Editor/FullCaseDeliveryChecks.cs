@@ -16,7 +16,7 @@ namespace ConRoi.Gameplay.EditorChecks
     // No state replacement, import, prerequisite mutation or evidence fixtures are used.
     public static class FullCaseDeliveryChecks
     {
-        const string Menu="Con Roi/Gameplay/Toan tuyen TEST ONLY";
+        const string Menu=ConRoi.Gameplay.EditorChecks.InvestigationEditorMenus.Sandbox;
         const string Product="Assets/ConRoi/Modules/TichHop/Scenes/ConRoi_Chinh.unity";
         const string Gameplay="Assets/ConRoi/Modules/Gameplay/Scenes/Gameplay_ThuNghiem.unity";
         static readonly JArray checks=new JArray(), actions=new JArray();
