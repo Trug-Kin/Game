@@ -70,3 +70,6 @@ Thumbs.db
 /Assets/Scenes/
 /Assets/Scenes/JourneyPresentation_v48_r92.unity
 /Assets/Scenes/JourneyPresentation_v48_r92.unity.meta
+
+# Raw Unity GUI Profiler captures are retained locally, outside source commits.
+/ProfilerCaptures/

@@ -19,4 +19,11 @@ class EvidenceTests(unittest.TestCase):
    with self.assertRaisesRegex(ValueError,'Hash mismatch'):verify(p)
  def test_empty_is_not_pass(self):
   with self.assertRaises(ValueError):summarize([])
+ def test_player_has_no_editor_focus_requirement(self):
+  a=row(1,10);del a['editor_active'];self.assertEqual(summarize([a],player=True)['unfocusedFrames'],0)
+  with self.assertRaises(KeyError):summarize([a])
+ def test_optional_missing_counters_are_unavailable(self):
+  s=summarize([row(1,10)]);self.assertEqual(s['counters']['present_wait_ns']['missingSamples'],1);self.assertIsNone(s['counters']['ft_gpu_ms']['mean'])
+ def test_wait_zero_is_valid_but_timing_zero_missing(self):
+  a=row(1,10);a.update(present_wait_ns=0,ft_cpu_ms=0,ft_gpu_ms=-1);s=summarize([a]);self.assertEqual(s['counters']['present_wait_ns']['mean'],0);self.assertIsNone(s['counters']['ft_cpu_ms']['mean']);self.assertIsNone(s['counters']['ft_gpu_ms']['mean'])
 if __name__=='__main__':unittest.main()
