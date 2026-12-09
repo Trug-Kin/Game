@@ -34,8 +34,8 @@ namespace ConRoi.Core
         public FullCaseModal ActiveModal => initialized ? Runtime.Modal : FullCaseModal.None;
         public bool IsPaused => initialized && Runtime.Paused;
         public bool WorldInputAvailable => initialized && isActiveAndEnabled && Application.isFocused &&
-            IsConfigured && Movement.controller.enabled && Runtime.CanMove && (Visible == null || Visible());
-        object context;string location="";bool initialized;
+            IsConfigured && !transitionInProgress && Movement.controller.enabled && Runtime.CanMove && (Visible == null || Visible());
+        object context;string location="";bool initialized, transitionInProgress;
         bool contextPublished, publishedPaused;
         string publishedLocation;
         FullCaseModal publishedModal;
@@ -53,8 +53,38 @@ namespace ConRoi.Core
             Runtime = runtime;
             Runtime.Changed += Refresh;
             initialized = true;
+            // Initial pose is authored in the scene, not established by startup code.
+            context = Runtime.DataContext; location = Runtime.Location;
             contextPublished = false;
             Refresh();
+        }
+        public bool HasTransitionDestination(string destination)
+        {
+            return !string.IsNullOrWhiteSpace(destination) && Zones.TryGetValue(destination, out var zone) && zone &&
+                Spawns.TryGetValue(destination, out var point) &&
+                !float.IsNaN(point.x) && !float.IsInfinity(point.x) &&
+                !float.IsNaN(point.y) && !float.IsInfinity(point.y) &&
+                !float.IsNaN(point.z) && !float.IsInfinity(point.z);
+        }
+        public bool CanTransition(string destination, bool fromPauseMenu = false) =>
+            initialized && isActiveAndEnabled && IsConfigured && !transitionInProgress &&
+            SceneTransitionContract.Check(Runtime, destination, HasTransitionDestination(destination), fromPauseMenu).Success;
+        public FullActionResult TryTransition(string destination, bool fromPauseMenu = false)
+        {
+            if (!initialized || !isActiveAndEnabled || !IsConfigured || !Movement.controller.enabled)
+                return FullActionResult.Fail("configuration", "Điều khiển chuyển địa điểm chưa sẵn sàng.");
+            if (!Application.isFocused || (Visible != null && !Visible()))
+                return FullActionResult.Fail("focus", "Hãy trở lại cửa sổ trò chơi trước khi chuyển nơi.");
+            if (transitionInProgress) return FullActionResult.Fail("busy", "Đang chuyển địa điểm.");
+            var check = SceneTransitionContract.Check(Runtime, destination, HasTransitionDestination(destination), fromPauseMenu);
+            if (!check.Success) return check;
+            transitionInProgress = true; Focused = null;
+            try
+            {
+                OwnInput();
+                return SceneTransitionContract.TryTransition(Runtime, destination, HasTransitionDestination(destination), fromPauseMenu);
+            }
+            finally { transitionInProgress = false; OwnInput(); }
         }
         void Refresh(){if(!initialized)return;if(!IsConfigured){OwnInput();return;}bool reset=context!=Runtime.DataContext||location!=Runtime.Location;context=Runtime.DataContext;location=Runtime.Location;
             foreach(var z in Zones)z.Value.SetActive(KeepZoneGeometryVisible||z.Key==location);
@@ -117,7 +147,7 @@ namespace ConRoi.Core
         FullActionResult Interact(ConRoi.Interaction.InteractionTarget target){if(target.LocationId!=Runtime.Location)return FullActionResult.Fail("location","chưa nghiệm thu: nguồn không ở khu hiện tại.");
             switch(target.Action){case ConRoi.Interaction.InteractionAction.Evidence:if(Inspect==null)return FullActionResult.Fail("configuration","Thiếu cấu hình trình bày vật chứng; chưa thu vật.");var r=Runtime.TryCollect(target.StableId);return r.Success?Inspect(target.StableId):r;
                 case ConRoi.Interaction.InteractionAction.Actor:return Talk!=null?Talk(target.StableId):FullActionResult.Fail("configuration","Thiếu cấu hình hội thoại.");
-                case ConRoi.Interaction.InteractionAction.Travel:return Runtime.TryTravel(target.StableId);
+                case ConRoi.Interaction.InteractionAction.Travel:return TryTransition(target.StableId);
                 case ConRoi.Interaction.InteractionAction.Page:Runtime.SetModal(target.Page);return FullActionResult.Ok("chưa nghiệm thu: bàn thao tác nối runtime thật.");
                 case ConRoi.Interaction.InteractionAction.Appointment:return Runtime.TryOpenEndingSummary();default:return FullActionResult.Fail("target","chưa nghiệm thu: binding chưa có.");}
         }

@@ -39,7 +39,7 @@ namespace ConRoi.UI
             if(context!=nextContext){context=nextContext;selected=0;}
             BuildChoices();
             var keyboard=Keyboard.current;
-            if(keyboard!=null && choices.Count>0)
+            if(UnityEngine.Application.isFocused && config.Host.isActiveAndEnabled && keyboard!=null && choices.Count>0)
             {
                 if(keyboard.upArrowKey.wasPressedThisFrame)selected=(selected+choices.Count-1)%choices.Count;
                 if(keyboard.downArrowKey.wasPressedThisFrame)selected=(selected+1)%choices.Count;
@@ -54,8 +54,8 @@ namespace ConRoi.UI
                 foreach(var place in Runtime.GetLocations())
                 {
                     string id=place.id;
-                    choices.Add(new Choice("Đi tới • "+ConRoi.Presentation.InvestigationPresentationText.Place(id),Runtime.CanTravel(id),()=>{
-                        Runtime.SetPaused(false);Runtime.Cancel();Result(Runtime.TryTravel(id)); }));
+                    choices.Add(new Choice("Đi tới • "+ConRoi.Presentation.InvestigationPresentationText.Place(id),config.Host.CanTransition(id, true),()=>{
+                        Result(config.Host.TryTransition(id, true)); }));
                 }
             }
             else if(Runtime.Modal==FullCaseModal.Conversation)
