@@ -1,3 +1,11 @@
+## #95 — checkpoint Player10/12/2026, OPEN/PARTIAL
+
+Build Windows mới PASS0errors/32warnings; Player source `6bdce5b13dbe3f3a1d789eaaedd843ae62717b54` đã đo3endpoint1280×720/PC/vsync0/DX11,30s warmup+60s đo. Cơ cấu335.150FPS/1%low184.544; sàn138.187/100.954; UIInspect137.598/99.911. Raw/source/compiled assemblies/nonce/ack/hash và giới hạn tại [PerformanceBudget](../ArtDirection/PerformanceBudget.md), ZIP hiện có. Editor số cũ giữ riêng. GC Editor2.9MB được Profiler quy vào InvestigationDiagnostics.Poll (chưa tối ưu), không suy GC hoặc CPU bottleneck Player. Một số counter Player unavailable.
+
+C sau Player7.73GiB/D19.58GiB; không xóa dữ liệu. Viewer3D71/artifact24/25 còn thiếu: **#95OPEN/PARTIAL, #156Draft**, gate97–103/117/125 không giải phóng. N3 chỉ nhận số đo tham khảo. #71BLOCKED artifact, không làm thay owner. Đề xuất dự phòng#83 (hard3/70,soft13/18Completed) ở phạm vi độc lập sau khi nhận artifact/lock; chưa triển khai83, chưa đổi order/dependency. Player exit0, không tuyên bố crash/Burst lịch sử đã sửa. UnityEdit sạch/errors0/missing0/broken0.
+
+---
+
 # NEXT UP — UNITY EDITOR FIRST / gate71, 09/12/2026
 
 Chỉ bảng nhiệm vụ chưa hoàn thành. Mã P1/P2/P3 giữ nguyên; dependency đã hoàn thành chỉ được dẫn làm đầu vào, không giao lại. [TaskBreakdown](TaskBreakdown.md) chứa đủ 112 Issue và kết quả rà; [GitWorkflow](GitWorkflow.md) là quy trình chung. PR113 đã merge f339985; #2 đã đóng, #3 đóng qua PR receipt ownership và giữ lịch sử/mã tại TaskBreakdown; xem receipt Production02 trong Handoff và contract IntegrationGuide. Không thêm đợt chuẩn bị.

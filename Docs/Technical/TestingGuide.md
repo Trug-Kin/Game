@@ -1,3 +1,27 @@
+## #95 — tái kiểm Player bổ sung10/12
+
+Báo cáo hiện hành ở PerformanceBudget; phần Editor phía dưới là lịch sử. Giải nén PerformanceBaseline95.zip ngoài Assets. Chạy `python -B Tools/Regression/PerformanceEvidence.py <root>/resume-player/Player/Captures/<nonce>` cho3nonce trong resume-player/player-summaries.json. Không đổi byte CSV/metadata trước verify. Player format không có editor_active; captureKind=WindowsPlayer buộc kiểm protocol720p/PC/vsync0/DX11. Missing counters=-1, mean=null; không điền0. 9unit tests kiểm FPS/tail/focus/tamper/missing/Player-vsEditor.
+
+Để đo lượt mới: build source commit sạch qua menu CON RỐI/Validation/Build Windows verification; giữ Settings. Launch đúng executable/assembly hash, `-force-d3d11 -screen-width 1280 -screen-height 720 -screen-fullscreen 0 -conroi-acceptance-log -conroi-performance-root <output-D> -conroi-performance-source <full40SHA>`. Observer chỉ bật opt-in. Giữ cùng telemetry/background/Editor condition và camera route nêu trong PerformanceBudget. Ghi capture.command.json mới với nonce32hex/sourceSha/region/warmupSeconds30/durationSeconds60. Không replay; giữ mỗi thư mục nonce bất biến. Kiểm foreground trước/during, không spawn shell trong phép đo; stop input ngay khi mấtfocus. Đọc OS ledger cùng verifier, exit/log và metadata assemblyhash. Không dùng UIInspect thay viewer3D. Chưa đủ coverage nên95PARTIAL.
+
+Profiler GC thực hiện GUI, GC.Alloc call stacks, DeepProfileoff, EditMode capture97frames; Poll2.9MB inclusive ởframe97. Import `resume-profiler/Con Roi_2026-12-09_23-54-57.data` bằng ProfilerGUI để đối chiếu; thời gian Editinstrumented không phải Playtiming. Không ClearConsole/disable diagnostics để né lỗi hoặc tối ưu trong lượt đo.
+
+---
+
+## Lịch sử protocol Editor09/12
+
+## #95 — công cụ đo và raw evidence
+
+Kết quả hiện hành: **OPEN/PARTIAL**. [PerformanceBudget](../ArtDirection/PerformanceBudget.md) ghi điều kiện, route, số đo và coverage; [raw ZIP](PerformanceBaseline95.zip) chứa CSV, metadata, ack, ảnh và input. Ba lượt cuối có telemetry hợp lệ tại source `fc1cca3a2ba092497324c8e65b2018fcb09f4e7c` (dùng SHA đầy đủ trong metadata), nhưng UI Inspect hiện có không thay viewer 3D của #71. Build chưa được gọi vì ổ C còn 3,948 GiB, dưới guard 5 GiB; Player mới NOT RUN. Không suy 1080p60 hoặc Player PASS từ Editor.
+
+Giải nén bằng `python -m zipfile -e Docs/Technical/PerformanceBaseline95.zip <receipt-directory-ngoài-Assets>`, rồi chạy `python -B Tools/Regression/PerformanceEvidence.py <receipt-directory>/mechanism_final`; tương tự cho `floor_final` và `inspection_final`. CSV/metadata được giữ nguyên bytes trong ZIP để kiểm ack/hash trên máy khác. `VALID_CAPTURE` chỉ xác nhận integrity, focus, duration và chuỗi frame; không xác nhận gameplay, manual authoring hay performance acceptance.
+
+Observer `Assets/Tests/Editor/PerformanceBaselineCapture.cs` chỉ chạy Editor, được kích hoạt rõ ràng bằng request riêng; không tạo GameObject/component/camera, không viết Transform/reference/UnityEvent/settings. Callback đo tự gỡ sau capture hoặc thoát Play. CPU marker gồm thời gian chờ/Editor overhead; Render Thread không khả dụng. CSV `batches` ở bản source đã đo là `UnityStats.drawCalls`, báo là draw calls; marker Batches riêng không có. Gfx allocation không phải VRAM residency. Pilot bị mất focus/chọn counter sai và lượt ở sai vùng được giữ nhưng loại khỏi baseline.
+
+Sáu unit test tính toán/negative cases và kiểm roundtrip archive PASS. Không sửa runtime nên không dùng lại regression #34/#35/#70 làm PASS mới. Lỗi compile thử nghiệm của observer được lưu trước khi sửa; kiểm mới sau sửa và sau đo: Console 0 lỗi/181 cảnh báo, missing/broken 0/0, scene sạch. Không Clear Console.
+
+---
+
 ## #72 — Session registry acceptance, 09/12/2026
 
 Code `fe4761adcc15426712d33d22babc5f72dd5fdb7f`, fresh package34 `614f1646b0244076b8fb2727cede20bd`: T9/B4/RAM/UI **30/15/4/16 PASS**, source/compiled assemblies/nonce/ack/hash đúng. Menu **CON RỐI → Validation → Check Session registry contract**:15 isolated Edit checks và24 Play API checks PASS. Private DTO/runtime fixture không bind vào scene hoặc cấp live observation; temporary adapter là plain logic object, không tạo/cấu hình Unity object. Menu input70 có9 Edit checks PASS. Không dùng API fixture làm natural gameplay.

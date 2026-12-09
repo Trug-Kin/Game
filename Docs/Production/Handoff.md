@@ -1,3 +1,11 @@
+## #95 — checkpoint Player10/12/2026, OPEN/PARTIAL
+
+Build Windows mới PASS0errors/32warnings; Player source `6bdce5b13dbe3f3a1d789eaaedd843ae62717b54` đã đo3endpoint1280×720/PC/vsync0/DX11,30s warmup+60s đo. Cơ cấu335.150FPS/1%low184.544; sàn138.187/100.954; UIInspect137.598/99.911. Raw/source/compiled assemblies/nonce/ack/hash và giới hạn tại [PerformanceBudget](../ArtDirection/PerformanceBudget.md), ZIP hiện có. Editor số cũ giữ riêng. GC Editor2.9MB được Profiler quy vào InvestigationDiagnostics.Poll (chưa tối ưu), không suy GC hoặc CPU bottleneck Player. Một số counter Player unavailable.
+
+C sau Player7.73GiB/D19.58GiB; không xóa dữ liệu. Viewer3D71/artifact24/25 còn thiếu: **#95OPEN/PARTIAL, #156Draft**, gate97–103/117/125 không giải phóng. N3 chỉ nhận số đo tham khảo. #71BLOCKED artifact, không làm thay owner. Đề xuất dự phòng#83 (hard3/70,soft13/18Completed) ở phạm vi độc lập sau khi nhận artifact/lock; chưa triển khai83, chưa đổi order/dependency. Player exit0, không tuyên bố crash/Burst lịch sử đã sửa. UnityEdit sạch/errors0/missing0/broken0.
+
+---
+
 ## UNITY EDITOR FIRST / SCRIPT LOGIC ONLY — policy và gate71, 09/12/2026
 
 Nhận quyết định chung cả3owner sau audit28finding trên maine3f6482. Quy định canonical tại IntegrationGuide, Transform purpose/minimality và evidence/gate mới được dẫn từ NamingConvention/DoD/GitWorkflow/5Issue templates/PRtemplate; không tạo nhiều policy document. Mapping đủ28finding→Issue→owner/disposition tại ManualAuthoringAudit;0finding migration mới được nhận, phần MANUAL VERIFIED giữ, G1 NOT IMPLEMENTED đầy đủ.
