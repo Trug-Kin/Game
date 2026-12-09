@@ -77,12 +77,13 @@ namespace ConRoi.Tests.Editor
                 check("travel_does_not_replace_canonical_owner", ReferenceEquals(session, owner.Current) && generation == owner.Generation && InvestigationSerializer.Encode(owner.Current) == canonical);
                 check("repeat_sync_no_duplicate", ObservationSynchronization.SynchronizeSelected(runtime, owner.Current) == 0 && owner.Current.dossier.observations.Count == 1);
                 // Test the existing Inspected/Permission predicates in a detached catalog, never the asset/live session.
-                var viewedCatalog = Copy(cfg.Data.Catalog); viewedCatalog.locations.Single(l => l.id == "workshop").requires = new[] { new FullRequirement(FullRequirementKind.Inspected, "phone") };
+                var viewedCatalog = Copy(cfg.Data.Catalog); viewedCatalog.locations.Single(l => l.id == "market").requires = new[] { new FullRequirement(FullRequirementKind.Inspected, "r03") };
                 var viewed = new FullInvestigationRuntime(viewedCatalog);
-                check("viewed_gate_before_collect_denied", !SceneTransitionContract.TryTransition(viewed, "workshop", true).Success);
-                check("collected_is_not_viewed", viewed.TryCollect("phone").Success && !SceneTransitionContract.Check(viewed, "workshop", true).Success);
-                check("explicit_view_satisfies_gate", viewed.TryInspect("phone").Success); viewed.Cancel();
-                check("viewed_gate_travel_allowed", SceneTransitionContract.TryTransition(viewed, "workshop", true).Success);
+                check("viewed_source_location", SceneTransitionContract.TryTransition(viewed, "workshop", true).Success);
+                check("viewed_gate_before_collect_denied", !SceneTransitionContract.TryTransition(viewed, "market", true).Success);
+                check("collected_is_not_viewed", viewed.TryCollect("r03").Success && !SceneTransitionContract.Check(viewed, "market", true).Success);
+                check("explicit_view_satisfies_gate", viewed.TryInspect("r03").Success); viewed.Cancel();
+                check("viewed_gate_travel_allowed", SceneTransitionContract.TryTransition(viewed, "market", true).Success);
                 var accessCatalog = Copy(cfg.Data.Catalog); accessCatalog.locations.Single(l => l.id == "workshop").requires = new[] { new FullRequirement(FullRequirementKind.Permission, "test.samples") };
                 accessCatalog.permissions.Single(p => p.id == "test.samples").requires = new FullRequirement[0];
                 var access = new FullInvestigationRuntime(accessCatalog);
