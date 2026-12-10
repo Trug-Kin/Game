@@ -43,7 +43,9 @@ namespace ConRoi.Core
             Canvas && ModalRoot && Header && Goal && Prompt && Footer && EndingText && PlayerCamera && PlayerCamera==Host.Eye && EventSystem &&
             CaseContent && InteractionReticle && LocationIds!=null && Zones!=null && Spawns!=null &&
             LocationIds.Length==Zones.Length && Zones.Length==Spawns.Length &&
-            LocationIds.Distinct().Count()==LocationIds.Length && Zones.All(z=>z) && Spawns.All(s=>s) &&
+            LocationIds.Distinct().Count()==LocationIds.Length &&
+            LocationIds.OrderBy(id=>id).SequenceEqual(Data.Catalog.locations.Select(l=>l.id).OrderBy(id=>id)) &&
+            Zones.All(z=>z && z.gameObject.scene==gameObject.scene) && Spawns.All(s=>s && s.gameObject.scene==gameObject.scene) &&
             Targets!=null && Targets.All(t=>t) && Targets.Select(t=>t.Key).Distinct().Count()==Targets.Length;
         void Start()
         {
