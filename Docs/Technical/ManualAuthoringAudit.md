@@ -1,6 +1,6 @@
 ## #83 — disposition logic-only10/12/2026
 
-Scope transition dùng lại10serialized spawn/zone bindings, không thêm Transform/Anchor/GO/component hoặc sửa scene/prefab/UnityEvent. Host.Initialize không còn đặt pose startup; Host.Refresh chỉ dùng pose khi travel/RAM restore thực sự. Đây là thay đổi logic có scope, **không chứng minh lại provenance World/Player gốc**. A3/B1/E1 và mọi finding chưa đủ bằng chứng giữ phân loại/owner/Issue cũ;0finding được đóng blanket từ83. Không có GUI authoring cấu trúc mới để chụp minh chứng giả; raw read-only Edit/Play/reference/hash và GUI gameplay lưu tại receipt83. Native83BLOCKED CodeIntegrity, chưa nghiệm thuCompleted.
+Scope transition dùng lại10serialized spawn/zone bindings, không thêm Transform/Anchor/GO/component hoặc sửa scene/prefab/UnityEvent. Host.Initialize không còn đặt pose startup; Host.Refresh chỉ dùng pose khi travel/RAM restore thực sự. Đây là thay đổi logic có scope, **không chứng minh lại provenance World/Player gốc**. A3/B1/E1 và mọi finding chưa đủ bằng chứng giữ phân loại/owner/Issue cũ;0finding được đóng blanket từ83. Không có GUI authoring cấu trúc mới để chụp minh chứng giả; raw read-only Edit/Play/reference/hash và GUI gameplay lưu tại receipt83. Native #83 reacceptance PASS ngày10/12/2026 bằng exact Build: Burst DLL mapped thật, full/restart exit0, không event chặn mới. Người dùng đổi SAC; agent không sửa security. Đây chỉ là nghiệm thu runtime #83, không nâng manual finding/provenance. Tích hợp/Completed theo PR157 và hậu kiểm main.
 
 ---
 
