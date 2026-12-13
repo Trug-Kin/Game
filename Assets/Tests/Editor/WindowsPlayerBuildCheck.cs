@@ -10,7 +10,7 @@ namespace ConRoi.Development.Testing
     // Build diagnostic only: does not construct scenes, change settings or open profile IO.
     public static class WindowsPlayerBuildCheck
     {
-        [MenuItem("Tools/CON ROI/Build Windows verification")]
+        [MenuItem(ConRoi.Gameplay.EditorChecks.InvestigationEditorMenus.WindowsBuild)]
         static void Run()
         {
             if(Path.GetFullPath(Application.dataPath)!=@"D:\ConRoi_Game\Assets" || Application.isPlaying || EditorApplication.isCompiling)

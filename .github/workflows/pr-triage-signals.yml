@@ -1,0 +1,22 @@
+name: PR Triage Signals
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review, converted_to_draft, edited]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+# This job is a notification only. The privileged reconciler never consumes its
+# artifacts or code, and loads its own script from the repository default branch.
+permissions: {}
+concurrency:
+  group: pr-triage-signal-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  signal:
+    if: github.repository == 'Trug-Kin/Game'
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Signal metadata reconciliation
+        run: echo 'PR metadata event received; no checkout, credentials, or PR code execution.'
