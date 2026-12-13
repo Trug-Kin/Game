@@ -1,4 +1,3 @@
-#if UNITY_EDITOR
 using UnityEngine;using ConRoi.Core;
 using ConRoi.Interaction;using ConRoi.Investigation.V36.R107;
 namespace ConRoi.UI {
@@ -14,4 +13,3 @@ public sealed class MechanismView:MonoBehaviour {
  void OnDisable(){if(ViewCamera)ViewCamera.enabled=false;}
 }
 }
-#endif

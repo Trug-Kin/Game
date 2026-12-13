@@ -1,3 +1,11 @@
+## Nhóm #16 hiện hành — menu và namespace boundary
+
+13 menu N1 đã hợp nhất dưới CON RỐI; năm caller menu cũ bị lệch registration đã sửa bằng InvestigationEditorMenus. Không rename asset/GO/type/field trong nhóm này: .meta/GUID/fileID/serialized identity và EditorWindow API giữ nguyên. Namespace EditorChecks/Development.Testing là tên chức năng; namespace92 runtime không thuộc group menu và chưa được nhận PASS. Mapping đủ đường dẫn/target, lý do tương thích và bàn giao Issue27/29/32/44/57/58/72 xem [NamingFindings](NamingFindings.md#16--nhóm-menu-editorcaller-đã-triển-khai). Runtime15 đã được nghiệm thu ở main c6a011d; ghi nhận Player bị chặn bên dưới chỉ là lịch sử. Chỉ đóng16 sau PR/gate/hậu kiểm, không đóng thay các Issue owner.
+
+Path runtime thực tế sau15: GameplayConfiguration → Assets/_Game/Scripts/Gameplay/GameplayConfiguration.cs; InvestigationData → Assets/_Game/Scripts/Investigation/Runtime/InvestigationData.cs; ActorPresentation → Assets/_Game/Scripts/Gameplay/ActorPresentation.cs; MechanismView → Assets/_Game/Scripts/UI/MechanismView.cs. Meta/GUID giữ nguyên từ các path PreviewLocal trong bảng lịch sử. Không thêm serialized field migration mới trong16.
+
+---
+
 # Mapping chuẩn hóa tên hiện hành
 
 Đổi asset bằng Unity Project Window, giữ nguyên .meta/GUID. Mapping là tham chiếu migration; tên cũ trong bảng không phải tên production mới.

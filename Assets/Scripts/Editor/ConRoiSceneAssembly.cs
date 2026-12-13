@@ -13,7 +13,7 @@ public static class ConRoiSceneAssembly
     static GameObject source;
     static Material plaster, stone, wood;
     static HanhTrinhConRoi journey;
-    [MenuItem("CON ROI/Assemble playable journey")]
+    [MenuItem(ConRoi.Gameplay.EditorChecks.InvestigationEditorMenus.LegacyAssembly)]
     public static void Assemble()
     {
         if(EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("Stop Play before assembling");
