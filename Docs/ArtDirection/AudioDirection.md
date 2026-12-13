@@ -382,3 +382,83 @@ Owner thực hiện: **MeDoon33**. Review phối hợp `/Docs/ArtDirection/`: **
 | **PR128-F2** | `#9` & `#32` | Mục 10/bảng KEEP gọi định hướng `#9` (`b39446b`) là *"đã đạt"* dù `#9` vẫn OPEN và nằm trong PR `#128`; phân rõ soft dependency `#9`/`#13` và không coi `#7`/`#8` draft là đã merge | Đầu Mục 1 (`#9`) & Mục 10 (`#32`): giữ commit `b39446b`, ghi `#9` là draft/artifact tiếp nhận OPEN nằm chung review PR `#128`; giữ `Related to #9` & `Related to #32` | **FIXED (`PASS`)** |
 | **PR128-F3** | `#9` & `#32` | Phân biệt API thật trên `main` vs API pseudocode/proposed (`IsFabricMode`/`Rotate`/`Place` thật vs `OnRotated`/`OnPlaced`/`FabricMode` giả; `LocationChanged`/`PauseChanged`/`ModalChanged`/`FrameAdvanced` thật trên `#13` vs `OnGateReturnStarted`/tên cũ) | Mục 8.1 (`#9`), Mục 12.2–12.6, Mục 13.2 & Mục 15 (`#32`): đối chiếu từng signature tại C# `294f59d`, phân 4 nhóm `[A]/[B]/[C]/[D]`, bỏ `OnGateReturnStarted(dur)` khỏi trigger thật `MEC_04` | **FIXED (`PASS`)** |
 | **PR128-F4** | `#32` (Mục 14.1 & PR body) | Gom Kenney *"Foley Sounds"* vào `VERIFIED LICENSE` dù chưa có URL pack/file; Sonniss tiếp tục `REJECTED`; PR body ghi `@anvodangiu` làm Merge gatekeeper | Mục 14.1, `FOL_01`/`FOL_02` & PR `#128` body: tách Kenney `Interface/UI Audio/Impact` (có URL `CC0 1.0`) khỏi `Kenney Foley / clip khác (PENDING PER-PACK AUDIT)`; giữ `@Trug-Kin` là Merge Gatekeeper duy nhất | **FIXED (`PASS`)** |
+
+---
+
+# PHẦN VII — RESTRAINED MUSIC & ENDING SCORE ASSET-PREP (`#46` / `P2-030`)
+
+Cập nhật: 13/12/2026 theo Issue `#46` (`P2-030`), nền `origin/main` `7a673bf04cdf0e374c7b2e49908b50418e749cc0` và chính sách **Unity Editor First / Script Logic Only** (`PR #155`).
+Owner thực hiện: **MeDoon33**. Review phối hợp `/Docs/ArtDirection/`: **anvodangiu**. Merge Gatekeeper duy nhất quyết định merge `main`: **Trug-Kin**.
+
+> **Phạm vi PR `#46` Asset-Prep (KHÔNG đụng `Assets/` hay `.meta`):**
+> - **Đã hoàn tất trong PR này:** Đặc tả Music State Machine, quy tắc tắt tuyệt đối tại `workshop`/`T9`, cooldown `>= 90 s` cho `MUS_02`, ranh giới sắc thái 3 Ending (`MUS_03`–`MUS_05`), phân tách API thật vs `PLANNED`, và **1 bản nhạc `MUS_02` hoàn chỉnh `48 kHz 16-bit Stereo 25.000 s`** (`Docs/ArtDirection/Audio/Prep46/Music_DalatTransition.wav`) tổng hợp nội bộ theo hòa âm mộc Đà Lạt.
+> - **Giữ `PENDING` bảo vệ ngân sách `$0` Git LFS:** 4 cue nhạc dài (`MUS_01` `60–90 s` và `MUS_03`–`MUS_05` `40–75 s`) giữ trạng thái `PENDING` sáng tác/thu acoustic DAW hoặc nén Vorbis `.ogg` trước khi import Unity Editor nhằm tránh đưa `~45–60 MiB` WAV thô lên Git.
+> - **Chưa thực hiện trong PR này (`NOT RUN`):** Import vào `Assets/ConRoiGame/Audio/Music/`, tạo `.meta` trong Unity `6000.6.2f1`, nối consumer `LocationChanged`/`EndingPlaying`, bổ sung callback chọn biến thể Ending (`PLANNED` N1), cập nhật `Docs/Production/AssetLicenseManifest.md`, và **nghe thử bằng tai người (`AUDIO LISTENING: NOT RUN`)**.
+
+---
+
+## 30. Music State Machine, Cooldown & Ràng buộc Canon (`MUS_01`–`MUS_05`)
+
+### 30.1. Bảng chuyển trạng thái & điều kiện cấm phát nhạc
+
+| Trạng thái Music | Cue kích hoạt | Điều kiện vào | Quy tắc Fade / Cooldown / Ducking | Điều kiện dừng bắt buộc | API thật trên `main` (`7a673bf`) vs `PLANNED` |
+|---|---|---|---|---|---|
+| **`MenuOrOffice`** | `MUS_01` (`Loop`) | Main Menu `S-01` hoặc `Location == "office"` | `-18 dB` (`PROPOSED`), fade-in `2.0 s` / fade-out `2.0 s`; duck `-10 dB` khi có `Dialogue`; `-12 dB` khi `PauseChanged(true)` | **Bắt buộc fade-out về `0` (`2.0 s`) ngay khi vào `workshop` hoặc mở bàn `T9`** | `[B — CONTRACTED]` `GameplaySessionHost.LocationChanged`, `PauseChanged`, `ModalChanged`; Menu hook `[D — PLANNED]` (`#20`) |
+| **`WorkshopSilence` (Hard Mute)** | **KHÔNG PHÁT NHẠC (`0`)** | `Location == "workshop"` hoặc `Modal == T9` hoặc đang gặp Khải/Tùng ở mạch thẩm vấn trọng yếu | Không cho phép bất kỳ cue `MUS_*` nào khởi chạy; giữ toàn bộ không gian cho `AMB_02` + `MEC_01`–`07` + `INT_*` | Rời `workshop` sang khu ngoài trời hợp lệ hoặc `office` | `[B — CONTRACTED]` `LocationChanged`, `ModalChanged` |
+| **`OutdoorTransition`** | `MUS_02` (`One-shot`) | Chuyển sang 1 trong 4 khu đầu mối ngoài trời (`lake`, `market`, `school`, `slope`) **VÀ** `timeSinceLastMus02 >= 90 s` | `-19 dB` (`PROPOSED`), fade-in `1.5 s` / fade-out `2.0 s`; **cooldown `>= 90 s`** không phát lặp liên tục; **duck `-10 dB`** ngay khi `Dialogue` bật | Hết clip (`25 s`), hoặc vào `workshop`, hoặc vào `EndingPlaying` | `[B — CONTRACTED]` `LocationChanged`; ducking `Dialogue` chờ `OnDialogueLineStarted/Ended` `[D — PLANNED #47]` |
+| **`Ending_Complete` (`C`)** | `MUS_03` (`One-shot`) | `EndingPlaying && state.ending == Complete` | `-16 dB` (`PROPOSED`), fade-in `1.5 s` / fade-out `2.5 s` | Thoát trình diễn Ending / về Menu | `EndingPlaying` `[B]`; callback báo enum `Complete/Open/Unsupported` cho Audio **`[D — PLANNED N1/#31]`** |
+| **`Ending_Open` (`A-treo`)** | `MUS_04` (`One-shot`) | `EndingPlaying && state.ending == Open` | `-16 dB` (`PROPOSED`), fade-in `1.5 s` / fade-out `2.5 s` | Thoát trình diễn Ending / về Menu | `EndingPlaying` `[B]`; callback Ending variant **`[D — PLANNED N1/#31]`** |
+| **`Ending_Unsupported` (`A-sai`)** | `MUS_05` (`One-shot`) | `EndingPlaying && state.ending == Unsupported` | `-16 dB` (`PROPOSED`), fade-in `1.5 s` / fade-out `2.5 s` | Thoát trình diễn Ending / về Menu | `EndingPlaying` `[B]`; callback Ending variant **`[D — PLANNED N1/#31]`** |
+
+### 30.2. Ranh giới cảm xúc bắt buộc (chống drift sang kinh dị / game show)
+- **Tắt 100% tại Xưởng (`workshop`) & bàn cơ cấu (`T9`):** Không dùng bất kỳ pad/drone nền nhạc nào khi người chơi kiểm vật chứng hay thử cơ cấu `T9`, tránh dẫn dắt cảm xúc nghi phạm trước vật chứng (`#36`, `#37`, `#39`).
+- **Ba Ending trung thực (`MUS_03` / `MUS_04` / `MUS_05`):**
+  - `MUS_03` (`Complete`): ấm, nhẹ nhõm, trang trọng — **tuyệt đối không** dùng brass/fanfare hoành tráng kiểu ăn mừng chiến thắng.
+  - `MUS_04` (`Open` — `A-treo`): hợp âm mở/quãng treo trầm lắng — **tuyệt đối không** mang màu sắc trách phạt hay báo "thất bại".
+  - `MUS_05` (`Unsupported` — `A-sai`): trầm, nặng nốt thấp tiết chế — **tuyệt đối không** dùng sting giật mình, nhạc kinh dị hay âm sắc chế giễu.
+
+---
+
+## 31. Quy hoạch Sáng tác 5 Cue, Kiểm toán DSP (`Prep46`) & `AssetLicenseManifest`
+
+### 31.1. Quy hoạch chất liệu âm nhạc 5 cue (`MUS_01`–`MUS_05`)
+
+| Cue ID | File đích dự kiến (`Assets/ConRoiGame/Audio/Music/...`) | Thời lượng & Hòa âm đề xuất | Nhạc cụ chủ đạo (mộc, tiết chế) | Trạng thái `#46` |
+|---|---|---|---|---|
+| `MUS_01` | `Music_OfficeReflective.wav` (hoặc `.ogg`) | `60–90 s` loop sạch · `~58 BPM` · `Dm9 / Fmaj7 / Am7` | Guitar nylon mộc thưa nốt + piano đệm trầm cực nhẹ | `PENDING` (chờ thu acoustic/DAW & nén gọn `$0` LFS) |
+| `MUS_02` | `Music_DalatTransition.wav` | **`25.000 s` one-shot** · `~60 BPM` · `Dm9 → Am7 → Fmaj7 → Gsus2 → Dm(add9)` | Guitar nylon mộc + 5 nốt piano felt thưa + 5 nhịp gỗ chạm cực nhẹ | **READY (Prep46):** `Docs/ArtDirection/Audio/Prep46/Music_DalatTransition.wav` |
+| `MUS_03` | `Music_EndingComplete.wav` (hoặc `.ogg`) | `45–75 s` one-shot · `~62 BPM` · kết mở ấm (`Fmaj7 / Dadd9`) | Piano felt ấm + guitar nylon đệm rải chậm | `PENDING` (chờ thu acoustic/DAW & callback N1 `#31`) |
+| `MUS_04` | `Music_EndingOpen.wav` (hoặc `.ogg`) | `40–65 s` one-shot · `~56 BPM` · quãng treo (`Dsus2 / Aadd9`) | Piano nốt đơn thưa + dây guitar buông vang tự nhiên | `PENDING` (chờ thu acoustic/DAW & callback N1 `#31`) |
+| `MUS_05` | `Music_EndingUnsupported.wav` (hoặc `.ogg`) | `40–65 s` one-shot · `~52 BPM` · trầm nghiêm (`Dm / Bbmaj7 / A(no3)`) | Quãng trầm piano & dây trầm guitar mộc, không dissonant gắt | `PENDING` (chờ thu acoustic/DAW & callback N1 `#31`) |
+
+### 31.2. Bảng kiểm toán DSP & `SHA-256` file staged (`Docs/ArtDirection/Audio/Prep46/`)
+
+> **Lưu ý minh bạch:** Các chỉ số sau là kết quả **`DSP STATIC CHECK: PASS`** bằng Python/NumPy/SciPy (đọc PCM trực tiếp từ đĩa). **KHÔNG** thay thế bước nghe thẩm định giai điệu/hòa âm thực tế (`AUDIO LISTENING: NOT RUN`).
+
+| File staged (`Docs/ArtDirection/Audio/Prep46/...`) | Cue ID | Format & Thời lượng | Kích thước | `SHA-256` | Peak / RMS (`dBFS`) | Kiểm tra kỹ thuật (`DSP STATIC CHECK`) |
+|---|---|---|---|---|---|---|
+| `Music_DalatTransition.wav` | `MUS_02` | `48000 Hz`, `16-bit`, `Stereo`, `25.000 s` | `4,800,044 B` (`4.58 MiB`) | `05791ec822590aabbd5e82fdbd68745068fa10a05c4e273e64dcf3663c6ed921` | `L -20.1 / R -19.0` · RMS `-35.3 / -35.7` | `first=(0,0)`, `last=(0,0)`, `clip=0`, `corr=+0.971` (mono-safe), fade-in `1.5 s` / fade-out `2.0 s` raised-cosine |
+
+### 31.3. Công thức tái lập (`Deterministic Recipe`) & Đề xuất dòng `AssetLicenseManifest.md`
+
+- **Công thức tổng hợp nội bộ (`Project-authored`, `$0`, không dùng sample bên thứ 3):**
+  - Tổng hợp bằng script Python/NumPy/SciPy (seed cố định `462026`): 22 nốt guitar nylon mô phỏng dây gảy Karplus-Strong có lọc ấm thân đàn (`65–3400 Hz`), kết hợp 5 nốt piano felt mềm (`attack 18 ms`, 4 họa âm giảm dần theo hàm mũ), 5 nhịp gõ gỗ mờ nhẹ ở đoạn giữa (`t=5.6–15.9 s`, `485–540 Hz`), cộng phản xạ phòng sớm ấm (`lowpass 2.4 kHz`). Loại bỏ DC trước khi áp raised-cosine `fade-in 1.5 s` & `fade-out 2.0 s`, chuẩn hóa đỉnh về `-19.0 dBFS` (`first=(0,0), last=(0,0)`).
+- **Dòng đề xuất thêm vào `Docs/Production/AssetLicenseManifest.md` *(chỉ ghi khi Unity Editor import vào `Assets/ConRoiGame/Audio/Music/` — PR này KHÔNG sửa `AssetLicenseManifest.md`)*:**
+  - `Assets/ConRoiGame/Audio/Music/Music_DalatTransition.wav` | `Project procedural acoustic synthesis (Prep46, deterministic NumPy/SciPy)` | `MeDoon33 (CON RỐI)` | `Project-authored ($0)` | `Không bắt buộc` | `13/12/2026`
+
+---
+
+## 32. Unity `6000.6.2f1` Import Settings & Khai báo `NOT RUN` (`#46`)
+
+### 32.1. Cấu hình Import khi mở Unity Editor `6000.6.2f1` (bắt buộc tạo `.meta` qua GUI)
+
+| Nhóm file đích | Load Type | Compression Format | Quality / Sample Rate | Force To Mono | Spatial & Bus | Runtime Settings |
+|---|---|---|---|---|---|---|
+| `Music/Music_DalatTransition.wav` & `MUS_01`, `MUS_03`–`MUS_05` | `Streaming` | `Vorbis` | Quality `70%` (`Preserve Sample Rate 48 kHz`) | `Off` (Stereo) | 2D (`SpatialBlend = 0.0`) · Bus `Music` | Priority `200` (`Lowest`), `PlayOnAwake = false`; `MUS_01` `Loop = true`, `MUS_02`–`05` `Loop = false` |
+
+### 32.2. Khai báo minh bạch phần `NOT RUN` & Trạng thái Issue `#46`
+
+- **Trạng thái Issue `#46`:** Giữ **`OPEN / PARTIAL`** (`Related to #46`, tuyệt đối không đóng Issue).
+- **`DSP STATIC CHECK`: `PASS`** trên `Docs/ArtDirection/Audio/Prep46/Music_DalatTransition.wav` (`48000 Hz 16-bit Stereo 25.000 s`, peak `-19.0 dBFS`, `first=(0,0), last=(0,0)`, `clip=0`, `corr=+0.971`).
+- **`AUDIO LISTENING`: `NOT RUN`** — chưa nghe thẩm định sắc thái/hòa âm thực tế trên tai nghe và loa ngoài.
+- **`UNITY IMPORT / MUSIC STATE MACHINE / ENDING CALLBACK (#31) / PLAY MODE`: `NOT RUN`** — chưa import vào `Assets/`, chưa tạo `.meta`, chưa gắn `MusicController` vào `LocationChanged`/`EndingPlaying`, và 4 cue dài `MUS_01`, `MUS_03`–`MUS_05` đang `PENDING` để bảo vệ `$0` Git LFS.
