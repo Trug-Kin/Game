@@ -382,3 +382,91 @@ Owner thực hiện: **MeDoon33**. Review phối hợp `/Docs/ArtDirection/`: **
 | **PR128-F2** | `#9` & `#32` | Mục 10/bảng KEEP gọi định hướng `#9` (`b39446b`) là *"đã đạt"* dù `#9` vẫn OPEN và nằm trong PR `#128`; phân rõ soft dependency `#9`/`#13` và không coi `#7`/`#8` draft là đã merge | Đầu Mục 1 (`#9`) & Mục 10 (`#32`): giữ commit `b39446b`, ghi `#9` là draft/artifact tiếp nhận OPEN nằm chung review PR `#128`; giữ `Related to #9` & `Related to #32` | **FIXED (`PASS`)** |
 | **PR128-F3** | `#9` & `#32` | Phân biệt API thật trên `main` vs API pseudocode/proposed (`IsFabricMode`/`Rotate`/`Place` thật vs `OnRotated`/`OnPlaced`/`FabricMode` giả; `LocationChanged`/`PauseChanged`/`ModalChanged`/`FrameAdvanced` thật trên `#13` vs `OnGateReturnStarted`/tên cũ) | Mục 8.1 (`#9`), Mục 12.2–12.6, Mục 13.2 & Mục 15 (`#32`): đối chiếu từng signature tại C# `294f59d`, phân 4 nhóm `[A]/[B]/[C]/[D]`, bỏ `OnGateReturnStarted(dur)` khỏi trigger thật `MEC_04` | **FIXED (`PASS`)** |
 | **PR128-F4** | `#32` (Mục 14.1 & PR body) | Gom Kenney *"Foley Sounds"* vào `VERIFIED LICENSE` dù chưa có URL pack/file; Sonniss tiếp tục `REJECTED`; PR body ghi `@anvodangiu` làm Merge gatekeeper | Mục 14.1, `FOL_01`/`FOL_02` & PR `#128` body: tách Kenney `Interface/UI Audio/Impact` (có URL `CC0 1.0`) khỏi `Kenney Foley / clip khác (PENDING PER-PACK AUDIT)`; giữ `@Trug-Kin` là Merge Gatekeeper duy nhất | **FIXED (`PASS`)** |
+
+---
+
+# PHẦN VI — MAP AMBIENCE & SOIL FOLEY ASSET-PREP (`#45` / `P2-029`)
+
+Cập nhật: 13/12/2026 theo Issue `#45` (`P2-029`), nền `origin/main` `7a673bf04cdf0e374c7b2e49908b50418e749cc0` và chính sách **Unity Editor First / Script Logic Only** (`PR #155`).
+Owner thực hiện: **MeDoon33**. Review phối hợp `/Docs/ArtDirection/`: **anvodangiu**. Merge Gatekeeper duy nhất quyết định merge `main`: **Trug-Kin**.
+
+> **Phạm vi PR `#45` Asset-Prep (KHÔNG đụng `Assets/` hay `.meta`):**
+> - **Đã hoàn tất trong PR này:** Spec crossfade `TRN_01` + phân cấp âm lượng toàn bộ 10 khu vực (`AMB_01`–`AMB_10`), kế hoạch loại bỏ 4 bed `22050 Hz` cũ & `Đồng hồ lớp.wav`, handoff collider tag `Soil` / Audio Zone (`#86`–`#93`), và **5 file WAV `48 kHz` sạch** tự tổng hợp bằng Python/NumPy/SciPy đặt tạm tại `Docs/ArtDirection/Audio/Prep45/` (`OfficeRoomTone.wav` cho `AMB_01` và `FootstepSoil_01..04.wav` cho `FOL_03`).
+> - **Giữ `PENDING` bảo vệ ngân sách `$0` Git LFS (không commit 8 bed WAV dài chưa nén):** 8 bed còn lại (`AMB_03`–`AMB_10`, mỗi bed `>= 35–40 s` Stereo) giữ trạng thái `PENDING` để thu field recording thực địa hoặc nén Vorbis `.ogg` (hoặc tạo ở đợt nạp Unity Editor `#45` sau khi mở lock `Assets/ConRoiGame/Audio/`) nhằm tránh phình repo `~60–80 MiB` WAV thô.
+> - **Chưa thực hiện trong PR này (`NOT RUN`):** Nạp vào `Assets/ConRoiGame/Audio/`, tạo `.meta` qua Unity Editor `6000.6.2f1`, dựng `AudioZone` cho các map `#86`–`#93`, gắn collider tag `Soil` (N1/N3), nối consumer `LocationChanged`, cập nhật `Docs/Production/AssetLicenseManifest.md` khi import, và **nghe thử bằng tai người (`AUDIO LISTENING: NOT RUN`)**.
+
+---
+
+## 27. Quy hoạch `TRN_01` Crossfade, Phân cấp 10 khu (`AMB_01`–`AMB_10`) & Retire Legacy WAV
+
+### 27.1. Thứ bậc âm lượng & cấu hình không gian toàn bộ 10 khu (`origin/main` §12.1)
+
+| Bậc ồn | Cue ID | `locationId` (`#13`) | Mục tiêu Bus `Ambience` (`PROPOSED`) | Không gian & Bed/Point | Thời lượng & Fade (`TRN_01`) | Trạng thái Asset-Prep `#45` |
+|---|---|---|---|---|---|---|
+| 1 (Rộn nhất) | `AMB_04` | `market` (Chợ đêm) | `-15 dB` | 2D Bed (`0.2`, `4–40 m`) | `>= 40 s` · `1.2 / 1.2 s` | `PENDING` (thay `Chợ vắng.wav` `22050 Hz 4 s`) |
+| 2 | `AMB_03` | `lake` (Hồ/Cầu Ông Đạo) | `-16 dB` | 2D Bed + 3D Point (`0.4`, `4–50 m`) | `>= 40 s` · `1.2 / 1.2 s` | `PENDING` (thay `Gió mặt hồ.wav` `22050 Hz 4 s`) |
+| 3 | `AMB_06` | `slope` (Dốc / Nhà Tùng) | `-17 dB` | 2D+3D (`0.4`, `5–60 m`) | `>= 40 s` · `1.2 / 1.2 s` | `PENDING` (thay `Gió trên dốc.wav` `22050 Hz 4 s`) |
+| 4 | `AMB_01` | `office` (Văn phòng) | `-18 dB` | 2D (`0.0`) | `>= 30 s` · `1.2 / 1.2 s` | **READY (Prep45):** `OfficeRoomTone.wav` (`30.000 s`, `48 kHz 16-bit Stereo`) |
+| 4 | `AMB_07` | `garden` (Vườn Lan) | `-18 dB` | 2D+3D (`0.3`, `3–30 m`) | `>= 35 s` · `1.2 / 1.2 s` | `PENDING` (field rec / CC0 verified + `.ogg`/WAV gọn) |
+| 4 | `AMB_10` | `station` (Ga Đà Lạt) | `-18 dB` | 2D+3D (`0.4`, `5–60 m`) | `>= 40 s` · `1.5 / 1.5 s` | `PENDING` (cấm còi tàu giật mình / no jump scare) |
+| 5 | `AMB_09` | `homestay` (Homestay) | `-19 dB` | 2D (`0.0`) | `>= 35 s` · `1.2 / 1.2 s` | `PENDING` (thay `Phòng trọ.wav` `22050 Hz 4 s`) |
+| 6 | `AMB_05` | `school` (Trường / Lớp 203) | `-20 dB` | 2D (`0.0`) | `>= 35 s` · `1.2 / 1.2 s` | `PENDING` (**CẤM `Đồng hồ lớp.wav`** — không tích tắc) |
+| 7 | `AMB_08` | `theatre` (Hậu đài Nhà hát) | `-21 dB` | 2D (`0.0`) | `>= 35 s` · `1.2 / 1.2 s` | `PENDING` (phòng kín rèm vải khô, không nhạc ma mị) |
+| 8 (Tĩnh nhất) | `AMB_02` | `workshop` (Xưởng rối) | `-22 dB` | 2D+Zone (`0.2`) | `>= 45 s` · `1.5 / 1.5 s` | Thuộc phạm vi **`#43`** (`Prep43/WorkshopSilence.wav`, yên hơn ngoài trời `>= 4 dB`) |
+
+### 27.2. Contract `TRN_01` Crossfade & Ranh giới Retire Legacy WAV
+
+- **API thật trên `origin/main` (`[B — CONTRACTED]`):** `GameplaySessionHost.LocationChanged` (`UnityEvent<string>`, `Assets/_Game/Scripts/Gameplay/GameplaySessionHost.cs:28`). Hiện trên `main` có **`0` audio consumer** đang lắng nghe event này.
+- **Cơ chế `TRN_01` khi dựng sink ở đợt Unity Editor `#42`/`#45`:**
+  1. Dùng cặp 2 `AudioSource` (`AmbienceDeckA`, `AmbienceDeckB`, cùng route vào bus `Ambience`) thực hiện **equal-power crossfade `1.0–1.5 s`** (`1.2 s` mặc định; `1.5 s` khi vào/rời `workshop` hoặc `station`) ngay khi `LocationChanged(locationId)` phát ra.
+  2. Nếu người chơi chuyển map nhanh trước khi crossfade cũ kết thúc, deck cũ tiếp tục fade về `0` từ mức gain hiện tại (không reset đột ngột gây pop/click) và dừng `Stop()` khi đạt `<= -80 dB`.
+  3. **Ducking kết hợp (`TRN_02`/`TRN_03`):** `ModalChanged` (`Inspect`/`Comparison`/`T9`) hạ bus `Ambience` `-4` đến `-6 dB`; `PauseChanged(true)` hạ `-12 dB`; `Dialogue` duck `-6 dB`.
+- **Chính sách Retire 5 file WAV cũ (`Assets/ConRoiGame/Audio/` — KHÔNG xóa/đổi tên trong PR này để bảo toàn `.meta`/GUID):**
+  - **4 file `22050 Hz 16-bit Mono 4.000 s` bắt buộc thay thế khi mở lock `Assets/`:** `Chợ vắng.wav` (`AMB_04`), `Gió mặt hồ.wav` (`AMB_03`), `Gió trên dốc.wav` (`AMB_06`), `Phòng trọ.wav` (`AMB_09`). Không được gán các clip `4 s` này vào Audio Zone mới.
+  - **1 file bị loại khỏi canon (`REJECTED CANON`):** `Đồng hồ lớp.wav` — tuyệt đối không gắn cho `AMB_05` (`school`) để tránh hiểu nhầm thành đồng hồ đếm ngược (`GDD §5.2`).
+- **Handoff cho N1 & N3 (`PLANNED`):**
+  - N1/N3 cần gắn surface material tag `Soil` (cùng `Wood`/`Concrete` ở `#44`) lên collider mặt đất/đá ẩm ở các khu ngoài trời (`lake`, `slope`, `garden`) trước khi nối runtime cho `FOL_03`.
+  - Việc đặt `AudioZone` / 3D point source chi tiết từng địa điểm chờ các scene/map lock `#86`–`#93` hoàn tất.
+
+---
+
+## 28. Kiểm toán DSP, `SHA-256` & Đề xuất dòng `AssetLicenseManifest` (`Prep45`)
+
+### 28.1. Bảng kiểm toán DSP 5 file WAV staged (`Docs/ArtDirection/Audio/Prep45/`)
+
+> **Lưu ý minh bạch:** Toàn bộ số liệu dưới đây là **kiểm tra tín hiệu chương trình (`DSP STATIC CHECK: PASS`)** bằng Python/NumPy/SciPy (đọc PCM thực tế, kiểm zero-crossing, wrap-seam và đỉnh phổ anti-drone). Kết quả này **KHÔNG** thay thế bước nghe thử bằng tai người trên tai nghe & loa ngoài (`AUDIO LISTENING: NOT RUN`).
+
+| File staged (`Docs/ArtDirection/Audio/Prep45/...`) | Cue ID | Đích `Assets/ConRoiGame/Audio/...` (khi Unity import) | Format & Thời lượng | Kích thước | `SHA-256` | Peak / RMS (`dBFS`) | Kiểm tra kỹ thuật (`DSP STATIC CHECK`) |
+|---|---|---|---|---|---|---|---|
+| `OfficeRoomTone.wav` | `AMB_01` | `Ambience/OfficeRoomTone.wav` | `48000 Hz`, `16-bit`, `Stereo`, `30.000 s` | `5,760,044 B` (`5.49 MiB`) | `070d048f17d02628d0395338264e63ba75bdb9e0cecbfbde1728e7c2fa13c593` | `L -18.0 / R -18.3` · RMS `-31.9 / -31.9` | `clip=0`, `corr=+0.603` (mono-safe), wrap-seam `(-46.2, -52.5) dBFS` (loop sạch), anti-drone `prom=+2.46 dB` (không ù đơn tần) |
+| `FootstepSoil_01.wav` | `FOL_03` | `Foley/FootstepSoil_01.wav` | `48000 Hz`, `24-bit`, `Mono`, `0.230 s` | `33,164 B` | `6672c441631d344e45cf8ff8f2a9107585334bf102cabf0d2942f322030fd768` | `-13.0` / `-26.7` | `first=0`, `last=0`, `clip=0` (gót chạm đất ẩm + sỏi nhỏ) |
+| `FootstepSoil_02.wav` | `FOL_03` | `Foley/FootstepSoil_02.wav` | `48000 Hz`, `24-bit`, `Mono`, `0.255 s` | `36,764 B` | `c0eba243504af43cb6bd56a2159f8bc796cd50e7316ffb747bfd968b3fd9bd5c` | `-13.0` / `-28.5` | `first=0`, `last=0`, `clip=0` (biến thể bước lún ẩm nhẹ) |
+| `FootstepSoil_03.wav` | `FOL_03` | `Foley/FootstepSoil_03.wav` | `48000 Hz`, `24-bit`, `Mono`, `0.220 s` | `31,724 B` | `1e3cede4ca2099ce331df0a476f90ca7cd49c41a1e057b9cd2a4a553a76cc7a` | `-13.0` / `-27.7` | `first=0`, `last=0`, `clip=0` (biến thể sỏi gọn nhanh) |
+| `FootstepSoil_04.wav` | `FOL_03` | `Foley/FootstepSoil_04.wav` | `48000 Hz`, `24-bit`, `Mono`, `0.270 s` | `38,924 B` | `6791d484888936eab60e05a92191ac234d20484c2030a5191ff604e48ebb7efa` | `-13.0` / `-28.8` | `first=0`, `last=0`, `clip=0` (biến thể trượt sỏi nhỏ cuối bước) |
+
+### 28.2. Công thức tổng hợp tái lập (`Deterministic Recipe`) & Đề xuất ghi `AssetLicenseManifest.md`
+
+- **Công thức tổng hợp nội bộ (`Project-authored`, `$0`, không dùng sample bên thứ 3):**
+  - `OfficeRoomTone.wav` (`AMB_01`, `30.000 s` Stereo `48 kHz 16-bit`): tổng hợp nền phòng tĩnh Đà Lạt bằng nhiễu hồng lọc thông dải mềm (`60–2400 Hz`, làm mượt biên nối vòng tròn `circular-wrapped FFT` đảm bảo seam `<= -46 dBFS`), cộng lớp gió qua khe cửa sổ biên độ thấp (`0.08–0.18 Hz` chậm, băng `180–900 Hz`) và không khí phòng khô cân bằng stereo (`corr=+0.603`), không có tần số cộng hưởng đơn (`prom=+2.46 dB`).
+  - `FootstepSoil_01..04.wav` (`FOL_03`, `0.220–0.270 s` Mono `48 kHz 24-bit`): mỗi biến thể kết hợp thump đất ẩm tần số thấp (`70–170 Hz`, decay `40–70 ms`), cụm hạt sỏi vi xung băng `1.2–4.8 kHz` (`5–9` micro-grains phân bố ngẫu nhiên theo seed cố định), loại bỏ DC trước khi áp fade-in/fade-out `4 ms / 20 ms` để đảm bảo `first=0, last=0` và peak `-13.0 dBFS`.
+- **Dòng đề xuất thêm vào `Docs/Production/AssetLicenseManifest.md` *(chỉ ghi khi Unity Editor import vào `Assets/ConRoiGame/Audio/` — PR này KHÔNG sửa `AssetLicenseManifest.md`)*:**
+  - `Assets/ConRoiGame/Audio/Ambience/OfficeRoomTone.wav` | `Project procedural synthesis (Prep45, deterministic NumPy/SciPy)` | `MeDoon33 (CON RỐI)` | `Project-authored ($0)` | `Không bắt buộc` | `13/12/2026`
+  - `Assets/ConRoiGame/Audio/Foley/FootstepSoil_01..04.wav` | `Project procedural synthesis (Prep45, deterministic NumPy/SciPy)` | `MeDoon33 (CON RỐI)` | `Project-authored ($0)` | `Không bắt buộc` | `13/12/2026`
+
+---
+
+## 29. Unity `6000.6.2f1` Import Settings & Khai báo `NOT RUN` (`#45`)
+
+### 29.1. Cấu hình Import khi mở Unity Editor `6000.6.2f1` (bắt buộc tạo `.meta` qua GUI)
+
+| Nhóm file đích | Load Type | Compression Format | Quality / Sample Rate | Force To Mono | Ambisonic / Spatial | Mixer Bus & Runtime Settings |
+|---|---|---|---|---|---|---|
+| `Ambience/OfficeRoomTone.wav` & `AMB_03`–`AMB_10` | `Streaming` | `Vorbis` | Quality `70%` (`Preserve Sample Rate 48 kHz`) | `Off` (Stereo) | 2D (`0.0`) hoặc 2D+3D theo bảng §27.1 | Bus `Ambience` · `Loop = true`, `PlayOnAwake = false`, Priority `160` |
+| `Foley/FootstepSoil_01..04.wav` (`FOL_03`) | `Decompress On Load` | `PCM` (hoặc `ADPCM`) | `Preserve Sample Rate 48 kHz` | `On` (Mono) | 3D (`SpatialBlend = 1.0`, `Min = 0.5 m`, `Max = 6 m`, `Doppler = 0`) | Bus `SFX_Foley` · One-shot random no-repeat, pitch `±4%`, volume `-13 dB` |
+
+### 29.2. Khai báo minh bạch phần `NOT RUN` & Trạng thái Issue `#45`
+
+- **Trạng thái Issue `#45`:** Giữ **`OPEN / PARTIAL`** (`Related to #45`, tuyệt đối không đóng Issue).
+- **`DSP STATIC CHECK`: `PASS`** trên 5 WAV trong `Docs/ArtDirection/Audio/Prep45/` (0 clipping, 0 DC click, wrap-seam `<= -46 dBFS`, anti-drone `+2.46 dB`).
+- **`AUDIO LISTENING`: `NOT RUN`** — chưa kiểm nghe thực tế trên tai nghe & loa ngoài cho `OfficeRoomTone.wav` và `FootstepSoil_01..04.wav`.
+- **`UNITY IMPORT / AUDIO SINK / SOIL COLLIDER TAG / MAP AUDIO ZONES (#86–#93)`: `NOT RUN`** — chưa import vào `Assets/`, chưa tạo `.meta`, chưa gắn `TRN_01` consumer vào `GameplaySessionHost.LocationChanged`, và 8 bed `AMB_03`–`AMB_10` còn `PENDING` field rec / Vorbis để giữ Git repo gọn trong ngân sách `$0` LFS.
