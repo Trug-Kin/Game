@@ -7,7 +7,7 @@ public sealed class FullCaseSandboxWindow : EditorWindow {
     internal FullCaseSandboxController ControllerForChecks=>panel?.ControllerForChecks;
     internal string GeometryForChecks(string label)=>panel?.GeometryForChecks(label)??"Session interrupted";
     internal bool RevealControl(string label,out Rect rect){rect=default;return panel!=null&&panel.RevealControl(label,out rect);}
-    [MenuItem("Con Roi/Gameplay/Toan tuyen chưa nghiệm thu")]
+    [MenuItem(ConRoi.Gameplay.EditorChecks.InvestigationEditorMenus.Sandbox)]
     public static void Open()=>GetWindow<FullCaseSandboxWindow>("Con Rối • chưa nghiệm thu");
     void OnEnable(){if(!sessionWasOpened)StartSession();}
     void StartSession(){panel?.Dispose();panel=new FullCaseSandboxPanel(this);sessionWasOpened=true;}
