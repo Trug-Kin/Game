@@ -23,6 +23,17 @@ Related to #<issue-number>
 ## Manual authoring
 <!-- Unity: cấu trúc cố định author thủ công; script chỉ logic. Blender Python/procedural/Geometry Nodes/AI được phép. Docs-only ghi không áp dụng. -->
 
+
+## Unity Editor First / Script Logic Only — bằng chứng áp dụng
+
+Theo [IntegrationGuide](https://github.com/Trug-Kin/Game/blob/main/Docs/Technical/IntegrationGuide.md#unity-editor-first--script-logic-only--quy-định-hiện-hành-09122026), áp dụng cả ba owner. Fixed structure/Transform-RectTransform pose ban đầu/camera/light/material/layout/placement/reference/UnityEvent phải author trực tiếp GUI Unity; cấm script/YAML/auto-wire/reflection/SerializedObject author thay GUI hoặc generate rồi save. Logic-only/ngoài Unity ghi N/A với lý do; Blender procedural/AI/export được phép, Unity integration vẫn thủ công.
+
+- [ ] Transform usage: path/caller, đọc/ghi, runtime purpose; không Empty/Anchor/reference mirror dư hoặc fixed startup/OnValidate setup; giữ Transform/Anchor/serialized fields còn cần và compatibility13/18.
+- [ ] Cấu trúc đổi: Hierarchy/Inspector/GUI/component/ref/UnityEvent/prefab linkage/scene diff trước-sau; kiểm Edit/startup/tương tác/post-Play, phân loại fixed vs dynamic/package. Dynamic dùng manual prefab/template và lifecycle thật.
+- [ ] Finding ID → Issue → owner → scope/trạng thái/evidence; UNVERIFIED không thành PASS, chưa triển khai ghi NOT IMPLEMENTED, không đóng toàn audit vì một Issue.
+- [ ] AC chức năng+manual đạt; required checks không thay manual/native acceptance; không tạo bằng chứng lịch sử hoặc Clear Console/bypass security/fee/content gate.
+
+
 ## Kết quả kiểm thử
 <!-- PASS / FAIL / BLOCKED / NOT RUN / INCONCLUSIVE, bằng chứng và SHA -->
 

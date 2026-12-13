@@ -1,8 +1,6 @@
-#if UNITY_EDITOR
 using UnityEngine;
 using UnityEngine.UI;
 using ConRoi.Investigation;
-using ConRoi.PreviewLocal.FunctionalIntegration;
 
 namespace ConRoi.UI
 {
@@ -82,4 +80,3 @@ namespace ConRoi.UI
         void OnDisable() { if (Panel) Panel.SetActive(false); }
     }
 }
-#endif

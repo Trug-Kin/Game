@@ -33,12 +33,14 @@ namespace ConRoi.Core
         public string LocationId => initialized ? Runtime.Location : "";
         public FullCaseModal ActiveModal => initialized ? Runtime.Modal : FullCaseModal.None;
         public bool IsPaused => initialized && Runtime.Paused;
-        public bool WorldInputAvailable => initialized && Runtime.CanMove && (Visible == null || Visible());
-        object context;string location="";bool initialized;
+        public bool WorldInputAvailable => initialized && isActiveAndEnabled && Application.isFocused &&
+            IsConfigured && !transitionInProgress && Movement.controller.enabled && Runtime.CanMove && (Visible == null || Visible());
+        object context;string location="";bool initialized, transitionInProgress;
         bool contextPublished, publishedPaused;
         string publishedLocation;
         FullCaseModal publishedModal;
-        public bool IsConfigured => Movement && Movement.controller && Look && Eye;
+        public bool IsConfigured => Movement && Movement.IsConfigured && Look && Eye && Look.IsConfiguredFor(Movement, Eye.transform);
+        bool configurationErrorReported;
         public bool IsInitialized => initialized;
         // Logic-only initialization of existing Inspector-authored objects.
         // The remaining Editor composition supplies the runtime and delegates.
@@ -46,15 +48,45 @@ namespace ConRoi.Core
         {
             if (runtime == null) throw new ArgumentNullException(nameof(runtime));
             if (!IsConfigured)
-                throw new InvalidOperationException("Gameplay host requires Movement (with controller), Look and Eye assigned in the Inspector before initialization.");
+                throw new InvalidOperationException("Gameplay host requires the Player controller and matching Look Player/Eye references assigned in the Inspector before initialization.");
             if (Runtime != null) Runtime.Changed -= Refresh;
             Runtime = runtime;
             Runtime.Changed += Refresh;
             initialized = true;
+            // Initial pose is authored in the scene, not established by startup code.
+            context = Runtime.DataContext; location = Runtime.Location;
             contextPublished = false;
             Refresh();
         }
-        void Refresh(){if(!initialized)return;bool reset=context!=Runtime.DataContext||location!=Runtime.Location;context=Runtime.DataContext;location=Runtime.Location;
+        public bool HasTransitionDestination(string destination)
+        {
+            return !string.IsNullOrWhiteSpace(destination) && Zones.TryGetValue(destination, out var zone) && zone &&
+                Spawns.TryGetValue(destination, out var point) &&
+                !float.IsNaN(point.x) && !float.IsInfinity(point.x) &&
+                !float.IsNaN(point.y) && !float.IsInfinity(point.y) &&
+                !float.IsNaN(point.z) && !float.IsInfinity(point.z);
+        }
+        public bool CanTransition(string destination, bool fromPauseMenu = false) =>
+            initialized && isActiveAndEnabled && IsConfigured && !transitionInProgress &&
+            SceneTransitionContract.Check(Runtime, destination, HasTransitionDestination(destination), fromPauseMenu).Success;
+        public FullActionResult TryTransition(string destination, bool fromPauseMenu = false)
+        {
+            if (!initialized || !isActiveAndEnabled || !IsConfigured || !Movement.controller.enabled)
+                return FullActionResult.Fail("configuration", "Điều khiển chuyển địa điểm chưa sẵn sàng.");
+            if (!Application.isFocused || (Visible != null && !Visible()))
+                return FullActionResult.Fail("focus", "Hãy trở lại cửa sổ trò chơi trước khi chuyển nơi.");
+            if (transitionInProgress) return FullActionResult.Fail("busy", "Đang chuyển địa điểm.");
+            var check = SceneTransitionContract.Check(Runtime, destination, HasTransitionDestination(destination), fromPauseMenu);
+            if (!check.Success) return check;
+            transitionInProgress = true; Focused = null;
+            try
+            {
+                OwnInput();
+                return SceneTransitionContract.TryTransition(Runtime, destination, HasTransitionDestination(destination), fromPauseMenu);
+            }
+            finally { transitionInProgress = false; OwnInput(); }
+        }
+        void Refresh(){if(!initialized)return;if(!IsConfigured){OwnInput();return;}bool reset=context!=Runtime.DataContext||location!=Runtime.Location;context=Runtime.DataContext;location=Runtime.Location;
             foreach(var z in Zones)z.Value.SetActive(KeepZoneGeometryVisible||z.Key==location);
             var local=new HashSet<string>(Runtime.GetLocalEvidence().Select(e=>e.id));
             foreach(var t in Targets.Values){if(t.Action==ConRoi.Interaction.InteractionAction.Evidence)t.gameObject.SetActive(t.LocationId==location&&local.Contains(t.StableId));else if(KeepZoneGeometryVisible)t.gameObject.SetActive(t.LocationId==location);}
@@ -62,7 +94,27 @@ namespace ConRoi.Core
             foreach(var target in Targets.Values){if(DescribeTarget!=null)target.Label=DescribeTarget(target);if(target.Sign)target.Sign.text=target.Label;}
             OwnInput();
         }
-        void OwnInput(){bool world=WorldInputAvailable;if(cursorWorld!=world){cursorWorld=world;CursorContextChanged?.Invoke(world);}Movement.enabled=world;Look.enabled=world;Cursor.lockState=world?CursorLockMode.Locked:CursorLockMode.None;Cursor.visible=!world;PublishContextChanges();}
+        void SetWorldInput(bool world)
+        {
+            if (Movement) Movement.enabled = world;
+            if (Look) Look.enabled = world;
+            Cursor.lockState = world ? CursorLockMode.Locked : CursorLockMode.None;
+            Cursor.visible = !world;
+            // Publish only after controls/cursor match the notification; cache before callbacks.
+            if (cursorWorld != world) { cursorWorld = world; CursorContextChanged?.Invoke(world); }
+        }
+        void OwnInput()
+        {
+            if (!initialized) return;
+            if (!IsConfigured && !configurationErrorReported)
+                Debug.LogError("Gameplay input references changed or are incomplete. Assign matching Player/controller/Look/Eye in the Inspector; input is unavailable.", this);
+            configurationErrorReported = !IsConfigured;
+            SetWorldInput(WorldInputAvailable);
+            PublishContextChanges();
+        }
+        void OnEnable() { if (initialized) OwnInput(); }
+        void OnDisable() { if (initialized) { Focused = null; SetWorldInput(false); } }
+        void OnApplicationFocus(bool focused) { if (initialized) OwnInput(); }
         void PublishContextChanges()
         {
             // Cache before invoking callbacks; repeated frames/Runtime.Changed are not repeated cues.
@@ -80,13 +132,13 @@ namespace ConRoi.Core
             if (pauseChanged) PauseChanged?.Invoke(nextPaused);
             if (modalChanged) ModalChanged?.Invoke(nextModal);
         }
-        void Update(){if(!initialized)return;var k=Keyboard.current;
+        void Update(){if(!initialized)return;var k=Application.isFocused?Keyboard.current:null;
             if(k!=null&&(Visible==null||Visible())){if(k.escapeKey.wasPressedThisFrame){if(Runtime.Modal!=FullCaseModal.None)Runtime.Cancel();else Runtime.SetPaused(!Runtime.Paused);}
                 bool typing=Runtime.Modal!=FullCaseModal.None&&(TextInputFocused?.Invoke()??false);
                 if(!typing){if(k.f5Key.wasPressedThisFrame)Report(Runtime.TrySave(Profile));if(k.f6Key.wasPressedThisFrame)Report(Runtime.TryLoad(Profile));}
                 if(k.pKey.wasPressedThisFrame&&!Runtime.Paused&&!(Runtime.Modal!=FullCaseModal.None&&(TextInputFocused?.Invoke()??false))){if(Runtime.Modal!=FullCaseModal.None)Runtime.Cancel();else Runtime.SetModal(FullCaseModal.Inspect);}}
             OwnInput();Focused=null;
-            if(Runtime.CanMove&&(Visible==null||Visible())&&!(k!=null&&(k.escapeKey.wasPressedThisFrame||k.pKey.wasPressedThisFrame))&&InvestigationSession.TryInteractionHit(Eye,Movement.transform,out var hit))Focused=hit.collider.GetComponentInParent<ConRoi.Interaction.InteractionTarget>();
+            if(WorldInputAvailable&&!(k!=null&&(k.escapeKey.wasPressedThisFrame||k.pKey.wasPressedThisFrame))&&InvestigationSession.TryInteractionHit(Eye,Movement.transform,out var hit))Focused=hit.collider.GetComponentInParent<ConRoi.Interaction.InteractionTarget>();
             if(Focused&&k!=null&&k.eKey.wasPressedThisFrame){LastWorldKey=Focused.Key;RayInteractions++;Report(Interact(Focused),Focused);}
             if(Visible==null||Visible())Runtime.Advance(Mathf.Min(.1f,Time.unscaledDeltaTime));
         }
@@ -95,7 +147,7 @@ namespace ConRoi.Core
         FullActionResult Interact(ConRoi.Interaction.InteractionTarget target){if(target.LocationId!=Runtime.Location)return FullActionResult.Fail("location","chưa nghiệm thu: nguồn không ở khu hiện tại.");
             switch(target.Action){case ConRoi.Interaction.InteractionAction.Evidence:if(Inspect==null)return FullActionResult.Fail("configuration","Thiếu cấu hình trình bày vật chứng; chưa thu vật.");var r=Runtime.TryCollect(target.StableId);return r.Success?Inspect(target.StableId):r;
                 case ConRoi.Interaction.InteractionAction.Actor:return Talk!=null?Talk(target.StableId):FullActionResult.Fail("configuration","Thiếu cấu hình hội thoại.");
-                case ConRoi.Interaction.InteractionAction.Travel:return Runtime.TryTravel(target.StableId);
+                case ConRoi.Interaction.InteractionAction.Travel:return TryTransition(target.StableId);
                 case ConRoi.Interaction.InteractionAction.Page:Runtime.SetModal(target.Page);return FullActionResult.Ok("chưa nghiệm thu: bàn thao tác nối runtime thật.");
                 case ConRoi.Interaction.InteractionAction.Appointment:return Runtime.TryOpenEndingSummary();default:return FullActionResult.Fail("target","chưa nghiệm thu: binding chưa có.");}
         }
@@ -106,6 +158,6 @@ namespace ConRoi.Core
             else {GUI.Label(new Rect(Screen.width/2-8,Screen.height/2-12,25,25),"+");GUI.Label(new Rect(12,55,Screen.width-24,160),(Focused?"E • "+Focused.Label:"Đến bảng/vật/NPC, nhìn tâm vào collider trong 3.2 m")+"\n"+(Guide?.Invoke()??"")+"\n"+LastFeedback,new GUIStyle(GUI.skin.label){wordWrap=true});if(DebugIds?.Invoke()==true)GUI.Label(new Rect(12,220,Screen.width-24,45),"DEBUG • location="+Runtime.Location+" • target="+(Focused?Focused.StableId:""));}
         }
 #endif
-        void OnDestroy(){if(Runtime!=null)Runtime.Changed-=Refresh;Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
+        void OnDestroy(){if(Runtime!=null)Runtime.Changed-=Refresh;if(initialized)SetWorldInput(false);}
     }
 }
