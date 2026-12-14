@@ -1,27 +1,32 @@
 ## Team review / NEXT UP — 14/12/2026
 
-Checkpoint này thay trạng thái hàng đợi trong các receipt lịch sử bên dưới. Đã đọc phân trang đủ **112 Issue**, 55 PR (19 PR mở đầu lượt, gồm 9 PR mới #159–#167); cuối review **91 OPEN / 21 CLOSED**, 16 PR thành viên còn mở. Không đổi assignee, milestone, hard/soft dependency hoặc execution order. Chỉ #7 mới Completed; các partial còn OPEN. GDD v3.7, Unity6000.6.2f1/URP, Cinematic Realism và IO-OPEN-01 OPEN giữ nguyên.
+Rà soát lại **17 PR mở**, trên main nền `fd46cb454d1df1be0b4546d8c14a3555c3acb6a7`: chỉ **#169 mới**, toàn bộ16HEAD cũ giữ nguyên so receipt review trước. Phân trang đủ112Issue, **91OPEN/21CLOSED**, không body/state Issue thay đổi; **không Issue mới Completed và không PR thành viên merge trong vòng này**. #141/#129/#137 là các merge đã nhận ở vòng trước; không làm lại sản phẩm hoặc coi partial36/39 là Completed. Giữ assignee/order/dependency/milestone, GDD3.7/6000.6.2f1/URP/Cinematic Realism và IO-OPEN-01OPEN.
 
-### Quyết định review
+### Kết quả đủ 17 PR — đối chiếu HEAD/review/checks/gate
 
-| PR | Kết quả / phần được nhận | Giới hạn / việc tiếp theo |
-|---|---|---|
-| #141 / #7 | MERGED `7598bc19ae0077bc9f318f91950583aa8fd7e779`, wireframe/flow; #7 CLOSED/Completed | FinalizeDraft RAM khác ending/reviewed/disk IO; T9.return chỉ T9-04 đủ guards. Walkthrough thiết kế WT01–07 đạt; không UI runtime PASS |
-| #129 / #36 | MERGED `04d01f50db29b03b1aa6323235e71b4f32638a4c`, partial thoại/conditions/QA | Giữ năm finding đã đạt; #36 OPEN, topic/voice/runtime mới NOT RUN |
-| #137 / #39 | MERGED `540094c451e6f01af39c890ee0e869afa9dd639a`, partial content/mapping | Copy inventory/card trước Decoded trung tính; T5.shoe không suy thứ tự sau ngã thiếu P2.order. #39 OPEN, model/material/runtime mới NOT RUN |
-| #135 / #37, #138 / #40 | APPROVED partial nội dung HEAD `b4861b0` / `21711d0` | Finding đã sửa; cần owner hòa giải conflict với main bằng merge thường, giữ phần #8/#36 và #41/#39. Không sửa nội dung thay owner; kiểm lại HEAD mới trước merge |
-| #159 / #42, #160 / #44, #161 / #43 | APPROVED partial spec + WAV staging ngoài Assets | WAITING #32 phần clip/source/license còn thiếu; không mixer/routing/listening/Unity/Player PASS, không đóng #32/#42–44 |
-| #162 / #45 | REQUEST CHANGES | Sửa SHA256 FootstepSoil_03.wav trong spec; binary tốt không phải đổi theo hash sai |
-| #163 / #46 | REQUEST CHANGES | Modal thật Reconstruction + Session.page T9/T10; EndingPlaying là property runtime, callback mới phải PLANNED |
-| #164 / #24 | REQUEST CHANGES | Cho phép collected nhưng chưa viewed mở inspection lần đầu; đồng bộ empty/return/QA với #165, không auto observation |
-| #165 / #25 | REQUEST CHANGES | FullEvidenceRecord không có field collected; dùng membership/GetRecords/HasEvidence theo contract, giữ viewed riêng |
-| #166 / #19–23 | REQUEST CHANGES | Đồng bộ sáu tên volume parameter với Vol_* của #159 hoặc mapping rõ; không nhận hai contract mâu thuẫn |
-| #167 / #26–31 | REQUEST CHANGES | T6 phải có lớp đinh vãi độc lập, giữ quan hệ thứ tự với T7; không thêm đáp án hoặc auto source |
-| #121 | SKIPPED_UNCHANGED về typography | Gate #141/#7 đã được giải phóng; cần merge main thường xử lý stack/conflict trước re-review. Không lặp finding đã đạt |
-| #122 | SKIPPED_UNCHANGED, finding cũ còn hiệu lực | Nhận TypographySpecimen mới từ #121 sau main mới; không công nhận icon/font/prefab runtime |
-| #117, #125, #156 | DRAFT, SKIPPED_UNCHANGED | #95 chưa đủ viewer3D; #156 có conflict với main. Không merge Draft, không dùng UI Inspect 720p thay viewer3D |
+| PR | Owner | HEAD cũ → hiện tại | Kết quả | Finding / việc còn thiếu | Issue |
+|---|---|---|---|---|---|
+| #169 | anvodangiu | NEW → `8badfef` | REQUEST CHANGES mới | 6/8 RootGO fileID là anchor/child; F2 giữ, F3 VIOLATION; không integration PASS | #33 |
+| #167 | MeDoon33 | ed8a727 → `ed8a727` | SKIPPED_UNCHANGED / RC giữ | T6 thiếu lớp đinh vãi độc lập; finding chưa sửa | #26–31 |
+| #166 | MeDoon33 | d1c57cd → `d1c57cd` | SKIPPED_UNCHANGED / RC giữ | Tên volume parameter chưa thống nhất Vol_* với159 | #19–23 |
+| #165 | MeDoon33 | 8c74ed4 → `8c74ed4` | SKIPPED_UNCHANGED / RC giữ | Field collected không tồn tại trong FullEvidenceRecord; chưa sửa | #25 |
+| #164 | MeDoon33 | fc03c5a → `fc03c5a` | SKIPPED_UNCHANGED / RC giữ | Finding first inspection collected/unviewed chưa sửa | #24 |
+| #163 | MeDoon33 | e156b28 → `e156b28` | SKIPPED_UNCHANGED / RC giữ | Modal/page và EndingPlaying property/event chưa sửa | #46 |
+| #162 | MeDoon33 | d0b1183 → `d0b1183` | SKIPPED_UNCHANGED / RC giữ | Hash FootstepSoil_03.wav trong spec vẫn sai | #45 |
+| #161 | MeDoon33 | c0fcd0f → `c0fcd0f` | WAITING DEPENDENCY / partial đã nhận | Chờ #32, ambience mới chỉ prep | #43 |
+| #160 | MeDoon33 | 238a3ae → `238a3ae` | WAITING DEPENDENCY / partial đã nhận | Chờ #32, không auditory/playback/Unity PASS | #44 |
+| #159 | MeDoon33 | f9b113c → `f9b113c` | WAITING DEPENDENCY / partial đã nhận | Chờ #32 clip/source/license còn thiếu; strict base behind | #42 |
+| #156 | Trug-Kin | 0691d5d → `0691d5d` | SKIPPED_UNCHANGED / DRAFT + conflict | 95 PARTIAL, viewer3D chưa đo; không nhận UI Inspect thay viewer | #95 |
+| #138 | MeDoon33 | 21711d0 → `21711d0` | SKIPPED_UNCHANGED / APPROVED content, BLOCKED | Content đã đạt trước; EvidenceAndInvestigation.md còn conflict | #40 |
+| #135 | MeDoon33 | b4861b0 → `b4861b0` | SKIPPED_UNCHANGED / APPROVED content, BLOCKED | Content đã đạt trước; Story.md chưa hòa giải main | #37 |
+| #125 | anvodangiu | 7f4d062 → `7f4d062` | SKIPPED_UNCHANGED / DRAFT | Chờ gate95; behind, không nghiệm thu lighting/LOD/memory | #99–103 |
+| #122 | MeDoon33 | 1a1a783 → `1a1a783` | SKIPPED_UNCHANGED / RC + conflict | Finding specimen cũ còn nguyên; nhận121 sau hòa giải main | #6 |
+| #121 | MeDoon33 | 45e87cb → `45e87cb` | SKIPPED_UNCHANGED / BLOCKED | Conflict main/stack; typography phần đạt giữ nguyên | #5 |
+| #117 | anvodangiu | ae7dcbc → `ae7dcbc` | SKIPPED_UNCHANGED / DRAFT | Chờ gate95; behind, không tối ưu trước baseline | #98 |
 
-Các merge đều merge commit qua endpoint bảo vệ, không override/bypass hoặc đổi ruleset. #129/#137 chỉ merge main không conflict để cập nhật strict base; byte của mọi author file được so với HEAD đã review trước và sau. Sau mỗi merge: pull --ff-only, hậu kiểm phạm vi và dispatch PR Triage reconciliation hiện hành. Automation metadata có thể vẫn ghi needs-review/blocked khi ruleset restrict-update hoặc cache base chưa phản ánh; required check không được bỏ qua, GitHub có quyền từ chối merge.
+Cả17HEAD có Lightweight checks PASS tại snapshot; điều này không xóa conflict/strict-base/dependency hoặc thay content/manual acceptance. #169 Request changes mới vì6RootGOIDs sai (cả8GUID đúng); không yêu cầu GUI evidence mới cho docs-only, không sửa sản phẩm thay thành viên. Các review cũ được giữ, không gửi review/comment lặp khi HEAD/finding/dependency không đổi. PR Triage reconciliation đã dispatch theo workflow hiện hành; trạng thái automation là metadata, Lead quyết định theo AC/check bảo vệ.
+
+**#33 chưa Completed:** phiếu169 cần sửa identity, F3 vẫn VIOLATION; scene-instance/gameplay/manual acceptance chưa đủ. N3 giữ F2/PR142/143/152 đã nhận, không làm lại. **#71 chưa được giải phóng:**164/165 giữ nguyên HEAD/finding, chưa có agreed artifact ACK mới. Đường spec-only N2→N1 vẫn hợp lệ khi module/version/SHA/flow/component/ref/event và lock được nhận, không yêu cầu đóng toàn24/25 hoặc prefab production trước mọi bước71. #32 không thay body/state/comment nghiệm thu, clip/source/license còn TBD/PENDING;159–161 vẫn chờ. #95/#117/#125/#156 không có phép đo viewer3D mới.
 
 ### Ba việc ưu tiên của mỗi người
 

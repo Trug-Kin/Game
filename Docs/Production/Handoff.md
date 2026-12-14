@@ -1,6 +1,12 @@
 ## Bàn giao nhóm — 14/12/2026
 
-Trạng thái hiện hành và đủ ba ưu tiên/owner/dependency/AC tại [NEXT UP](NextUp.md#team-review--next-up--14122026); bảng cũ dưới đây là lịch sử. Main sau ba merge thành viên: `540094c451e6f01af39c890ee0e869afa9dd639a`. #141/#129/#137 đã hậu kiểm; #7 mới Completed, #36/#39 vẫn OPEN/PARTIAL. Snapshot phân trang 112 Issue/55 PR, review exact HEAD, diff/source contract, ruleset/checks/threads và raw WAV ở receipt local `LocalPreviewEvidence/TeamReview_20261214_031719/` (ignored, không phát tán token/log riêng).
+Trạng thái hiện hành và bảng đủ17PR tại [NEXT UP](NextUp.md#kết-quả-đủ-17-pr--đối-chiếu-headreviewchecksgate). Vòng review mới trên main nền `fd46cb4`:16HEAD cũ không đổi, chỉ169mới; không PR thành viên merge/IssueCompleted mới.169Requestchanges ở6/8RootGOfileIDs; cả8GUID đúng, F2giữ/F3VIOLATION,33OPEN/PARTIAL.164/165chưa sửa,71vẫnBLOCKED. Raw snapshot/audit/checks/review ở `LocalPreviewEvidence/TeamReview_20261214_223928/`, đủ112Issue và17PR; không chứa sản phẩm Solo.
+
+### Bổ sung bàn giao #169 cho anvodangiu
+
+Sửa phiếu §6.1 AssetRequirements theo [review169](https://github.com/Trug-Kin/Game/pull/169#pullrequestreview-6333952002): fabric RootGO8819210450253146067 (không phải anchor5916838207095155084); shoe7643915011704212395 (không phải anchor4511243920114543182); garden3874462915565489906; homestay3961155643148967889; station6827443273613614117; theatre2256304247199791072. Bốn số Areas03 cũ là child GO có thật, không phải root. Tách root/anchor Transform rõ; không đổi prefab/fileID để khớp bảng sai hoặc dựng lại F2. Hai root coat/shoecontrol và8GUID đã đối chiếu đúng. F3/provenance/history giữ trung thực, không nhận resave hoặc docs thành authoring PASS. Cần bản sửa đúng HEAD trước Approve/merge partial;33chưa đủ AC để đóng. Không yêu cầu ảnh GUI mới cho diff tài liệu.
+
+N2 tiếp tục đúng review cũ #164/#165 và162/163/166/167, không có finding/comment trùng mới;135/138chưa hòa giải main,121/122vẫnconflict/stack. N1NEXTUP nhận agreed24/25artifact/module/version/SHA/flow/ref/event/lock trước triển khai71;95đợi viewer3D,75đợi56/57/58/27. Phần bàn giao chi tiết bên dưới vẫn áp dụng.
 
 ### Gửi MeDoon33 — nội dung giao việc
 
