@@ -4,9 +4,7 @@ using UnityEngine;
 using ConRoi.Core;
 using ConRoi.Minigames;
 using ConRoi.Investigation.V36.R107;
-#if UNITY_EDITOR
 using ConRoi.PreviewLocal.MechTest;
-#endif
 
 namespace ConRoi.Investigation
 {
@@ -72,18 +70,14 @@ namespace ConRoi.Investigation
 
         bool RecordOnce(string id, string provenance, string text)
         {
-            var dossier = Session?.dossier;
-            if (dossier == null || dossier.finalized) return false;
-            var existing = dossier.observations.FirstOrDefault(o => o.id == id);
-            if (existing != null)
-                return existing.kind == "observation" && existing.source == provenance;
-            // Existing schema/IDs/provenance are preserved. No fixture grants, grading or gate changes.
-            dossier.observations.Add(new ObservationRecord { id = id, source = provenance, kind = "observation", text = text });
-            return true;
+            // A legacy provider may be readable, but comparison writes must use this adapter's owner.
+            return Adapter != null && ReferenceEquals(Session, Adapter.Session) && Adapter.RecordComparison(id, provenance, text);
         }
 
-#if UNITY_EDITOR
-        // Transitional Editor presentation adapter. Production composition remains tracked in #15.
+        public InvestigationSession ReadSessionSnapshot() => !IsBound ? null : InvestigationSerializer.Clone(Session);
+        public int SessionGeneration => IsBound && Adapter != null && ReferenceEquals(Session, Adapter.Session) ? Adapter.SessionGeneration : -1;
+
+        // Runtime presentation and Inspector-authored configuration are shared by Editor and Player.
         public GameplayConfiguration Configuration;
         public MechTestConfig Parameters;
         public ConRoi.UI.HypothesisBoardUI NotesView;
@@ -94,7 +88,7 @@ namespace ConRoi.Investigation
 
         public bool TryBind()
         {
-            if (!Application.isPlaying) return false;
+            if (!Application.isPlaying || !isActiveAndEnabled) return false;
             if (!Configuration || !Parameters || !GameplayHost || Configuration.Host != GameplayHost)
             {
                 if (!configurationErrorReported)
@@ -104,13 +98,15 @@ namespace ConRoi.Investigation
             }
             configurationErrorReported = false;
             if (GameplayHost.Runtime == null) return false;
-            if (bound == GameplayHost.Runtime && Adapter != null) return true;
+            if (bound == GameplayHost.Runtime && Adapter != null && !Adapter.IsDisposed) { Adapter.Activate(); return true; }
+            Adapter?.Dispose();
             Adapter = new InvestigationPresentationAdapter(Configuration, Parameters.parameters, NotesView, MechanismView, ClaimsView);
             Bind(GameplayHost.Runtime, () => Adapter.Session);
             return true;
         }
         void Update() { if (TryBind()) Adapter.Tick(Time.unscaledDeltaTime); }
-#endif
-        void OnDestroy() { bound = null; sessionProvider = null; }
+        void OnEnable() { if (Application.isPlaying) TryBind(); }
+        void OnDisable() { Adapter?.Suspend(); }
+        void OnDestroy() { Adapter?.Dispose(); Adapter = null; bound = null; sessionProvider = null; }
     }
 }

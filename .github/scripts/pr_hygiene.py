@@ -112,7 +112,11 @@ def main():
                 added = line[1:]
                 if re.match(r'^(<<<<<<< |=======\s*$|>>>>>>> )', added):
                     errors.append('New conflict marker: ' + name)
-                if added.rstrip(' \t') != added:
+                # Unity's Editor serializer emits this empty native Object field with one
+                # space after the colon. Preserve Editor-authored scene/prefab bytes;
+                # this is not authored text whitespace. All other added lines are checked.
+                unity_empty_name = name.endswith(('.unity', '.prefab')) and added == '  m_Name: '
+                if added.rstrip(' \t') != added and not unity_empty_name:
                     errors.append('New trailing whitespace: ' + name)
     errors = sorted(set(errors))
     if errors:

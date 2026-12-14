@@ -9,7 +9,7 @@ Căn cứ: GDD v3.7; cập nhật sản xuất 27/11/2026. Thiết kế không �
 | Hồ sơ | P | Mở theo trạng thái hiện có |
 | Modal/pause | Esc | Đóng theo ngữ cảnh rồi pause/resume UI |
 | T5 | 1/2, Tab, Q, Z, F, R | Đổi phần/chọn/xoay/phóng/đặt/cất |
-| T4 | Nút chuột | Chọn thẻ/Đối chiếu/Đóng |
+| T4 | Nút chuột (`E` mở, `Esc` đóng) | Chọn thẻ/Đối chiếu/Đóng (`R` hiện thuộc T5, chưa gán ở T4) |
 | T9/T10 | Nút chuột | Chạy/thả/tua/ghi hoặc chọn ghi chú |
 
 ### Quy tắc đóng/quay lại nhất quán (`#7`)

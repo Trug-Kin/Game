@@ -40,7 +40,7 @@ namespace ConRoi.Tests.InvestigationRam.Editor
     static class RamRun
     {
         static TestRunnerApi api;
-        [MenuItem("CON ROI/v3.7/Run RAM tests")]
+        [MenuItem("CON RỐI/Validation/Investigation/Run RAM tests")]
         static void RunRequested()
         {
             if(Application.isPlaying)return;
