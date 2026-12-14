@@ -1,3 +1,47 @@
+## P1-025/#74 — Player build/runtime boundary: AC PASS, 10/12/2026
+
+Chọn #74 sau khi kiểm GitHub: không có PR thành viên mới cần review;9 PR cũ chưa có thay đổi cần nghiệm thu. #24/#25 chưa artifact module/version/SHA, nên #71 vẫn BLOCKED. P1-014–024 còn hard dependency chưa đạt; không đổi execution order/dependency/owner. #74 không hard dependency, nhận workflow #14 (setup máy thành viên còn PARTIAL), runtime #15 và tool #34; blocker native lịch sử đã được kiểm lại #83. #83 CLOSED/Completed qua PR157/main390729f, không làm lại Issue đó.
+
+**Sản phẩm thực:** Build Windows mới `464b1ff6ffde487bb89416cdfea614b5` từ source `390729fbf812ff2facb23f5f8d4181ef33f0c1b0`, Unity6000.6.2f1/Windows64/Investigation, **0errors/1warning**, 00:00:39.8372554, 1313644715bytes. Build chứ không dùng Build83 cũ; manifest **189file SHA256** trước launch. Native full flow+restart mới đều exit0. Burst DLL map thật **170+5snapshots**; CodeIntegrity3033/3077/3076 đúngBuild **0** trong cửa sổ mới. Agent không thay security/settings hoặc tắt Burst.
+
+Actual PE metadata: **147managed assemblies**, Assembly-CSharp có307top-leveltypes; **0UnityEditor/Editor assembly reference leaks**,0Editor fixture types trong bộ loại đã kiểm. Runtime host/transition có đúng namespace `ConRoi.Core`, session `ConRoi.Investigation`; không đổi Namespace92 hoặc tên legacy ngoài scope. Không coi Editor assembly/hash là Player assembly/hash.
+
+Fresh #34 `de84ea3917134fabbfa124c96b273ee4` **30/15/4/16 +native attachment PASS**; #35 **17groups+5negative fixtures** từ23checkpoint mới,90clone matrix riêng. Input70 Edit9/Play11,session72 Edit15/Play24,transition83 Edit28/Play31 PASS. Natural keyboard/mouse: T4/T5→registry→claims, missing/wrong/early/repeat; T9.return/T10isolation/RAM/finalized; transition permission/viewed/valid/denied/reentry/continuity/input/modal/pause/focus PASS. Editor cuối Edit sạch,0errors/missing0/broken0,3warnings giữ nguyên; không ClearConsole. Gamepad hardware NOT RUN (ngoàiAC74); crash lịch sử NOT REPRODUCED bounded run/rootcauseINCONCLUSIVE, không tuyên bố đã sửa. Không performance/1080p60/contentD/ending/manualtoànprojectPASS.
+
+Không sửa gameplay/test checker/scene/prefab/Assets/Packages/ProjectSettings; build menu hiện có giữ nguyên. Không author GUI cấu trúc mới, không Transform/Anchor/reference/UnityEvent mới hoặc dư; manual authoring evidence mới N/A vì không structuralchange. 28finding giữ phân loại/owner. Hash GDD/GUID/meta/fileID/reference/UnityEvent/nguồn125/1097/23/73 và526file95 PASS; không nhập WIP95.
+
+[Báo cáo và protocol](../Technical/PlayerRuntimeBoundary74.md), [gói hash/raw mới](../Technical/PlayerRuntimeEvidence74.zip), [Issue74](https://github.com/Trug-Kin/Game/issues/74) ghi PR/merge/hậu kiểm cuối. Chỉ Completed sau Quality Gate/merge/hậu kiểm. Raw local `LocalPreviewEvidence/PlayerBoundary74_20261210_123608/`; Build binary1.3GB giữlocal, không đưa lênLFS. Không chia sẻ full-desktopPNG/continuousEditorlog. C/D trước Build 27.22/18.09GiB, giữ guard5GiB; không xóa dữ liệu.
+
+**NEXT UP:** chờ đúng artifact24/25 để tiếp tục71; N2/N3 giữ ownership sản phẩm. #95 OPEN/PARTIAL/#156Draft0691d5d, viewer3D chưa đo; #117/#125Draft/gatekhôngđổi. #104 chỉ nhận phần boundary74 khi merge/hậukiểm, vẫn chờ96/94, không releasecandidatePASS. IO-OPEN-01OPEN. Dừng sau74, không chọn Issue mới hoặc phát sinh phí.
+
+---
+
+## P1-013/#83 — native reacceptance PASS, 10/12/2026
+
+Nghiệm thu lại bằng **exact Build `00d130e7c9954ddd8f577f30c6dd5589`**, source `8586c7a8a8b4d08744659764571d364e8bee9ebe`; không Build lại hoặc sửa runtime/settings. SHA256 manifest 14 file checkpoint khớp trước kiểm. Người dùng đã trực tiếp xử lý SAC; read-only thấy SAC state 0. Agent không thay policy/security. Burst DLL SHA256 `a37502c786226ef57f116806a7059254d6d6d6d76f2d64ad000a86e585e0b3b606` được map thật trong Player: 176 snapshot full flow và 5 snapshot restart. CodeIntegrity 3033/3077/3076 đúng Build: **0** trong cửa sổ mới 04:28:05–04:56:57 UTC. Không dùng log cũ làm PASS.
+
+Native keyboard/mouse: valid/denied transitions, permission/viewed, same-location reentry không reset pose, session/evidence/observation/claims/notes/generation continuity, input/cursor/focus/modal/pause, T4/T5 nguồn thật, T9.return, T10 isolation, RAM restore/finalized guard **PASS**. Full và restart exit **0**, hai Player.log mới. Restart kiểm fresh RAM defaults, locked homestay, valid workshop và reentry. Gamepad hardware **NOT RUN**. Crash lịch sử **NOT REPRODUCED** trong luồng hữu hạn, root cause vẫn **INCONCLUSIVE**; không tuyên bố đã sửa.
+
+Fresh #34 nonce `3906dfc4d7514289a797698cc2af9a7e`: T9/B4/RAM/UI **30/15/4/16 PASS**, native attachment PASS; source/compiled/nonce/ack/hash verified. #83 Edit28/Play31, input70 9/11, session72 15/24 PASS. #35:17 groups +5 negative fixtures từ23 checkpoint mới PASS;90 clone matrix riêng. Editor premerge: Edit sạch,0 errors,missing0/broken0 (2 warnings). Một lần verifier từ chối đúng guard khi còn Play được giữ trong log phiên trước; không Clear Console/hạ checker.
+
+Scope **LOGIC ONLY**, không cấu trúc GUI mới, scene/prefab/serialized refs/UnityEvent/GUID/meta/GDD/nguồn125/1097/23/73 thay đổi trong lượt nghiệm thu. Transform giữ mục đích travel/RAM restore thực sự; không startup fixed pose/auto-wire/Anchor mới. 28 finding manual audit giữ nguyên phân loại và owner. Không chứng nhận toàn game/manual provenance/performance/content/1080p60.
+
+Tích hợp qua [PR #157](https://github.com/Trug-Kin/Game/pull/157), [Issue #83](https://github.com/Trug-Kin/Game/issues/83); chỉ Completed sau Quality Gate, merge và hậu kiểm main. Evidence mới trong `SceneTransitionEvidence83.zip` namespace `NativeReacceptance/`; raw local `LocalPreviewEvidence/Native83Acceptance_20261210_112556/`, logs `NativePlayer/Full/Player.log` và `NativePlayer/Restart/Player.log`. Bằng chứng SAC block trước đây là lịch sử, không còn là kết quả phiên mới.
+
+**NEXT UP:** #71 vẫn BLOCKED artifact #24/#25; #95 OPEN/PARTIAL, #156 Draft checkpoint `0691d5de27dcb52733ad80e62c950a45dbd936f3`, không nhập WIP95; #117/#125 giữ Draft/gate. IO-OPEN-01 OPEN. Không triển khai Issue tiếp theo trong lượt này; không phí.
+
+### Lịch sử lần kiểm trước — không dùng làm PASS mới
+
+## #83 — fresh transition/session evidence10/12/2026
+
+Source thực đo8586c7a8a8b4d08744659764571d364e8bee9ebe. Menu CON RỐI/Validation/Check Scene transition contract:28Edit/31Play PASS; Input9/11, Session15/24, #3430/15/4/16, #3517+5 PASS. Fixture private không grant live source hoặc thay gameplay. ZIP [SceneTransitionEvidence83.zip](SceneTransitionEvidence83.zip) có REPORT.md/index hash và bản sao package34; verify bằng `python -B Tools/Regression/RegressionEvidence.py verify --project <project> --run <extracted-package>`, cần đúng source/assemblies. Source khác phải báo quan hệ hoặc chạy lại, không replay nonce hoặc đổi byte raw.
+
+Player Build00d130e7c9954ddd8f577f30c6dd5589,720p/DX11, raw NativePlayer/Full và Restart. Kiểm natural valid office/workshop/homestay, same-location không pose reset, denied theatre/homestay giữpause, permission thiếu/đủ, viewed/evidence/observations/claims/notes/generation continuity, input/cursor/modal/pause/focus. #70/#72/T4/T5/phone/T9/T10/RAM/finalized cases PASS theo scope keyboard/mouse. Full+restart exit0 và log sạch exception/crash **không thành Windows Player tổng thể PASS**: policy-events.json có3033/3077 chặn lib_burst_generated.dll đúngBuild ở cảhai lần. Native overallPARTIAL/BLOCKED; gamepad hardware NOT RUN; crash cũ root causeINCONCLUSIVE. Không bypass; cần môi trường/policy hợp lệ để kiểm lại trước merge83.
+
+Receipt FAIL đầu của fixture phone sai vùng và Editor-before-restart.log được giữ local. Fixture đã sửa dùng r03 đúngnguồn, sau đó28/31PASS. #34 đã chặn UI khi Consolecũ còn1error; không sửa guard/ClearConsole. Phiên Editor83 mới sau khi bảo toàn log có0errors; UI nonce mới và compiled hashes khớp. Test này không Save/Load profile đĩa, không mở gate nội dung. ZIP public không chứa full-desktop PNG/continuous Editor logs; raw gốc giữ nguyên local và có hash/pointer.
+
+---
+
 ## #72 — Session registry acceptance, 09/12/2026
 
 Code `fe4761adcc15426712d33d22babc5f72dd5fdb7f`, fresh package34 `614f1646b0244076b8fb2727cede20bd`: T9/B4/RAM/UI **30/15/4/16 PASS**, source/compiled assemblies/nonce/ack/hash đúng. Menu **CON RỐI → Validation → Check Session registry contract**:15 isolated Edit checks và24 Play API checks PASS. Private DTO/runtime fixture không bind vào scene hoặc cấp live observation; temporary adapter là plain logic object, không tạo/cấu hình Unity object. Menu input70 có9 Edit checks PASS. Không dùng API fixture làm natural gameplay.

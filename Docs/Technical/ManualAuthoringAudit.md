@@ -1,3 +1,9 @@
+## #83 — disposition logic-only10/12/2026
+
+Scope transition dùng lại10serialized spawn/zone bindings, không thêm Transform/Anchor/GO/component hoặc sửa scene/prefab/UnityEvent. Host.Initialize không còn đặt pose startup; Host.Refresh chỉ dùng pose khi travel/RAM restore thực sự. Đây là thay đổi logic có scope, **không chứng minh lại provenance World/Player gốc**. A3/B1/E1 và mọi finding chưa đủ bằng chứng giữ phân loại/owner/Issue cũ;0finding được đóng blanket từ83. Không có GUI authoring cấu trúc mới để chụp minh chứng giả; raw read-only Edit/Play/reference/hash và GUI gameplay lưu tại receipt83. Native #83 reacceptance PASS ngày10/12/2026 bằng exact Build: Burst DLL mapped thật, full/restart exit0, không event chặn mới. Người dùng đổi SAC; agent không sửa security. Đây chỉ là nghiệm thu runtime #83, không nâng manual finding/provenance. Tích hợp/Completed theo PR157 và hậu kiểm main.
+
+---
+
 ## UNITY EDITOR FIRST / SCRIPT LOGIC ONLY — ledger 28 finding, 09/12/2026
 
 Nguồn audit trực tiếp: main `e3f64826be48bf8e7414bc53134c055605e6fc54`, local `.tmp/ManualAuthoringAudit_20261209_011909/REPORT.md` và `findings.csv`; hash nguyên bản trong receipt EditorFirst71. Audit gốc giữ nguyên, bảng này là mapping thực thi chung theo quyết định mới, không tạo bản audit trùng. **Chưa tuân thủ toàn sản phẩm; 0 finding migration đã được xử lý trong lượt policy này.** Các MANUAL VERIFIED chỉ đúng scope và được giữ nguyên. UNVERIFIED phải kiểm thêm hoặc author lại qua GUI, không resave rồi gọi PASS. NOT IMPLEMENTED tách khỏi compliance sản phẩm đã có. Áp dụng [canonical policy](IntegrationGuide.md#unity-editor-first--script-logic-only--quy-định-hiện-hành-09122026) cho cả ba thành viên.
