@@ -1,3 +1,9 @@
+## Checkpoint review 14/12/2026
+
+Đã đối chiếu đủ 112 Issue: **91 OPEN / 21 CLOSED**. Chỉ #7 mới Completed (wireframe/flow, không UI runtime); #36/#39 nhận partial qua #129/#137 và giữ OPEN. Hàng đợi/ba ưu tiên mỗi owner/đầu ra/AC/dependency/dự phòng hiện hành ở [NEXT UP](NextUp.md), bàn giao N2/N3 tại [Handoff](Handoff.md). Mã/assignee/milestone/135 hard edges và execution order gốc bên dưới giữ nguyên. Số tổng/trạng thái các checkpoint cũ là lịch sử, không dùng thay quyết định mới. IO-OPEN-01 OPEN.
+
+---
+
 ## P1-025/#74 — Player build/runtime boundary: AC PASS, 10/12/2026
 
 Chọn #74 sau khi kiểm GitHub: không có PR thành viên mới cần review;9 PR cũ chưa có thay đổi cần nghiệm thu. #24/#25 chưa artifact module/version/SHA, nên #71 vẫn BLOCKED. P1-014–024 còn hard dependency chưa đạt; không đổi execution order/dependency/owner. #74 không hard dependency, nhận workflow #14 (setup máy thành viên còn PARTIAL), runtime #15 và tool #34; blocker native lịch sử đã được kiểm lại #83. #83 CLOSED/Completed qua PR157/main390729f, không làm lại Issue đó.
