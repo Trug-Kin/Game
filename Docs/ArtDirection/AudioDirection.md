@@ -385,6 +385,184 @@ Owner thực hiện: **MeDoon33**. Review phối hợp `/Docs/ArtDirection/`: **
 
 ---
 
+# PHẦN III — AUDIO MIXER, VOLUME SETTINGS & UI SFX ASSET-PREP (`#42` / `P2-020`)
+
+> **Phạm vi & Nền tích hợp (`origin/main` `7a673bf`):** Thực hiện giai đoạn **Spec kỹ thuật + Asset-Prep** cho Issue **`#42`** (`P2-020` — Audio Mixer và volume settings), kế thừa trực tiếp **`#9` & `#32` đã MERGE vào `main`** (`PR #128`, `08d9d15`), contract `#13` (`5addd571`), và chính sách **Unity Editor-First (`PR #155`, `95417af`)**.
+> **Giới hạn bất biến (Trung thực tuyệt đối):**
+> - **KHÔNG** dùng script/YAML giả lập file `.mixer` hay `.meta` trong `Assets/`; máy hiện tại chỉ có Unity `6000.3.26f1` (khác chuẩn repo `6000.6.2f1`), nên file `ConRoiAudioMixer.mixer` và bước import `.wav` vào `Assets/` **CHƯA tạo** và phải dựng thủ công trên đúng **Unity `6000.6.2f1`** sau khi đăng ký thư mục `/Assets/_Game/Audio/` (tương tự quy trình `#3` cho `/Assets/_Game/UI/`).
+> - **KHÔNG** sửa `Assets/`, `.meta`, `Investigation.unity`, `ProjectSettings/AudioManager.asset`, `Docs/Production/AssetLicenseManifest.md` hay C# gameplay; giữ **`IO-OPEN-01` OPEN** (trạng thái volume/captions chỉ giữ trên RAM phiên, không ghi đĩa).
+> - **Trạng thái Issue `#42`:** **`OPEN / PARTIAL`** (`Related to #42`, `Related to #9`, `Related to #32`) — **`UNITY AUDIO MIXER: NOT CREATED`**, **`AUDIO LISTENING: NOT RUN`**, **`UNITY PLAY MODE: NOT RUN`**.
+
+---
+
+## 17. Kiến trúc `ConRoiAudioMixer` (7 Bus + Tách Slider vs Snapshot Ducking)
+
+### 17.1. Cây Bus chuẩn hóa cho Unity AudioMixer (Khớp Mục 4 & 6 Thanh trượt người chơi)
+
+Để tránh lỗi kinh điển của Unity `AudioMixer` (*chuyển Snapshot ghi đè mất mức âm lượng người chơi đã chỉnh trên Exposed Parameter*), kiến trúc `ConRoiAudioMixer` tách rạch ròi **tầng Bus Volume người chơi (Exposed Parameters)** với **tầng Bus Ducking theo Snapshot**:
+
+```text
+Master                        [Exposed: Vol_Master | Target tổng: ~ -16 LUFS, True Peak <= -1.5 dBFS]
+├── Dialogue                  [Exposed: Vol_Dialogue | Priority 1 — Cao nhất | Không bị duck]
+├── UI                        [Exposed: Vol_UI       | Priority 2 — Hoạt động cả khi Pause]
+├── SFX                       [Exposed: Vol_SFX      | Parent bus cho thanh trượt SFX chung của người chơi]
+│   ├── SFX_Mechanism         [Snapshot Duck Layer   | Priority 3 — Rõ nét trong màn T9 (Dry)]
+│   ├── SFX_Interaction       [Snapshot Duck Layer   | Priority 3 — Foley xoay/soi/chọn vật]
+│   └── SFX_Foley             [Snapshot Duck Layer   | Priority 4 — Bước chân/vật lý world]
+├── Ambience_User             [Exposed: Vol_Ambience | Điều khiển bởi thanh trượt Ambience]
+│   └── Ambience              [Snapshot Duck Layer   | Priority 5 — Nhận ducking từ Snapshot]
+└── Music_User                [Exposed: Vol_Music    | Điều khiển bởi thanh trượt Music]
+    └── Music                 [Snapshot Duck Layer   | Priority 6 — Nhận ducking từ Snapshot]
+```
+
+> **Nguyên tắc chống ghi đè Snapshot (`Unity AudioMixer`):** Các Snapshot (`Snap_*`) **chỉ** thay đổi volume của các bus tầng ducking (`SFX_Mechanism`, `SFX_Interaction`, `SFX_Foley`, `Ambience`, `Music`) và giữ nguyên `0 dB` (hoặc không động tới tham số đã Expose) trên 6 bus có Exposed Parameter (`Vol_Master`, `Vol_Dialogue`, `Vol_UI`, `Vol_SFX`, `Vol_Ambience`, `Vol_Music`). Nhờ đó, chuyển giữa `Explore` ↔ `Inspect` ↔ `Pause` không làm nhảy thanh trượt âm lượng của người chơi.
+
+### 17.2. Hợp đồng 6 Thanh trượt Volume & Audio Captions Toggle (`#21` / `#42`)
+
+| Tham số Exposed (Tên cố định) | Bus điều khiển | Phạm vi UI | Ánh xạ dB chuẩn (Logarithmic) | Giá trị mặc định (`PROPOSED`) | Phạm vi lưu trữ (`IO-OPEN-01`) |
+|---|---|---|---|---|---|
+| `Vol_Master` | `Master` | `0–100%` (`0.0–1.0`) | `dB = 20 * log10(clamp(v, 0.0001, 1.0))` → `-80 dB` (`0%`) tới `0 dB` (`100%`) | `100%` (`0.0 dB`) | RAM phiên (`IO-OPEN-01` khóa lưu đĩa) |
+| `Vol_Dialogue` | `Dialogue` | `0–100%` | Như trên (`-80 dB` .. `0 dB`) | `100%` (`0.0 dB`) | RAM phiên |
+| `Vol_UI` | `UI` | `0–100%` | Như trên (`-80 dB` .. `0 dB`) | `85%` (`-1.4 dB`) | RAM phiên |
+| `Vol_SFX` | `SFX` *(bao gồm Mechanism, Interaction, Foley)* | `0–100%` | Như trên (`-80 dB` .. `0 dB`) | `90%` (`-0.9 dB`) | RAM phiên |
+| `Vol_Ambience` | `Ambience_User` | `0–100%` | Như trên (`-80 dB` .. `0 dB`) | `85%` (`-1.4 dB`) | RAM phiên |
+| `Vol_Music` | `Music_User` | `0–100%` | Như trên (`-80 dB` .. `0 dB`) | `80%` (`-1.9 dB`) | RAM phiên |
+| `AudioCaptionsEnabled` *(Logic flag, ngoài Mixer)* | Overlay Caption (`#48`) | `Bật / Tắt` (`bool`) | Hiển thị nhãn văn bản ngắn cho cue cơ cấu `MEC_01–07` & vật chứng/hệ thống (`INT_08`, `UI_07`) | **`true` (Bật mặc định)** | RAM phiên (`IO-OPEN-01` khóa lưu đĩa) |
+
+---
+
+## 18. Đặc tả 5 Mixer Snapshots (`TRN_02`, `TRN_03`) & Quy trình Dựng thủ công trên Unity `6000.6.2f1`
+
+### 18.1. Bảng thông số khởi tạo cho 5 Snapshots (`PROPOSED` — chờ kiểm nghe thực tế)
+
+| Snapshot Name | Cue / Ngữ cảnh kích hoạt | `Dialogue` | `UI` | `SFX_Mechanism` | `SFX_Interaction` | `SFX_Foley` | `Ambience` | `Music` | Transition Time (Attack / Release) |
+|---|---|---|---|---|---|---|---|---|---|
+| **`Snap_Explore`** *(Default)* | `Modal == None && !Paused` | `0 dB` | `0 dB` | `0 dB` | `0 dB` | `0 dB` | `0 dB` | `0 dB` | `350 ms` (khi thoát modal) / `200 ms` (khi bỏ Pause) |
+| **`Snap_Dialogue`** | Hội thoại NPC / Phone Call (`#47` `PENDING`) | `0 dB` | `0 dB` | `-6 dB` | `-4 dB` | `-6 dB` | `-7 dB` | `-10 dB` | `120 ms` / `450 ms` |
+| **`Snap_InspectionDuck`** (`TRN_02`) | `ModalChanged` → `Inspect` / `T4` / `T5` / `Journal` | `0 dB` | `0 dB` | `0 dB` | `0 dB` | `-6 dB` | `-5 dB` | `-6 dB` | `150 ms` / `350 ms` |
+| **`Snap_MechanismT9`** (`TRN_02`) | `Modal == Reconstruction && page == "T9"` | `0 dB` | `0 dB` | `0 dB` | `-3 dB` | `-12 dB` | `-6 dB` | `-80 dB` *(Mute)* | `150 ms` / `350 ms` |
+| **`Snap_Paused`** (`TRN_03`) | `PauseChanged(true)` (`Esc` khi `Modal == None`) | `-80 dB` *(Pause source)* | **`0 dB`** | `-80 dB` *(Pause source)* | `-80 dB` | `-80 dB` *(Pause source)* | `-12 dB` | `-12 dB` | `80 ms` / `200 ms` |
+
+### 18.2. Checklist Dựng thủ công `ConRoiAudioMixer.mixer` trong Unity `6000.6.2f1` (Chính sách Editor-First `#155`)
+
+*(Thực hiện khi có đúng Unity `6000.6.2f1` và đã chốt đăng ký thư mục `/Assets/_Game/Audio/` với `@Trug-Kin`; tuyệt đối không sinh file `.mixer` hay `.meta` bằng script ngoài Editor):*
+
+1. Mở project trên đúng **`Unity 6000.6.2f1`**; xác nhận Console `0` lỗi trước khi tạo asset.
+2. Tạo thư mục `Assets/_Game/Audio/Mixers/` và `Assets/_Game/Audio/SFX/UI/` trực tiếp trong cửa sổ Project của Unity Editor (để Unity tự sinh `.meta` GUID chuẩn).
+3. Nhấn chuột phải trong `Assets/_Game/Audio/Mixers/` → `Create → Audio → Audio Mixer` → đặt tên chính xác **`ConRoiAudioMixer.mixer`**.
+4. Mở cửa sổ `Audio Mixer`, tạo đầy đủ cây nhóm ở Mục `17.1` (`Dialogue`, `UI`, `SFX` → `SFX_Mechanism`/`SFX_Interaction`/`SFX_Foley`, `Ambience_User` → `Ambience`, `Music_User` → `Music`).
+5. Chọn từng bus thuộc nhóm Volume người chơi (`Master`, `Dialogue`, `UI`, `SFX`, `Ambience_User`, `Music_User`), nhấn chuột phải vào `Attenuation → Volume` → **Expose 'Volume (of ...)' to script**, đổi tên lần lượt thành `Vol_Master`, `Vol_Dialogue`, `Vol_UI`, `Vol_SFX`, `Vol_Ambience`, `Vol_Music`.
+6. Tạo `5` Snapshot đúng tên bảng `18.1` (`Snap_Explore` đặt mặc định, `Snap_Dialogue`, `Snap_InspectionDuck`, `Snap_MechanismT9`, `Snap_Paused`) và chỉnh mức Attenuation chỉ trên tầng ducking.
+7. Import `5` file `.wav` từ `Docs/ArtDirection/Audio/Prep42/` vào `Assets/_Game/Audio/SFX/UI/` với AudioImporter settings: **`Force To Mono = On`**, **`Load Type = Decompress On Load`**, **`Compression Format = PCM`** *(hoặc `ADPCM` nếu cần tối ưu RAM, clip `< 0.25 s` nên ưu tiên `PCM` tránh trễ giải mã)*, **`Sample Rate Setting = Preserve Sample Rate`** (`48000 Hz`).
+8. Kiểm nghe thực tế trên cả **tai nghe** và **loa ngoài** (`#42` Acceptance), chụp ảnh cây Mixer + Inspector Snapshot + log `0` Console errors để nghiệm thu.
+
+---
+
+## 19. Kiểm kê 5 Clip UI SFX `48 kHz 24-bit` Asset-Prep (`Docs/ArtDirection/Audio/Prep42/`)
+
+Theo Mục `6.2` ưu tiên `#2` (*Tổng hợp âm thanh sạch nội bộ — Procedural/DAW Synthesis, xuất chuẩn `48 kHz 24-bit` và lưu rõ recipe/thông số tạo*), 5 clip UI SFX sau đã được tạo hoàn toàn bằng thuật toán DSP tất định (`Project-authored`, chi phí `$0`, không phụ thuộc bản quyền bên thứ ba) và đặt tại thư mục staging **`Docs/ArtDirection/Audio/Prep42/`** (ngoài `Assets/` để giữ sạch `.meta` trước bước import trên Unity `6000.6.2f1`):
+
+| Cue ID | File Asset-Prep (`Docs/ArtDirection/Audio/Prep42/...`) | Thay thế / Bổ sung | Size (`B`) & `SHA-256` | Thông số đo thực tế (`0` clip, `first=0`, `last=0`) | Công thức tổng hợp tất định (`Recipe`, `SR = 48000 Hz`) |
+|---|---|---|---|---|---|
+| `UI_01` | `UI_01_FocusTick.wav` | Tạo mới (`Missing` ở `#32`) | `7.964` · `b59a6ef61782f9071b7cacc48262a6b6c6f1004561cee25248a995a2bd96e25a` | `48000 Hz`, `24-bit`, Mono, `0.055 s`, peak `-16.0 dBFS`, rms `-31.4 dBFS`, `0` clip | Seed `4201`: sóng gỗ ngắn `680 Hz` (`tau 7.5 ms`) + họa âm `1240 Hz` (`tau 4.5 ms`) trộn nhiễu giấy band-pass `1.4–4.2 kHz` (`tau 6 ms`), loại DC, fade-in `2.5 ms` / fade-out `10 ms`, chuẩn hóa peak `-16 dBFS`. |
+| `UI_02` | `UI_02_ButtonConfirm.wav` | Tạo mới (`Missing` ở `#32`) | `13.724` · `fa635fa69214aeb197b205cb6cffe000e96e92885bbf46a72a803573d994ffc2` | `48000 Hz`, `24-bit`, Mono, `0.095 s`, peak `-12.0 dBFS`, rms `-27.6 dBFS`, `0` clip | Seed `4202`: thân nút gỗ ấm `410 Hz` (`tau 14 ms`) + `830 Hz` (`tau 8 ms`) + `1580 Hz` (`tau 5 ms`) kèm transient band-pass `0.9–3.4 kHz` (`tau 5 ms`), loại DC, fade-in `2.5 ms` / fade-out `15 ms`, chuẩn hóa peak `-12 dBFS`. |
+| `UI_03` | `UI_03_JournalClose.wav` | Nâng chuẩn thay `Close.wav` (`22050 Hz` cũ); dùng cùng `PageTurn.wav` (`48 kHz`) | `30.284` · `6e7398d7eac23038b6985b5140fa60b37524cfcd0a3676dc37cdca02b91cabe7` | `48000 Hz`, `24-bit`, Mono, `0.210 s`, peak `-11.0 dBFS`, rms `-28.3 dBFS`, `0` clip | Seed `4203`: lớp sột soạt giấy band-pass `0.6–3.6 kHz` (`0–140 ms`) ghép nhịp đóng bìa mềm tại `42 ms` (`165 Hz` + `310 Hz` + low-pass `420 Hz`), loại DC, fade-in `4 ms` / fade-out `22 ms`, chuẩn hóa peak `-11 dBFS`. |
+| `UI_07` | `UI_07_SystemNotice.wav` | Nâng chuẩn thay `Thông báo.wav` (`22050 Hz`, tên có dấu cũ) | `25.244` · `7bbb8850b1ca294080e4f6c61c1a17a4c40d553888cb16a92ba96150c6b04332` | `48000 Hz`, `24-bit`, Mono, `0.175 s`, peak `-12.0 dBFS`, rms `-24.6 dBFS`, `0` clip | Seed `4207`: hai nhịp gỗ/nỉ trầm tĩnh trung tính tại `0 ms` (`520/1040 Hz`, `tau 22 ms`) và `65 ms` (`620/1240 Hz`, `tau 26 ms`) kèm transient nhẹ `0.7–2.4 kHz`, loại DC, fade-in `3 ms` / fade-out `22 ms`, chuẩn hóa peak `-12 dBFS`. |
+| `UI_07` *(Locked)* | `UI_07_LockedSoft.wav` | Bổ sung biến thể nút bị khóa/vô hiệu trung tính (không buzzer phạt) | `20.921` · `ff37bfe0b48a44fbcdb1bd3b6a3eda53c34fe100841c93b2283b6249bbe109c4` | `48000 Hz`, `24-bit`, Mono, `0.145 s`, peak `-13.0 dBFS`, rms `-26.4 dBFS`, `0` clip | Seed `4208`: hai nhịp gỗ đục dịu tại `0 ms` (`240/460 Hz`, `tau 14 ms`) và `55 ms` (`215/410 Hz`, `tau 16 ms`) kèm transient `0.4–1.6 kHz`, loại DC, fade-in `3 ms` / fade-out `20 ms`, chuẩn hóa peak `-13 dBFS`. |
+
+- **Tổng dung lượng gói Prep `#42`:** `98.137 bytes` (~`95.8 KB` — `0` ảnh hưởng hạn mức Git LFS `$0`).
+- **Dòng đề xuất ghi sổ `Docs/Production/AssetLicenseManifest.md` (chuyển N1/Owner duyệt khi nhập `Assets/`):**
+  - `Docs/ArtDirection/Audio/Prep42/UI_01_FocusTick.wav` .. `UI_07_LockedSoft.wav` | `Project-authored (Deterministic DSP synthesis, recipe Mục 19)` | `@MeDoon33` | `Project-owned (Internal / $0)` | `Không yêu cầu attribution bên thứ ba` | `13/12/2026`.
+
+---
+
+## 20. Đối chiếu API thật trên `origin/main` (`7a673bf`), Trạng thái `NOT RUN` & Bàn giao `#42`
+
+| Hạng mục tích hợp `#42` | Hiện trạng trên `origin/main` (`7a673bf`) | Owner & Việc cần làm tiếp |
+|---|---|---|
+| **Modal & Pause Event (`TRN_02`, `TRN_03`)** | **ĐÃ CÓ (`#13`):** `GameplaySessionHost.ModalChanged` (`UnityEvent<FullCaseModal>`), `GameplaySessionHost.PauseChanged` (`UnityEvent<bool>`), `LocationChanged` (`UnityEvent<string>`). | N1 nối Audio Sink/Mixer Controller đọc 2 event này để gọi `AudioMixerSnapshot.TransitionTo(...)` (chờ sau khi `.mixer` được N2 dựng tay trên Unity `6000.6.2f1`). |
+| **Chốt 1 `AudioListener` trong `Investigation.unity`** | **CHƯA XONG (N1):** Hiện còn `2` `AudioListener` trong scene (`Mục 15.1`). | N1 gỡ `AudioListener` dư trên scene khi gắn Audio Sink (`Investigation.unity` thuộc N1). |
+| **Settings UI (`#21`) & Captions Overlay (`#48`)** | **`PLANNED` (N2 + N1):** `#21` chờ `#7` (`PR #141`) merge để dựng uGUI Pause/Settings với 6 thanh trượt + công tắc Captions. | N2 dựng `#21` thủ công sau `#7`; lưu giữ giá trị volume/captions trong RAM phiên chừng nào `IO-OPEN-01` còn `OPEN`. |
+| **Import `.wav` & Tạo `ConRoiAudioMixer.mixer`** | **`NOT CREATED` (N2):** Máy hiện tại chỉ có Unity `6000.3.26f1` (khác chuẩn repo `6000.6.2f1`); chưa có thư mục `/Assets/_Game/Audio/` được đăng ký. | N2 cài đúng `Unity 6000.6.2f1` + phối hợp `@Trug-Kin` đăng ký `/Assets/_Game/Audio/`, dựng tay `.mixer`, import 5 clip `Prep42` và chạy test nghe kiểm thực tế. |
+
+- **Tình trạng kiểm định của đợt Asset-Prep `#42`:**
+  - **`SIGNAL AUDIT PASS` (Programmatic):** `5/5` file `.wav` đạt `48000 Hz / 24-bit / Mono / PCM`, `0` clipping, biên đầu/cuối `first=0 / last=0` chống click, độ dài và peak khớp bảng Mục `12.5`, đầy đủ `SHA-256` & công thức tạo nguồn.
+  - **`UNITY AUDIO MIXER (.mixer)`: `NOT CREATED`** (chờ đúng Unity `6000.6.2f1` dựng tay theo chính sách Editor-First `#155`).
+  - **`AUDIO LISTENING`: `NOT RUN`** (chưa nghe kiểm bằng tai trên tai nghe/loa ngoài).
+  - **`UNITY PLAY MODE / SETTINGS BINDING`: `NOT RUN`**.
+  - **Giữ Issue `#42` ở trạng thái `OPEN / PARTIAL` (`Related to #42`, `Related to #9`, `Related to #32`).**
+
+---
+
+# PHẦN IV — MECHANISM & INTERACTION SFX ASSET-PREP (`#44` / `P2-022`)
+
+> **Phạm vi & Nền tích hợp (`origin/main` `7a673bf`):** Thực hiện giai đoạn **Trigger Contract + Core SFX Asset-Prep** cho Issue **`#44`** (`P2-022` — Mechanism và interaction SFX), kế thừa **`#9` & `#32` đã MERGE trên `main`** (`PR #128`, `08d9d15`), contract `#13` (`MechanismSimulation.FrameAdvanced`, `PuppetComparison.ValidatedMatch`, `GameplaySessionHost.InteractionCompleted`) và chính sách **Unity Editor-First (`PR #155`, `95417af`)**. Nhánh độc lập từ `origin/main` (`7a673bf`), không xếp chồng commit từ PR `#159` (`#42`).
+> **Giới hạn bất biến (Trung thực tuyệt đối):**
+> - Toàn bộ `13` file `.wav` (`48000 Hz`, `24-bit`, Mono, `Project-authored`, `$0`) được đặt tại thư mục staging **`Docs/ArtDirection/Audio/Prep44/`** ngoài `Assets/` để không sinh `.meta` giả và tránh lệch phiên bản Unity (`6000.3.26f1` local ≠ `6000.6.2f1` repo).
+> - **KHÔNG** sửa `Assets/`, `.meta`, `Investigation.unity`, C# gameplay hay `Docs/Production/AssetLicenseManifest.md`; **KHÔNG** thêm hiệu ứng tiếng ngã/giật gân hay gán màu thắng/thua cho `UI_04`–`UI_06`; bảo toàn gate `INCONCLUSIVE` (`GDD §14`).
+> - **Trạng thái Issue `#44`:** **`OPEN / PARTIAL`** (`Related to #44`, `Related to #9`, `Related to #32`) — **`AUDIO LISTENING & BLIND TEST: NOT RUN`**, **`UNITY IMPORT / AUDIO SINK: NOT RUN`**, các foley thu thực tế (`INT_02`–`INT_06`, `FOL_01`–`FOL_02`) vẫn `MISSING`.
+
+---
+
+## 21. Hợp đồng Trigger `MechanismSimulation.FrameAdvanced` (`MEC_01`–`MEC_07`) trên Source thật
+
+Đối chiếu trực tiếp `Assets/_Game/Scripts/Investigation/Runtime/MechanismSimulation.cs` (`L27–33`, `L50`) tại `origin/main` (`7a673bf`): `MechanismSimulation.FrameAdvanced` (`event Action<T9Frame>`) phát bản sao bất biến `T9Frame` gồm `time`, `angle`, `clearance`, `latched`, `rope`, `hook`, `contact`, `markerAcross`, `tu`, `operatorPosition`, `dHolder`. Consumer audio (do N1 nối ở bước Audio Sink) chỉ derive cạnh sự kiện từ `(T9Frame prev, T9Frame next)` — **không** cần sửa `MechTest` hay thêm callback giả:
+
+| Cue ID | File Asset-Prep (`Prep44/...`) | Điều kiện cạnh thực tế trên `(prev, next)` (`T9Frame`) | Điều kiện dừng / Cooldown | Mixer Bus (`#42`) | Audio Caption bắt buộc (`GDD §10.6`) |
+|---|---|---|---|---|---|
+| `MEC_01` | `MEC_01_RopeTaut.wav` | `!prev.rope && next.rope` *(cạnh lên `rope` căng bởi `dHolder` hoặc `hook`)* | Hết clip hoặc `!next.rope` | `SFX_Mechanism` *(Dry)* | `[Dây D căng]` |
+| `MEC_02` | `MEC_02_LatchRelease.wav` | `prev.latched && !next.latched` *(cạnh xuống `latched`: chốt `C` nhả ngàm)* | Hết clip (`0.150 s`) | `SFX_Mechanism` *(Dry)* | `[Chốt C nhả]` |
+| `MEC_03` | `MEC_03_GateOpen.wav` | `prev.angle <= 0.01f && next.angle > prev.angle` *(cánh `L` bắt đầu mở)* | Hết clip (`0.460 s`) hoặc dừng mở | `SFX_Mechanism` *(Dry)* | `[Cánh L mở]` |
+| `MEC_04` | `MEC_04_GateReturnLoop.wav` | Chạy vòng lặp **seamless** khi `next.angle < prev.angle && next.angle > 0.0f` *(cánh `L` đang hồi hữu hạn)* | Dừng ngay lập tức khi `next.angle <= 0.0f`, `PauseChanged(true)` hoặc đóng `T9` (`Cancel`) | `SFX_Mechanism` *(Dry)* | `[Cánh L đang hồi]` |
+| `MEC_05` | `MEC_05_LatchLock.wav` | `!prev.latched && next.latched` *(cạnh lên `latched`: chốt `C` cài lại khi `L == 0` & `!rope`)* | Hết clip (`0.180 s`) | `SFX_Mechanism` *(Dry)* | `[Chốt C cài]` |
+| `MEC_06` | `MEC_06_WoodCreakLocked.wav` | `!prev.contact && next.contact && next.latched` *(có lực dựa trong khi chốt `C` vẫn cài — `T9-01`/`T9-08`)* | Hết clip (`0.320 s`); cooldown `250 ms` | `SFX_Mechanism` *(Dry)* | `[Cánh L giữ chặt, chốt C vẫn cài]` |
+| `MEC_07` | `MEC_07_SwitchToggle.wav` | `prev.hook != next.hook` hoặc `Button.OnClick` trên `MechanismBoardUI` (`Previous/Next/Start/Release/ClearHolds`) | Hết clip (`0.110 s`); cooldown `100 ms` | `SFX_Mechanism` *(Dry)* | *(Không bắt buộc — phản hồi công tắc mô hình)* |
+
+> **Ràng buộc phân tách Mô hình vs Hiện trường (`GDD §10.6`):** Toàn bộ `MEC_01`–`MEC_07` phải phát **Dry (`SpatialBlend 0.0–0.7`, không Reverb xưởng)** trên bus `SFX_Mechanism`, tuyệt đối không mô phỏng âm thanh cú ngã nạn nhân và không tái sử dụng cho `INT_06` (chạm dây/chốt thật tại xưởng có vang phòng tự nhiên).
+
+---
+
+## 22. Kiểm kê 13 Clip `48 kHz 24-bit` Asset-Prep (`Docs/ArtDirection/Audio/Prep44/`) & Kiểm định DSP
+
+Toàn bộ `13` clip dưới đây được tổng hợp sạch nội bộ bằng thuật toán DSP tất định (`Project-authored`, `$0`, chuẩn `48000 Hz`, `24-bit`, Mono PCM theo Mục `6.2` ưu tiên `#2`), đã qua kiểm định tín hiệu tự động (`0` sample clipping; `12/12` one-shot có `first = 0`, `last = 0`; `MEC_04` loop seamless có sai lệch biên `wrap_diff = 0.00008` ~ `-82 dBFS`):
+
+| Cue ID | File Asset-Prep (`Docs/ArtDirection/Audio/Prep44/...`) | Size (`B`) & `SHA-256` | Thời lượng / Peak / RMS / Tần số chủ đạo (`ZCR`) | Đặc trưng âm sắc & Công thức tạo nguồn (`SR = 48000 Hz`) |
+|---|---|---|---|---|
+| `MEC_01` | `MEC_01_RopeTaut.wav` | `54.764` · `55e2994030f7721694c155d4a9f7d35080a2dbd135a2c7094ffd47f796bed74d` | `0.380 s` · `-9.0 dBFS` · `-21.0 dBFS` · `~3512 Hz` (`0` clip) | Seed `4401`: ma sát dây căng quét `320→510 Hz` (FM `24 Hz`) + nhiễu sợi `0.9–3.2 kHz`, fade `6/30 ms`. |
+| `MEC_02` | `MEC_02_LatchRelease.wav` | `21.644` · `3e6c812904e5603b6dfda0878b2adcb3c76ecbcfa9439bc24906f3bc521c3e7b` | `0.150 s` · `-8.0 dBFS` · `-25.9 dBFS` · **`~2623 Hz`** (`0` clip) | Seed `4402`: chốt kim loại **cao/gọn** (`2650/4120/5890 Hz`, `tau 9–20 ms`) + snap `2.4–7.5 kHz`, fade `1.5/15 ms`. |
+| `MEC_03` | `MEC_03_GateOpen.wav` | `66.284` · `4fc26609bdd2743b234fcdf3e290382c93af08bd13d347fa78b9db94b1f37d94` | `0.460 s` · `-10.0 dBFS` · `-20.2 dBFS` · `~1087 Hz` (`0` clip) | Seed `4403`: bản lề gỗ nhỏ quét `540→445 Hz` + nhiễu bản lề `0.7–2.6 kHz` + điểm chặn nhẹ `290 Hz` tại `355 ms`, fade `8/40 ms`. |
+| `MEC_04` | `MEC_04_GateReturnLoop.wav` | `172.844` · `979b8a80a4e73ae62e480c82cc116d6ce282600ba358ff780983316c9df4d336` | `1.200 s` · `-10.0 dBFS` · `-22.6 dBFS` · `wrap=0.00008` (`0` clip) | Seed `4404`: **Seamless Loop** lò xo/đối trọng khô (`240/480/720 Hz` bội chu kỳ `1.2 s`, AM `5 Hz`) + nhiễu `0.55–2.2 kHz`, crossfade đuôi–đầu `120 ms` (công suất đều) & căn điểm qua 0. |
+| `MEC_05` | `MEC_05_LatchLock.wav` | `25.964` · `5526fb9178bd470cca63b585d40b10dcb9aa5c83a82375ae8499f5c84ac89a0e` | `0.180 s` · `-8.0 dBFS` · `-22.0 dBFS` · **`~167 Hz`** (`0` clip) | Seed `4405`: tiếng cài ngàm **thấp/đục** (`235/420/690 Hz` + nhịp chốt vào khớp `190 Hz` tại `24 ms`) + nhiễu `180–950 Hz`, thấp hơn `MEC_02` ~4 quãng tám. |
+| `MEC_06` | `MEC_06_WoodCreakLocked.wav` | `46.124` · `dec63f1dd74879ecd4e6576ab9d356bd4ded5d5c0e1a74fba81422fcf06c5fcf` | `0.320 s` · `-11.0 dBFS` · `-20.3 dBFS` · `~242 Hz` (`0` clip) | Seed `4406`: tiếng gỗ chịu lực (`185 Hz` ± `35 Hz`, FM `19 Hz`) + nhiễu `160–880 Hz`, lọc thông thấp `1100 Hz` — **0 âm kim loại chốt**. |
+| `MEC_07` | `MEC_07_SwitchToggle.wav` | `15.884` · `b08dbd39f60792642a2332e2ec237a870fcad3b192c9987c7bca0cc1b83ca0d4` | `0.110 s` · `-12.0 dBFS` · `-25.4 dBFS` · `~564 Hz` (`0` clip) | Seed `4407`: công tắc gỗ/cơ khí hai nhịp gọn (`920 Hz` tại `0 ms`, `620 Hz` tại `22 ms`) + transient `0.8–3.1 kHz`, fade `2/15 ms`. |
+| `UI_04` | `UI_04_JournalWrite.wav` | `20.204` · `57eb053762d0441ac6af98b2475045d1ba198b050b155356852c7ca8bd19293d` | `0.140 s` · `-11.0 dBFS` · `-23.6 dBFS` · `~7757 Hz` (`0` clip) | Seed `4408`: hai nét ngòi bút giấy trung tính (`1.2–4.8 kHz`, `0–55 ms` & `62–130 ms`), dùng chung cho cả 3 mark `T10` (`phù hợp`/`mâu thuẫn`/`chưa phân biệt`). |
+| `UI_05` | `UI_05_CompareMatchNeutral.wav` | `24.524` · `4ea6bc610f7a2dba62bd474eb524dab5ffc6700ec6ae2960f67bfb2aefdcc840` | `0.170 s` · `-11.0 dBFS` · `-24.2 dBFS` · `~506 Hz` (`0` clip) | Seed `4409`: tiếng chốt mộc/giấy vào khớp trung tính (`340 Hz` + `430 Hz` tại `38 ms`) + giấy `0.7–2.8 kHz` — **không có chuông chiến thắng**. |
+| `UI_06` | `UI_06_CompareMismatchNeutral.wav` | `22.364` · `4e8da99023407200fa399b3e724864e1e0c2a3e66b02dd1702b1e78a9ce121ff` | `0.155 s` · `-12.0 dBFS` · `-23.4 dBFS` · `~4761 Hz` (`0` clip) | Seed `4410`: tiếng đặt trượt nhẹ gỗ/giấy êm (`270 Hz` + giấy `0.5–2.2 kHz`), cùng họ âm lượng với `UI_05` — **không có buzzer phạt**. |
+| `INT_01` | `INT_01_PaperInspect.wav` | `40.364` · `f5a35bf6caab7bab588ccb9b21cb1ddcc3d192407a9247631606297220bc8906` | `0.280 s` · `-10.0 dBFS` · `-24.3 dBFS` · `~7746 Hz` (`0` clip) | Seed `4411`: nâng chuẩn thay `22050 Hz Paper.wav`; sột soạt giấy dày hai dải (`0.9–5.2 kHz` + `280–1200 Hz`, AM `9.5 Hz`), fade `6/30 ms`. |
+| `INT_07` | `INT_07_ItemStow.wav` | `30.284` · `d856f7dcda01d6c1ced754c960892bd3df04102b1245293382a0ff29cf924db7` | `0.210 s` · `-12.0 dBFS` · `-27.9 dBFS` · `~3138 Hz` (`0` clip) | Seed `4412`: nâng chuẩn thay `22050 Hz Place.wav`; tiếng đặt vật gọn (`195/380 Hz`) + vải cất túi (`0.4–2.4 kHz`), fade `3/20 ms`. |
+| `FOL_04` | `FOL_04_WoodDoorInteract.wav` | `44.684` · `0835febf4e2a3e9f423b642cefb81d0b413c440420beb35206b728076b7feced` | `0.310 s` · `-11.0 dBFS` · `-28.9 dBFS` · `~258 Hz` (`0` clip) | Seed `4413`: nâng chuẩn & đổi tên không dấu thay `22050 Hz Gỗ va.wav`; chạm tay nắm `760 Hz` (`0 ms`) + gỗ chắc `155/320 Hz` (`68 ms`, phi kinh dị), fade `3/30 ms`. |
+
+- **Tổng dung lượng gói Prep `#44`:** `585.932 bytes` (`~572.2 KB` — `0` ảnh hưởng hạn mức Git LFS `$0`).
+- **Dòng đề xuất ghi sổ `Docs/Production/AssetLicenseManifest.md` (chuyển N1/Owner duyệt khi nhập `Assets/`):**
+  - `Docs/ArtDirection/Audio/Prep44/MEC_01_RopeTaut.wav` .. `FOL_04_WoodDoorInteract.wav` (`13` files) | `Project-authored (Deterministic DSP synthesis, recipe Mục 22)` | `@MeDoon33` | `Project-owned (Internal / $0)` | `Không yêu cầu attribution bên thứ ba` | `13/12/2026`.
+
+---
+
+## 23. Phần còn thiếu của `#44`, Import Unity `6000.6.2f1` & Trạng thái `NOT RUN`
+
+- **Các foley/thu âm thực tế còn `MISSING` (bổ sung ở đợt thu thực tế tiếp theo của `#44`):**
+  - `INT_02` (sột soạt vải `T5`, `>= 3` biến thể — cấm dùng `ParcelCloth.wav` legacy), `INT_03` (đặt đế giày `T5`, `>= 3` biến thể), `INT_04` (hộp đinh `T7`), `INT_05` (khớp gỗ rối `R-03`/`R-12`), `INT_06` (chạm dây/chốt thật tại xưởng có vang phòng tự nhiên tách biệt `MEC_01`–`06`), `FOL_01` (`>= 4` bước chân gỗ), `FOL_02` (`>= 4` bước chân xi măng), và kiểm nghe nâng cấp `Receiver.wav` (`INT_08`, `48 kHz 16-bit` → `24-bit` nếu cần).
+- **Yêu cầu tích hợp Unity `6000.6.2f1` & N1 (`PLANNED`):**
+  - Nhập `13` file `Prep44` vào `Assets/_Game/Audio/SFX/` trên đúng **`Unity 6000.6.2f1`** (`Force To Mono = On`, `Load Type = Decompress On Load`, `PCM` cho 12 one-shot & `Vorbis`/`ADPCM` cho `MEC_04` loop, `Preserve Sample Rate 48000 Hz`), gắn đầu ra đúng bus `SFX_Mechanism` / `SFX_Interaction` / `SFX_Foley` / `UI` trên `ConRoiAudioMixer.mixer` (`#42`).
+  - N1 bổ sung consumer nghe `MechanismSimulation.FrameAdvanced` (`Mục 21`), `PuppetComparison.ValidatedMatch`, `GameplaySessionHost.InteractionCompleted`, audio events cho `PhysicalEvidenceComparison` (`T5`) và floor material tag (`Wood`/`Concrete`).
+- **Tình trạng kiểm định của đợt Asset-Prep `#44`:**
+  - **`SIGNAL & SPECTRAL AUDIT PASS` (Programmatic):** `13/13` clip đạt `48000 Hz / 24-bit / Mono / PCM`, `0` clipping; `12/12` one-shot `first = 0 / last = 0`; `MEC_04` seamless `wrap_diff = 0.00008`; tách dải tần `MEC_02 (~2623 Hz)` vs `MEC_05 (~167 Hz)` rõ rệt.
+  - **`AUDIO LISTENING & BLIND TEST (`MEC_02` vs `MEC_05`, `UI_05` vs `UI_06`): `NOT RUN`** (kiểm DSP không thay thế nghe bằng tai trên tai nghe/loa).
+  - **`UNITY IMPORT / MIXER ROUTING / PLAY MODE`: `NOT RUN`**.
+  - **Giữ Issue `#44` ở trạng thái `OPEN / PARTIAL` (`Related to #44`, `Related to #9`, `Related to #32`).**
+
+---
+
 # PHẦN V — WORKSHOP AMBIENCE & TRANSITION ASSET-PREP (`#43` / `P2-021`)
 
 > **Phạm vi & Nền tích hợp (`origin/main` `7a673bf`):** Thực hiện giai đoạn **Spec kỹ thuật `AMB_02` + `TRN_01` & Stereo Loop Asset-Prep** cho Issue **`#43`** (`P2-021` — Ambience xưởng), kế thừa **`#9` & `#32` đã MERGE trên `main`** (`PR #128`, `08d9d15`), contract `#13` (`GameplaySessionHost.LocationChanged`) và chính sách **Unity Editor-First (`PR #155`, `95417af`)**. Nhánh độc lập từ `origin/main` (`7a673bf`), không xếp chồng commit từ PR `#159` (`#42`) hay PR `#160` (`#44`).

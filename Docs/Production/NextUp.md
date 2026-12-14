@@ -1,3 +1,63 @@
+## Team review / NEXT UP — 14/12/2026
+
+Rà soát lại **17 PR mở**, trên main nền `fd46cb454d1df1be0b4546d8c14a3555c3acb6a7`: chỉ **#169 mới**, toàn bộ16HEAD cũ giữ nguyên so receipt review trước. Phân trang đủ112Issue, **91OPEN/21CLOSED**, không body/state Issue thay đổi; **không Issue mới Completed và không PR thành viên merge trong vòng này**. #141/#129/#137 là các merge đã nhận ở vòng trước; không làm lại sản phẩm hoặc coi partial36/39 là Completed. Giữ assignee/order/dependency/milestone, GDD3.7/6000.6.2f1/URP/Cinematic Realism và IO-OPEN-01OPEN.
+
+### Kết quả đủ 17 PR — đối chiếu HEAD/review/checks/gate
+
+| PR | Owner | HEAD cũ → hiện tại | Kết quả | Finding / việc còn thiếu | Issue |
+|---|---|---|---|---|---|
+| #169 | anvodangiu | NEW → `8badfef` | REQUEST CHANGES mới | 6/8 RootGO fileID là anchor/child; F2 giữ, F3 VIOLATION; không integration PASS | #33 |
+| #167 | MeDoon33 | ed8a727 → `ed8a727` | SKIPPED_UNCHANGED / RC giữ | T6 thiếu lớp đinh vãi độc lập; finding chưa sửa | #26–31 |
+| #166 | MeDoon33 | d1c57cd → `d1c57cd` | SKIPPED_UNCHANGED / RC giữ | Tên volume parameter chưa thống nhất Vol_* với159 | #19–23 |
+| #165 | MeDoon33 | 8c74ed4 → `8c74ed4` | SKIPPED_UNCHANGED / RC giữ | Field collected không tồn tại trong FullEvidenceRecord; chưa sửa | #25 |
+| #164 | MeDoon33 | fc03c5a → `fc03c5a` | SKIPPED_UNCHANGED / RC giữ | Finding first inspection collected/unviewed chưa sửa | #24 |
+| #163 | MeDoon33 | e156b28 → `e156b28` | SKIPPED_UNCHANGED / RC giữ | Modal/page và EndingPlaying property/event chưa sửa | #46 |
+| #162 | MeDoon33 | d0b1183 → `d0b1183` | SKIPPED_UNCHANGED / RC giữ | Hash FootstepSoil_03.wav trong spec vẫn sai | #45 |
+| #161 | MeDoon33 | c0fcd0f → `c0fcd0f` | WAITING DEPENDENCY / partial đã nhận | Chờ #32, ambience mới chỉ prep | #43 |
+| #160 | MeDoon33 | 238a3ae → `238a3ae` | WAITING DEPENDENCY / partial đã nhận | Chờ #32, không auditory/playback/Unity PASS | #44 |
+| #159 | MeDoon33 | f9b113c → `f9b113c` | WAITING DEPENDENCY / partial đã nhận | Chờ #32 clip/source/license còn thiếu; strict base behind | #42 |
+| #156 | Trug-Kin | 0691d5d → `0691d5d` | SKIPPED_UNCHANGED / DRAFT + conflict | 95 PARTIAL, viewer3D chưa đo; không nhận UI Inspect thay viewer | #95 |
+| #138 | MeDoon33 | 21711d0 → `21711d0` | SKIPPED_UNCHANGED / APPROVED content, BLOCKED | Content đã đạt trước; EvidenceAndInvestigation.md còn conflict | #40 |
+| #135 | MeDoon33 | b4861b0 → `b4861b0` | SKIPPED_UNCHANGED / APPROVED content, BLOCKED | Content đã đạt trước; Story.md chưa hòa giải main | #37 |
+| #125 | anvodangiu | 7f4d062 → `7f4d062` | SKIPPED_UNCHANGED / DRAFT | Chờ gate95; behind, không nghiệm thu lighting/LOD/memory | #99–103 |
+| #122 | MeDoon33 | 1a1a783 → `1a1a783` | SKIPPED_UNCHANGED / RC + conflict | Finding specimen cũ còn nguyên; nhận121 sau hòa giải main | #6 |
+| #121 | MeDoon33 | 45e87cb → `45e87cb` | SKIPPED_UNCHANGED / BLOCKED | Conflict main/stack; typography phần đạt giữ nguyên | #5 |
+| #117 | anvodangiu | ae7dcbc → `ae7dcbc` | SKIPPED_UNCHANGED / DRAFT | Chờ gate95; behind, không tối ưu trước baseline | #98 |
+
+Cả17HEAD có Lightweight checks PASS tại snapshot; điều này không xóa conflict/strict-base/dependency hoặc thay content/manual acceptance. #169 Request changes mới vì6RootGOIDs sai (cả8GUID đúng); không yêu cầu GUI evidence mới cho docs-only, không sửa sản phẩm thay thành viên. Các review cũ được giữ, không gửi review/comment lặp khi HEAD/finding/dependency không đổi. PR Triage reconciliation đã dispatch theo workflow hiện hành; trạng thái automation là metadata, Lead quyết định theo AC/check bảo vệ.
+
+**#33 chưa Completed:** phiếu169 cần sửa identity, F3 vẫn VIOLATION; scene-instance/gameplay/manual acceptance chưa đủ. N3 giữ F2/PR142/143/152 đã nhận, không làm lại. **#71 chưa được giải phóng:**164/165 giữ nguyên HEAD/finding, chưa có agreed artifact ACK mới. Đường spec-only N2→N1 vẫn hợp lệ khi module/version/SHA/flow/component/ref/event và lock được nhận, không yêu cầu đóng toàn24/25 hoặc prefab production trước mọi bước71. #32 không thay body/state/comment nghiệm thu, clip/source/license còn TBD/PENDING;159–161 vẫn chờ. #95/#117/#125/#156 không có phép đo viewer3D mới.
+
+### Ba việc ưu tiên của mỗi người
+
+Thứ tự dưới đây giữ execution order gốc. Trạng thái conditional không phải lệnh bỏ qua dependency; nhóm ưu tiên kỹ thuật không sửa metadata Issue.
+
+| Người | Ưu tiên / execution order | Hiện trạng và đầu vào | Sản phẩm / acceptance / người chờ |
+|---|---|---|---|
+| Trug-Kin | 1. #71 / P1-012 | BLOCKED artifact #24/#25; soft #13/#18 đã nhận, không hard dependency | Nhận spec đúng module/version/SHA và lock N2→N1; GUI camera/light/uGUI/refs/events, logic-only và test scope. Không cần đóng toàn #24/#25. N2/N3 và #95 chờ viewer |
+| Trug-Kin | 2. #75 / P1-014, sau gate | WAITING hard #56/#57/#58/#27; soft #13/#18 đã nhận | T4/T5 tích hợp art/UI thật, source→validator→registry, thiếu/sai/đúng/lặp không sớm/trùng; N2/N3/#85 chờ. Chưa READY implementation |
+| Trug-Kin | 3. #95 / SHARED-002, song song đúng scope | OPEN/PARTIAL/#156 Draft; không hard dependency nhưng viewer3D chưa có | Đo viewer read/rotate/zoom/reset sau #71, giữ ba endpoint 720p tham khảo; không 1080p60 blanket PASS. N3 #97–103/#117/#125 chờ gate |
+| MeDoon33 | 1. #5 / P2-004, PR121 | PARTIAL; #7 đã Completed, soft #4 đã nhận | Merge main thường giữ typography đã đạt, glyph/fallback/license/specimen và Unity font/render khi áp dụng; #6/#50 chờ |
+| MeDoon33 | 2. #6 / P2-005, PR122 | PARTIAL; soft #4/#5, stacked artifact chưa nhận đủ | Nhận đúng TypographySpecimen từ #121, giữ icon/frame đã đạt; state không chỉ màu, import/9-slice/prefab/Play theo scope; UI production chờ |
+| MeDoon33 | 3. #32 / P2-007 | PARTIAL; soft #9/#13 đã nhận, 46-cue planning giữ | Hoàn tất clip/source/license/spatial/subtitle còn TBD/PENDING, version/SHA/giới hạn rõ; #42–45/#159–162 chờ, không đóng từ WAV staging rời |
+| anvodangiu | 1. #33 / P3-004 | PARTIAL, không hard; soft #13/#12/#10 đã nhận | Giữ PR142/143/152 và F2; hoàn tất metadata/license/provenance+prefab handoff và instance đúng contract với N1. F3 VIOLATION gốc, phần thiếu UNVERIFIED không tự PASS. #54–63/#65–67/#86–93 chờ phần tương ứng |
+| anvodangiu | 2. #54 / P3-006 | WAITING hard #33; soft #12/#13 đã nhận | Greybox tuyến đi/điểm nhìn/collision đúng tỷ lệ, test controller thật, prefab/scene riêng theo lock; N1 giữ Investigation scene. #55/#64 chờ |
+| anvodangiu | 3. #55 / P3-007 | WAITING hard #54/#33 | Môi trường xưởng có tỷ lệ/lối đi/điểm nhận diện; #97 lighting polish chờ geometry và baseline. Không coi greybox là production art |
+
+**Gate nóng #24/#25:** sau #32, tiếp tục đúng chuỗi P2-008/#19 → P2-009/#22 → P2-010/#24 → P2-011/#27 → P2-012/#23 → P2-013/#25. Sửa finding spec #164/#165 có thể xử lý trong phạm vi docs đã mở, không tạo thêm hard edge hoặc đổi execution order. Giao spec inspection read/rotate/zoom/reset/transcript, focus/modal/cursor/control và camera/light/model/material/missing-ref; inventory collected/viewed/empty/filter/page/return/legal data. Chốt path/module/version/SHA/lock với N1 theo IntegrationGuide rồi mới mở phần integration #71. Chưa có consumer là PLANNED, không invent prefab/API. Unity local sai 6000.3.26f1 trong handoff audio không thay phiên bản bắt buộc 6000.6.2f1; docs/WAV prep vẫn độc lập.
+
+**UI #27/#29/#28:** hard #4/#7 đã nhận; #167 còn finding T6 đinh vãi. Chuỗi gốc P2-011/#27 → P2-015/#29 → P2-016/#28; giữ các công việc #23/#25/#26 xen giữa theo bảng gốc. Không coi bản spec đã có là prefab/Play PASS. Narrative #36/#39 partial đã nhận; #37/#40 được nhận content nhưng cần hòa giải main, #38/#41 partial giữ các phần đạt; dialogue/Journal integration và thử người mới chưa được nhận từ docs.
+
+**Asset #56–63:** sau #33 và theo thứ tự #54→#55→#56→#57→#58→#59→#60→#61→#62→#63. #56 rối/thẻ/dây/nhãn, #57 vải/cổ tay áo (ít nhất hai dấu phi màu), #58 giày/dấu giày giữ scale/hướng; #59 lớp sàn/đinh vãi, #60 hộp/vòng bụi, #61 dụng cụ, #62 cơ cấu/tầm với, #63 nguồn hiện trường. Mỗi gói có license/provenance/GUID/meta/contract, GUI integration, không tự grant observation. N1 #75 chờ #56/#57/#58/#27; #76 chờ #59/#28, #77 chờ #60/#28, #78 chờ #61/#62/#28, #79 chờ #63/#29.
+
+**Graphics #97–103:** hard #97 là #55, hard #98–103 là #17 (đã Completed); #95 là soft input nhưng art-upgrade performance gate theo GDD vẫn chưa giải phóng. Không tự biến nó thành hard edge hoặc tối ưu trước đo. #117/#125 tiếp tục Draft, không làm lại guide #10/#11/#17 đã nhận.
+
+**Dự phòng:** N1 xác nhận setup máy/SmartMerge của thành viên còn thiếu trong #14 hoặc tiếp tục review artifact mới; chưa tìm được gameplay implementation READY không vi phạm gate hiện hành. N2 sửa sáu finding docs #162–167 hoặc hòa giải #135/#138, không chờ Unity để sửa spec. N3 chuẩn bị metadata/provenance và Blender theo phạm vi #33; giữ prep #117/#125, không nâng đồ họa. #82 chưa nhận runtime-complete từ partial #36; #104 vẫn chờ #96/#94, #73 DEFERRED/IO-OPEN-01 OPEN, #106–112 chưa được duyệt implementation.
+
+**NEXT UP Trug-Kin:** nhận bản sửa #164/#165 đúng HEAD và chốt artifact gate #71 trước triển khai. Lượt này dừng ở review/merge/handoff; không mở Unity/Build, không thay gameplay hoặc dùng evidence Solo.
+
+---
+
 ## P1-025/#74 — Player build/runtime boundary: AC PASS, 10/12/2026
 
 Chọn #74 sau khi kiểm GitHub: không có PR thành viên mới cần review;9 PR cũ chưa có thay đổi cần nghiệm thu. #24/#25 chưa artifact module/version/SHA, nên #71 vẫn BLOCKED. P1-014–024 còn hard dependency chưa đạt; không đổi execution order/dependency/owner. #74 không hard dependency, nhận workflow #14 (setup máy thành viên còn PARTIAL), runtime #15 và tool #34; blocker native lịch sử đã được kiểm lại #83. #83 CLOSED/Completed qua PR157/main390729f, không làm lại Issue đó.
