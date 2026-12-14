@@ -560,3 +560,55 @@ Toàn bộ `13` clip dưới đây được tổng hợp sạch nội bộ bằn
   - **`AUDIO LISTENING & BLIND TEST (`MEC_02` vs `MEC_05`, `UI_05` vs `UI_06`): `NOT RUN`** (kiểm DSP không thay thế nghe bằng tai trên tai nghe/loa).
   - **`UNITY IMPORT / MIXER ROUTING / PLAY MODE`: `NOT RUN`**.
   - **Giữ Issue `#44` ở trạng thái `OPEN / PARTIAL` (`Related to #44`, `Related to #9`, `Related to #32`).**
+
+---
+
+# PHẦN V — WORKSHOP AMBIENCE & TRANSITION ASSET-PREP (`#43` / `P2-021`)
+
+> **Phạm vi & Nền tích hợp (`origin/main` `7a673bf`):** Thực hiện giai đoạn **Spec kỹ thuật `AMB_02` + `TRN_01` & Stereo Loop Asset-Prep** cho Issue **`#43`** (`P2-021` — Ambience xưởng), kế thừa **`#9` & `#32` đã MERGE trên `main`** (`PR #128`, `08d9d15`), contract `#13` (`GameplaySessionHost.LocationChanged`) và chính sách **Unity Editor-First (`PR #155`, `95417af`)**. Nhánh độc lập từ `origin/main` (`7a673bf`), không xếp chồng commit từ PR `#159` (`#42`) hay PR `#160` (`#44`).
+> **Giới hạn bất biến (Trung thực tuyệt đối):**
+> - File nguồn `Docs/ArtDirection/Audio/Prep43/WorkshopSilence.wav` (`48000 Hz`, `24-bit`, Stereo, `45.000 s`, `Project-authored`, `$0`) đặt tại thư mục staging ngoài `Assets/` để không sinh `.meta` giả và tránh lệch phiên bản Unity (`6000.3.26f1` local ≠ `6000.6.2f1` repo).
+> - **KHÔNG** sửa `Assets/`, `.meta`, `Investigation.unity`, C# gameplay hay `Docs/Production/AssetLicenseManifest.md`; **CẤM TUYỆT ĐỐI** tái sử dụng `Drone.wav` hoặc `Đồng hồ lớp.wav` (`GDD §10.6`).
+> - **Trạng thái Issue `#43`:** **`OPEN / PARTIAL`** (`Related to #43`, `Related to #9`, `Related to #32`) — **`AUDIO LISTENING (HEADPHONES & SPEAKERS): NOT RUN`**, **`UNITY IMPORT / AUDIO SINK / REVERBZONE #54: NOT RUN`**.
+
+---
+
+## 24. Đặc tả `AMB_02` (Nền Xưởng rối) & `TRN_01` (`LocationChanged` Crossfade tại Xưởng)
+
+### 24.1. Hợp đồng Trigger `TRN_01` trên `GameplaySessionHost.LocationChanged` (`origin/main 7a673bf`)
+
+| Sự kiện chuyển khu (`LocationChanged`) | Hành vi Bus `Ambience` (`AMB_02`) | Hành vi Bus `Music` (`MUS_01` / `MUS_02`) | Thời gian Crossfade (`PROPOSED`) | Ghi chú tích hợp N1 (`#13` / `#42`) |
+|---|---|---|---|---|
+| **Vào `workshop`** (`nextLocation == "workshop"`) | Fade-in `AMB_02` (`WorkshopSilence.wav`, Loop = `On`, `SpatialBlend = 0.0–0.2`) lên mức đích `-22 dB` trên bus `Ambience`; fade-out bed khu cũ về `-80 dB` rồi dừng `AudioSource` cũ | **Bắt buộc fade-out `Music` về `0` (`-80 dB`)** — tuyệt đối không phát nhạc nền tại Xưởng (`Mục 12.6`) | `1.5 s` (`AMB_02` in / bed cũ out); `2.0 s` (`Music` out) | Consumer gắn listener vào `GameplaySessionHost.LocationChanged` (`UnityEvent<string>`); kiểm tra chống re-trigger nếu `next == current` (khớp quy tắc same-location reentry `#83`). |
+| **Rời `workshop`** (`prevLocation == "workshop" && next != "workshop"`) | Fade-out `AMB_02` về `-80 dB` rồi dừng; fade-in bed `AMB_*` khu đích (`#45`) | Cho phép `MUS_01` (`office`) hoặc `MUS_02` (theo cooldown `>= 90 s`, `#46`) sau khi rời xưởng | `1.5 s` (`AMB_02` out) / `1.2 s` (bed khu đích in) | Không cắt cụt gây pop/click khi người chơi chuyển map liên tiếp. |
+| **Mở Modal / `T9` / Pause trong `workshop`** | Nhận ducking từ Snapshot `Snap_InspectionDuck` (`-5 dB`), `Snap_MechanismT9` (`-6 dB`) hoặc `Snap_Paused` (`-12 dB`) của `ConRoiAudioMixer` (`#42`) | Đã tắt sẵn tại `workshop` | Theo Attack/Release của `#42` (`80–150 ms` / `200–350 ms`) | Bảo đảm `AMB_02` không lấn âm mô hình khô `MEC_01`–`MEC_07` (`#44`) và không giữ 2 bed chồng nhau sau `RestoreRam`. |
+
+### 24.2. Quan hệ với Scene ReverbZone (`#54` Soft Dependency)
+- `AMB_02` (`WorkshopSilence.wav`) giữ màu phòng gỗ tự nhiên nhẹ và phát 2D/Zone (`SpatialBlend 0.0–0.2`) trên bus `Ambience`; khi N3 hoàn thiện không gian Xưởng (`#54`), đặt 1 `AudioReverbZone` phòng gỗ cỡ vừa (khô–ấm, không kiểu hang động kinh dị) chỉ ảnh hưởng nguồn 3D hiện trường (`INT_06`, `FOL_01`, `FOL_02`), **tách hoàn toàn** với `MEC_01`–`MEC_07` (Dry trên `SFX_Mechanism`).
+
+---
+
+## 25. Kiểm kê & Kiểm định DSP `WorkshopSilence.wav` (`Docs/ArtDirection/Audio/Prep43/`)
+
+| Thông số kiểm định (`Programmatic Audit`) | Giá trị đo thực tế trên `Docs/ArtDirection/Audio/Prep43/WorkshopSilence.wav` | So sánh chuẩn `AudioDirection.md` (`#9` / `#32`) |
+|---|---|---|
+| **Định dạng & Độ dài** | `48000 Hz`, `24-bit`, `2 ch` (**Stereo**), **`45.000 s`** (`2.160.000` frames) | Đạt chuẩn `>= 45 s`, `48 kHz` Stereo (`Mục 12.1`, `Mục 15`) |
+| **Dung lượng & `SHA-256`** | `12.960.044 bytes` (`12.36 MiB`, `$0` LFS) · `584c8ccc59b5868cf6d8fd1c644a0cedecc1245465bbafc9fd68bd993daa3513` | Ghi sổ đầy đủ, dưới ngưỡng file Git chuẩn |
+| **Peak & RMS (`L / R`)** | Peak `L = -22.0 dBFS`, `R = -22.0 dBFS` · RMS `L = -36.2 dBFS`, `R = -36.2 dBFS` | Khớp đích `-22 dB` (`PROPOSED`), yên tĩnh hơn các bed ngoài trời (`-15` đến `-18 dB`) `>= 4 dB` |
+| **Độ rộng Stereo & Tương thích Mono** | Hệ số tương quan `L/R = +0.547` | Stereo phòng gỗ mở tự nhiên, không ngược pha khi gộp mono |
+| **Độ liền mạch vòng lặp (`Loop Seam`)** | `wrap_diff`: `L = 0.001013` (`-59.9 dBFS`), `R = 0.000062` (`-84.1 dBFS`) *(crossfade đuôi–đầu `2.0 s` công suất đều)* | Không nhảy biên gây tiếng click ở mốc `45.000 s` |
+| **Kiểm chống Drone & Tích tắc (`Anti-Drone`)** | Đỉnh phổ hẹp lớn nhất (`30–2000 Hz` so với nền trung vị cục bộ): **`+1.97 dB`** (`@ 1922 Hz`); `0` clipping | **0 drone**, **0 hum 50/60 Hz**, **0 nhịp đồng hồ tích tắc** (`GDD §10.6`) |
+| **Công thức tổng hợp tất định (`Recipe`)** | Seed `4302` (`48000 Hz`): nền phòng gỗ Mid (`70–2400 Hz`, slope `-1.35`) + Side trái/phải tách tương quan (`85–2600 Hz`, slope `-1.30`) với biên độ thở siêu chậm (`±6%`, `2` & `3` chu kỳ trên `45 s`) + 2 đợt gió khe cửa rất khẽ (`200–680 Hz` tại `7.8 s` & `31.4 s`) + 3 tiếng gỗ co cực thưa không chu kỳ (`140–720 Hz` tại `12.6 s`, `25.1 s`, `38.7 s`), gập crossfade `2.0 s`, loại DC, chuẩn hóa `-22.0 dBFS`. | `Project-authored` (`$0`), tuân thủ Mục `6.2` ưu tiên `#2` |
+
+- **Dòng đề xuất ghi sổ `Docs/Production/AssetLicenseManifest.md` (chuyển N1/Owner duyệt khi nhập `Assets/`):**
+  - `Docs/ArtDirection/Audio/Prep43/WorkshopSilence.wav` | `Project-authored (Deterministic DSP synthesis, recipe Mục 25)` | `@MeDoon33` | `Project-owned (Internal / $0)` | `Không yêu cầu attribution bên thứ ba` | `13/12/2026`.
+- **Cấu hình Import khuyến nghị khi đưa vào Unity `6000.6.2f1` (`Assets/_Game/Audio/Ambience/WorkshopSilence.wav`):**
+  - `Force To Mono = Off` (giữ Stereo), `Load Type = Streaming` *(hoặc `Compressed In Memory`)*, `Compression Format = Vorbis`, `Quality = 70%`, `Sample Rate Setting = Preserve Sample Rate` (`48000 Hz`), gắn `Output = Ambience` trên `ConRoiAudioMixer.mixer` (`#42`).
+
+---
+
+## 26. Trạng thái Kiểm định & Giới hạn `NOT RUN` của `#43`
+- **`SIGNAL, LOOP & ANTI-DRONE AUDIT PASS` (Programmatic):** Đạt đầy đủ chuẩn `48000 Hz / 24-bit / Stereo / 45.000 s`, `0` clip, tương quan stereo `+0.547`, đỉnh phổ hẹp tối đa `+1.97 dB` (`0` drone/hum/tick).
+- **`AUDIO LISTENING (HEADPHONES & SPEAKERS)`: `NOT RUN`** (cần kiểm nghe thực tế vòng lặp `>= 2` lượt để đánh giá cảm giác phòng gỗ tự nhiên và thay/pha thêm bản field recording thật nếu cần).
+- **`UNITY IMPORT / AUDIO SINK (`TRN_01`) / REVERBZONE `#54``: `NOT RUN`** (chờ cài đúng Unity `6000.6.2f1`, đăng ký `/Assets/_Game/Audio/` và phối hợp N1/N3).
+- **Giữ Issue `#43` ở trạng thái `OPEN / PARTIAL` (`Related to #43`, `Related to #9`, `Related to #32`).**
