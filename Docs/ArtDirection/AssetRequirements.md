@@ -129,3 +129,83 @@ Kiểm kê trực tiếp trên các file prefab/FBX và sổ quyền hiện hàn
 - **Giới hạn kiểm thử (`NOT RUN` & điều kiện đóng `#33`):**
   - **Đã hoàn tất phần hợp đồng, 4 prefab T5 asset-prep (`PR #143` / `0ec6a4b`) & kiểm tĩnh `Areas03`:** Đã đồng bộ contract `#13` (`5addd57`) và `#18` (`18e8068`); 4 prefab T5 (`Feedback07`) đã author và nghiệm thu asset-prep trong Unity Editor `6000.6.2f1` (`0` missing script / `0` broken ref / `0` Console errors); đã đối chiếu `4` prefab `Areas03` (`isTrigger = false`, `0 Rigidbody`, `0` missing script) cùng `12` `.asset` phụ trợ và `32` dòng `AssetLicenseFiles.csv`.
   - **`NOT RUN` ở lượt cập nhật tài liệu này & điều kiện đóng `#33`:** Chưa mở Unity Editor chạy Play Mode hoặc tích hợp scene-instance mới vào `Investigation.unity` (việc tích hợp scene-instance và kiểm gameplay thuộc phạm vi `@Trug-Kin`; việc cấp receipt nguồn cho `OWNER_SOURCE_RECEIPT_REQUIRED` hoặc đổi tên/LOD `Areas03` thuộc lộ trình `#90`–`#93`/`#101`). `#33` giữ `OPEN/PARTIAL` tới khi hoàn tất tích hợp và nghiệm thu gameplay.
+
+---
+
+## 6. Chuẩn bị PBR Material & Texture (`#98` / `P3-031` — `READY` chuẩn bị)
+
+> **Phạm vi bước chuẩn bị (theo `NextUp.md` & `#17` commit `5275595`):** Hoàn thiện kiểm kê vật liệu/texture hiện có trong `Assets/Art/`, bảng `texel-density`, quy tắc kiểm `sRGB`/`Linear` và đề xuất mẫu tối ưu. **Chưa chỉnh sửa trực tiếp `.mat`/`.png`/`Investigation.unity` và chưa tuyên bố tối ưu** khi chưa có số đo baseline `#95`.
+
+### 6.1. Kết quả kiểm kê thực tế trên `Assets/Art/` (`792` `.mat`, `78` `.png`)
+
+- **Phân bố shader & kênh PBR trên `792` material (`.mat`):**
+  - `577 / 792` dùng `Universal Render Pipeline/Lit` (`guid: 933532a4fcc9baf4fa0491de14d08ed7`); phần còn lại dùng shader `ConRoi/*` hoặc URP variants đã `CLEARED` trong [AssetLicenseManifest.md](../Production/AssetLicenseManifest.md).
+  - Tỷ lệ gắn texture thực tế: `_BaseMap = 107`, `_MainTex = 108`, `_BumpMap = 104`, `_MetallicGlossMap = 0`, `_OcclusionMap = 0`. Phần lớn material hiện tại là vật liệu màu phẳng theo tham số, chưa có đủ bộ `BaseColor / Normal / Mask` cho bề mặt hero.
+- **Kiểm kê `78` file `.png` trong `Assets/Art/`:**
+  - **Nhóm trùng lặp lớn (`SlopeR25` / `SlopeR26` / `SlopeR27`):** `13 + 18 + 18 = 49` file PNG `512x512` nhưng chỉ có **`17` SHA-256 duy nhất (`15` nhóm trùng byte hoàn toàn)** — tương đương `32` file sao chép trùng lặp. Không xóa mù quáng để tránh vỡ reference/GUID; ghi nhận để rà caller và hợp nhất material về bộ texture dùng chung sau `#95`.
+  - **Nhóm đúng chuẩn kênh:** `MarketEntryR54/BrickColor.png` (`1024x1024`, `sRGB=1`, `mip=1`) và `BrickNormal.png` (`1024x1024`, `textureType=1`, `sRGB=0`, `mip=1`) đã đúng thiết lập `Linear` cho Normal Map.
+  - **Nhóm kích thước nhỏ / thử nghiệm:** `JourneyV40` (`ConcretePavers.png`, `DampPlaster.png`, `TimberGrain.png` `256x256`), `BoundaryFinishR21/Cypress_Needles.png` (`128x128`), `PlaytestR21/After_2_BaseColorSmoothness.png` & `After_Yellow_BaseColorSmoothness.png` (`512x512`, `sRGB=1`), `RoadMaterialsR65/Asphalt_4m_R65.png` (`1024x1024`), `LakeGateMarketV33/GateWayfinding.png` (`2048x640`), `Class203R32` (`768x1024`), `InvestigationV36/R104/Poses` (`15` ảnh bảng tư thế).
+
+### 6.2. Tiêu chuẩn `Texel Density`, `sRGB/Linear` & Chống vẽ sáng giả
+
+| Tầng Asset (`Art Bible` `#17`) | Texel Density mục tiêu | Quy chuẩn Map PBR & Kênh màu | Kiểm tra chống vẽ sáng giả |
+|---|---|---|---|
+| **Tier 1 — Hero (`0.2–2.0m`)** | `512 – 1024 px/m` | `BaseColor` (`sRGB=1`), `Normal` (`textureType=1`, `sRGB=0`), `Metallic/Smoothness` (`sRGB=0`), `AO` (`sRGB=0`), `MipMap=1` | Không bake bóng đổ cứng, highlight specular hay màu gợi ý đáp án vào `BaseColor`; chữ/vết mòn giữ nét khi xem cận |
+| **Tier 2 — Secondary (`2.0–15.0m`)** | `256 – 512 px/m` | Tái sử dụng tile/trim material giữa tường vữa, gỗ, bê tông, mặt đường; giữ `MipMap=1` | Tránh lặp hoa văn quá lộ (`tile repeat`) và không tăng normal quá gắt gây nhiễu |
+| **Tier 3 — Background (`>15.0m`)** | `64 – 128 px/m` | Material đơn giản hoặc `BaseColor` + roughness nhẹ; giới hạn `maxTextureSize` theo số đo bộ nhớ `#95` | Không dùng map `2K/4K` cho nhà/đồi xa; giữ độ tương phản dịu hòa vào `WorldMist` |
+
+### 6.3. Đề xuất mẫu & Lộ trình thực thi sau `#95` (`NOT RUN` trước baseline)
+
+1. **Gộp trùng lặp texture cụm `SlopeR25/R26/R27`:** Rà reference trong `Assets/Art/Environment/JourneyV48/` và scene, trỏ material về 1 bộ `17` texture gốc duy nhất trước khi xóa bản dư qua Unity Project Window (chỉ thực hiện sau khi có số đo `#95`).
+2. **Mẫu kiểm chứng đầu tiên (Xưởng & 1 cặp vật chứng `T5`):** Chốt cặp material gỗ/sắt/vữa cho xưởng và vải/giày cho `T5` trên nền trung tính; chụp ảnh trước/sau **cùng góc camera, exposure, resolution URP** và đo lại texture memory với N1.
+3. **Chuẩn hóa tên trong phạm vi chuẩn bị `#98`:** Tài liệu `Docs/ArtDirection/AssetRequirements.md` giữ nguyên tên chức năng, **không phát hiện tên cần sửa**; các tên thử trong `Assets/Art` (`PlaytestR21/After_*`, bản trùng `SlopeR25/R26/R27`, `Class203R32/Model.png`) giữ nguyên trên disk ở bước chuẩn bị này và sẽ xử lý có kiểm reference khi thực thi `#98` sau `#95`.
+
+---
+
+> *(Lưu ý đánh số: Mục `6` của tài liệu thuộc gói chuẩn bị `#98` trên Draft PR `#117`; mục dưới đây dùng số `7` để không trùng khi ghép sau baseline `#95`.)*
+
+## 7. Chuẩn bị Lighting, Atmosphere, LOD, Collision & Performance (`#99`–`#103` — `Draft` trước baseline `#95`)
+
+> **Trạng thái cổng phụ thuộc:** Các Issue `#99`–`#103` đều đã qua hard dependency `#17` (`Photorealistic Art Bible`, `CLOSED`), nhưng vẫn **phụ thuộc đầu vào đo `#95`** (`Performance baseline greybox bước 0` của `Trug-Kin`). Mục này chỉ ghi nhận **số liệu kiểm kê tĩnh hiện có** trong repo để lập phương án sẵn; **chưa chỉnh sửa scene, light, volume, LOD, collider hay asset thật** và **không tuyên bố tối ưu / FPS `PASS`** trước `#95`.
+
+### 7.1. `#99` (`P3-032`) Lighting có động cơ — Kiểm kê `97` đèn trong `Investigation.unity`
+
+- **Số liệu hiện trạng đọc từ `Assets/_Game/Scenes/Investigation.unity`:**
+  - Tổng cộng **`97`** `Light` component (`94 Point`, `2 Directional`, `1 Spot`, `0 Area`), `0 ReflectionProbe`.
+  - Đổ bóng: **`95 / 97` đèn tắt bóng (`m_Shadows.m_Type = 0`)**, chỉ **`2 / 97` đèn bật Soft Shadows**; `RenderSettings.m_Sun = {fileID: 0}` (chưa gán `m_Sun`); `m_AmbientSkyColor = {0.45, 0.45, 0.43, 1}`.
+  - Dải thông số đèn hiện có: `m_Range = 1.60m – 18.00m`, `m_Intensity = 0.22 – 10.00`.
+- **Cấu hình URP được dẫn (`GraphicsSettings.asset` & `QualitySettings.asset`):**
+  - `GraphicsSettings.asset` (`m_CustomRenderPipeline`) và `QualitySettings.asset` (`m_CurrentQuality: 1`, mức `PC`) đều trỏ tới `Assets/Art/Environment/JourneyV48/SceneryR22/Pipeline.asset` (`guid: 0bfa9c6aeb18980418152188539ceb0b`: `RenderScale = 1`, `HDR = 1`, `MainLightShadowmapResolution = 2048`, `AdditionalLightsPerObjectLimit = 4`, `ShadowDistance = 50`, `ShadowCascadeCount = 4`); mức `Mobile` (`0`) dùng `Assets/Settings/Mobile_RPAsset.asset` (`RenderScale = 0.8`). Lưu ý không mặc định mọi gói settings khác ngoài `PC`/`Mobile` dùng chung một asset mà phải kiểm đúng Quality active khi đo `#95`.
+- **Phương án chuẩn bị sau `#95` (theo `LightingAndMaterials.md` & `SceneryR22/Pipeline.asset`):**
+  - Rà nguồn chồng lấn trên từng vùng để tuân thủ cứng giới hạn URP `AdditionalLightsPerObjectLimit = 4`, `ShadowDistance = 50m`, `ShadowCascadeCount = 4`.
+  - Gán đúng `m_Sun` cho ánh sáng ban ngày ngoài trời, giữ đèn thực dụng có động cơ (`đèn bàn xưởng`, `đèn sạp chợ`, `đèn tiếp tân/hậu đài`) có bóng tiếp xúc chọn lọc trong vùng điều tra thay vì bật shadow đại trà; giữ vùng soi cận vật chứng sáng đều không clipping chữ/vết mòn.
+
+### 7.2. `#100` (`P3-033`) Atmosphere & Visual Consistency — Kiểm kê Volume Profile & `WorldMist`
+
+- **Số liệu hiện trạng trên các cấu hình URP & Volume (`Assets/Settings/` & `Investigation.unity`):**
+  - Unity built-in fog tắt (`m_Fog: 0`); hiệu ứng không gian hiện chạy qua RendererFeature `Regional atmosphere` (`WorldMist.shader`).
+  - **Phân biệt Volume Profile active trên Pipeline vs Global Default:**
+    - Cả `SceneryR22/Pipeline.asset` (dòng 95) và `Mobile_RPAsset.asset` (dòng 94) đang gắn `m_VolumeProfile` tới **`Assets/Settings/SampleSceneProfile.asset`** (`guid: 10fc4df2da32a41aaa32d77bc913491c`), trong đó đang bật `Tonemapping` (`active: 1`), `Bloom` (`active: 1`, `intensity: 0.25`), `Vignette` (`active: 1`, `intensity: 0.2`) và tắt `MotionBlur` (`active: 0`).
+    - **`Assets/Settings/DefaultVolumeProfile.asset`** (`guid: ab09877e2e707104187f6f83e2f62510`) được gắn tại `URPDefaultVolumeProfileSettings.m_VolumeProfile` trong `Assets/Settings/UniversalRenderPipelineGlobalSettings.asset` (dòng 216), **chưa phải profile gắn trên `SceneryR22/Pipeline.asset`**; `Investigation.unity` cũng không gắn override dùng 2 GUID này.
+  - **Phân tách `5` component missing vs `TestVolume` trong `DefaultVolumeProfile.asset`:**
+    - Đúng **`5` thành phần bị missing script (`m_Script: {fileID: 0}`)** thuộc URP Core tests: `CopyPasteTestComponent2` (dòng 57), `VolumeComponentSupportedEverywhere` (dòng 252), `CopyPasteTestComponent3` (dòng 427), `VolumeComponentSupportedOnAnySRP` (dòng 869), `CopyPasteTestComponent1` (dòng 978).
+    - Thành phần thứ **6** là **`TestVolume`** (dòng 837, `param.m_Value: 123`) mang tên test nhưng **không** có `m_Script: {fileID: 0}` — nó giữ script ref `{fileID: 11500000, guid: 74955a4b0b4243bc87231e8b59ed9140, type: 3}` (không nằm trong `Assets/` hay `Library/PackageCache/`), cần kiểm tra riêng chứ không gộp làm `6` missing script.
+- **Phương án chuẩn bị sau `#95`:**
+  - Chốt khóa với N1 trước khi dọn `5` missing component + `TestVolume` trong `DefaultVolumeProfile.asset` và rà lại `SampleSceneProfile.asset` (đặc biệt `Bloom`/`Vignette` khi soi cận vật chứng); tinh chỉnh `WorldMist` tách lớp tiền–trung–hậu cảnh cho Đồi/Hồ/Chợ mà không làm mờ độ tương phản điều tra.
+
+### 7.3. `#101` (`P3-034`) LOD & `#102` (`P3-035`) Collision — Kiểm kê trên scene & prefab
+
+- **LOD (`#101`):** Hiện có **`0 LODGroup`** trong toàn bộ `Investigation.unity` và **`0 LODGroup`** trên cả 5 prefab đã kiểm (`TraceCrossing`, `Khu_garden`, `Khu_homestay`, `Khu_station`, `Khu_theatre`). Nhóm ưu tiên dựng `LOD0–LOD2` / cull khoảng xa sau `#95`: tán thông/cây lặp (`SlopeFoliage_1/2`), nhà xa trên đồi (`School`, `Slope`, `Garden`) và các cụm `Areas03`.
+- **Collision (`#102`):** Trong `Investigation.unity` hiện có **`2,685 MeshCollider`**, `1,650 BoxCollider`, `6 CapsuleCollider`, `0 SphereCollider`, `0 Rigidbody`. Ngược lại, 4 prefab `Assets/PreviewLocal/Areas03/Khu_*.prefab` đã dùng **`59 BoxCollider` và `0 MeshCollider`**.
+  - Hướng xử lý sau `#95`: thay các `MeshCollider` không cần độ chính xác hình học phức tạp (prop trang trí, tường/bệ đơn giản, vật thể nền) bằng `BoxCollider`/`CapsuleCollider`, đồng thời **giữ nguyên mặt đi bộ và toàn bộ collider tương tác `isTrigger = false`, không `Layer 29/30`** theo contract `3.2m` raycast.
+
+### 7.4. `#103` (`P3-036`) Art Performance & Memory — Kiểm kê tải tài nguyên nặng (`Assets/Art` + `Assets/PreviewLocal`)
+
+- **Tổng số lượng đã kiểm kê:** `4,143` `.asset`, `874` `.mat`, `78` `.png`, `62` `.prefab`, `58` `.fbx`.
+- **Top file dung lượng lớn nhất (thuộc danh sách cần đối chiếu trong profiler `#95`):**
+  - `Assets/Art/Environment/JourneyV48/ExportPolicyR20/RouteSurfaces.fbx` (`127.92 MB`) & `Assets/Art/Environment/LakeGateMarketV33/RouteSurfaces.fbx` (`126.39 MB`)
+  - `Assets/Art/Environment/JourneyV48/MarketGroundR95/M95_P0921_BoundR95.asset` (`120.01 MB`) & `M95_P0083_BoundR95.asset` (`107.11 MB`)
+  - `Assets/Art/Environment/JourneyV48/FinitePineNormals/SlopeFoliage_1.asset` (`89.83 MB`) & `SlopeFoliage_2.asset` (`67.37 MB`)
+  - Nhóm đường dạo bờ hồ (`DamR99/C95_0653_*.asset` `76.61 MB`, `C95_0654_*.asset` `59.06 MB`, `DamR100/D99_FLOWERS_Red_2_BoundR100.asset` `58.09 MB`, `LakeGateMarketContext.fbx` `55.79 MB`)
+- **Định hướng sau `#95`:** Kết hợp số đo Frame Timing / Memory của `#95` và bản gộp `32` PNG trùng lặp ở `#98` để quyết định cắt mesh/LOD/compression mà không làm giảm khả năng đọc dấu vết điều tra.
+- **Quy chuẩn tên & Giới hạn (`#99`–`#103` Draft):** **Không phát hiện tên cần sửa** trong `Docs/ArtDirection/AssetRequirements.md`; mọi chỉnh sửa scene/material/LOD/collider/mesh thật hiện tại đều giữ trạng thái **`NOT RUN`**.

@@ -404,6 +404,183 @@ MeDoon33 viết speaker/điều kiện nghe/hỏi lại/nguồn GDD cho từng t
 
 ---
 
+# HỘI THOẠI XƯỞNG (`#36` / `P2-017`, 04/12/2026)
+
+> **Phạm vi, Tương thích dữ liệu & Trạng thái Parent Stack:** Thực hiện theo Issue `#36` (`P2-017` — Workshop Dialogue Production) và xử lý review **PR `#129`** (`6173527095`). Sử dụng nguyên vẹn cấu trúc hiện hành `FullApprovedStatements.Definition` (`Id`, `ParticipantId`, `TopicId`, `Location = "workshop"`, `Question`, `Answer`, `Requires[]`) và `InterviewTopicDefinition`; **không** tự tạo hệ thống dialogue mới, **không** sửa validator, **không** đổi điều kiện OR/AND gameplay, **không** tự cấp observation, **không** chỉnh phần `#8` (Mục 9–13, thuộc phạm vi **PR `#126`**).
+> **Cảnh báo Stack (`Parent Dependency`):** Nhánh `docs/36-workshop-dialogue` đang chứa commit nền `2862d9a` của **PR `#126`** (`#8` hiện có bản sửa `cefb77f` nhưng vẫn `OPEN`). **Không** merge `PR #129` vào `main` trước khi `PR #126` được duyệt/merge (hoặc tách nhánh sạch từ `origin/main` chỉ chứa Mục 14–19 nếu reviewer chọn tách PR).
+
+---
+
+## 14. Preflight Hội thoại Xưởng & Phân loại `KEEP / FIX / MISSING` (Phase 0)
+
+- **SHA & tài liệu tiếp nhận (`origin/main 294f59d`):**
+  - Đã đồng bộ `origin/main` (`294f59df83330c846745a133918043936640c082`, đã nhận `#13`, `#18`, `#119`, `#120`, `#124`, `#136`, `#140`). Commit `#36` nền: `2617840`.
+  - **Trạng thái runtime `#15` (`Draft PR #133`):** `T9/T10/Claims` views còn `UNITY_EDITOR`, Windows Player build FAIL missing scripts (`Handoff.md`).
+  - **Đường dẫn mã nguồn đối chiếu thực tế:**
+    - `Assets/Scripts/InvestigationV36R107/InvestigationInterviewData.cs`
+    - `Assets/Scripts/InvestigationV36R107/InvestigationInterview.cs`
+    - `Assets/Scripts/InvestigationV36R107/FullInvestigationProducers.cs`
+    - `Assets/PreviewLocal/ActorPresentation.cs` *(đã sửa đường dẫn thật)*
+    - `Assets/ConRoi/Modules/Gameplay/Editor/FullCaseConversationChecks.cs` *(đã sửa đường dẫn thật)*
+
+| Hạng mục kiểm kê | Phân loại | Hiện trạng & Quyết định |
+|---|---|---|
+| Kiến trúc `FullApprovedStatements` + `TryBeginConversation` + `TryAskTopic` + `TryRecordStatement` + ẩn ID kỹ thuật (`FullCaseConversationChecks.cs`) | **KEEP** | Giữ nguyên contract hội thoại: nghe lời kể (`FullHeardStatement`) **tách biệt** với việc ghi lời kể (`TryRecordStatement`) và không cấp observation. |
+| `12` Dialogue IDs workshop, xưng hô, tách lời kể/quan sát, `after_t9_return` & rào `INCONCLUSIVE` | **KEEP / FIX** | Giữ nguyên hệ ID và lời đã đạt; **FIX** 5 điểm review `#129`: biến thể `T5` (`samples_need`, `after_t5`), giới hạn `T4` (`after_r03r12`), tách `PROPOSAL` hàng xóm & thủ tục `GDD §7.4`, sửa `GDD v3.7`, path thật và QA `19.1–19.2`. |
+| Hạng mục `khai` trong `Catalog_PREVIEW_TEST_ONLY.asset` (`Collected("khai")`) & `0 topic` `"workshop"` trong code | **MISSING (`#82`)** | Trong `FullApprovedStatements.All` hiện có **0 topic** `"workshop"`. Bổ sung đầy đủ đặc tả thoại ở Mục `15–18` cho N1 tích hợp tại `#82`. |
+
+---
+
+## 15. Bảng Character Voice tại Xưởng & Tách Canon / Proposal (Phase 1 & 4)
+
+*(Lưu ý canon: **Ông Tư** đã mất; **Bảo, Hà, Mai, Tùng, Lan** ở các địa điểm khác, thuộc `#37`. Tại Xưởng chỉ có 3 chủ thể giao tiếp hợp lệ theo **`GDD v3.7 §2.3, §3.6, §13`**: **Hàng xóm phát hiện `06:30`**, **Khải** xuất hiện sớm, và **Trung úy Phương** hỗ trợ hiện trường/điện thoại).*
+
+| Nhân vật (`ParticipantId`) | Xưng hô | Tính cách & Thái độ | Phân loại thông tin BIẾT (`CANON` vs `PROPOSAL`) | Thông tin KHÔNG BIẾT / BỊ CẤM TIẾT LỘ |
+|---|---|---|---|---|
+| **Hàng xóm (`npc.neighbor`)** | **Chú / bác – cháu** (hoặc **tôi – anh**) | Thật thà, nói thẳng điều mắt thấy, không suy đoán hình sự. | **`[CANON — GDD §3.6]`:** Là người phát hiện sự việc lúc `~06:30` sáng hôm sau (lời khai mở đầu).<br>**`[PROPOSAL — chờ Chủ duyệt]`:** Chi tiết ngữ cảnh thoại *"cửa không khóa/chưa cài, tới đưa đồ ăn, không dám đụng vào đồ vật tại hiện trường"* (không được nâng thành sự thật canon GDD §3.6 khi chưa duyệt). | Không biết chuyện 12 năm trước, không biết cơ cấu `D/C/L`, không biết giờ ngã `~20:40`, không biết tên Khải ở xưởng tối qua. |
+| **Khải (`npc.khai`)** | **Tôi – anh** | Điềm tĩnh, chừng mực, hơi giữ khoảng cách. | **`[CANON — GDD §2.2, §2.3, §3.7, §13]`:** Từng trong gánh rối cũ, đang trọ tại homestay (cung cấp chi tiết ngoại hình áo sờn cổ tay & giày mòn để quan sát bằng mắt); **phủ nhận việc tới xưởng tối qua**. | **Cấm lộ:** Nhận tội, nhắc `R-03`/`R-12`, giải thích hộ `C/D/M`, lộ giờ `20:05`/`20:25`/`20:40`, lộ nháp thư tại Homestay. |
+| **Trung úy Phương (`npc.phuong`)** | **Tôi – anh** | Cẩn trọng, tôn trọng chứng cứ, tách quan sát khỏi kết luận. | **`[CANON — GDD §2.3, §7.4]`:** Nhắc tách điều quan sát được với kết luận; xử lý liên lạc & yêu cầu thu mẫu đối chứng (`test.samples` — **giữ mô tả trung tính `GDD §7.4`, không bịa giấy tờ *"ký giấy kiểm tra lưu trú / biên bản thu giữ"***); phân tích giới hạn sau `R03R12`, `T9.return`, `T5`. | **Cấm lộ:** Kết luận *"Khải là thủ phạm"*, đọc hộ nguồn người chơi chưa khám/chưa đối chiếu, xác nhận `T10`, kết luận hộ ý định hay thời điểm nhả chốt. |
+
+---
+
+## 16. Dialogue Flow tại Xưởng
+
+```text
+[Vào Xưởng (Bắt đầu ca khám hiện trường)]
+   |
+   +---> [Gặp Hàng xóm (npc.neighbor) — Thoại mở đầu 06:30]
+   |        └─> Nghe mốc phát hiện 06:30 (không tự cấp observation) -> Khám tự do
+   |
+   +---> [Gặp Khải (npc.khai) — Xuất hiện sớm tại cổng/sân xưởng]
+   |        ├─ (Chưa có chứng cứ xưởng) -> Khải kể vừa quay lại, trọ homestay (chưa mở địa điểm vào phòng)
+   |        └─ (Đã xem slide/r03/r12/fabric/shoeprint) -> Hỏi phủ nhận tới xưởng & bối cảnh sửa rối lớn
+   |
+   +---> [Liên lạc / Hỏi Phương (npc.phuong) tại Xưởng]
+            ├─ (Chưa xem dấu vết) -> Nguyên tắc điều tra; khóa chủ đề xin thu mẫu (insufficient_locked)
+            ├─ (Đã xem fabric HOẶC shoeprint) -> Biến thể thoại samples_need khớp ĐÚNG nguồn đã khám (KHÔNG đổi OR -> AND)
+            └─ (Sau đối chiếu R03R12 / T5.fabric / T5.shoe / T9.return) -> Biến thể phản biện đúng phạm vi observation thật có
+```
+
+---
+
+## 17. Bộ hội thoại Xưởng hoàn chỉnh & Điều kiện chính xác (Phases 1–3)
+
+> **Quy ước UI, Audio & Knowledge Boundary:** Tối đa `2 dòng/lượt` trong `S-04` (`#7` OPEN); `npc.neighbor`/`npc.khai` dùng `DLG_01` (`3D`), `npc.phuong` gọi từ xa dùng `DLG_02` (`2D` `PLANNED #47`). Không topic nào tự cấp `ObservationRecord` hay tự ghi `recordedStatements`.
+
+| Dialogue ID (`StatementId` / `TopicId`) | Người nói → Nghe | Tình huống & Nội dung thoại thực tế (Đã tách theo biến thể trạng thái thật) | Điều kiện xuất hiện (`Requires`) & Biến thể | Observation / Evidence liên quan | Điều kiện hỏi lại & Thay đổi trạng thái | Phân loại (`CANON` / `PROPOSAL` / `CONTRACT`) | Audio / Subtitle |
+|---|---|---|---|---|---|---|---|
+| `neighbor.workshop.discovery` | `npc.neighbor` → Khang | **Q:** "Sáng nay bác phát hiện chú Tư từ lúc mấy giờ?"<br>**A (`CANON`):** "Khoảng sáu giờ rưỡi sáng tôi qua xưởng thì thấy chú Tư đã nằm dưới sân khấu cạnh con rối nhỏ rồi, tôi vội chạy đi báo ngay."<br>*(Văn phong mở rộng **`[PROPOSAL — chờ Chủ duyệt]`**: "...thấy cửa khép hờ không cài, bước vào gọi chẳng ai thưa nên tôi không dám đụng vào đồ gì mà chạy đi báo luôn.")* | `Location == "workshop"`, `Requires: []`. | `r03`, `slide` (chưa cấp observation). | Giữ bản `FullHeardStatement` 1; khi đã xem `slide` hoặc `r12`, mở `neighbor.workshop.last_night`. | **Mốc `06:30` = `CANON` (`GDD §3.6`)**; chi tiết cửa/không đụng đồ = **`PROPOSAL`** | `DLG_01` (`3D`), Subtitle TV |
+| `neighbor.workshop.last_night` *(Revisit)* | `npc.neighbor` → Khang | **Q:** "Tối qua bác có nghe tiếng động hay thấy ai qua lại xưởng không?"<br>**A:** "Tối qua trời lạnh gió, nhà tôi đóng cửa sớm nên không nghe gì rõ. Chỉ biết hôm trước chú Tư còn nhắc tối vẫn hay ở lại sửa cho xong con rối lớn." | `[CONTRACT N1]`: `Location == "workshop"` AND (`Inspected("slide")` OR `Inspected("r12")`). | `r12` (`INFERENCE` hợp lý chuyện làm tối). | Giữ `FullHeardStatement`; không ấn định giờ chết. | **`[CONTRACT N1]`**; lý do sửa `R-12` buổi tối = **`INFERENCE`** khớp `GDD §3.4` | `DLG_01` (`3D`), Subtitle TV |
+| `khai.workshop.greeting` *(Gặp mặt sớm)* | `npc.khai` → Khang | **Q:** "Anh quen ông Tư từ trước à? Sáng nay anh qua xưởng có việc gì?"<br>**A:** "Tôi là Khải, trước từng làm trong gánh rối với ông Tư. Sáng nghe tin dữ nên ghé qua xem thực hư thế nào, hiện tôi đang trọ ở homestay." | `Location == "workshop"`, `Requires: []` (gặp sớm tại cổng/sân xưởng). | Quan sát ngoại hình **áo sờn cổ tay & giày mòn** *(không nhãn nghi phạm)*. | **Không** biến `khai` thành item nhặt (`Collected`); chỉ là NPC. Không tự mở cửa phòng ở `homestay`. | **`CANON`** (`GDD §2.2, §2.3, §13`; `Characters.md`) | `DLG_01` (`3D`), Subtitle TV |
+| `khai.workshop.deny_night` *(Theo tiến trình)* | `npc.khai` → Khang | **Q:** "Tối qua anh có ghé xưởng gặp ông Tư trước khi xảy ra chuyện không?"<br>**A:** "Không. Tối qua tôi ăn tối ở homestay rồi về phòng nghỉ luôn, không bước chân tới xưởng này." | `[CONTRACT N1]`: `Location == "workshop"` AND (`Inspected("slide")` OR `Inspected("shoeprint")` OR `Inspected("fabric")`). | `slide`, `shoeprint`, `fabric`, `log.homestay` *(chỉ là lời phủ nhận đơn phương)*. | Hỏi lại giữ nguyên câu phủ nhận, **không** gắn nhãn nói dối. | **`CANON`** (`GDD §3.7 Chuỗi 2`) + **`[CONTRACT N1]`** | `DLG_01` (`3D`), Subtitle TV |
+| `khai.workshop.puppet_past` *(Revisit `R-12`)* | `npc.khai` → Khang | **Q:** "Anh từng làm ở đây, vậy gác trên sân khấu và con rối lớn kia thường sửa thế nào?"<br>**A:** "Con rối lớn đặt trên giá gác ấy sửa mất nhiều công, thường phải dùng cả hai tay mới buộc nổi dây. Tôi rời gánh hơn chục năm rồi, sau này ông Tư sửa lại lan can hay xếp đặt thêm gì thì tôi không rõ." | `[CONTRACT N1]`: `Location == "workshop"` AND `Inspected("r12")` AND `Heard("khai.workshop.greeting")`. | `r12`, `T8` (không cấp `T8.busy`). | Khóa hoàn toàn khi chưa xem `r12` (không lộ tên `R-12`). | **`CANON`** (`GDD §3.1, §3.4`) + **`[CONTRACT N1]`** | `DLG_01` (`3D`), Subtitle TV |
+| `phuong.workshop.briefing` | `npc.phuong` → Khang | **Q:** "Xưởng hiện có nhiều dấu vết, tôi nên bắt đầu thế nào?"<br>**A:** "Cứ ghi đúng tình trạng sàn, lan can với đồ sửa trước khi thử trên mô hình. Thấy gì ghi nấy, đừng vội gán tên ai khi chưa có mẫu đối chiếu." | `Location == "workshop"`, `Requires: []`. | Nguyên tắc điều tra & tách quan sát/kết luận. | Không tiết lộ đáp án hay thứ tự giải đố. | **`CANON`** (`GDD §2.3, §3.4`) | `DLG_02` (`PLANNED #47`) |
+| `phuong.workshop.insufficient_locked` | `npc.phuong` → Khang | *(Khi `InterviewTopicAvailability.Locked` hoặc hỏi xin mẫu trước khi có `fabric`/`shoeprint`):* `"Chưa đủ căn cứ dấu vết tại xưởng để mở yêu cầu thu mẫu đối chứng."`<br>**Q:** "Tôi có thể yêu cầu thu mẫu đồ cá nhân để đối chiếu ngay không?" **A:** "Khi chưa có dấu vết vật lý cụ thể tại hiện trường làm căn cứ thì chưa thể mở bước tiếp cận và thu mẫu đối chứng được." | `Location == "workshop"`, khóa khi `!Inspected("fabric") && !Inspected("shoeprint")`. | `fabric`, `shoeprint`, `test.samples` (`GDD §7.4`). | Chú ý **không** bịa tên giấy tờ/thẩm quyền ngoài `GDD §7.4`. | **`CANON`** (`GDD §7.4`) + `InterviewTopicAvailability` | `DLG_02` + `UI_07` |
+| `phuong.workshop.samples_need` *(3 biến thể OR chuẩn — **FIX PR129-F2 & F4**)* | `npc.phuong` → Khang | **Biến thể 1 (Chỉ có `fabric`):** **Q:** "Ở tay nắm hậu đài có một mảnh vải mép rách mắc lại, tôi cần làm gì để kiểm chứng nguồn gốc?" **A:** "Ghi kỹ mép rách, đoạn chỉ với đường dệt đi. Có đầu mối lưu trú thì báo về văn phòng để xử lý bước tiếp cận và thu mẫu đối chứng."<br>**Biến thể 2 (Chỉ có `shoeprint`):** **Q:** "Trên sàn xưởng có vết đế giày mòn khuyết gót khác loại, tôi cần làm gì để kiểm chứng?" **A:** "Ghi kỹ vết mòn với khuyết gót trên dấu sàn đi. Có đầu mối lưu trú thì báo về văn phòng để xin tiếp cận và thu mẫu đối chứng."<br>**Biến thể 3 (Có CẢ HAI `fabric && shoeprint`):** **Q:** "Ở tay nắm có mảnh vải rách và trên sàn còn vết đế giày khác, tôi cần làm gì để kiểm chứng?" **A:** "Ghi kỹ đặc điểm từng dấu vết rồi quay lại văn phòng trao đổi thủ tục tiếp cận nơi ở và thu mẫu đối chứng." | `[CONTRACT N1]`: `Location == "workshop"` AND (`Inspected("fabric")` OR `Inspected("shoeprint")`). **Chọn biến thể khớp ĐÚNG flag đã xem (hoặc tách 3 topic con trong `#82`, giữ điều kiện OR gốc).** | `fabric`, `shoeprint` → dẫn về `office` (`test.samples`). | Không nhắc dấu giày nếu mới xem `fabric`; không nhắc mảnh vải nếu mới xem `shoeprint`; không bịa giấy tờ ngoài `GDD §7.4`. | **`CANON`** (`GDD §4, §7.4`) + **`[CONTRACT N1 — #82]`** | `DLG_02` (`PLANNED`) |
+| `phuong.workshop.after_r03r12` *(Sau `T4` — **FIX PR129-F3**)* | `npc.phuong` → Khang | **Q:** "Con rối nằm dưới sàn là rối tập R-03, không khớp thẻ sửa và dây treo R-12."<br>**A:** "Ghi nhận sự sai mã đó vào hồ sơ đi. Nó chỉ cho thấy con rối cạnh nạn nhân khác với con R-12 đang sửa dở — chứ riêng việc lệch mã chưa tự chứng minh ai đặt, đặt trước hay sau lúc ngã, hay chuyện gì xảy ra trên gác." | `[CONTRACT N1]`: `Location == "workshop"` AND `DossierHas("R03R12")`. | `R03R12` (`T4` **IMPLEMENTED**). *(Muốn kết luận can thiệp sau ngã cần thêm `T6`/`P2.order` — `PLANNED`)*. | **Không** nói *"xếp lại sau khi rơi"* chỉ từ `R03R12`; không cấp `P2.staged`. | **`CANON`** (`GDD §3.4 P2/T4`) + **`[CONTRACT N1]`** | `DLG_02` (`PLANNED`) |
+| `phuong.workshop.after_t9_return` *(Sau `T9`)* | `npc.phuong` → Khang | **Q:** "Thử trên bàn cơ cấu thấy lan can tự hồi về đóng và chốt tự cài lại khi buông dây."<br>**A:** "Đó mới là quy luật của bàn mô hình thử thôi. Muốn đối chiếu với hiện trường thật, anh cần kiểm tra trực tiếp móc M, khe chèn với dây D — và trạng thái cái chốt lúc xảy ra chuyện vẫn còn ở diện chưa kiểm chứng hết." | `[CONTRACT N1]`: `Location == "workshop"` AND `DossierHas("T9.return")`. | `T9.return`, `T9.Mdust/nowedge/Dmark` (`PLANNED`), gate `GDD §14` (`INCONCLUSIVE`). | Bảo toàn `INCONCLUSIVE` (`GDD §14`) và không thay thế nguồn hiện trường. | **`CANON`** (`GDD §3.3 luật 6, §14`) + **`[CONTRACT N1]`** | `DLG_02` (`PLANNED`) |
+| `phuong.workshop.after_t5` *(3 biến thể OR chuẩn — **FIX PR129-F1**)* | `npc.phuong` → Khang | **Biến thể 1 (`T5.fabric && !T5.shoe`):** **Q:** "Mảnh vải kẹt ở tay nắm hậu đài khớp với cổ tay áo thu từ phòng Khải." **A:** "Khớp vật thể nối chiếc áo đó với vị trí tay nắm dây kéo. Nhưng mảnh vải không phải đồng hồ để biết anh ta kéo lúc mấy giờ, và cũng không nói thay được ý định."<br>**Biến thể 2 (`!T5.fabric && T5.shoe`):** **Q:** "Dấu giày ở sàn xưởng khớp với vết mòn khuyết gót chiếc giày thu ở homestay." **A:** "Đó là một căn cứ độc lập cho thấy đôi giày khớp vết ở mặt sàn. Nhưng chỉ khớp dấu giày chưa chứng minh người đi nó làm gì vào khoảnh khắc ông Tư ngã."<br>**Biến thể 3 (`T5.fabric && T5.shoe`):** **Q:** "Cả mảnh vải ở tay nắm lẫn dấu giày trên sàn đều khớp với đồ thu từ phòng Khải." **A:** "Hai kết quả đối chiếu nối đồ của Khải với tay nắm và mặt sàn, nhưng không mẫu nào chứng minh khoảnh khắc nhả chốt hay ý định." | `[CONTRACT N1]`: `Location == "workshop"` AND (`DossierHas("T5.fabric")` OR `DossierHas("T5.shoe")`). **Giữ OR, phát đúng biến thể theo observation thật có (hoặc tách 3 topic con ở `#82`).** | `T5.fabric`, `T5.shoe` (**IMPLEMENTED**). | Tuyệt đối không nhắc nguồn còn thiếu ở State 1 & State 2; giữ `"Chưa đủ chứng minh"` cho ý định/thời điểm. | **`CANON`** (`GDD §3.4 T5, §3.7, §7.3`) + **`[CONTRACT N1 — #82]`** | `DLG_02` (`PLANNED`) |
+| `phuong.workshop.next_leads` | `npc.phuong` → Khang | **Q:** "Ngoài các dấu vết tại xưởng, có đầu mối nào về những người trong gánh cũ không?"<br>**A:** "Mấy thành viên cũ vẫn sống quanh hồ, chợ, trường học với khu dốc dưới kia. Thấy giấy tờ hay thư từ gì thì thử ghé hỏi từng người xem họ biết gì về chuyện trước đây." | `[CONTRACT N1]`: `Location == "workshop"` AND `RecordedObservation("slide", 0)`. | Liên kết `lake`, `market`, `school`, `slope`. | Không ép thứ tự 4 khu; giữ logic `slide.obs.0`. | **`CANON`** (`GDD §4`) + `Catalog` L28–51 | `DLG_02` (`PLANNED`) |
+
+---
+
+## 18. Ma trận Dialogue → Observation, T5 Condition Matrix & Contract N1
+
+### 18.1. Ma trận Dialogue ID → Điều kiện & Căn cứ (`TryAskTopic` / `TryRecordStatement`)
+
+| Dialogue ID | Điều kiện đầu vào | Tác động `TryAskTopic` | Căn cứ khi ghi (`TryRecordStatement`) |
+|---|---|---|---|
+| `neighbor.workshop.discovery` | `Requires: []` | `FullHeardStatement` (không cấp observation) | Mốc `06:30` (`CANON`); chi tiết cửa/không đụng đồ (`PROPOSAL`) |
+| `neighbor.workshop.last_night` | `Inspected("slide") OR Inspected("r12")` | `FullHeardStatement` | Bối cảnh Tư sửa rối buổi tối |
+| `khai.workshop.greeting` | `Requires: []` | `FullHeardStatement`; **không** collect `khai` | Biết Khải đang trọ homestay & thấy áo/giày trực quan (chưa mở phòng) |
+| `khai.workshop.deny_night` | `Inspected(slide/shoeprint/fabric)` | `FullHeardStatement` | Lời Khải phủ nhận tới xưởng (`Chuỗi 2`, không tự kết tội) |
+| `khai.workshop.puppet_past` | `Inspected("r12") AND Heard("greeting")` | `FullHeardStatement` | Bối cảnh sửa `R-12` hai tay & rời gánh lâu năm |
+| `phuong.workshop.briefing` | `Requires: []` | `FullHeardStatement` | Quy tắc giữ dấu cũ & tách quan sát/kết luận |
+| `phuong.workshop.samples_need` | `Inspected("fabric") OR Inspected("shoeprint")` | Phát **đúng 1 trong 3 biến thể** (A / B / A+B) | Chỉ dẫn quay về văn phòng xin tiếp cận thu mẫu cho nguồn đã xem |
+| `phuong.workshop.after_r03r12` | `DossierHas("R03R12")` | `FullHeardStatement` | R-03 ≠ R-12; **không** tự suy *"sau khi rơi"* nếu chưa có `T6` |
+| `phuong.workshop.after_t9_return` | `DossierHas("T9.return")` | `FullHeardStatement` | Mô hình `T9` ≠ hiện trường thật; giữ gate `INCONCLUSIVE` |
+| `phuong.workshop.after_t5` | `DossierHas("T5.fabric") OR DossierHas("T5.shoe")` | Phát **đúng 1 trong 3 biến thể** (fabric / shoe / both) | Giới hạn từng mẫu (không làm đồng hồ giờ hay ý định) |
+| `phuong.workshop.next_leads` | `RecordedObservation("slide", 0)` | `FullHeardStatement` | Mở hướng 4 khu `lake/market/school/slope` |
+
+### 18.1a. T5 Dialogue Condition Matrix (4 Trạng thái dữ liệu — giữ OR gốc)
+
+| Trạng thái dữ liệu của người chơi | `samples_need` (`Inspected`) | `after_t5` (`DossierHas`) | Nguồn ĐƯỢC phép nhắc | Nguồn BỊ CẤM nhắc |
+|---|---|---|---|---|
+| **1. Chưa có nguồn nào (`!fabric && !shoe`)** | **LOCKED** (`insufficient_locked`) | **LOCKED** (ẩn Q/A) | Không có | Cấm nhắc cả vải, giày lẫn kết quả đối chiếu |
+| **2. Chỉ có `T5.fabric` (`fabric && !shoe`)** | Biến thể 1: chỉ hỏi **mảnh vải** ở tay nắm | Biến thể 1: chỉ nhắc **mảnh vải khớp tay áo** | `fabric` / `T5.fabric` | **CẤM** nhắc dấu giày hoặc mẫu giày homestay |
+| **3. Chỉ có `T5.shoe` (`!fabric && shoe`)** | Biến thể 2: chỉ hỏi **dấu giày** trên sàn | Biến thể 2: chỉ nhắc **dấu giày khớp mẫu giày** | `shoeprint` / `T5.shoe` | **CẤM** nhắc mảnh vải tay nắm hay tay áo |
+| **4. Có cả `T5.fabric` VÀ `T5.shoe` (`fabric && shoe`)** | Biến thể 3: hỏi cả mảnh vải & dấu giày | Biến thể 3: nhắc cả mảnh vải & dấu giày | Cả hai nguồn thật có | Vẫn **CẤM** suy giờ nhả chốt hay ý định |
+
+### 18.1b. Knowledge State & Canon / Contract / Proposal Separation (Phases 3–4)
+
+| Nhóm nội dung | Phân loại | Nguồn xác nhận / Ghi chú sử dụng |
+|---|---|---|
+| Mốc phát hiện `06:30`, Khải xuất hiện sớm áo sờn/giày mòn & trọ homestay, phủ nhận tới xưởng, giới hạn `T4`/`T5`/`T9`/`GDD §7.4`/`§14 INCONCLUSIVE` | **`CANON`** | `GDD v3.7` (§2.2, §2.3, §3.3, §3.4, §3.6, §3.7, §4, §7.3, §7.4, §13, §14). |
+| `PuppetComparison` (`R03R12`), `PhysicalEvidenceComparison` (`T5.fabric`, `T5.shoe`), `MechanismSimulation` (`T9.return`), `TryBeginConversation`/`TryAskTopic`/`TryRecordStatement` | **`IMPLEMENTED`** | Có code thật trên `origin/main 294f59d` (`IntegrationGuide.md`, `#13`, `#18`). |
+| `GameplaySessionHost` (`LocationChanged`, `PauseChanged`, `ModalChanged`, `InteractionCompleted`) & `InvestigationSessionBinding.ReadObservations` | **`CONTRACTED`** | API đã merge `#13`/`#18`; phần runtime scene `workshop` topics & `Unity` UI vẫn **`PLANNED` (`#82`, `#15`)**. |
+| Audio thoại `DLG_01`/`DLG_02`, bridge `dossier.observations` cho `after_*`, biến thể OR cho `samples_need`/`after_t5`, topic `workshop` trong `FullApprovedStatements` | **`PLANNED`** | Chờ N1 ở `#82`/`#13` và `#47`. |
+| Chi tiết *"cửa xưởng không cài, đưa đồ ăn, chưa đụng đồ đạc"* (`neighbor.workshop.discovery`) | **`PROPOSAL`** | Chưa chốt trong `GDD §3.6` — chờ Chủ dự án duyệt trước khi dùng chính thức trong thoại. |
+| Nguyên nhân cụ thể ai đứng ở `ĐK` từ lời khai nhân vật xưởng, giây nhả chốt `~20:40`, tên thủ tục giấy tờ nghiệp vụ | **`UNKNOWN` / `UNVERIFIED`** | Tuyệt đối không tự điền trong thoại xưởng (`GDD §7.4`, `§7.3`). |
+
+### 18.2. Danh sách Contract cần N1 (`Trug-Kin`) cung cấp ở `#13`, `#18`, `#82`
+1. **Bổ sung Speaker tại Xưởng vào Scene & `FullApprovedStatements`:** Tạo `npc.neighbor`, `npc.khai` (chuyển từ item `"khai"` thành NPC đối thoại, **bỏ** `TryCollect("khai")`), và kênh liên lạc `npc.phuong` khi `Location == "workshop"`.
+2. **Sửa Gate mở `Homestay` & quyền `test.samples` (`FLOW-GATE-01`):** Biết Khải trọ tại homestay qua lời chào **không** mở sẵn quyền thu mẫu phòng Khải; chỉ mở `phuong.direction.homestay` & `test.samples` sau đầu mối xưởng hợp lệ.
+3. **Mở rộng `FullRequirementKind` + Hỗ trợ biến thể OR `T5` (Không đổi OR thành AND):** Đọc `Inspected(...)` & `DossierObservation(...)` (`R03R12`, `T5.fabric`, `T5.shoe`, `T9.return`), đồng thời hỗ trợ **variant text theo trạng thái thật** (hoặc tách 3 topic con cho `samples_need` và 3 topic con cho `after_t5`) mà **không** chuyển điều kiện gameplay OR thành AND.
+4. **Hợp đồng ẩn ID & Audio Hook:** UI ẩn ID (`neighbor.*`, `khai.*`, `phuong.*`); audio line hooks (`OnDialogueLineStarted`/`Ended`) vẫn **`PLANNED` (`#47`/`#82`)**.
+
+---
+
+## 19. Dialogue Regression QA, Downstream Impact & Parent Stack Resolution (Phases 5–8)
+
+> **Phân biệt phạm vi kiểm tra:** Bảng 19.1 là **Static Content Walkthrough** trên tài liệu & hợp đồng code (`origin/main 294f59d`) — **`STATIC VERIFIED`**. Phần **Unity Play Mode & Dialogue Runtime (`#82`)** là **`NOT RUN`** (`0` topic `"workshop"` trong `FullApprovedStatements`; `#15` còn Player FAIL missing scripts). Không cấp observation giả để chứng minh PASS.
+
+### 19.1. Kết quả Regression QA 9 tình huống bắt buộc
+
+| Ca kiểm | Đầu vào & Trạng thái dữ liệu | Expected Result | Actual Result (Trên bộ thoại Mục 17–18.1a) | Ref & Canon Source | Bằng chứng & Trạng thái |
+|---|---|---|---|---|---|
+| **1. Mới đến xưởng** | `Location = workshop`, `0` inspected, `0` observations | Chỉ mở `discovery`, `greeting`, `briefing`; `greeting` có thể nói đang trọ homestay nhưng **không** mở quyền phòng/lấy mẫu; mọi topic dấu vết **Khóa** | Mở đúng 3 topic nền; `last_night`, `deny_night`, `puppet_past`, `samples_need`, `after_*`, `next_leads` đều khóa | `neighbor.discovery`, `khai.greeting`, `phuong.briefing` (`GDD §2.3, §3.6`) | `Mục 17` · **`PASS` (Static)** |
+| **2. Chưa có thông tin `T5`** | `!Inspected(fabric) && !Inspected(shoeprint)`, `!DossierHas(T5.*)` | `samples_need` & `after_t5` **Khóa**; hỏi xin mẫu trả `insufficient_locked` trung tính theo `GDD §7.4` | Không nhắc mảnh vải, dấu giày hay *"ký giấy kiểm tra lưu trú"* | `phuong.insufficient_locked` (`GDD §7.4`) | `Mục 17, 18.1a` · **`PASS` (Static)** |
+| **3. Chỉ có `T5.fabric`** | `Inspected(fabric)` hoặc `DossierHas(T5.fabric)`, `!shoe` | Chỉ phát Biến thể 1 nhắc **mảnh vải / tay áo**; **CẤM** nhắc dấu giày | `samples_need` (B1) & `after_t5` (B1) hoàn toàn không nhắc giày/dấu giày | `samples_need (B1)`, `after_t5 (B1)` (`GDD §3.4 T5`) | `Mục 17, 18.1a` · **`PASS` (Static)** |
+| **4. Chỉ có `T5.shoe`** | `Inspected(shoeprint)` hoặc `DossierHas(T5.shoe)`, `!fabric` | Chỉ phát Biến thể 2 nhắc **dấu giày / mẫu giày**; **CẤM** nhắc mảnh vải | `samples_need` (B2) & `after_t5` (B2) hoàn toàn không nhắc mảnh vải/tay áo | `samples_need (B2)`, `after_t5 (B2)` (`GDD §3.4 T5`) | `Mục 17, 18.1a` · **`PASS` (Static)** |
+| **5. Có cả `T5.fabric` & `T5.shoe`** | `fabric && shoeprint` hoặc `DossierHas(T5.fabric && T5.shoe)` | Phát Biến thể 3 kết hợp cả hai mà **vẫn giữ** giới hạn không suy giờ/ý định | Biến thể 3 chỉ mở khi đủ 2 nguồn; nhắc rõ không phải đồng hồ/ý định | `samples_need (B3)`, `after_t5 (B3)` (`GDD §3.7, §7.3`) | `Mục 17, 18.1a` · **`PASS` (Static)** |
+| **6. Chưa đủ điều kiện `T4` / Chỉ có `R03R12`** | `!DossierHas(R03R12)` -> Khóa; có `R03R12` -> mở `after_r03r12` | Khi khóa: ẩn; khi có `R03R12`: chỉ xác nhận `R-03 ≠ R-12`, **không** tự suy *"sau khi rơi"* hay cấp `P2.staged` | Khóa khi chưa có; khi có chỉ nói sai mã `R-03`/`R-12`, không suy diễn thứ tự sau ngã | `phuong.after_r03r12` (`GDD §3.4 T4/P2`) | `Mục 17` · **`PASS` (Static)** |
+| **7. Hỏi lại nhân vật (`Revisit`)** | Đã hỏi topic trước đó, hoặc quay lại khi có dữ kiện mới (`r12`/`slide`/`fabric`) | Lặp câu cũ giữ 1 `FullHeardStatement` (`version = 1`); dữ kiện mới chỉ mở topic revisit tương ứng (`last_night`, `puppet_past`, `deny_night`) | Khớp `FullCaseConversationChecks.cs` L81; topic khóa ẩn cả Q/A | `neighbor.last_night`, `khai.puppet_past` | `Mục 17, 18.1` · **`PASS` (Static)** |
+| **8. Thu thập theo nhiều thứ tự** | Xem `r12` trước vs xem `slide`/`fabric`/`shoeprint` trước | Nhánh `khai.puppet_past` độc lập với `deny_night` & `samples_need` | Không nhánh nào khóa chéo ép 1 tuyến cứng | Toàn bảng Mục `17` (`GDD §4`) | `Mục 16, 17` · **`PASS` (Static)** |
+| **9. Chưa đủ điều kiện đi tiếp** | Chưa ghi `slide.obs.0`, hoặc chưa có `T9.return` | `next_leads` & `after_t9_return` **Khóa**; `after_t9_return` khi mở vẫn nhắc `INCONCLUSIVE` | `next_leads` khóa trước `slide.obs.0`; thoát `Esc` không ghi observation ảo | `phuong.next_leads`, `phuong.after_t9_return` (`GDD §14`) | `Mục 17` · **`PASS` (Static)** |
+
+### 19.2. Rà soát 7 tiêu chí lỗi & Phân biệt thông tin Homestay
+- **Mâu thuẫn lời khai & Homestay (đã sửa theo review `PR129-F5`):** **`khai.workshop.greeting` (mở mặc định) ĐÃ giới thiệu chi tiết *"đang trọ ở homestay"* (đây là lời kể công khai hợp canon `GDD §2.2`), khác hoàn toàn với quyền mở địa điểm `homestay` (`phuong.direction.homestay`) và quyền `test.samples` bị khóa sau đầu mối xưởng.**
+- **Tách Canon vs Proposal:** Chi tiết hàng xóm (*"cửa không cài, đưa đồ ăn, không đụng đồ"*) được gắn nhãn **`PROPOSAL`** chờ duyệt; thủ tục Phương giữ trung tính `GDD §7.4`; `ActorPresentation.cs` & `FullCaseConversationChecks.cs` dùng đúng path trên `main`.
+
+### 19.3. Review Finding Resolution Matrix (`PR #129`)
+
+| Finding ID | Yêu cầu sửa của `@Trug-Kin` (`6173527095`) | Vị trí sửa | Kết quả |
+|---|---|---|---|
+| **PR129-F1** | `phuong.workshop.after_t5` điều kiện `OR` nhưng Q/A nói cả 2 nguồn (`fabric` & `shoe`) | Mục `17` (`after_t5`), Mục `18.1`, `18.1a`, `19.1` (Cases 3–5) | **FIXED (`PASS`)** — đủ 4 trạng thái dữ liệu, giữ nguyên OR |
+| **PR129-F2** | `phuong.workshop.samples_need` điều kiện `OR` (`Inspected(fabric) OR Inspected(shoeprint)`) nhưng nói cả 2 | Mục `17` (`samples_need`), Mục `18.1`, `18.1a`, `19.1` (Cases 2–5) | **FIXED (`PASS`)** — tách biến thể đúng nguồn đã khám |
+| **PR129-F3** | `after_r03r12` chỉ kiểm `R03R12` nhưng đáp *"xếp lại sau khi rơi"* (vượt phạm vi `T4`) | Mục `17` (`after_r03r12`), Mục `18.1`, `19.1` (Case 6) | **FIXED (`PASS`)** — giữ đúng phạm vi `R-03 ≠ R-12`, không cấp `P2.staged` |
+| **PR129-F4** | Thoại hàng xóm gán cửa không khóa/chưa đụng đồ thành canon `GDD §3.6`; Phương bịa *"ký giấy kiểm tra lưu trú / thu giữ"* vượt `GDD §7.4` | Mục `15`, Mục `17` (`neighbor.discovery`, `insufficient_locked`, `samples_need`), Mục `18.1b` | **FIXED (`PASS`)** — gắn `PROPOSAL` cho chi tiết hàng xóm; bỏ giấy tờ bịa khỏi Phương |
+| **PR129-F5** | Mục 15 ghi nhầm `GDD v3.6`, sai path `ActorPresentation.cs`/`FullCaseConversationChecks.cs`, mâu thuẫn QA `19.2` Homestay, cần đánh lại QA | Mục `14`, Mục `15`, Mục `19.1` (9 ca), Mục `19.2` | **FIXED (`PASS`)** — `GDD v3.7`, đúng path C#, tách thông tin Khải trọ homestay vs quyền mở `homestay` |
+
+### 19.4. Downstream Impact Matrix (`#37`–`#41`, `#47`)
+
+| Downstream Issue / PR | Ảnh hưởng từ `#36` đã sửa | Hành động bàn giao (không sửa ngoài `#36`) |
+|---|---|---|
+| **`#37` (`PR #135` OPEN)** — Location Dialogue | Tham khảo biến thể OR của `T5` và giữ chuẩn `GDD §7.4` ở thoại Văn phòng (`phuong.direction.homestay`/`samples.origin`), không dùng *"ký giấy kiểm tra lưu trú"* | Kiểm tra đối chiếu thoại Văn phòng trong `#135` với Mục `17`/`18.1a` này |
+| **`#38` (`PR #136` MERGED `83d5f12`)** — Cipher & Letter | Không đụng phạm vi mật mã xưởng (`T1–T3` không nằm trong prototype xưởng) | **NO IMPACT** |
+| **`#39` (`PR #137` OPEN)** & **`#40` (`PR #138` OPEN)** | Thống nhất giới hạn `T4` (`R03R12` ≠ `P2.staged` đơn lẻ) và `T5` (chỉ nhắc nguồn đã khám, giữ `"Chưa đủ chứng minh"`) | Kiểm tra đối chiếu mô tả `R03R12` & `T5` ở review `#137`/`#138` |
+| **`#41` (`PR #139` OPEN)** — Player Guide | Khớp quy trình vào xưởng → khám → xin mẫu văn phòng → không spoiler Khải/Lan | **NO IMPACT** |
+| **`#47` (Audio Dialogue PENDING)** | Nhận danh sách ID `neighbor.*`, `khai.*`, `phuong.*` (`DLG_01` vs `DLG_02`) và lưu ý 3 biến thể `samples_need`/`after_t5` khi duyệt thu voice | Chờ `#82` & quyết định thu voice của Chủ dự án (`NOT RUN`) |
+
+### 19.5. Kế hoạch xử lý Parent Stack (`PR #126` → `PR #129`)
+- Nhánh `docs/36-workshop-dialogue` đang chứa commit nền `2862d9a` của **`PR #126`** (`#8` hiện có commit sửa `cefb77f` nhưng chưa merge vào `main`). **Không nhập parent stack chưa nghiệm thu vào `main`.**
+- **Phương án đề xuất cho `@Trug-Kin`:**
+  - *Phương án A (Tuần tự, giữ nguyên lịch sử không force push):* Review & merge **`PR #126` (`#8`)** vào `main` trước → nhánh `docs/36-workshop-dialogue` merge `main` để nhận bản sửa Mục 9–13 của `#8` → review & merge `PR #129`.
+  - *Phương án B (Tách PR độc lập nếu muốn nhận `#36` trước `#126`):* Tạo nhánh sạch mới từ `origin/main` (`294f59d`) chỉ mang Mục `14–19` của `#36`.
+- **Tổng kết trạng thái `#36`:** Static Content & Regression QA (`9/9` ca) **`PASS`**; **Unity Play Mode & Dialogue Runtime (`#82`) = `NOT RUN`**. Giữ Issue `#36` **OPEN (`Related to #36`, `Related to #8`)**.
+
+---
+
 # HỘI THOẠI CÁC ĐỊA ĐIỂM NGOÀI XƯỞNG (`#37` / `P2-028`, 04/12/2026)
 
 > **Phạm vi & Nền tích hợp (`origin/main` `294f59d`):** Thực hiện theo Issue `#37` (`P2-028` — Location Dialogue Production), kế thừa module contracts `#13` (`5addd571`), observation/reader contracts `#18` (`18e80681`, đã nghiệm thu trên `main` qua `#134` `63a1f148`), `#38` (`83d5f12` đã merge), `#4` (`a3ccea9` đã merge), tham chiếu đọc tài liệu `#8` (`cefb77f`), `#36` (`b9cb34a`), `#7` (`53f0fd3`), `#32` (`8a8a2f4`), `#39` (`4580893`), `#40` (`d075bc8`). Sử dụng nguyên vẹn cấu trúc hiện hành `FullApprovedStatements.Definition` (`Assets/Scripts/InvestigationV36R107/FullInvestigationProducers.cs`) và `InterviewTopicDefinition` (`InvestigationInterviewData.cs`); **không** sửa gameplay core, **không** đổi evidence/observation ID, **không** tự cấp observation từ hội thoại và **không** nâng chi tiết `[PROPOSAL]` thành canon.
