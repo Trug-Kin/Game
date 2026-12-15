@@ -1,26 +1,26 @@
-## Bàn giao nhóm — 14/12/2026
+## Bàn giao sau khi nhận partial — 15/12/2026
 
-Trạng thái hiện hành và đủ ba ưu tiên/owner/dependency/AC tại [NEXT UP](NextUp.md#team-review--next-up--14122026); bảng cũ dưới đây là lịch sử. Main sau ba merge thành viên: `540094c451e6f01af39c890ee0e869afa9dd639a`. #141/#129/#137 đã hậu kiểm; #7 mới Completed, #36/#39 vẫn OPEN/PARTIAL. Snapshot phân trang 112 Issue/55 PR, review exact HEAD, diff/source contract, ruleset/checks/threads và raw WAV ở receipt local `LocalPreviewEvidence/TeamReview_20261214_031719/` (ignored, không phát tán token/log riêng).
+Đã nhận 8 PR thành viên #159/#160/#161/#117/#125/#121/#135/#138 theo scope riêng, backlog17→9. **Không Issue mới Completed**, #5/#32/#37/#40/#42–44/#98–103 đều OPEN; #33 PARTIAL và #71 BLOCKED. Bảng merge SHA, queue9PR và gate chi tiết tại [NEXT UP](NextUp.md). Receipt `LocalPreviewEvidence/TeamBacklog_20261214_233437/` giữ exact HEAD, phần author/main/hash preservation và required checks/protected merge/hậu kiểm/reconciliation mỗi PR.
 
-### Gửi MeDoon33 — nội dung giao việc
+### MeDoon33
 
-Tiếp tục #5/PR121 → #6/PR122 → #32 theo execution order gốc. #7 đã nhận thiết kế, không làm lại FinalizeDraft/T9.return đã sửa. Merge main thường trên PR121, giữ typography đã đạt; PR122 nhận đúng specimen mới, không force hoặc lấy UIUXGuide cũ đè flow mới. #32 giữ 46-cue planning đã nhận, hoàn tất trường asset/source/license/spatial/subtitle để tháo gate #42–45; #159–161 mới nhận prep, chưa mixer/playback/listening PASS.
+Ưu tiên sửa #164/#165 theo review hiện có: collected/unviewed phải inspect lần đầu được, dữ liệu thu dựa membership/GetRecords/HasEvidence thay vì field collected giả. Giao agreed spec24/25 đúng module/version/SHA, flow/control/modal/focus/cursor, component/ref/event, tên/folder/lock và giới hạn; N1 nhận ACK rồi mới làm71. Không cần đóng toàn24/25 hoặc tạo consumer/API giả để qua gate.
 
-Trong các PR đang mở, sửa đúng review hiện có #164/#165: collected chưa viewed phải mở inspection lần đầu, không thêm field collected giả vào FullEvidenceRecord. Hai spec thống nhất flow/return/legal data, module/version/SHA/NOT RUN và lock path trước N1 nhận #71. Tiếp tục #19/#22/#24/#27/#23/#25 theo thứ tự gốc; đây là nhận artifact đúng phần, không đòi đóng toàn #24/#25 trước #71. #166 thống nhất Vol_*; #167 thêm lớp đinh vãi T6; #162 sửa hash; #163 sửa modal/page/EndingPlaying theo source. Finding đầy đủ nằm ở review từng PR, không đăng comment yêu cầu trùng.
+Typography #121 đã được ghép với flow7/Controls đã nghiệm thu, toàn Phần III và PNG giữ nguyên. #5 vẫn còn font/TMP/rendering theo AC. #122 cần nhận specimen mới từ main và giải quyết stack/finding cũ; không overwrite7 hoặc dựng UI bằng script. Tiếp tục #32 để hoàn tất nguồn/clip/license/spatial/subtitle; audio prep159–161 đã nhận vào main không phải mixer/listening/runtime PASS và không miễn gate thực thi. Sửa162hash,163modal/event,166Vol_*,167đinh vãi theo review hiện có. Narrative135/138 đã merge partial, không giao hòa giải lại; phần runtime/voice/Journal UI chưa nghiệm thu.
 
-#135/#138 đã đạt các finding nội dung; hòa giải conflict sau #129/#137 bằng merge main thường, giữ audit/nội dung đã nhận của cả hai phía, rồi xin review HEAD mới. Không làm lại thoại/content đã đạt; #36–40 còn integration/Play đúng scope. Chỉ author prefab/UI bằng GUI Unity6000.6.2f1; chưa có consumer/API ghi PLANNED, không builder/auto-wire. N1 #71/#75–79 và N3 contract đang chờ các gói tương ứng.
+### anvodangiu
 
-### Gửi anvodangiu — nội dung giao việc
+#117/#125 đã được nhận audit/plan độc lập, không làm lại kiểm kê đã đạt; #98–103 OPEN và graphics execution vẫn chờ95. Không thay asset/material/light/volume/LOD/collider trước baseline. Chuẩn bị tốt không phải performance PASS.
 
-Hoàn tất #33/P3-004 trước #54/P3-006 → #55/P3-007 → #56–63. Giữ contract PR142, prefab/component PR143, metadata/ảnh PR152 và F2 đã nghiệm thu; không dựng lại phần đạt. Còn thiếu bàn giao metadata/license/provenance của đúng file, kiểm root/pivot/scale/orientation/collider/InteractionTarget/optional anchors/material/naming/layer/GUID/meta/fileID và reference. Phân biệt F3 root/geometry lineage VIOLATION với F2 manual component đã đạt; thiếu provenance phải UNVERIFIED, không bịa lịch sử hoặc resave thành PASS. N1 nhận instance/scene integration theo lock, chỉ N1 sửa Investigation.unity; N3 không tự dời điểm nguồn/đổi ID để tích hợp.
+Sửa bảng169 theo review6333952002: fabric root8819210450253146067;shoe7643915011704212395;garden3874462915565489906;homestay3961155643148967889;station6827443273613614117;theatre2256304247199791072. Hai rootcoat/shoecontrol và8GUID đúng. Tách root/anchor Transform rõ; không đổi prefab/fileID để khớp bảng sai. Giữ F2/PR142/143/152, F3 gốc VIOLATION và per-file provenance UNVERIFIED nếu chưa có proof; không docs/resave thành manual PASS. Tiếp tục33, sau đúng artifact mới54→55; N1 giữ Investigation scene integration.
 
-Sau gate #33, #54 bàn giao đường đi/điểm nhìn/collision test controller; #55 dựng môi trường tỷ lệ thật, #56/#57/#58 lần lượt phục vụ T4/T5; các gói #59–63 giữ nguồn thật và fairness. Prefab cần GUI evidence/kiểm tương tác đúng phần; docs-only không cần ảnh GUI giả. Greybox hợp lệ không production art; giữ Cinematic Realism và gate #95. #117/#125 Draft HEAD không đổi, #95/#156 còn viewer3D chưa đo; chỉ chuẩn bị inventory/metadata/Blender hoặc phép đo đã thống nhất, không tối ưu/merge Draft hoặc xóa asset/texture.
+### Trug-Kin
 
-### Hậu kiểm và giới hạn
+#71 chờ bản sửa/ACK24/25, không chờ đóng toàn Issue;95 sau viewer3D,75 sau56/57/58/27. Chỉ review/handoff trong lượt này. Tất cả scene/source/refs/meta/GDD/WIP95 và evidence giữ nguyên; không tác động Solo, không security/billing/quota change hoặc xóa dữ liệu. IO-OPEN-01 OPEN.
 
-Các file tác giả #129/#137 không đổi byte qua cập nhật main và merge; phần #141 được so với HEAD nhận. Scene/meta/GDD/manifest/PlayerSettings giữ hash đầu lượt; toàn diff nhận chỉ Docs, không script/Assets/Packages/ProjectSettings. Không có structure/Transform/Anchor/reference/UnityEvent mới; không rename toàn project, không đổi package bên thứ ba, giữ ledger 28 finding. Unity/Build/native mới NOT RUN vì docs-only; không dùng receipt cũ hoặc Solo làm chứng nhận mới. IO-OPEN-01 OPEN, không security/billing/quota change, không xóa dữ liệu.
+### Nguyên tắc nhận partial
 
-Mọi API ghi cố định Trug-Kin/Game; chỉ review/merge/update-branch không conflict và PR Triage workflow hiện hành. Không thao tác path/API/Unity/remote của ConRoi-Solo; không nhập sản phẩm Solo. Đây là bằng chứng phạm vi thao tác, không tuyên bố đã hash toàn bộ thư mục Solo khi không được truy cập.
+Main→member dùng merge commit thường, không force/rewrite. Append conflict giữ nguyên byte main và phần riêng tác giả;121chỉ bỏ flow7cũ đã được thay bằng141 trên main, giữ typography/specimen nguyên vẹn. Không sửa nghiệp vụ thay owner. Required checks và protected merge vẫn bắt buộc; không đóng Issue hoặc sửa dependency để đổi label. Các receipt lịch sử bên dưới giữ nguyên, NEXT UP ở trên là trạng thái hiện hành.
 
 ---
 
